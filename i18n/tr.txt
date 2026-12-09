@@ -28,1848 +28,2632 @@
 28|dosyada ses yok.
 29|yapay zekâ hatası: {e}
 30|en az iki seçenek girin.
-31|Görseller
-32|Arka planı kaldır
-33|İnsan, ürün ve hayvan fotoğraflarının arka planını yapay zekâyla, bilgisayarınızda ve internetsiz kaldırın.
-34|Fırça:
-35|Sadece görüntüle
-36|Koru
-37|Çıkar
-38|Nesneyi kaldır
-39|Sil ve doldur (YZ)
-40|Geri al
-41|Temizle
-42|Orijinali göster
-43|Kesimi düzeltmek için "Koru" veya "Çıkar"ı seçip boyayın; "Nesneyi kaldır" tek tıkla bir parçayı alır ve saydam bırakır.
-44|Görselde kalması gerekeni boyayın (yeşil).
-45|Arka planla birlikte gitmesi gerekeni boyayın (kırmızı).
-46|Bir nesneye tıklayın: YZ dış hattını tanır ve nesne kaybolur; yerinde saydamlık kalır, yeni bir şey eklenmez. Az ya da çok mu aldı? Geri Al'ı kullanıp başka bir noktaya tıklayın veya üzerinde sürükleyin.
-47|Bir nesneyi, kişiyi veya metni boyayın: YZ siler ve arkasında olacak şeyle doldurur.
-48|Yeni arka plan:
-49|Saydam
-50|Beyaz
-51|Siyah
-52|Renk
-53|Ne yapılsın:
-54|Arka planı kaldır
-55|Yalnızca işaretlediğimi çıkar
-56|Nesneyi bul:
+31|ses, ritmi olamayacak kadar kısa.
+32|bu seste bir ritim bulunamadı.
+33|Görseller
+34|Arka planı kaldır
+35|Fotoğrafların arka planını yapay zekâyla, bilgisayarınızda ve internetsiz kaldırın.
+36|Sadece görüntüle
+37|Koru
+38|Çıkar
+39|Nesneyi kaldır
+40|Doldur (YZ)
+41|Fırça boyutu
+42|Son fırça darbesini geri al
+43|Tüm fırça darbelerini sil
+44|Orijinali göster
+45|İşaretlediğimi çıkar
+46|Yeni arka plan
+47|Saydam
+48|Beyaz
+49|Siyah
+50|Renk
+51|Ne yapılsın
+52|"Yalnızca işaretlediğim" arka planı kaldırmaz: yalnızca "Çıkar", "Nesneyi kaldır" veya "Doldur (YZ)" ile boyadığınız yerler gider.
+53|Arka planı kaldır
+54|Yalnızca işaretlediğim
+55|Nesneyi bul
+56|Otomatik: tek renkli arka planlar (logolar, simgeler, çizimler) renge göre; fotoğraflar yapay zekâyla kaldırılır.
 57|Otomatik
 58|YZ (fotoğraflar)
-59|Arka plan rengi (logolar, çizimler)
-60|Nesnenin içi:
-61|Çizgi çizimde "Koru" içteki koyu kısımları saklar; "Çıkar" O harfinin ortası gibi delikler açar. Dış hatta boşluk varsa kapatmak için üzerine "Koru" boyayın.
-62|Kenar:
-63|Net
-64|Yumuşak (saç, tüy)
-65|Hassasiyet:
-66|Yüksek değer daha çok keser (yalnızca kesin olarak özne olan); düşük değer daha çok korur (gölgeler, saç telleri).
-67|Kenarı ayarla:
-68| px
-69|Kenarı yumuşat:
-70|Kenar yumuşatma:
-71|Pürüzsüz kenar, "merdiven" yok
-72|Varsayılana dön
-73|Ayarlar listedeki tüm görsellere uygulanır; fırça darbeleri yalnızca boyadığınız görsele.
-74|İşaretlediğimi çıkar
-75|bu görselde işaretli bir şey yok.
-76|kaydedilemedi: {e}
-77|arka plan kaldırıldı • görselin %{kept:.0} kadarı korundu
-78|Başlamak için bir görüntü ekleyin.
-79|Önizleme güncelleniyor…
-80|arka plan kaldırma modeli bulunamadı (modelos klasörü).
-81|modelden beklenmeyen yanıt.
-82|Reels
-83|Renkli kutu
-84|Bir seferde bir kelime
-85|Beliren
-86|Klasik
-87|Koyu şerit
-88|dosyada video yok.
-89|videoda konuşma bulunamadı.
-90|altyazı kaydedilemedi: {e}
-91|{} kelime • {}
-92|ffmpeg başarısız oldu
-93|Videolar
-94|Altyazı videonuzda böyle görünür
-95|Hazırlanıyor…
-96|Bu stili silmek için sağ tıklayın.
-97|Animasyon:
-98|Kelime kelime vurgula
-99|Efekt:
-100|Renkli kelime
-101|Kutu
-102|Zıplama
-103|Renkler:
-104|Metin
-105|Vurgu
-106|Kontur
-107|Konum:
-108|Üstte
-109|Ortada
-110|Altta
-111|Birlikte kelime:
-112|Büyük harflerle
-113|Daha fazla ayar
-114|Yazı tipi:
-115|Kalın
-116|İtalik
-117|Boyut:
-118|Kontur:
-119|Gölge:
-120|Arkada şerit:
-121|Yatay:
-122|Dikey:
-123|Stili kaydet:
-124|stil adı
-125|Kaydet
-126|Videoyu yazıya dök
-127|Yazıya dökülüyor…
-128|{} kelime
-129|Hata.
-130|Altyazı aç…
-131|✖ dosyada cümle bulunamadı.
-132|✔ {} cümle
-133|✖ altyazı okunamadı: {e}
-134|.srt kaydet…
-135|✔ Kaydedildi: {}
-136|✖ kaydedilemedi: {e}
-137|Başlamak için bir video ekleyin.
-138|Cümleleri burada görüp düzeltmek için videoyu yazıya dökün (veya bir .srt altyazı açın).
-139|Her cümlenin metnini ve zamanlarını düzeltin. Cümleyi önizlemede görmek için numarasına tıklayın.
-140|Cümleyi sil
-141|Bundan sonra yeni cümle
-142|{n} cümle  •  {words} kelime
-143|Altyazılar
-144|Videolara Whisper ile altyazı ekleyin, bilgisayarınızda ve çevrimdışı: hemen yazın veya önce metni gözden geçirin; düz satırlar ya da kelime kelime hareketli.
-145|✖ videoda konuşma bulunamadı.
-146|✔ {} cümle. Gerekeni düzeltip videoya yazın.
-147|Mod:
-148|Önce metni gözden geçir
-149|Seçilen videoyu yazıya döker ve yazmadan önce düzeltmeniz için cümleleri gösterir.
-150|Listedeki tüm videoları yazıya döker ve altyazıyı durmadan yazar.
-151|Konuşulan dil:
-152|Model:
-153|Konumu değiştirmek için önizlemeye tıklayın veya sürükleyin.
-154|Altyazıyı da kaydet (.ass)
-155|Videoya yaz
-156|Altyazı ekle
-157|geçersiz sözcük dağarcığı: {e}
-158|yapay zekâ beklenen vektörü döndürmedi.
-159|videodan bir kare okunamadı.
-160|görüntü açılamadı: {e}
-161|öğede metin yok.
-162|Dropbox
-163|Google Drive
-164|bu bilgisayarda OneDrive, Google Drive veya Dropbox bulunamadı (hizmetin uygulamasını kurup giriş yapın).
-165|bilinmeyen hizmet.
-166|{} klasörü bu bilgisayarda bulunamadı: uygulamasını kurun ve hesabınıza giriş yapın.
-167|{} oluşturulamadı: {e}
-168|webhook {} hatasıyla yanıt verdi: {}
-169|webhook çağrılamadı: {}
-170|{} öğe gönderildi (yanıt {})
-171|{} dosya gönderildi
-172|kesim {}: "{}" geçersiz (saniye veya 1:30 kullanın).
-173|kesim {}: "start" ve "end" içeren bir nesne bekleniyordu.
-174|kesim {}: bilinmeyen alan "{}".
-175|kesim {}: "start" eksik.
-176|kesim {}: bitiş başlangıçtan sonra olmalı.
-177|kesim {}: "action", "keep" veya "remove" olmalı.
-178|geçersiz JSON: {}
-179|bilinmeyen alan "{}".
-180|"cuts" listesi eksik.
-181|"cuts" listesi boş.
-182|"output", "together" veya "separate" olmalı.
-183|"precise", true veya false olmalı.
-184|"mode", "fast", "precise" veya "smart" olmalı.
-185|{} okunamadı: {}
-186|konuşma tanıma yanıt vermedi: {e}
-187|Model hazırlanıyor…
-188|Model indiriliyor… {:.0}%
-189|konuşma tanıma için boş bağlantı noktası yok.
-190|konuşma tanıma başlatılamadı: {e}
-191|konuşma tanıma model yüklenirken kapandı.
-192|konuşma tanımanın başlaması çok uzun sürdü.
-193|Dinleniyor… rahatça konuşun.
-194|Durdu: {e}
-195|Durduruldu.
-196|{size} • {}
-197|sayfa bulunamadı (fotoğrafın tamamı)
-198|320 kbps
-199|192 kbps
-200|128 kbps
-201|yt-dlp bulunamadı (bin klasöründe olmalı).
-202|ffmpeg bulunamadı (bin klasöründe olmalı).
-203|En iyi
-204|yt-dlp başlatılamadı: {e}
-205|ffmpeg ile işleniyor…
-206|{prefix}İndiriliyor: {title}   {speed}
-207|bu videonun kapak görseli yok.
-208|bu site oturum açmanızı istedi. "Tarayıcı oturumu" bölümünde siteye giriş yaptığınız tarayıcıyı seçip tekrar deneyin.
-209|indirme başarısız oldu.
-210|Görsel düzenle
-211|Bir görseli bilgisayarınızda YZ ile değiştirin: ne değişeceğini yazın, bir alanı boyayıp oraya ne geleceğini söyleyin ya da benzer bir sürüm oluşturun.
-212|Nasıl düzenlensin:
-213|Değişiklik iste
-214|Boya ve iste
-215|Görseli çeşitlendir
-216|Ne değişsin
-217|örn.: yıldızlı gökyüzüyle gece yap; gömleği maviyle değiştir; arka plandaki insanları çıkar
-218|Boyalı alana ne gelsin
-219|örn.: hasır şapka; pencere; kırmızı çiçekler
-220|Nasıl olmalı
-221|örn.: aynı sahne sonbaharda; suluboya tarzı
-222|Z-Image Turbo (en iyisi)
-223|SDXL Lightning
-224|Hızlı
-225|Ne kadar değişsin:
-226|Az
-227|Orta
-228|Çok
-229|Kalite:
-230|Hızlı
-231|Daha iyi (daha yavaş)
-232|Kaç tane:
-233|Dil:
-234|İsteği yapılandırılmış yapay zekâ ile İngilizceye çevir
-235|FLUX.2 klein 4B
-236|✔ Bu bilgisayarda hazır.
-237|İlk düzenlemede bir kez indirilir ({}).
-238|{what} düzenleme modelini kullanır; yalnızca istediğinizi değiştirir, gerisini korur. Görsel başına birkaç dakika.
-239|Yalnızca boyalı alan değişir; görselin geri kalanı aynı kalır.
-240|Orijinale benzer yeni bir görsel oluşturur: "Az" neredeyse her şeyi korur, "Çok" epey değiştirir.
-241|Açmak için tıklayın
-242|Bunu düzenlemeye devam et
-243|Düzenle
-244|İstek çevriliyor…
-245|İngilizce istek: {t}
-246|Çeviri yok ({e}); metin olduğu gibi kullanılıyor.
-247|Düzenleniyor…
-248|✔ {} görüntü {} içinde
-249|Hazır.
-250|YZ düzenliyor…
-251|Dosyalar
-252|Toplu yeniden adlandırma
-253|Birçok dosyayı aynı anda yeniden adlandırın. Uygulamadan önce yeni adları kontrol edin; geri alınabilir.
-254|Yeni adlar
-255|Yeni adları görmek için dosya ekleyin.
-256|→ {n}   ({why})
-257|Temel ad:
-258|boş = mevcut adı koru
-259|Metni değiştir:
-260|bul
-261|ile
-262|değiştir
-263|Ekle:
-264|önce (önek)
-265|sonra (sonek)
-266|Numaralandırma:
-267|Numaralandır
-268|başlangıç
-269|basamak
-270|ayırıcı
-271|Harfler:
-272|küçük harf
-273|BÜYÜK HARF
-274|Uzantı (.jpg, .mp4…) her zaman korunur. Dosyalar aynı klasörde yeniden adlandırılır.
-275|{changed} dosya yeniden adlandırılacak.
-276|Yeniden adlandır
-277|✔ {} dosya yeniden adlandırıldı.
-278|Özgün adlar geri yüklendi.
-279|QR kod oluşturucu
-280|Bir bağlantı, metin, Wi-Fi veya kişiden QR kod oluşturun ve PNG görsel olarak kaydedin.
-281|İçerik
-282|https://… veya herhangi bir metin
-283|Yapıştır
-284|Wi-Fi şablonu
-285|Wi-Fi şablonunda NomeDaRede ve SenhaDaRede yerine ağınızın bilgilerini yazın.
-286|Renk:
-287|Hata düzeltme:
-288|Düşük
-289|Orta
-290|Yüksek
-291|Yüksek düzeltme kodu sıklaştırır ama kirli ya da buruşuk olsa bile okunur.
-292|Önizleme
-293|Oluşturmak için bir şey yazın
-294|PNG kaydet…
-295|QR kod
-296|✔ {} konumuna kaydedildi
-297|Görseli kopyala
-298|✔ Kopyalandı; Ctrl+V ile yapıştırın.
-299|Geçmiş
-300|Conver'da yapılan son dönüştürmeler ve indirmeler.
-301|Evet, temizle
-302|İptal
-303|Geçmişi temizle
-304|Burada henüz bir şey yok
-305|Dönüştürdüğünüz veya indirdiğiniz dosyalar bu listede görünür.
-306|{} → {out}
-307|dosya artık yok
-308|Klasörde göster
-309|Aç
-310|Sayfaları görmek için bir PDF ekleyin.
-311|Sırayı değiştirmek için sayfaları sürükleyin. ⟲ ⟳ döndürür, × siler.
-312|Tümünü geri al
-313|Tümünü döndür ⟳
-314|{}  •  s. {page}
-315|Sola döndür
-316|Sağa döndür
-317|Sayfayı sil
-318|Yeni PDF'te {} sayfa{}. Orijinal değişmez.
-319|, {removed} silindi
-320|PDF birleştir
-321|Birden çok PDF'yi listedeki sırayla tek bir dosyada birleştirin.
-322|Birleştir
-323|PDF böl
-324|Belirli sayfaları çıkarın (ör.: 1-3, 7) veya her sayfayı ayrı bir PDF olarak kaydedin.
-325|Böl
-326|PDF sıkıştır
-327|PDF'lerin içindeki görüntüleri yeniden sıkıştırarak boyutlarını küçültün (fotoğraflar, taranmış sayfalar).
-328|Sıkıştır
-329|PDF'den görüntülere
-330|PDF sayfalarını PNG veya JPG görüntüleri olarak kaydedin.
-331|Dönüştür
-332|PDF'yi parolayla koru
-333|PDF'yi açmak için bir parola belirleyin ve yazdırılıp kopyalanabileceğini seçin.
-334|Koru
-335|PDF parolasını kaldır
-336|Kendi PDF'nizin parolasını kaldırın (mevcut parolayı bilmeniz gerekir).
-337|Parolayı kaldır
-338|Aranabilir PDF (OCR)
-339|Taranmış PDF'lerdeki metni Windows OCR ile tanır: sonra arayabilir, seçebilir ve kopyalayabilirsiniz.
-340|Metni tanı
-341|Sayfaları düzenle
-342|Küçük resimleri görerek bir PDF'in sayfalarını yeniden sıralayın, döndürün ve silin.
-343|PDF'i kaydet
-344|PDF tablolarını Excel'e
-345|PDF'lerdeki tabloları (taranmışlar dahil) toplanmaya hazır sayılarla bir Excel sayfasına veya CSV'ye aktarın.
-346|Tabloları çıkar
-347|PDF adı:
-348|Son PDF {total_pages} sayfa olacak. Sırayı değiştirmek için ↑ ve ↓ kullanın.
-349|Sayfaları çıkar
-350|Dosya başına bir sayfa
-351|Sayfalar:
-352|"10-" = 10. sayfadan sona kadar
-353|Sayfalar <PDF adı>_paginas klasörüne kaydedilir.
-354|Seçili PDF {n} sayfa.
-355|Seviye:
-356|Hafif
-357|Güçlü
-358|Hafif = neredeyse kayıpsız  •  Güçlü = en fazla 1200 px görüntüler, çok daha küçük. Metin kalitesini korur.
-359|Biçim:
-360|Çözünürlük:
-361|96 dpi (ekran)
-362|150 dpi
-363|300 dpi (baskı)
-364|boş = tümü  •  örn.: 1-3, 7
-365|Parola:
-366|yalnızca PDF'de varsa
-367|Görüntüler <PDF adı>_imagens klasörüne kaydedilir.
-368|Parolayı tekrarlayın:
-369|parolalar eşleşmiyor
-370|İzin ver:
-371|Yazdırma
-372|Metni kopyalama
-373|Sahip parolası:
-374|bilen herkes için her şeyi açar
-375|Parolayı saklayın: o olmadan PDF açılamaz.
-376|Mevcut parola:
-377|Yalnızca kendi PDF'lerinizde veya değiştirme izniniz olanlarda kullanın.
-378|Farklı kaydet:
-379|Excel (.xlsx)
-380|Ne çıkarılsın:
-381|Yalnızca tablolar
-382|Tüm sayfa, sütunlar hâlinde
-383|Her sayfa Windows OCR ile okunur; bu yüzden taranmış PDF'lerle de çalışır. Excel'de her sayfa bir sayfa sekmesi olur ve sayılar (1.234,56 veya 1,234.56) gerçek sayıya dönüşür.
-384|Birleştirilmiş hücreli veya birkaç satıra bölünmüş metinli tablolar sayfada küçük düzeltme gerektirebilir.
-385|Metin dili:
-386|Otomatik (Windows dilleri)
-387|Metin içeren sayfalar:
-388|Atla
-389|Yeniden tanı
-390|PDF'nin görünümü değişmez: tanınan metin sayfaların üstünde görünmez bir katmana yerleşir.
-391|Seçili PDF okunamadı (hasarlı veya korumalı olabilir).
-392|{} PDF
-393|{n} sayfa • {}
-394|İzlenen klasör
-395|Bir klasör seçin: Conver açık olduğu sürece içine düşen her şey otomatik dönüştürülür.
-396|Klasör:
-397|seçilmedi
-398|Seç…
-399|İzlenecek klasör
-400|Şuna dönüştür:
-401|Klasörde zaten olan dosyaları da işle
-402|Sonuçlar "{}" alt klasörüne gider. Özgün dosyalar değişmez.
-403|İzleniyor…
-404|İzlemeye başla
-405|İzlemeyi durdurmak için "İptal"e tıklayın.
-406|Ses kaydedici
-407|✔ Kayıt kaydedildi: {}  ({info})
-408|Mikrofonu (veya bilgisayarın başka bir ses girişini) doğrudan MP3, WAV veya M4A olarak kaydedin.
-409|✖ Kayıt durdu: {e}
-410|Mikrofon:
-411|mikrofonlar aranıyor…
-412|ses girişi bulunamadı
-413|Listeyi yenile
-414|WAV (kayıpsız)
-415|Kaydetme yeri:
-416|Kayıtlar klasörü
-417|●  Kaydediliyor
-418|Mikrofon test ediliyor (hiçbir şey kaydedilmiyor)
-419|Kayda hazır
-420|Son kaydın izi.
-421|Kayıttan önce seviyeyi görmek için "Mikrofonu test et"i kullanın.
-422|⚠ Bu girişten ses gelmiyor. Durdurup listeden başka bir mikrofon seçin.
-423|■  Durdur
-424|●  Kaydet
-425|Testi durdur
-426|Mikrofonu test et
-427|Dinle
-428|İpucu: liste boşsa Windows Ayarları › Gizlilik › Mikrofon bölümünde uygulamaların mikrofonu kullanabildiğini kontrol edin.
-429|panoda görsel yok.
-430|Görselden metin (OCR)
-431|Ekran görüntülerindeki, belge fotoğraflarındaki ve tabelalardaki metni Windows'un kendi tanıma özelliğiyle, internet olmadan okuyun.
-432|Bulunan metin
-433|.txt kaydet
-434|Kopyala
-435|✔ Metin kopyalandı.
-436|Bu görseldeki metni tanımak için "Metni oku"ya tıklayın.
-437|Bu görselde metin bulunamadı.
-438|Metin burada görünür. Kopyalamadan önce düzeltebilirsiniz.
-439|Ekran görüntüsü:
-440|Görsel yapıştır (Ctrl+V)
-441|Win+Shift+S ile ekran görüntüsü alıp buraya yapıştırın
-442|Windows'ta OCR dili yüklü değil. Ayarlar › Saat ve dil › Dil bölümünden yükleyin.
-443|Diğer diller: Windows Ayarları › Saat ve dil › Dil › dili "Optik karakter tanıma" ile ekleyin.
-444|Metni oku
-445|[{}/{n}] {name} okunuyor…
-446|✔ {name}   {lines} satır
-447|✖ {name}: {e}
-448|Tamamlandı: {n} görselden {ok} tanesi.
-449|Dosya bilgileri
-450|Görsel, video, ses ve PDF ayrıntılarını görün: çözünürlük, süre, kodekler, kamera, fotoğrafın konumu ve daha fazlası.
-451|Bilgilerini görmek için bir dosya ekleyin veya sürükleyin.
-452|Tümünü kopyala
-453|✔ Bilgiler kopyalandı.
-454|Haritada gör
-455|⚠ Bu fotoğraf çekildiği yerin konumunu içeriyor. Paylaşmadan önce "Meta verileri kaldır"ı kullanın.
-456|Sesler ve videolar
-457|Yazıya dök / altyazı
-458|Ses ve videolardaki konuşmayı Whisper ile metne ve altyazıya (SRT/VTT) dönüştürün, bilgisayarınızda ve çevrimdışı.
-459|İngilizceye çevir
-460|Metin (.txt)
-461|Altyazı (.srt)
-462|Web altyazısı (.vtt)
-463|.srt altyazısı videoyla aynı adı alır: Altyazı göm ve oynatıcılar onu kendileri bulur.
-464|Yazıya dök
-465|Şarkılar
-466|Vokal ve enstrümantali ayır
-467|Bir şarkıdan vokali kaldırın (karaoke) veya vokali yapay zekâyla ayırın, bilgisayarınızda.
-468|Kaydet:
-469|MP3 320 kbps
-470|Bilgisayara bağlı olarak müziğin her dakikası için yaklaşık 15–30 saniye sürer.
-471|Ayır
-472|Bir pencere seçin
-473|❚❚  DURAKLATILDI
-474|●  REC
-475|Pencere simge durumunda ya da kapatıldı.
-476|Önizleme yükleniyor…
-477|Ekranı kaydet
-478|Tüm ekranı, bir monitörü, bir pencereyi veya bir alanı mikrofonlu ya da mikrofonsuz MP4 olarak kaydedin.
-479|Kaydet:
-480|Tüm ekran
-481|Bir monitör
-482|Bir pencere
-483|Bir alan
-484|Birden fazla monitörde "Tüm ekran" hepsini birlikte kaydeder. Yalnızca birini kaydetmek için "Bir monitör"ü seçin.
-485|Monitör:
-486|monitör bulunamadı
-487|Monitör
-488|Pencere:
-489|pencere bulunamadı
-490|Alan (px):
-491|Genişlik
-492|Yükseklik
-493|Hafif (daha küçük dosya)
-494|En yüksek çözünürlük:
-495|Özgün
-496|Saniyedeki kare:
-497|Sessiz (mikrofonlar aranıyor…)
-498|Sessiz
-499|Seçenekler:
-500|İmleci göster
-501|Başlarken Conver'ı simge durumuna küçült
-502|❚❚  Duraklatıldı
-503|▶  Devam et
-504|❚❚  Duraklat
-505|İzle
-506|Duraklatmak veya durdurmak için Conver'a dönün (görev çubuğunda kalır). Duraklatılan parçalar tek bir MP4'te birleştirilir.
-507|Hazır ayarlar
-508|Sevdiğiniz ayarlar; tek tıkla, komut satırından veya bir yapay zekâ ajanıyla (MCP) kullanıma hazır.
-509|Henüz hazır ayar yok. İlkini aşağıda oluşturun.
-510|Sil
-511|Formu kapat
-512|+ Yeni hazır ayar
-513|Yerleşik olanları geri yükle
-514|Ad:
-515|Açıklama:
-516|Araç:
-517|Hazır ayarı kaydet
-518|✔ Hazır ayar kaydedildi: {}
-519|Komut satırı: conver-cli preset "{}" dosyalar…
-520|Hazır ayarı kullan
-521|Kullanılıyor: {}
-522|Bitti: {} tamam, {} hatalı.
-523|Kaydedildi: {}
-524|Nesne sil
-525|Bir nesnenin, kişinin, metnin veya filigranın üzerini boyayın, yapay zekâ arka planı doldursun. Bilgisayarınızda, çevrimdışı.
-526|✖ görüntü açılamadı: {e}
-527|✔ Bitti. Silmeye devam etmek için boyayın veya görüntüyü kaydedin.
-528|Yapay zekâ dolduruyor…
-529|Görüntüyü kaydet
-530|Orijinale dön
-531|Siliniyor…
-532|Metinden sese
-533|Metinleri ve altyazıları doğal bir sesle seslendirmeye dönüştürün, bilgisayarınızda ve çevrimdışı.
-534|Dosya aç…
-535|Metinler ve altyazılar
-536|{n} karakter  •  ~{} konuşma
-537|Metni buraya yazın veya yapıştırın (ya da pencereye bir .txt veya .srt altyazı sürükleyin).
-538|Ses:
-539|{} (Kokoro)
-540|Hız:
-541|Yavaş
-542|Normal
-543|Çok hızlı
-544|✔ Ses bu bilgisayarda hazır.
-545|Kokoro sesi: daha doğal. Model (92 MB) ilk kullanımda bir kez indirilir (imza denetlenir).
-546|Ses (yaklaşık 63 MB) ilk kullanımda bir kez indirilir (imzası denetlenir).
-547|Seslendirme oluştur
-548|Görüntü oluştur
-549|Bir görüntü tarif edin, yapay zekâ ekran kartını kullanarak bilgisayarınızda oluştursun. Çevrimdışı ve sınırsız.
-550|Görüntüde ne var
-551|örn.: gün batımında karlı bir ormanda ahşap bir kulübe, pencerelerde sıcak ışık
-552|İlk görseli oluştururken bir kez indirilir ({}).
-553|Uzun istekleri, elleri ve yüzleri en iyi anlayan, görsele yazı yazabilen model. En yavaşı: görsel başına birkaç dakika (hızlı kalitede 768 px, daha iyide 1024 px).
-554|Ayrıntılı 1024 px görseller; sıradan bir ekran kartında görsel başına yaklaşık 2 dakika.
-555|Birkaç saniyede 512 px görseller, zayıf ekran kartları için; el, yüz ve yazıda daha sık hata yapar.
-556|{}  {state}
-557|Kaçın:
-558|isteğe bağlı: görünmemesi gerekenler
-559|Kare
-560|Dikey
-561|Yatay
-562|Model İngilizce istekleri daha iyi anlar. Ayarlar'da bir yapay zekâ yapılandırılmışsa Conver kendisi çevirir.
-563|Ekran kartını kullanır (Vulkan). İlk görselden önce modelin yüklenmesi birkaç saniye sürer; 1024 px modeller 6 GB veya üzeri kart ister.
-564|Oluştur
-565|Oluşturuluyor…
-566|Canlı dikte
-567|Konuşun, metin siz konuşurken ekranda belirsin; bilgisayarınızdaki Whisper ile. Dikte, canlı altyazı veya not almak için.
-568|Hızlı (82 MB)
-569|Dengeli (264 MB, daha yavaş)
-570|Metin 1-2 saniye gecikmeyle görünür; bir duraklamada cümle onaylanır. Hiçbir şey bilgisayarınızdan çıkmaz.
-571|●  Dinleniyor
-572|Durduruldu
-573|●  Dikteye başla
-574|Dikte edilen metin burada görünür. İstediğiniz gibi düzenleyebilirsiniz.
-575|… {partial}
-576|✔ Kopyalandı.
-577|ilk sayfa okunamadı.
-578|Görüntüler, videolar ve PDF'ler
-579|Filigran
-580|Logonuzu veya bir metni birçok görüntü, video ve PDF'e aynı anda, konum ve saydamlıkla ekleyin.
-581|İşaret:
-582|Logo (görüntü)
-583|Logo:
-584|Görüntü seç…
-585|PNG, JPG, WEBP
-586|Arka planı saydam bir PNG en iyi sonucu verir.
-587|Metin:
-588|örn.: © Adınız 2026
-589|Çapraz, ortada
-590|Opaklık:
-591|Kenar boşluğu:
-592|Önizlemeyi görmek için dosya ekleyin.
-593|Görüntüler ve PDF'ler aynı kalitede kalır; videolar işaretle yeniden kodlanır (ses kopyalanır).
-594|Uygula
-595|Fotoğraflar ve videolar
-596|Yüzleri bulanıklaştır
-597|Gizliliği korumak için fotoğraf ve videolardaki yüzleri bulup gizleyin, bilgisayarınızda ve çevrimdışı.
-598|Şununla gizle:
-599|Bulanıklaştırma
-600|Pikselleştirme
-601|Siyah şerit
-602|Hassasiyet:
-603|Daha hassas ayar küçük, yandan ya da karanlıktaki yüzleri bulur ama yüz olmayanları da işaretleyebilir.
-604|Önizlemede {n} yüz
-605|Videolar kare kare incelenir (ses kopyalanır); 1 dakikalık 1080p bir video yaklaşık 1-2 dakika sürer.
-606|Önizlemeyi görmek için fotoğraf veya video ekleyin.
-607|Yüzleri gizle
-608|Renk ve bulanıklık
-609|Parlaklık, kontrast ve doygunluğu ayarlayarak videoları siyah beyaz, bulanık veya farklı renklerde yapın.
-610|Parlaklık:
-611|Karşıtlık:
-612|Doygunluk:
-613|Sıfırla
-614|Filtre:
-615|Bulanıklık:
-616|Önizleme karesi:
-617|Videonun sesi aynı kalır. Yalnızca bir bölümü değiştirmek için önce o bölümü kesin.
-618|Önizlemeyi görmek için video ekleyin.
-619|Ayarları uygula
-620|Altyazılar, videolar ve sesler
-621|Çevir ve seslendir
-622|Altyazıları başka bir dile çevirin ve isterseniz videoyu doğal bir sesle seslendirin; hepsi bilgisayarınızda ve çevrimdışı.
-623|Şu dile çevir:
-624|Çevirme (yalnızca seslendir)
-625|Seslendir:
-626|Konuşmayı doğal bir sesle oluştur
-627|Bu dil için henüz seslendirme sesi yok; çevrilen altyazı normal şekilde kaydedilir.
-628|Özgün ses:
-629|Her cümle altyazının zamanında girer; sığmazsa hızlandırılır (en fazla 1,5×). Altyazıyla aynı adlı video seslendirmeyi alır; video yoksa bir MP3 oluşur.
-630|Altyazısı olmayan video ve sesler önce metne dökülür (Whisper). Çeviriyi küçük bir yerel yapay zekâ yapar: isimleri ve teknik terimleri kontrol edin.
-631|Çevir
-632|Belge fotoğrafları
-633|Belge tara
-634|Telefonla çekilmiş kâğıt fotoğrafı düz ve temiz bir belgeye dönüşür: Conver sayfayı bulur, düzeltir ve gölgeleri siler. PDF veya OCR için.
-635|Temizleme:
-636|Belge (siyah beyaz)
-637|Gri tonlama
-638|Kırpma:
-639|Sayfayı bul ve düzelt
-640|Fotoğrafın tamamı
-641|PDF (hepsi tek dosyada)
-642|Fotoğraf başına bir sayfa, liste sırasıyla (değiştirmek için ↑ ve ↓).
-643|Sayfanın tamamı fotoğrafta ve kâğıttan koyu bir masada olduğunda en iyi sonuç verir.
-644|⚠ Bu fotoğrafta sayfa bulunamadı: yalnızca temizlenecek, kırpılmayacak.
-645|Önizlemeyi görmek için belge fotoğrafları ekleyin.
-646|Tara
-647|{n} sayfa
-648|Otomatik dikey
-649|Yatay videoları Reels, Shorts ve TikTok için dikeye çevirin; her zaman ortayı kesmek yerine konuşan kişinin yüzünü takip edin.
-650|9:16 (Reels, Shorts, TikTok)
-651|4:5 (akış)
-652|Takip:
-653|Yumuşak
-654|Yüz ortadayken kamera sabit kalır, çıkınca takip eder; sahne değişince doğrudan atlar. Yüz yoksa orta kalır. Çıktı 1080 px genişliğinde, özgün sesle.
-655|Dikey yap
-656|Videolar ve sesler
-657|En iyi anlar
-658|Yapay zekâ uzun videoları (podcast, canlı yayın, ders) dinler ve en güçlü bölümleri her birine bir başlıkla klip olarak seçer.
-659|Kaç an:
-660|Her birinin süresi:
-661|Seçen yapay zekâ:
-662|Yerel (internetsiz)
-663|Ayarlar'daki
-664|Sonra:
-665|Sadece öner (Bölüm kes'te gözden geçir)
-666|Hemen kes
-667|Konuşma Whisper ile yazıya dökülür ve ~10 dakikalık bölümler halinde okunur. Anlar videonun yanındaki <video>.cortes.json dosyasına kaydedilir: her birini zaman çizelgesinde görmek ve ayarlamak için videoyu Bölüm kes'te açın. Yerel yapay zekâ (1,3 GB) ve Whisper ilk kullanımda indirilir.
-668|Anları bul
-669|Fotoğraf onar
-670|Eski ve taranmış fotoğraflardaki bulanık, yıpranmış veya düşük çözünürlüklü yüzleri kendi bilgisayarınızda yapay zekâyla kurtarın.
-671|Yoğunluk:
-672|Fotoğrafın geri kalanı:
-673|2× büyüt (daha net)
-674|Boyutu koru
-675|Yüzler GFPGAN'dan (340 MB) geçer, fotoğrafın geri kalanı Real-ESRGAN ile büyütülebilir. Önden yüzlerde en iyi sonucu verir. _restaurada ekiyle PNG olarak kaydedilir.
-676|Onar
-677|Fotoğrafı renklendir
-678|Siyah beyaz fotoğrafları bilgisayarınızda, internetsiz yapay zekâyla renklendirin.
-679|Yapay zekâ (DDColor, 206 MB) renkleri seçer; parlaklık ve ayrıntılar özgün fotoğraftaki gibi, tam çözünürlükte kalır. Renkli fotoğraflarla da çalışır (renkler yeniden oluşturulur).
-680|Renklendir
-681|Simgeler ve favicon
-682|Bir görselden tüm Windows boyutlarıyla bir .ico simgesi veya bir site için eksiksiz simge paketi.
-683|Oluştur:
-684|.ico simgesi (Windows)
-685|Site paketi
-686|Kare olmayan görsel:
-687|Tamamını sığdır (saydam kenarlar)
-688|Ortayı kırp
-689|Görünümü:
-690|favicon.ico, 16-512 px PNG'ler, Apple simgesi, site.webmanifest ve sitenin <head> kısmına yapıştırılacak satırları içeren bir klasör.
-691|Kısayollar, klasörler ve programlar için 16, 24, 32, 48, 64, 128 ve 256 px'lik bir .ico. En az 256 px'lik bir görsel kullanın.
-692|Simgeleri oluştur
-693|{} yüz
-694|ffmpeg başlatılamadı: {e}
-695|geçersiz kare
-696|ffmpeg kareleri almayı bıraktı.
-697|ffmpeg başarısız: {}
-698|kare yok
-699|{n} kare • kare başına en fazla {most} yüz
-700|akışta bir döngü var (bir düğüm öncekine geri dönüyor).
-701|akışın bir adı olmalı.
-702|{} kimliğine sahip iki düğüm var.
-703|düğüm {}: bilinmeyen tür "{}" (bkz. flow_node_types).
-704|bağlantı {} → {}: {} düğümünün "{}" çıkışı yok (olanlar: {}).
-705|bağlantı {} → {}: {} düğümü giriş almıyor.
-706|bağlantı {} → {}: düğüm yok.
-707|GÖRSEL
-708|VİDEO
-709|SES
-710|İNDİRMELER
-711|ARAÇLAR
-712|Giriş dosyaları
-713|Klasöre kaydet
-714|YZ: talimat
-715|YZ: değerlendir
-716|Dosyaları filtrele
-717|Yerel YZ: sınıflandır
-718|Kalıpla yeniden adlandır
-719|Koşul
-720|Webhook çağır
-721|Buluta gönder
-722|akış kaydedilemedi: {e}
-723|akış bulunamadı: {name}
-724|çalışma klasörü oluşturulamadı: {e}
-725|akış boş.
-726|hiçbir şey gelmedi
-727|▶ {title}
-728|{n} öğe
-729|✔ {title}: {note}
-730|✖ {title}: {e}
-731|giriş dosyası yok (düğüme dosya ekleyin veya "files" verin).
-732|{n} dosya
-733|metin boş.
-734|{} evet, {} hayır
-735|karşılaştırılacak değeri girin.
-736|en az iki seçenek yazın.
-737|{n} öğe {} içine kaydedildi
-738|gönderilecek bir şey yok
-739|{} dosya {} içinde
-740|webhook adresini girin.
-741|yapay zekâ için talimatı yazın.
-742|   YZ: {label}
-743|{label}: {e}
-744|{n} yanıt
-745|değerlendirme ölçütünü yazın.
-746|   {} {}: {reason}
-747|bilinmeyen tür: {other}
-748|bilinmeyen araç: {name}
-749|bu düğüme hiç dosya gelmedi.
-750|{} öğe, {failed} başarısız
-751|{} öğe
-752|GİRİŞ VE ÇIKIŞ
-753|Dosyaları almak için bir "Giriş dosyaları" düğümü ekleyin.
-754|Akış dışarıdan değiştirildi (MCP veya başka bir program) ve yeniden yüklendi.
-755|Yeni akış
-756|Otomasyon
-757|Bu adda bir akış zaten var.
-758|+ Yeni
-759|Çoğalt
-760|kopya
-761|Dışa aktar
-762|Conver akışı
-763|✔ Dışa aktarıldı: {}
-764|İçe aktar
-765|✔ İçe aktarıldı: {name}
-766|Silmek için tekrar tıklayın
-767|Sil
-768|🔍  Düğüm ara…
-769|dosyaları buraya sürükleyin
-770|{k} dosya veya klasör
-771|(boş)
-772|talimatı yazın
-773|ölçütü yazın
-774|seçenekleri yazın
-775|{n} seçenek
-776|en düşük güven %{min:.0}
-777|Belgeler\Conver
-778|adresi yapıştırın
-779|{what}: {}
-780|{what} {op} {v}
-781|her şey geçer
-782|varsayılan ayarlar
-783|"+ Yeni" ile bir akış oluşturun.
-784|çalışıyor…
-785|Kaldır
-786|Bu düğüm giriş almıyor.
-787|Bu bağlantı bir döngü oluşturur.
-788|+  Düğüm ekle
-789|Sığdır
-790|Tüm akışı göster
-791|"+ Düğüm ekle" düğmesiyle düğüm ekleyin.
-792|Bağlamak için bir düğümün sağındaki noktadan başka bir düğüme sürükleyin.
-793|Bağlantı
-794|hayır
-795|belirsiz
-796|Bağlantıyı kaldır
-797|İpucu: Delete tuşu da kaldırır.
-798|Akış
-799|Açıklama
-800|Kendi kendine çalıştır
-801|Bir klasöre yeni dosya geldiğinde
-802|Değiştir
-803|Conver açıkken çalışır (simge durumunda olabilir). Klasörde zaten olanlar sayılmaz.
-804|Belirli bir saatte
-805|SS:DD, örneğin 08:30
-806|Paz
-807|Pzt
-808|Sal
-809|Çar
-810|Per
-811|Cum
-812|Cmt
-813|Windows Görev Zamanlayıcı'yı kullanır: Conver kapalıyken bile çalışır. Gün seçilmezse her gün çalışır.
-814|Bitince haber ver (Windows bildirimi)
-815|Nasıl çalışır
-816|1. "+ Düğüm ekle" düğmesiyle düğüm ekleyin (araçlar, YZ, filtreler).
-817|2. Bağlamak için bir düğümün sağındaki noktadan diğerine sürükleyin: birinin sonucu sonrakine geçer.
-818|3. Ayarlamak için bir düğüme tıklayın; girişe koymak için dosyaları pencereye sürükleyin.
-819|4. Akışı çalıştır'a tıklayın.
-820|YZ düğümleri Ayarlar'da belirlenen API'yi kullanır. YZ ajanları da MCP üzerinden akış oluşturup çalıştırabilir (flow_save, flow_run).
-821|⚠ YZ: {e}
-822|Yapay zekâyı ayarla
-823|Bilinmeyen tür: {}
-824|Panodaki ad
-825|Hedef klasör
-826|Belgeler\Conver\<akış>
-827|Metinlerde {text} gelen metne, {file} dosya adına dönüşür.
-828|Düğümü kaldır
-829|Dosyalar ve klasörler
-830|Henüz yok: dosyaları pencereye sürükleyin veya aşağıdaki düğmeleri kullanın.
-831|Listeden kaldır
-832|+ Dosyalar…
-833|+ Klasör…
-834|Komut satırından veya MCP'den flow_run'a verilen dosyalar bunların yerine geçer.
-835|▶  Akışı çalıştır
-836|“{}” çalışıyor…
-837|Tamamlandı, {failed} düğümde hata var.
-838|Tamamlandı: {n} sonuç.
-839|Son çalıştırmanın sonucu
-840|Bu düğüm son çalıştırmada çalışmadı.
-841|Bu düğüme hiçbir şey gelmedi.
-842|{name} ({})
-843|ve {} tane daha
-844|Bu düğümden hiçbir şey çıkmadı.
-845|Dosyayı göster
-846|Son çalıştırmalar
-847|Akış henüz çalıştırılmadı.
-848|{when}  •  {secs:.0} s
-849|{outs} sonuç
-850|{outs} sonuç, {bad_nodes} düğümde hata
-851|{outs} sonuç, {} dosyada hata
-852|Klasör
-853|Hataları tekrarla
-854|(varsayılan)
-855|(otomatik)
-856|satır başına bir
-857|Görsel
-858|Ses
-859|Video
-860|Altyazı
-861|Kesim dosyası
-862|#ffffff
-863|Listedeki ilk
-864|Mikrofon yok
-865|dosya bir Conver akışı değil.
-866|İçe aktarılan akış
-867|akış, bu Conver'da olmayan bir düğüm kullanıyor: {} (Conver'ı güncelleyin).
-868|Animasyonlu (kelime kelime)
-869|Kutu rengi
-870|Kutu opaklığı (%)
-871|Kaç tane
-872|Gürültüyü de gider
-873|Seslendir
-874|Efekt
-875|Yazı tipi
-876|Metin boyutu
-877|Vurgu rengi
-878|.ass dosyasını sakla
-879|Son ses düzeyi
-880|Kenar boşluğu (%)
-881|Maske
-882|Kaçın
-883|Opaklık (%)
-884|Sayfa sırası
-885|Orijinal ses (%)
-886|Kontur rengi
-887|Hazır stil
-888|Alanlar
-889|Tohum
-890|Hassasiyet
-891|Gölge
-892|Biçim
-893|Klasörlere ayır
-894|Hız
-895|Güç
-896|Şununla gizle
-897|Altyazı dosyası
-898|Metin rengi
-899|Şu dile çevir
-900|İsteği İngilizceye çevir
-901|Ses
-902|Satır başına kelime
-903|Yatay konum (%)
-904|Dikey konum (%)
-905|Seçenekler (her satıra bir)
-906|Neyi denetle
-907|Hassasiyet (%)
-908|Kenarı ayarla (px)
-909|Kenarı yumuşat (px)
-910|Kenar yumuşatma
-911|Nesneyi bul
-912|Nesnenin içi
-913|Nasıl düzenlensin
-914|Yön
-915|Temizleme
-916|Karşılaştırma
-917|Değer
-918|Temel ad
-919|Bul
-920|Şununla değiştir
-921|Addan önce
-922|Addan sonra
-923|Ayırıcı
-924|Harfler
-925|Hata düzeltme
-926|Ad kalıbı
-927|Numaranın basamakları
-928|Her seçenek için ayrı say
-929|En düşük güven (%)
-930|Neye bakılsın
-931|Kalite
-932|Seviye
-933|Dil
-934|Yüzde
-935|En boy oranını koru
-936|Başlangıç
-937|Bitiş
-938|Süre (sn)
-939|Boyut
-940|Döndür (derece)
-941|Hassas kesim
-942|Kesim dosyası (JSON veya auto)
-943|Hizmet
-944|Buluttaki klasör
-945|Webhook adresi
-946|Gönder
-947|Mesaj
-948|Ses sınırı (dB)
-949|En kısa duraklama (sn)
-950|Pay (sn)
-951|Takip
-952|En kısa süre (sn)
-953|En uzun süre (sn)
-954|Seçen yapay zekâ
-955|Fotoğrafı 2× büyüt
-956|Kesim modu
-957|Korunacak bölümler
-958|Çıkarılacak bölümler
-959|Sayfalar
-960|Saniyedeki kare
-961|Yatay çevir
-962|Dikey çevir
-963|Kodlama
-964|Pencere
-965|Ses düzeyi
-966|Bağlantılar
-967|Son boyut (MB)
-968|Altyazıları indir
-969|Zaten metni olan sayfaları atla
-970|Saniye
-971|Ölçek
-972|Doygunluk
-973|Çözünürlük
-974|Sesi değiştir
-975|Alan
-976|Konum
-977|Tüm oynatma listesi
-978|Sayfa boyutu
-979|Sahip parolası
-980|Parola
-981|Müzik
-982|Mono
-983|Model
-984|Mikrofon
-985|Hedef ses yüksekliği (LUFS)
-986|Döngü
-987|Tür
-988|Sesi koru
-989|Kbps
-990|Farklı kaydet
-991|Filtre
-992|Çarpan
-993|Her (sn)
-994|Kenar
-995|Çözünürlük (DPI)
-996|Kırp
-997|Kapağı indir
-998|Kontrast
-999|Tarayıcı oturumu
-1000|Altyazı dili
-1001|Altyazı biçimi
-1002|Parlaklık
-1003|Arka plan
-1004|Ses (kbps)
-1005|En boy oranı
-1006|Yazdırmaya izin ver
-1007|Kopyalamaya izin ver
-1008|Çıktı dosyası
-1009|Ad
-1010|YZ için talimat
-1011|Dosya başına bir yanıt
-1012|Dosyaları ilet
-1013|Yanıtı farklı kaydet
-1014|Ölçüt
-1015|Kabul edilen türler
-1016|Kabul edilen uzantılar
-1017|En küçük boyut (MB)
-1018|En büyük boyut (MB)
-1019|Kopyalamak yerine taşı
-1020|Metinleri .txt olarak kaydet
-1021|Dengeli
-1022|Hassas
-1023|Vokal ve enstrümantal
-1024|Yalnızca vokal
-1025|Yalnızca enstrümantal
-1026|Yok
-1027|Siyah beyaz
-1028|Sepya
-1029|Ters çevir
-1030|Küçük
-1031|Büyük
-1032|Akıllı
-1033|Tek dosyada birleştir
-1034|Veriler (JSON)
-1035|Dosyaların kendisi
-1036|.ico simgesi
-1037|Tamamını sığdır
-1038|Sadece altyazı
-1039|Sadece kapak
-1040|Her bölüme bir dosya
-1041|Sesler
-1042|PDF'ler
-1043|Metinler
-1044|Ses
-1045|A4 dikey
-1046|A4 yatay
-1047|Sol üst
-1048|Sağ üst
-1049|Sol alt
-1050|Sağ alt
-1051|Ortada
-1052|Solda
-1053|Sağda
-1054|Podcast (−16 LUFS)
-1055|Reels ve YouTube (−14 LUFS)
-1056|Genişlik (px)
-1057|Yükseklik (px)
-1058|Boyut (MB)
-1059|PDF sayfaları
-1060|Sesi var
-1061|Dikey
-1062|Yatay
-1063|Büyüktür
-1064|Küçüktür
-1065|Akışın başı: düğümlerden geçecek dosyalar.
-1066|Sizin yazdığınız ve sonraki düğümlere geçen bir metin.
-1067|Gelen her şeyi (dosya ve metin) bir klasöre kaydeder.
-1068|Dosyaları bilgisayardaki OneDrive, Google Drive veya Dropbox klasörüne kopyalar; hizmetin uygulaması onları buluta yükler.
-1069|Webhook URL'si üzerinden başka bir hizmete (n8n, Zapier, Make, Discord) verileri veya dosyaların kendisini gönderir.
-1070|Ayarlar'da kurulan yapay zekâdan gelenle bir şey yapmasını ister: açıklamak, özetlemek, çevirmek, altyazı yazmak… Yanıt metin olarak devam eder.
-1071|Kurulu yapay zekâ her öğeyi yazdığınız ölçüte göre denetler ve "evet" ya da "hayır" çıkışına gönderir.
-1072|Yalnızca seçilen tür, uzantı veya boyuttaki dosyaları geçirir.
-1073|Dosyaları bir özelliğe göre ayırır: yön, süre, genişlik, yükseklik, boyut, PDF sayfaları veya ses olup olmadığı.
-1074|Dosyaları yeni adlarla kopyalar: temel ad, bul ve değiştir, addan önce ve sonra, harfler ve numaralandırma.
-1075|Her dosyayı yapay zekânın seçtiği seçenek, tarih, sayaç veya özgün adla oluşan yeni bir adla kopyalar.
-1076|Kendi bilgisayarınızdaki bir yapay zekâ her görsele bakar, her sesi dinler veya her metni okur ve en uygun seçeneğin çıkışına gönderir.
-1077|PNG, JPG, WEBP, BMP, GIF, TIFF ve ICO arasında dönüştürün.
-1078|Bir veya daha fazla görselin boyutlarını yüzde veya piksel olarak değiştirin.
-1079|Biçimi koruyarak dosya boyutunu küçültün (JPG, PNG, WEBP…).
-1080|1 ile 100 arasında seçin. JPG ve WEBP biçimini korur; diğerleri JPG'ye (saydamlık varsa WEBP'ye) dönüşür.
-1081|Görselleri döndürün, aynalayın veya hazır bir orana göre kırpın (kırpma ortalıdır).
-1082|Parlaklığı, karşıtlığı ve doygunluğu değiştirin veya hazır bir filtre uygulayın. Kaydetmeden önce önizlemeye bakın.
-1083|Fotoğraftaki gizli bilgileri (EXIF, GPS konumu, kamera, tarih) kalite kaybı olmadan siler.
-1084|Görüntüleri bulanıklaştırmadan 2× veya 4× büyütün: yapay zekâ ayrıntıları yeniden oluşturur. Bilgisayarınızda, çevrimdışı çalışır.
-1085|Birden çok görseli listedeki sırayla, sayfa başına bir görsel olacak şekilde tek PDF'te birleştirin.
-1086|MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF arasında dönüştürün veya sesi MP3 olarak çıkarın.
-1087|Bir sıkıştırma seviyesi ya da MB cinsinden son boyutu seçerek videoları küçültün.
-1088|Videolardaki ve seslerdeki duraklamaları kaldırır, konuşmayı kesintisiz bırakır.
-1089|Videoyu konuşanın yüzünü takip ederek dikey (9:16) yapar.
-1090|Yapay zekâ uzun videoların en iyi bölümlerini seçer ve önerilen kesimleri kaydeder.
-1091|Eski fotoğraflardaki bulanık yüzleri yapay zekâyla kurtarır.
-1092|Siyah beyaz fotoğrafları yapay zekâyla renklendirir.
-1093|Bir görselden .ico simgesi veya site simge paketi oluşturur.
-1094|Başlangıç ve bitişi veya korunacak ve çıkarılacak birkaç bölümü seçin (0:10-1:00; 2:00-3:30).
-1095|Birden çok videoyu listedeki sırayla tek videoda birleştirin.
-1096|Hızlandırın veya yavaşlatın (0,25× ile 4× arası). Ses incelmeden veya kalınlaşmadan eşlik eder.
-1097|Videoyu sessiz yapın veya belirli aralıklarla videodan görsel kaydedin.
-1098|Videonun yalnızca bir bölümünü hareketli GIF'e çevirin.
-1099|Yan çekilmiş videoları döndürün veya 9:16 (Reels/TikTok), 1:1, 4:5 ya da 16:9 olarak kırpın.
-1100|Altyazıyı (.srt, .ass veya .vtt) videoya gömün; her oynatıcıda ve sosyal ağda görünsün.
-1101|Videoya müzik ekleyin; özgün sesle karıştırın ya da onun yerine koyun.
-1102|MP3, WAV, FLAC, OGG, M4A ve OPUS arasında dönüştürün. Videolardan da ses çıkarır.
-1103|Birden çok şarkıyı veya kaydı listedeki sırayla tek dosyada birleştirin.
-1104|Birden çok sesin (veya videonun) ses düzeyini bozulma olmadan aynı seviyeye getirin.
-1105|Ses kayıtlarından cızırtıyı, fanı, sokak ve arka plan gürültüsünü kaldırın; ses ve videolarda.
-1106|Tek tıkla sese podcast tınısı verin: daha az gürültü, daha net ve yakın, tepe olmadan ve doğru seviyede.
-1107|Bit hızını seçerek ses dosyalarını küçültün.
-1108|Yüzlerce siteden bağlantıyla video ve müzik indirin.
-1109|Kayıtlı bir hazır ayarı kullanır: kaydettiğiniz ayarlarla birlikte araç.
-1110|bu dosyada neredeyse hiç konuşma yok: en iyi anlar söylenenlere göre seçilir.
-1111|yapay zekâ geçerli bir an döndürmedi; tekrar deneyin veya başka bir yapay zekâ kullanın.
-1112|{} an: {}
-1113|{} an kesildi: {}
-1114|7 boyut (16-256 px)
-1115|görsel 256 px'den küçük: büyük boyutlar bulanık olur
-1116|klasör oluşturulamadı: {e}
-1117|site için 10 dosya
-1118|görsel 512 px'den küçük: büyük PNG'ler bulanık olur
-1119|görüntüyü tarif edin.
-1120|görselde neyin değişeceğini yazın.
-1121|oluşturucu başlatılamadı: {e}
-1122|oluşturucu görüntüyü kaydetmeden durdu.
-1123|ekran kartının belleği yetmedi; kare formatı deneyin. ({why})
-1124|Kırpma yok
-1125|Renkleri ters çevir
-1126|Genişliği ve/veya yüksekliği girin.
-1127|Oran korunmadan genişlik VE yükseklik girin.
-1128|{w}x{h} → {nw}x{nh}
-1129| • PNG olarak kaydedildi
-1130|kalite {q} • {}
-1131|{rotate}° döndürüldü
-1132|aynalandı ↔
-1133|aynalandı ↕
-1134|kırpma {}
-1135|değişiklik yok
-1136|{what} • {}×{}
-1137|meta veriler kaldırıldı (kamera döndürmesi görsele uygulandı)
-1138|meta veriler kaldırıldı ({})
-1139|meta veri bulunamadı
-1140|doygunluk
-1141|{name} {v:+}
-1142|{w}x{h} → {}x{} (YZ {scale}×)
-1143|Görsel boyutu
-1144|A4 dikey
-1145|A4 yatay
-1146|{d} gün önce
-1147|{} ay önce
-1148|{} yıl önce
-1149|Fotoğraf tarihi
-1150|Pozlama
-1151|Diyafram
-1152|Odak uzaklığı
-1153|Yazılım
-1154|Yazar
-1155|Telif hakkı
-1156|Konum (GPS)
-1157|{lat:.6}, {lon:.6}
-1158|Toplam EXIF alanı
-1159|Fotoğraf (EXIF)
-1160|Süre
-1161|Toplam bit hızı
-1162|Kapak
-1163|Medya
-1164|Parçalar
-1165|Etiketler
-1166|{} ({} bayt)
-1167|Değiştirilme
-1168|Oluşturulma
-1169|Dosya
-1170|Boyutlar
-1171|{w} × {h} px ({mp:.1} megapiksel)
-1172|Renkler
-1173| (saydamlıkla)
-1174|okunamadı (hasarlı veya korumalı)
-1175|maske görüntüyle aynı boyutta olmalı.
-1176|silinecek yeri boyayın.
-1177|GitHub'a danışılamadı: {e}
-1178|GitHub'a erişilemedi: {e}
-1179|indirme başarısız: {e}
-1180|indirilen dosya yayımlanan imzayla eşleşmiyor; hiçbir şey değiştirilmedi.
-1181|yt-dlp değiştirilemedi (kullanımda mı?): {e}
-1182|indirilen sürüm çalışmadı; önceki sürüm korundu.
-1183|İptal ediliyor…
-1184|Başlatılıyor…
-1185|Beklenmeyen hata.
-1186|Portekizce (Brezilya) — Dora, kadın
-1187|Portekizce (Brezilya) — Alex, erkek
-1188|Portekizce (Brezilya) — Santa, erkek
-1189|İngilizce (ABD) — Heart, kadın
-1190|İngilizce (ABD) — Michael, erkek
-1191|İspanyolca (İspanya) — Dora, kadın
-1192|İspanyolca (İspanya) — Alex, erkek
-1193|Fransızca — Siwis, kadın
-1194|İtalyanca — Sara, kadın
-1195|İtalyanca — Nicola, erkek
-1196|Hintçe — Alpha, kadın
-1197|Hintçe — Omega, erkek
-1198|bu ses kullanılamıyor.
-1199|geçersiz ses dosyası.
-1200|Qwen 3.5 2B (1,3 GB)
-1201|llama.cpp çıkarılamadı.
-1202|işlem kapandı
-1203|yerel yapay zekânın başlaması çok uzun sürdü.
-1204|yerel yapay zekâ başlatılamadı: {last}
-1205|yerel yapay zekâ yanıt vermedi: {e}
-1206|yerel yapay zekâ metin döndürmedi.
-1207|yerel yapay zekâ bir seçenek seçmedi.
-1208|yerel yapay zekâ çeviriyi beklenen biçimde döndürmedi.
-1209|çeviri farklı sayıda cümleyle döndü.
-1210|İndirilenler
-1211|OTOMASYON
-1212|Otomasyon akışları
-1213|Yeniden boyutlandır
-1214|Kaliteyi düşür
-1215|Biçimi dönüştür
-1216|Yapay zekâyla büyüt
-1217|Döndür / kırp
-1218|Renk ayarları
-1219|Meta verileri kaldır
-1220|Görseller → PDF
-1221|Bölüm kes
-1222|Sessizlikleri kes
-1223|Videoları birleştir
-1224|Hızı değiştir
-1225|Video → GIF
-1226|Altyazı göm
-1227|Arka plan müziği
-1228|Sesi kaldır / kareler
-1229|Sesi kes
-1230|Sesleri birleştir
-1231|Ses düzeyini eşitle
-1232|Gürültüyü kaldır
-1233|Sesi iyileştir
-1234|PDF → görüntüler
-1235|Tablolar Excel'e
-1236|Parolayla koru
-1237|Videolar ve müzik
-1238|Yapay zekâ (otomasyon akışları)
-1239|"YZ: talimat" ve "YZ: değerlendir" düğümleri tarafından kullanılır. Bu düğümlerden geçen dosyalar seçilen hizmete gönderilir; Conver'ın geri kalanı çevrimdışı kalır.
-1240|Hizmet:
-1241|Anthropic (Claude)
-1242|OpenAI uyumlu
-1243|örn.: gpt-4o-mini, llama3.1 (Ollama)
-1244|Kısayollar:
-1245|API adresi:
-1246|API anahtarı:
-1247|kaydedildi (Windows tarafından korunuyor)
-1248|anahtarı buraya yapıştırın
-1249|Anahtarı kaydet
-1250|Bağlantıyı test et
-1251|Test ediliyor…
-1252|✔ Yapay zekâ yanıt verdi.
-1253|Bu hesabın modelleri ({}): kullanmak için tıklayın
-1254|Yapay zekâ modelleri
-1255|Her araç eksik modeli ilk kullandığınızda indirir. Burada önceden indirebilir veya yer açmak için silebilirsiniz.
-1256|{} silinsin mi?
-1257|✔ İndirildi • {}
-1258|İndiriliyor… %{:.0}
-1259|Sırada
-1260|İndir
-1261|Kullanılan alan: {}
-1262|Klasörü aç
-1263|İndirmeleri iptal et
-1264|evrensel dönüştürücü
-1265|🔍  Araç ara…
-1266|Ctrl+F
-1267|İzlenen klasör  ●
-1268|Ses kaydedici  ●
-1269|Ekranı kaydet  ●
-1270|Canlı dikte  ●
-1271|Araç bulunamadı.
-1272|⚙  Ayarlar
-1273|🕘  Geçmiş
-1274|Yapay zekâ modelleri indiriliyor… %{:.0}
-1275|Ayarlar
-1276|Conver'ı kişiselleştirin.
-1277|({here})  {native}
-1278|{native}  ({here})
-1279|Dünyada en çok konuşulan 20 dil. Dosya adları ile FFmpeg ve yt-dlp mesajları çevrilmez.
-1280|Görünüm
-1281|Açık
-1282|Koyu
-1283|Arayüz
-1284|Yeni (Windows 11)
-1285|Yenisi dosyayla başlar: dosyayı bırakın veya yapıştırın, yalnızca uygun araçları görün. Ctrl+K her aracı bulur, Sıra tüm görevleri gösterir.
-1286|Uyarılar
-1287|Uzun bir görev bittiğinde Windows bildirimi (Conver arka plandayken)
-1288|Bitince ses çal
-1289|Pencereye dosya bırakınca ses çal
-1290|Uyarıyı dene
-1291|Bir görev bittiğinde uyarı böyle görünecek.
-1292|bildirim "Windows PowerShell" adıyla görünür; Windows yükleyicisi olmayan uygulamaları böyle gösterir.
-1293|Varsayılan klasör:
-1294|Değiştir…
-1295|Varsayılan indirme klasörü
-1296|Hakkında
-1297|Sürüm:
-1298|bulunamadı
-1299|kontrol ediliyor…
-1300|Proje:
-1301|Otomasyon (yapay zekâ ajanları ve komut satırı)
-1302|Yapay zekâ ajanları (Claude, Cursor, VS Code…) MCP üzerinden Conver'ın tüm araçlarını kullanabilir. Aşağıdaki yapılandırmayı ajanınızın MCP dosyasına yapıştırın.
-1303|Program:
-1304|MCP yapılandırmasını kopyala
-1305|Komut satırı örneğini kopyala
-1306|"{}" image_convert foto.png --format webp
-1307|Komut satırında: conver-cli help  •  conver-cli <araç> dosyalar… --seçenek değer
-1308|Windows ile tümleşme
-1309|Sağ tık menüsünde "Conver ile aç" seçeneğini göster (görseller, videolar, sesler ve PDF'ler)
-1310|Menü değiştirilemedi: {e}
-1311|Windows 11'de seçenek "Daha fazla seçenek göster" altındadır. Conver klasörünü taşırsanız bunu kaldırıp yeniden işaretleyin.
-1312|Güncellemeler
-1313|Açılışta Conver'ın yeni sürümü var mı kontrol et (GitHub'a sorar)
-1314|✔ en yeni sürümü kullanıyorsunuz ({})
-1315|{} sürümü mevcut
-1316|Şimdi kontrol et
-1317|"Şimdi güncelle" yeni kurulum dosyasını indirir, imzasını denetler ve soru sormadan kurar: Conver kapanır ve aynı ayarlarla kendiliğinden yeniden açılır.
-1318|"Şimdi güncelle" yeni taşınabilir sürümü indirir, imzasını denetler ve bu klasördeki dosyaları değiştirir (dados klasörü korunur): Conver kapanır ve kendiliğinden yeniden açılır.
-1319|Bu kopya kurulum dosyasıyla kurulmadı ve taşınabilir sürüm değil: yeni sürümü siteden indirin.
-1320|yt-dlp (indirme motoru)
-1321|Siteler sık değişir. İndirmeler çalışmazsa yt-dlp'yi güncelleyin (GitHub'dan resmi sürümü indirir ve imzayı denetler).
-1322|yt-dlp'yi güncelle
-1323|yt-dlp'nin en yeni sürümü indiriliyor…
-1324|Zaten en yeni sürüme sahiptiniz ({after}).
-1325|Güncellendi: {before} → {after}.
-1326|✔ {text}
-1327|Güncelleme başarısız.
-1328|Conver {} indiriliyor…
-1329|Kuruluyor… Conver kapanıp kendiliğinden yeniden açılacak.
-1330|Şimdi güncelle
-1331|Conver'ın yeni sürümü mevcut: {}
-1332|Yenilikler
-1333|Şimdi değil
-1334|başlangıç ({}) dosyanın sonunu ({}) geçiyor.
-1335|bitiş başlangıçtan sonra olmalı.
-1336|{range} • {}
-1337|hiç bölüm kalmadı.
-1338|dosyanın süresi okunamadı.
-1339|{} dosya • {} • {}
-1340|Hassas modda yapıldı: {}
-1341|bu ayarlarla duraklama bulunamadı (daha yüksek bir ses sınırı veya daha kısa bir duraklama deneyin).
-1342|geriye yalnızca sessizlik kalırdı: dosya bu ayarlarla sessiz görünüyor.
-1343|{} duraklama kaldırıldı • {} → {} • {}
-1344|en az 2 video ekleyin.
-1345|{} içinde video yok.
-1346|{} video • {}{extra} • {}
-1347|{e} — videolar birbirinden farklıysa "Yeniden kodla"yı kullanın
-1348|{label}×{d}
-1349|ses kaldırıldı • {}
-1350|{} klasöründe {n} görsel
-1351|ses düzeyi {lufs} LUFS olarak ayarlandı
-1352|gürültü kaldırıldı (YZ)
-1353|gürültü kaldırıldı (güçlü)
-1354|cızırtı kaldırıldı
-1355|ses iyileştirildi • {lufs} LUFS
-1356|başlangıç videonun sonunu geçiyor.
-1357|{} → {} • {} fps • {}
-1358|9:16 (Reels/TikTok)
-1359|1:1 (akış)
-1360|4:5 (Instagram)
-1361|16:9 (YouTube)
-1362|bir döndürme, aynalama veya kırpma seçin.
-1363|altyazı okunamadı: {e}
-1364|altyazı: {}
-1365|{} içinde ses yok.
-1366|videonun süresi okunamadı.
-1367|özgün sesle karıştırıldı
-1368|özgün sesin yerine
-1369|{} {how} • ses düzeyi %{volume}
-1370|en az 2 dosya ekleyin.
-1371|{} dosya • {} • {}
-1372|bulanıklık {}
-1373|en az bir ayar seçin.
-1374|Video biçimini dönüştür
-1375|Videoyu sıkıştır
-1376|Video bölümü kes
-1377|Korunacak veya çıkarılacak bir ya da birkaç bölümü işaretleyin; biri diğerinin içinde bile olabilir.
-1378|Kes
-1379|Sesi kaldır / kare çıkar
-1380|Ses biçimini dönüştür
-1381|Bir şarkının veya kaydın korunacak ya da çıkarılacak bölümlerini işaretleyin.
-1382|Eşitle
-1383|Sesi sıkıştır
-1384|Videodan GIF'e
-1385|GIF oluştur
-1386|Videoyu döndür ve kırp
-1387|Videolardaki ve seslerdeki duraklamaları otomatik kaldırın, konuşma kesintisiz kalsın (jump cut).
-1388|İyileştir
-1389|Çıkış biçimi:
-1390|Şuna göre sıkıştır:
-1391|Son boyut
-1392|İstenen boyut:
-1393|her video yaklaşık bu boyutta olur (2 geçiş, daha yavaş)
-1394|Kodlama:
-1395|H.264 (uyumlu)
-1396|H.265 (daha küçük, daha yavaş)
-1397|Ses:
-1398|64 kbps
-1399|96 kbps
-1400|Sonuç _comprimido sonekiyle MP4 olarak kaydedilir.
-1401|Hızlı (kayıpsız)
-1402|Hassas (yeniden kodlar)
-1403|Tam belirtilen zamanlarda keser; dosyayı yeniden kodladığı için daha uzun sürer.
-1404|Tam noktada; her bölümün yalnızca başı ve sonu yeniden yazılır, videonun geri kalanı kayıpsız kopyalanır. Ses yeniden yazılır. MP4, MOV ve MKV içindeki H.264 için; diğer durumlarda Hassas kullanılır.
-1405|Anında ve kayıpsız; videolarda kesim başlangıçtan birkaç saniye önceye denk gelebilir.
-1406|Yeniden kodla (önerilen)
-1407|Hızlı (yalnızca ekle)
-1408|Farklı videolarla çalışır: hepsi ilk videonun çözünürlüğünü alır, gerekirse kenarlıkla. MP4 olarak kaydeder.
-1409|Anında, ama yalnızca tüm videolar aynı biçim, çözünürlük ve kodlamaya sahipse çalışır.
-1410|Sırayı değiştirmek için listede ↑ ve ↓ kullanın.
-1411|Özel:
-1412|Sesi koru (birlikte hızlandırılır/yavaşlatılır)
-1413|Sesi kaldır
-1414|Kare çıkar
-1415|Şu aralıkla bir görsel:
-1416|PNG (kayıpsız)
-1417|Görseller <video adı>_frames klasörüne kaydedilir.
-1418|Video yeniden kodlanmadan kopyalanır: hızlı ve kalite kaybı olmadan.
-1419|WAV ve FLAC kayıpsızdır: seçilecek bir kalite yok.
-1420|Hedef ses düzeyi:
-1421|Yüksek (−14, yayın)
-1422|Standart (−16)
-1423|Yumuşak (−23, TV)
-1424|Videolarda görüntü kayıpsız kopyalanır; yalnızca ses yeniden kodlanır.
-1425|Güç:
-1426|Hafif (yalnızca cızırtı)
-1427|Orta (YZ)
-1428|YZ seçeneği (RNNoise) ses için eğitildi: konuşmayı, podcast'leri ve dersleri iyi temizler ama müziği boğuklaştırabilir.
-1429|En kısa duraklama:
-1430|Ses sınırı:
-1431|Pay:
-1432|En kısadan uzun ve sınırdan sessiz duraklamalar kaldırılır. Pay, konuşmadan önce ve sonra bir nefeslik boşluk bırakır. Arka plan gürültüsü varsa sınırı yükseltin (ör. −30 dB).
-1433|Son ses seviyesi:
-1434|Gürültü:
-1435|Arka plan gürültüsünü de kaldır (YZ)
-1436|Sesi boğan basları keser, konuşmayı öne çıkarır, "s" seslerini yumuşatır, tepeleri tutar ve ses seviyesini ayarlar. Videolarda görüntü kayıpsız kopyalanır.
-1437|MP3 (uyumlu)
-1438|OPUS (daha küçük)
-1439|Bit hızı:
-1440|160 kbps
-1441|Kanallar:
-1442|Mono'ya dönüştür (yarı boyut; konuşma için iyi)
-1443|64–96 kbps konuşma ve podcast için harikadır; müzik için 128–160 kbps.
-1444|Başlangıç:
-1445|seçili video: {}
-1446|Süre:
-1447|Genişlik:
-1448|320 px
-1449|480 px
-1450|640 px
-1451|800 px
-1452|GIF'ler hızla büyür: kısa bölümler, 480 px ve 12 fps genelde 5 MB'ın altında kalır.
-1453|Geçersiz başlangıç. 00:01:30 biçimini (veya yalnızca saniye) kullanın.
-1454|Döndür:
-1455|Döndürme
-1456|Aynala:
-1457|Yatay ↔
-1458|Kırp:
-1459|Kırpma ortalıdır. Ses kayıpsız kopyalanır.
-1460|Altyazı:
-1461|otomatik (videoyla aynı ad)
-1462|Altyazıyı seç
-1463|Otomatik
-1464|Seçili video için bulundu: {}
-1465|Seçili videoyla aynı adda altyazı yok. Dosyayı seçin.
-1466|Her video kendi adındaki altyazıyı (video.srt) kullanır ya da hepsi için bir tane seçin.
-1467|Metin boyutu:
-1468|Müzik:
-1469|Tüm dosyalar
-1470|Müziği seç
-1471|Müzikle karıştır
-1472|Müzikle değiştir
-1473|Müzik ses düzeyi:
-1474|Tekrarla:
-1475|Müzik videodan kısaysa tekrarla
-1476|Konuşmanın altındaki fon müziği için genelde %20–40 iyi olur. Görüntü kayıpsız kopyalanır.
-1477|Sırayı değiştirmek için listede ↑ ve ↓ kullanın. Videolar da kabul edilir (sesleri kullanılır).
-1478|{} dosya
-1479|{} video
-1480|videoyla aynı adda altyazı yok; altyazı dosyasını seçin.
-1481|müziği seçin.
-1482|Transkripsiyon (Whisper)
-1483|Vokal ve enstrümantali ayır (UVR)
-1484|Nesne sil (LaMa)
-1485|Tek tıkla nesne kaldır (SlimSAM)
-1486|Görsel oluştur — hızlı (DreamShaper 8)
-1487|Görsel oluştur — SDXL Lightning
-1488|Görsel oluştur — Z-Image Turbo (en iyisi)
-1489|Görsel düzenle (FLUX.2 klein)
-1490|Görselleri sınıflandır (SigLIP 2)
-1491|Sesleri sınıflandır (CLAP)
-1492|Dil yapay zekâsı (Qwen 3.5 2B)
-1493|Ses (Piper)
-1494|Doğal ses (Kokoro)
-1495|Fotoğraf onar (GFPGAN)
-1496|Fotoğrafı renklendir (DDColor)
-1497|Altyazılar, Yazıya dök, Canlı dikte ve Çevir ve seslendir
-1498|Arka planı kaldır: görselin bir parçasına tıklayın, saydamlık bırakarak kaybolsun
-1499|512 px görsel oluştur: en hafifi, zayıf ekran kartları için
-1500|1024 px görsel oluştur (6 GB veya üzeri ekran kartı)
-1501|1024 px görsel oluştur: en iyi sonuç, uzun istekleri anlar ve görsele yazı yazar
-1502|Ne değişeceğini yazarak görseli düzenleyin ("gece yap", "kıyafeti değiştir")
-1503|Akışlardaki "Yerel YZ: sınıflandır" düğümü, görsel ve videolarla
-1504|Akışlardaki "Yerel YZ: sınıflandır" düğümü, seslerle
-1505|Altyazı çevirmek ve akışlarda metin sınıflandırmak
-1506|Metinden sese ve seslendirme, Conver dilinin sesiyle
-1507|Seslendirme ve anlatım için en doğal sesler: Portekizce, İngilizce, İspanyolca, Fransızca, İtalyanca ve Hintçe
-1508|Fotoğraf onar: eski fotoğraflardaki bulanık yüzleri kurtarır
-1509|Fotoğrafı renklendir: siyah beyaz fotoğraflara renk verir
-1510|{} silinemedi (kullanımda mı?).
-1511|Dönüştür ve sıkıştır
-1512|Sosyal medya videoları
-1513|Podcast ve ses
-1514|Belgeler ve PDF
-1515|Akışlarla otomasyon
-1516|Yapay zekâ ile üret
-1517|Başka biçimde veya daha küçük görsel, video ve sesler
-1518|Altyazı, kesme, dikey video, çeviri
-1519|Sesi iyileştir, yazıya dök, sesi ve müziği ayır
-1520|PDF birleştir ve böl, OCR, tabloları Excel'e aktar
-1521|Fotoğrafları, sesleri ve metinleri konuya göre kendiliğinden ayır
-1522|Görsel oluştur, nesne sil, metin seslendir
-1523|Conver ile birlikte gelir, indirme gerekmez: arka plan kaldırma, YZ ile büyütme, gürültü giderme, yüz bulanıklaştırma ve OCR.
-1524|{} {name}…
-1525|İndiriliyor:
-1526|✔ {name}
-1527|✖ {name}: {}
-1528|{ok} paket indirildi.
-1529|✔ {} bu bilgisayarda hazır.
-1530|{} ({}) bir kez indirilir: ilk kullandığınızda ya da şimdi Ayarlar → Yapay zekâ modelleri bölümünden.
-1531|Conver — hazır
-1532|Conver — hata
-1533|{lang} dili Windows'ta OCR için yüklü değil.
-1534|Görüntü dönüştür
-1535|Görseli sıkıştır
-1536|Döndür ve kırp
-1537|Renkleri ayarla
-1538|Görsellerden PDF'e
-1539|Video dönüştür
-1540|Videoda altyazı
-1541|Ses dönüştür
-1542|Altyazıları çevir ve seslendir
-1543|Yerel yapay zekâ ile sınıflandır
-1544|İndirme
-1545|Altyazı dilleri
-1546|Mikrofonlar ve pencereler
-1547|Hazır ayarları listele
-1548|Akışları listele
-1549|Akışı görüntüle
-1550|Düğüm türleri
-1551|Akışı kaydet
-1552|Akışı sil
-1553|Akış geçmişi
-1554|Akışı çalıştır
-1555|Kullanıcı tarafından iptal edildi.
-1556|[{}/{n}] {name}
-1557|✔ {name}   {info}
-1558|Tamamlandı: {n} dosyadan {ok} tanesi.
-1559|İşleniyor…
-1560|✔ {}   {info}
-1561|Tamamlandı.
-1562|Görseli yeniden boyutlandır
-1563|Görsel biçimini dönüştür
-1564|Döndür, aynala ve kırp
-1565|Büyüt
-1566|PDF oluştur
-1567|Genişlik ve yükseklik pozitif tam sayı olmalı.
-1568|Genişliği ve/veya yüksekliği piksel olarak girin.
-1569|önizleme yok
-1570|Piksel
-1571|Oranı koru
-1572|Oran korunduğunda görsel belirtilen genişlik/yüksekliğin içine sığar.
-1573|Hafif = neredeyse görünür kayıp yok  •  Güçlü = çok daha küçük dosya
-1574|Simgeler en fazla 256×256 olur; daha büyük görseller küçültülür.
-1575|Dikey ↕
-1576|JPG, PNG ve WEBP: yalnızca meta veriler silinir, görsel yeniden sıkıştırılmaz.
-1577|Fotoğrafta kamera döndürmesi varsa görsel yan durmasın diye önce o uygulanır.
-1578|Saydam PNG olarak kaydedilir. Model yüklenirken ilk görsel birkaç saniye sürer.
-1579|⚠ Yapay zekâ modeli bulunamadı: silueta.onnx dosyasını modelos klasörüne koyun.
-1580|Büyüt:
-1581|Küçük fotoğraflar, ekran görüntüleri ve eski resimler için ideal. Büyük görüntüler daha uzun sürer (önizleme de).
-1582|⚠ Yapay zekâ modeli bulunamadı: realesr-general-x4v3.onnx dosyasını modelos klasörüne koyun.
-1583|Sayfa boyutu:
-1584|Sayfaların sırasını değiştirmek için listede ↑ ve ↓ kullanın.
-1585|Sonuç
-1586|Önizlemeyi görmek için bir görsel ekleyin
-1587|Sonuç: {}×{}  •  {}   ({})
-1588|Önizleme oluşturuluyor…
-1589|Sayfa {}  •
-1590|{page}Özgün: {}×{}  •  {orig_size}
-1591|Yükleniyor…
-1592|Bu görsel açılamadı.
-1593|{} görsel
-1594|{pages} sayfa • {}
-1595|Kullanma
-1596|videonun
-1597|otomatik
-1598|otomatik çeviri
-1599|Orijinal (videoda konuşulan dil)
-1600|Diller aranıyor…
-1601|bu videonun altyazısı yok.
-1602|{} dil
-1603|Dilleri gör
-1604|Dosya:
-1605|SRT (zamanlamalı)
-1606|TXT (yalnızca metin)
-1607|Videoyu indirmeden tek bir altyazı indirir: konuşulan dildekini ya da Dilleri gör'de seçtiğinizi (videonun kendi altyazıları ve YouTube'un otomatik çevirileri). Otomatik olanlar tekrarlanan satırlar olmadan gelir.
-1608|Video ve müzik indir
-1609|{n} bağlantı — sırayla indirilecek
-1610|Video, şarkı veya oynatma listesinin bağlantısını buraya yapıştırın (bir veya birkaç, her satıra bir tane)
-1611|MP4 (video)
-1612|MP3 (ses)
-1613|Videoyu indirmeden yalnızca kapak görselini (.jpg) indirir.
-1614|Tarayıcı oturumu:
-1615|hesap isteyen siteler için (Instagram, Facebook). İndirmeden önce tarayıcıyı kapatın.
-1616|Ayrıca indir:
-1617|Altyazı (.srt, orijinal dilde)
-1618|Kapak görseli (.jpg)
-1619|Oynatma listesinin tamamını indir (bağlantı bir listeyse)
-1620|Yalnızca indirme hakkınız olan içerikleri indirin.
-1621|Geçerli bir çıkış klasörü seçin.
-1622|[bağlantı {}/{n}]
-1623|{prefix}Bilgiler alınıyor…
-1624| ({failed} bağlantıda hata)
-1625|Tamamlandı: {total} dosya indirildi{errors}.
-1626|geçersiz görsel.
-1627|{}: PDF açılamadı ({e})
-1628|{} parola korumalı.
-1629|en az 2 PDF ekleyin.
-1630|geçersiz aralık: "{part}". Örneğin 1-3, 7, 10- kullanın
-1631|{a}. sayfa yok (PDF'te {total} sayfa var).
-1632|sayfaları girin, örneğin 1-3, 7
-1633|geçersiz sayfa: "{part}" (PDF'te {total} var).
-1634|en az bir sayfa girin.
-1635|PDF'te en az bir sayfa kalmalı.
-1636|PDF'in sayfa ağacı yok.
-1637|PDF'te {n}. sayfa yok ({total} var).
-1638|{n}. sayfa okunamadı.
-1639|{n} sayfa ({removed} kaldırıldı)
-1640|{n} sayfa
-1641|{total} sayfadan {}
-1642|{} klasöründe {total} PDF
-1643|{} parolayla korunuyor; önce parolayı kaldırın.
-1644|PDF zaten optimize edilmişti (küçülme yok)
-1645|{changed} görüntü yeniden sıkıştırıldı • {}
-1646|parolayı girin.
-1647|{} zaten parolayla korunuyor.
-1648|korunamadı: {e}
-1649|parolayla korundu (AES-128)
-1650|yanlış parola.
-1651|parola kaldırıldı
-1652|Korumalı PDF: parolayı girin.
-1653|PDF açılamadı ({})
-1654|{} görüntü {} klasöründe
-1655|{done} sayfada metin tanındı • {words_total} kelime
-1656| • {skipped} sayfada zaten metin vardı
-1657|PDF'te tablo bulunamadı.
-1658|PDF'te metin bulunamadı.
-1659|{} sayfada {rows} satır
-1660|metin QR kod için çok uzun.
-1661|kayıt durdu.
-1662|bu mikrofondan ses gelmedi. Listeden başka bir giriş seçin (ör.: "Mikrofon (…)").
-1663|mikrofon yanıt vermeyi bıraktı.
-1664|bu video zaten dikey (veya seçilen biçimden dar).
-1665|yüz bulunamadı: orta korundu
-1666|yüzü takip ediyor
-1667|tekrarlanan ad
-1668|bu adda bir dosya zaten var
-1669|DDColor modeli çıkarılamadı.
-1670|yüz bulunamadı
-1671|{} yüz onarıldı
-1672|hiçbir şey kaydedilmedi.
-1673|geçici klasör oluşturulamadı: {e}
-1674|kaydın parçaları birleştirilemedi: {e}
-1675|UVR MDX-Net (67 MB)
-1676|Yalnızca enstrümantal (karaoke)
-1677|kaydedilemedi: {}
-1678|ses çok kısa (yarım saniyeden az).
-1679|{} • {dur}
-1680|yalnızca MP4, MOV ve MKV ile çalışır
-1681|dosyada video yok
-1682|yalnızca H.264 video ile çalışır
-1683|yalnızca 8 bit video ile çalışır
-1684|geçmeli video ile çalışmaz
-1685|telefon videoları gibi döndürülmüş videolarla çalışmaz
-1686|H.264 profili desteklenmiyor
-1687|video bilgileri okunamadı.
-1688|YouTube ara vermemizi istedi; {} sn sonra yeniden deneniyor…
-1689|YouTube otomatik çeviri isteklerini sınırladı. Birkaç dakika sonra yeniden deneyin ya da orijinal dildekini indirip Çevir ve seslendir'i kullanın.
-1690|YouTube istekleri sınırladı. Birkaç dakika sonra yeniden deneyin.
-1691|altyazı indirilirken hata {}
-1692|altyazı indirilemedi.
-1693|altyazı beklenmeyen bir biçimde geldi.
-1694|altyazı boş geldi.
-1695|altyazı kaydedilemedi: {}
-1696|Altyazılar aranıyor…
-1697|Altyazı indiriliyor: {}
-1698|altyazı bulunamadı.
-1699|{} → {} ({sign}{:.0}%)
-1700|Dengeli (264 MB)
-1701|Hassas (574 MB)
-1702|Whisper base (82 MB)
-1703|Whisper small (264 MB)
-1704|Whisper large-v3 turbo (574 MB)
-1705|Otomatik algıla
-1706|Portekizce
-1707|İngilizce
-1708|İspanyolca
-1709|Fransızca
-1710|Almanca
-1711|İtalyanca
-1712|Rusça
-1713|Çince
-1714|Japonca
-1715|Korece
-1716|Arapça
-1717|Hintçe
-1718|Türkçe
-1719|Lehçe
-1720|Ukraynaca
-1721|Felemenkçe
-1722|Endonezce
-1723|Vietnamca
-1724|Farsça
-1725|Whisper başlatılamadı: {e}
-1726|Whisper hatası: {}
-1727|Whisper hiçbir dosya oluşturmadı.
-1728|{words} kelime • {}
-1729|Whisper sonuç üretmedi.
-1730|geçersiz WAV
-1731|verisiz WAV
-1732|Piper bulunamadı (bin\piper klasörü).
-1733|ses, işitsel dosyayı oluşturmadı.
-1734|çevrilecek cümle yok.
-1735|bilinmeyen dil: {code}
-1736|seslendirme birleştirilemedi.
-1737| • sığması için {faster} cümle hızlandırıldı
-1738|{} cümle seslendirildi{extra}
-1739|yapılacak bir şey yok: çevirmeyi ve/veya seslendirmeyi seçin.
-1740|{} cümle çevrildi
-1741|Zamanlama yok.
-1742|geçersiz saat; 08:30 gibi SS:DD kullanın.
-1743|Görev Zamanlayıcı kullanılamadı: {e}
-1744|Görev Zamanlayıcı reddetti: {msg}
-1745|{h:02}:{m:02} için zamanlandı.
-1746|İzlenen klasör yok.
-1747|Klasör izleniyor.
-1748|{n} yeni dosyayla çalışıyor…
-1749|{when}: {n} dosya, {outs} sonuç{}
-1750|, {fails} hata
-1751|{when}: hata — {e}
-1752|Conver — akış bitti
-1753|Conver — akışta hata var
-1754|Geçersiz bitiş. 00:02:45 biçimini (veya yalnızca saniye) kullanın.
-1755|Bitiş başlangıçtan sonra olmalı.
-1756|Bitiş:
-1757|sona kadar
-1758|+ Korunacak bölüm
-1759|+ Çıkarılacak bölüm
-1760|Başlangıç burası
-1761|Bitiş burası
-1762|Sonuç: {} dosya • {} / {}
-1763|Kesim dosyasını oku
-1764|Kesim dosyasını kaydet
-1765|Birden çok dosyada, yanında kendi adıyla .cortes.json olanlar onu kullanır; diğerleri yukarıdaki bölümleri kullanır.
-1766|Korunacak bölümün içindeki çıkarılacak bölüm orada bir boşluk açar. Her bölüme bir dosyada, bir bölüm diğerinin içinde olabilir ve ikisi de tam çıkar.
-1767|Hızlı modda bir kesim, işaretten {} sn önce, önceki anahtar karede başlar. Tam nokta için Akıllı kullanın.
-1768|Hızlı modda her ek en yakın anahtar kareye denk gelir ve çıkardığınızdan biraz kalabilir. Tam noktadan kesmek için Hassas modunu kullanın.
-1769|Portekizce (Brezilya) — Faber, erkek
-1770|Portekizce (Brezilya) — Cadu, erkek
-1771|Portekizce (Brezilya) — Jeff, erkek
-1772|İngilizce (ABD) — Amy, kadın
-1773|İngilizce (ABD) — Lessac, kadın
-1774|İspanyolca (İspanya) — Davefx, erkek
-1775|İspanyolca (Meksika) — Claude, erkek
-1776|Almanca — Thorsten, erkek
-1777|İtalyanca — Paola, kadın
-1778|MP3 oluşturulamadı.
-1779|bu metinde söylenecek bir şey yok.
-1780|Piper başlatılamadı: {e}
-1781|Piper sesi üretmedi.
-1782|MP3'e dönüştürülemedi.
-1783|Windows ile aynı
-1784|Gece yarısı
-1785|Orman
-1786|Ametist
-1787|Kum
-1788|Yüksek karşıtlık
-1789|video
-1790|video
-1791|ses
-1792|ses
-1793|Ara
-1794|Sıra
-1795|Ayarlar
-1796|Araç ara
-1797|Ctrl+K
-1798|Başlamak için dosyaları buraya bırakın
-1799|veya seçmek için tıklayın
-1800|Ctrl+V ekran görüntüsünü yapıştırır
-1801|Son kullanılanlar
-1802|+ Ekle
-1803|Listeden çıkar
-1804|Bu dosya türünü açan araç yok.
-1805|Bunlarla ne yapılsın
-1806|↑ ↓ seçmek, Enter ana ekrandaki {} dosyayla açmak, Esc kapatmak için
-1807|↑ ↓ seçmek, Enter açmak, Esc kapatmak için
-1808|Diğer araçları kullanırken görevler sürer.
-1809|Henüz görev yok.
-1810|Görev
-1811|Bitenleri temizle
-1812|bu Conver kopyası kurulum dosyasıyla kurulmadı ve taşınabilir değil; siteden indirin.
-1813|yeni sürümde bu Conver kopyası için dosya yok; siteden indirin.
-1814|yeni sürüm sağlama toplamlarını yayımlamadı; siteden indirin.
-1815|güncelleme dosyası sağlama listesinde yok; siteden indirin.
-1816|güncelleme çıkarılamadı: {e}
-1817|güncelleme çıkarılamadı.
-1818|kurulum dosyası başlatılamadı: {e}
-1819|güncelleme başlatılamadı: {e}
-1820|bu kopya için otomatik güncelleme kullanılamıyor.
-1821|Güncelleme tamamlanamadı: {e}
-1822|büyütme modeli bulunamadı (modelos klasörü).
-1823|görüntünün bir kenarı {MAX_SIDE} pikselden fazla olurdu; önce küçültün veya 2× kullanın.
-1824|MP3 (yalnızca ses)
-1825|{:.0} sn video için {mb} MB çok az (en az ≈ {:.1} MB).
-1826|Görselleri sıkıştır
-1827|Görselleri dönüştür
-1828|Videoları sıkıştır
-1829|Videoları dönüştür
-1830|Sesleri dönüştür
-1831|✖ {OUT_FOLDER} klasörü oluşturulamadı: {e}
-1832|İzleniyor: {} — {}
-1833|Sonuçlar "{OUT_FOLDER}" alt klasörüne gider.
-1834|Klasör izleniyor… ({count} işlendi)
-1835|{name} işleniyor…
-1836|{name}: {info}
-1837|{name}: {e}
-1838|Durduruldu. {count} dosya işlendi.
-1839|filigran metnini yazın.
-1840|logo görüntüsünü seçin.
-1841|{} okunamadı: {e}
-1842|videoda filigran
-1843|filigran
-1844|{label} • {}
-1845|Conver'a hoş geldiniz
-1846|Conver'ı ne için kullanacaksınız? İstediğiniz kadarını işaretleyin: Conver indirmeye değer yapay zekâ modellerini önerir. Araçlar değişmez, hepsi menüde kalır.
-1847|Hiçbir şey işaretlenmezse Conver tüm modelleri gösterir.
-1848|Devam
-1849|Bazı araçlar Conver indirmesinde olmayan modeller kullanır. Kullanacaklarınızı şimdi indirin ya da aracı ilk açtığınız zamana bırakın: önce boyutu söyler.
-1850|Siz Conver'ı kullanırken indirme arka planda sürer.
-1851|Geri
-1852|Başla
-1853|{} indir ve başla
-1854|İndirmeden başla
-1855|Dosyaları seçin
-1856|Dosya yok
-1857|1 dosya
-1858|{n} dosya
-1859|sıra:
-1860|Dosyaları buraya sürükleyin
-1861|veya seçmek için tıklayın
-1862|{w}×{h}  •  {size}
-1863|{t}  •  {size}
-1864|{}º  •  {sub}
-1865|Ses izi burada görünür
-1866|0 dB
-1867|{d:.1} dB
-1868|Mikrofondan ses bekleniyor…
-1869|⚠ Neredeyse hiç ses yok: daha yakından konuşun veya Windows'ta mikrofon sesini artırın.
-1870|Biraz düşük: mikrofona daha yakın konuşun.
-1871|✔ Seviye iyi.
-1872|Özgün dosyayla aynı klasör
-1873|Çıkış klasörünü seçin
-1874|Eklemek için bırakın
-1875|Görseller ve videolar doğru araca gider
+59|Arka plan rengi
+60|Kesim
+61|Normal
+62|Ayrıntılı (yavaş)
+63|İlk kullanımda modeli indirir (224 MB).
+64|İnce ayar
+65|Nesnenin içi
+66|Çizgi çizimde "Koru" içteki koyu kısımları saklar; "Çıkar" O harfinin ortası gibi delikler açar. Dış hatta boşluk varsa kapatmak için üzerine "Koru" boyayın.
+67|Kenar
+68|Net
+69|Yumuşak (saç, tüy)
+70|Hassasiyet
+71|Yüksek değer daha çok keser (yalnızca kesin olarak özne olan); düşük değer daha çok korur (gölgeler, saç telleri).
+72|Kenarı ayarla
+73|Artı değer kesimi kalınlaştırır; eksi inceltir.
+74| px
+75|Kenarı yumuşat
+76|Pürüzsüz kenar, "merdiven" yok
+77|Varsayılana dön
+78|"Doldur (YZ)" ilk kullanımda LaMa modelini indirir (208 MB).
+79|"Nesneyi kaldır" ilk kullanımda SlimSAM modelini indirir.
+80|bu görselde işaretli bir şey yok.
+81|kaydedilemedi: {e}
+82|arka plan kaldırıldı • görselin %{kept:.0} kadarı korundu
+83|Başlamak için bir görüntü ekleyin.
+84|Kalması gerekeni boyayın
+85|Gitmesi gerekeni boyayın
+86|Kaldırmak için bir nesneye tıklayın
+87|Yapay zekânın silip dolduracağı yeri boyayın
+88|Önizleme güncelleniyor…
+89|arka plan kaldırma modeli bulunamadı (modelos klasörü).
+90|Ayrıntılı kesim başka bir yapay zekâ modeli kullanır (BiRefNet, 224 MB, ilk kullanımda indirilir). Saçta ve hareket eden ellerde daha başarılıdır ama çok daha yavaştır: sıradan bir bilgisayarda fotoğraf başına yaklaşık 15 sn, normal kesimde ise 1-2 sn.
+91|modelden beklenmeyen yanıt.
+92|Reels
+93|Renkli kutu
+94|Bir seferde bir kelime
+95|Beliren
+96|Klasik
+97|Koyu şerit
+98|dosyada video yok.
+99|videoda konuşma bulunamadı.
+100|altyazı kaydedilemedi: {e}
+101|{} kelime • {}
+102|ffmpeg başarısız oldu
+103|Videolar
+104|Altyazı videonuzda böyle görünür
+105|Hazırlanıyor…
+106|Bu stili silmek için sağ tıklayın.
+107|Animasyon:
+108|Kelime kelime vurgula
+109|Efekt:
+110|Renkli kelime
+111|Kutu
+112|Zıplama
+113|Renkler:
+114|Metin
+115|Vurgu
+116|Kontur
+117|Konum:
+118|Üstte
+119|Ortada
+120|Altta
+121|Birlikte kelime:
+122|Büyük harflerle
+123|Daha fazla ayar
+124|Yazı tipi:
+125|Kalın
+126|İtalik
+127|Boyut:
+128|Kontur:
+129|Gölge:
+130|Arkada şerit:
+131|Yatay:
+132|Dikey:
+133|Stili kaydet:
+134|stil adı
+135|Kaydet
+136|Videoyu yazıya dök
+137|Yazıya dökülüyor…
+138|{} kelime
+139|Hata.
+140|Altyazı aç…
+141|✖ dosyada cümle bulunamadı.
+142|✔ {} cümle
+143|✖ altyazı okunamadı: {e}
+144|.srt kaydet…
+145|✔ Kaydedildi: {}
+146|✖ kaydedilemedi: {e}
+147|Başlamak için bir video ekleyin.
+148|Cümleleri burada görüp düzeltmek için videoyu yazıya dökün (veya bir .srt altyazı açın).
+149|Her cümlenin metnini ve zamanlarını düzeltin. Cümleyi önizlemede görmek için numarasına tıklayın.
+150|Cümleyi sil
+151|Bundan sonra yeni cümle
+152|{n} cümle  •  {words} kelime
+153|Altyazılar
+154|Videolara Whisper ile altyazı ekleyin, bilgisayarınızda ve çevrimdışı: hemen yazın veya önce metni gözden geçirin; düz satırlar ya da kelime kelime hareketli.
+155|✖ videoda konuşma bulunamadı.
+156|✔ {} cümle. Gerekeni düzeltip videoya yazın.
+157|Mod:
+158|Önce metni gözden geçir
+159|Seçilen videoyu yazıya döker ve yazmadan önce düzeltmeniz için cümleleri gösterir.
+160|Listedeki tüm videoları yazıya döker ve altyazıyı durmadan yazar.
+161|Konuşulan dil:
+162|Model:
+163|Konumu değiştirmek için önizlemeye tıklayın veya sürükleyin.
+164|Altyazıyı da kaydet (.ass)
+165|Videoya yaz
+166|Altyazı ekle
+167|geçersiz sözcük dağarcığı: {e}
+168|yapay zekâ beklenen vektörü döndürmedi.
+169|videodan bir kare okunamadı.
+170|görüntü açılamadı: {e}
+171|öğede metin yok.
+172|Dropbox
+173|Google Drive
+174|bu bilgisayarda OneDrive, Google Drive veya Dropbox bulunamadı (hizmetin uygulamasını kurup giriş yapın).
+175|bilinmeyen hizmet.
+176|{} klasörü bu bilgisayarda bulunamadı: uygulamasını kurun ve hesabınıza giriş yapın.
+177|{} oluşturulamadı: {e}
+178|webhook {} hatasıyla yanıt verdi: {}
+179|webhook çağrılamadı: {}
+180|{} öğe gönderildi (yanıt {})
+181|{} dosya gönderildi
+182|kesim {}: "{}" geçersiz (saniye veya 1:30 kullanın).
+183|kesim {}: "start" ve "end" içeren bir nesne bekleniyordu.
+184|kesim {}: bilinmeyen alan "{}".
+185|kesim {}: "start" eksik.
+186|kesim {}: bitiş başlangıçtan sonra olmalı.
+187|kesim {}: "action", "keep" veya "remove" olmalı.
+188|geçersiz JSON: {}
+189|bilinmeyen alan "{}".
+190|"cuts" listesi eksik.
+191|"cuts" listesi boş.
+192|"output", "together" veya "separate" olmalı.
+193|"precise", true veya false olmalı.
+194|"mode", "fast", "precise" veya "smart" olmalı.
+195|{} okunamadı: {}
+196|konuşma tanıma yanıt vermedi: {e}
+197|Model hazırlanıyor…
+198|Model indiriliyor… {:.0}%
+199|konuşma tanıma için boş bağlantı noktası yok.
+200|konuşma tanıma başlatılamadı: {e}
+201|konuşma tanıma model yüklenirken kapandı.
+202|konuşma tanımanın başlaması çok uzun sürdü.
+203|Dinleniyor… rahatça konuşun.
+204|Durdu: {e}
+205|Durduruldu.
+206|{size} • {}
+207|sayfa bulunamadı (fotoğrafın tamamı)
+208|320 kbps
+209|192 kbps
+210|128 kbps
+211|yt-dlp bulunamadı (bin klasöründe olmalı).
+212|ffmpeg bulunamadı (bin klasöründe olmalı).
+213|En iyi
+214|yt-dlp başlatılamadı: {e}
+215|ffmpeg ile işleniyor…
+216|{prefix}İndiriliyor: {title}   {speed}
+217|bu videonun kapak görseli yok.
+218|bu site oturum açmanızı istedi. "Tarayıcı oturumu" bölümünde siteye giriş yaptığınız tarayıcıyı seçip tekrar deneyin.
+219|indirme başarısız oldu.
+220|Görsel düzenle
+221|Bir görseli bilgisayarınızda yapay zekâyla değiştirin: isteyin, boyayın veya çeşitleyin.
+222|Fırça
+223|Nasıl düzenlensin:
+224|Değişiklik iste
+225|Boya ve iste
+226|Görseli çeşitlendir
+227|Ne değişsin
+228|örn.: yıldızlı gökyüzüyle gece yap; gömleği maviyle değiştir; arka plandaki insanları çıkar
+229|Boyalı alana ne gelsin
+230|örn.: hasır şapka; pencere; kırmızı çiçekler
+231|Nasıl olmalı
+232|örn.: aynı sahne sonbaharda; suluboya tarzı
+233|Z-Image Turbo (en iyisi)
+234|SDXL Lightning
+235|Hızlı
+236|Ne kadar değişsin:
+237|Az
+238|Orta
+239|Çok
+240|Kalite:
+241|Hızlı
+242|Daha iyi (daha yavaş)
+243|Kaç tane:
+244|Dil:
+245|İsteği yapılandırılmış yapay zekâ ile İngilizceye çevir
+246|FLUX.2 klein 4B
+247|✔ Bu bilgisayarda hazır.
+248|İlk düzenlemede bir kez indirilir ({}).
+249|{what} düzenleme modelini kullanır; yalnızca istediğinizi değiştirir, gerisini korur. Görsel başına birkaç dakika.
+250|Yalnızca boyalı alan değişir; görselin geri kalanı aynı kalır.
+251|Orijinale benzer yeni bir görsel oluşturur: "Az" neredeyse her şeyi korur, "Çok" epey değiştirir.
+252|Sonuç
+253|Açmak için tıklayın
+254|Bunu düzenlemeye devam et
+255|Düzenle
+256|İstek çevriliyor…
+257|İngilizce istek: {t}
+258|Çeviri yok ({e}); metin olduğu gibi kullanılıyor.
+259|Düzenleniyor…
+260|✔ {} görüntü {} içinde
+261|Hazır.
+262|YZ düzenliyor…
+263|Dosyalar
+264|Toplu yeniden adlandırma
+265|Birçok dosyayı aynı anda yeniden adlandırın. Uygulamadan önce yeni adları kontrol edin; geri alınabilir.
+266|Yeni adlar
+267|Yeni adları görmek için dosya ekleyin.
+268|→ {n}   ({why})
+269|Temel ad:
+270|boş = mevcut adı koru
+271|Metni değiştir:
+272|bul
+273|ile
+274|değiştir
+275|Ekle:
+276|önce (önek)
+277|sonra (sonek)
+278|Numaralandırma:
+279|Numaralandır
+280|başlangıç
+281|basamak
+282|ayırıcı
+283|Harfler:
+284|küçük harf
+285|BÜYÜK HARF
+286|Uzantı (.jpg, .mp4…) her zaman korunur. Dosyalar aynı klasörde yeniden adlandırılır.
+287|{changed} dosya yeniden adlandırılacak.
+288|Yeniden adlandır
+289|✔ {} dosya yeniden adlandırıldı.
+290|Geri al
+291|Özgün adlar geri yüklendi.
+292|QR kod oluşturucu
+293|Bir bağlantı, metin, Wi-Fi veya kişiden QR kod oluşturun ve PNG görsel olarak kaydedin.
+294|İçerik
+295|https://… veya herhangi bir metin
+296|Yapıştır
+297|Wi-Fi şablonu
+298|Wi-Fi şablonunda NomeDaRede ve SenhaDaRede yerine ağınızın bilgilerini yazın.
+299|Renk:
+300|Hata düzeltme:
+301|Düşük
+302|Orta
+303|Yüksek
+304|Yüksek düzeltme kodu sıklaştırır ama kirli ya da buruşuk olsa bile okunur.
+305|Önizleme
+306|Oluşturmak için bir şey yazın
+307|PNG kaydet…
+308|QR kod
+309|✔ {} konumuna kaydedildi
+310|Görseli kopyala
+311|✔ Kopyalandı; Ctrl+V ile yapıştırın.
+312|Geçmiş
+313|Conver'da yapılan son dönüştürmeler ve indirmeler.
+314|Evet, temizle
+315|İptal
+316|Geçmişi temizle
+317|Burada henüz bir şey yok
+318|Dönüştürdüğünüz veya indirdiğiniz dosyalar bu listede görünür.
+319|{} → {out}
+320|dosya artık yok
+321|Klasörde göster
+322|Aç
+323|Sayfaları görmek için bir PDF ekleyin.
+324|Sırayı değiştirmek için sayfaları sürükleyin. ⟲ ⟳ döndürür, × siler.
+325|Tümünü geri al
+326|Tümünü döndür ⟳
+327|{}  •  s. {page}
+328|Sola döndür
+329|Sağa döndür
+330|Sayfayı sil
+331|Yeni PDF'te {} sayfa{}. Orijinal değişmez.
+332|, {removed} silindi
+333|PDF birleştir
+334|Birden çok PDF'yi listedeki sırayla tek bir dosyada birleştirin.
+335|Birleştir
+336|PDF böl
+337|Belirli sayfaları çıkarın (ör.: 1-3, 7) veya her sayfayı ayrı bir PDF olarak kaydedin.
+338|Böl
+339|PDF sıkıştır
+340|PDF'lerin içindeki görüntüleri yeniden sıkıştırarak boyutlarını küçültün (fotoğraflar, taranmış sayfalar).
+341|Sıkıştır
+342|PDF'den görüntülere
+343|PDF sayfalarını PNG veya JPG görüntüleri olarak kaydedin.
+344|Dönüştür
+345|PDF'yi parolayla koru
+346|PDF'yi açmak için bir parola belirleyin ve yazdırılıp kopyalanabileceğini seçin.
+347|Koru
+348|PDF parolasını kaldır
+349|Kendi PDF'nizin parolasını kaldırın (mevcut parolayı bilmeniz gerekir).
+350|Parolayı kaldır
+351|Aranabilir PDF (OCR)
+352|Taranmış PDF'lerdeki metni Windows OCR ile tanır: sonra arayabilir, seçebilir ve kopyalayabilirsiniz.
+353|Metni tanı
+354|Sayfaları düzenle
+355|Küçük resimleri görerek bir PDF'in sayfalarını yeniden sıralayın, döndürün ve silin.
+356|PDF'i kaydet
+357|PDF tablolarını Excel'e
+358|PDF'lerdeki tabloları (taranmışlar dahil) toplanmaya hazır sayılarla bir Excel sayfasına veya CSV'ye aktarın.
+359|Tabloları çıkar
+360|PDF adı:
+361|Son PDF {total_pages} sayfa olacak. Sırayı değiştirmek için ↑ ve ↓ kullanın.
+362|Sayfaları çıkar
+363|Dosya başına bir sayfa
+364|Sayfalar:
+365|"10-" = 10. sayfadan sona kadar
+366|Sayfalar <PDF adı>_paginas klasörüne kaydedilir.
+367|Seçili PDF {n} sayfa.
+368|Seviye:
+369|Hafif
+370|Güçlü
+371|Hafif = neredeyse kayıpsız  •  Güçlü = en fazla 1200 px görüntüler, çok daha küçük. Metin kalitesini korur.
+372|Biçim:
+373|Çözünürlük:
+374|96 dpi (ekran)
+375|150 dpi
+376|300 dpi (baskı)
+377|boş = tümü  •  örn.: 1-3, 7
+378|Parola:
+379|yalnızca PDF'de varsa
+380|Görüntüler <PDF adı>_imagens klasörüne kaydedilir.
+381|Parolayı tekrarlayın:
+382|parolalar eşleşmiyor
+383|İzin ver:
+384|Yazdırma
+385|Metni kopyalama
+386|Sahip parolası:
+387|bilen herkes için her şeyi açar
+388|Parolayı saklayın: o olmadan PDF açılamaz.
+389|Mevcut parola:
+390|Yalnızca kendi PDF'lerinizde veya değiştirme izniniz olanlarda kullanın.
+391|Farklı kaydet:
+392|Excel (.xlsx)
+393|Ne çıkarılsın:
+394|Yalnızca tablolar
+395|Tüm sayfa, sütunlar hâlinde
+396|Her sayfa Windows OCR ile okunur; bu yüzden taranmış PDF'lerle de çalışır. Excel'de her sayfa bir sayfa sekmesi olur ve sayılar (1.234,56 veya 1,234.56) gerçek sayıya dönüşür.
+397|Birleştirilmiş hücreli veya birkaç satıra bölünmüş metinli tablolar sayfada küçük düzeltme gerektirebilir.
+398|Metin dili:
+399|Otomatik (Windows dilleri)
+400|Metin içeren sayfalar:
+401|Atla
+402|Yeniden tanı
+403|PDF'nin görünümü değişmez: tanınan metin sayfaların üstünde görünmez bir katmana yerleşir.
+404|Seçili PDF okunamadı (hasarlı veya korumalı olabilir).
+405|{} PDF
+406|{n} sayfa • {}
+407|İzlenen klasör
+408|Bir klasör seçin: Conver açık olduğu sürece içine düşen her şey otomatik dönüştürülür.
+409|Klasör:
+410|seçilmedi
+411|Seç…
+412|İzlenecek klasör
+413|Ne yapılsın:
+414|Şuna dönüştür:
+415|Klasörde zaten olan dosyaları da işle
+416|Sonuçlar "{}" alt klasörüne gider. Özgün dosyalar değişmez.
+417|İzleniyor…
+418|İzlemeye başla
+419|İzlemeyi durdurmak için "İptal"e tıklayın.
+420|tümü
+421|isteğe bağlı
+422|Ses kaydedici
+423|✔ Kayıt kaydedildi: {}  ({info})
+424|Mikrofonu (veya bilgisayarın başka bir ses girişini) doğrudan MP3, WAV veya M4A olarak kaydedin.
+425|✖ Kayıt durdu: {e}
+426|Mikrofon:
+427|mikrofonlar aranıyor…
+428|ses girişi bulunamadı
+429|Listeyi yenile
+430|WAV (kayıpsız)
+431|Kaydetme yeri:
+432|Kayıtlar klasörü
+433|●  Kaydediliyor
+434|Mikrofon test ediliyor (hiçbir şey kaydedilmiyor)
+435|Kayda hazır
+436|Son kaydın izi.
+437|Kayıttan önce seviyeyi görmek için "Mikrofonu test et"i kullanın.
+438|⚠ Bu girişten ses gelmiyor. Durdurup listeden başka bir mikrofon seçin.
+439|■  Durdur
+440|●  Kaydet
+441|Testi durdur
+442|Mikrofonu test et
+443|Dinle
+444|İpucu: liste boşsa Windows Ayarları › Gizlilik › Mikrofon bölümünde uygulamaların mikrofonu kullanabildiğini kontrol edin.
+445|panoda görsel yok.
+446|Görselden metin (OCR)
+447|Ekran görüntülerindeki, belge fotoğraflarındaki ve tabelalardaki metni Windows'un kendi tanıma özelliğiyle, internet olmadan okuyun.
+448|Bulunan metin
+449|.txt kaydet
+450|Kopyala
+451|✔ Metin kopyalandı.
+452|Bu görseldeki metni tanımak için "Metni oku"ya tıklayın.
+453|Bu görselde metin bulunamadı.
+454|Metin burada görünür. Kopyalamadan önce düzeltebilirsiniz.
+455|Ekran görüntüsü:
+456|Görsel yapıştır (Ctrl+V)
+457|Win+Shift+S ile ekran görüntüsü alıp buraya yapıştırın
+458|Windows'ta OCR dili yüklü değil. Ayarlar › Saat ve dil › Dil bölümünden yükleyin.
+459|Diğer diller: Windows Ayarları › Saat ve dil › Dil › dili "Optik karakter tanıma" ile ekleyin.
+460|Metni oku
+461|[{}/{n}] {name} okunuyor…
+462|✔ {name}   {lines} satır
+463|✖ {name}: {e}
+464|Tamamlandı: {n} görselden {ok} tanesi.
+465|Dosya bilgileri
+466|Görsel, video, ses ve PDF ayrıntılarını görün: çözünürlük, süre, kodekler, kamera, fotoğrafın konumu ve daha fazlası.
+467|Bilgilerini görmek için bir dosya ekleyin veya sürükleyin.
+468|Tümünü kopyala
+469|✔ Bilgiler kopyalandı.
+470|Haritada gör
+471|⚠ Bu fotoğraf çekildiği yerin konumunu içeriyor. Paylaşmadan önce "Meta verileri kaldır"ı kullanın.
+472|Sesler ve videolar
+473|Yazıya dök / altyazı
+474|Ses ve videolardaki konuşmayı Whisper ile metne ve altyazıya (SRT/VTT) dönüştürün, bilgisayarınızda ve çevrimdışı.
+475|İngilizceye çevir
+476|Metin (.txt)
+477|Altyazı (.srt)
+478|Web altyazısı (.vtt)
+479|.srt altyazısı videoyla aynı adı alır: Altyazı göm ve oynatıcılar onu kendileri bulur.
+480|Yazıya dök
+481|Şarkılar
+482|Vokal ve enstrümantali ayır
+483|Bir şarkıdan vokali kaldırın (karaoke) veya vokali yapay zekâyla ayırın, bilgisayarınızda.
+484|Kaydet:
+485|MP3 320 kbps
+486|Bilgisayara bağlı olarak müziğin her dakikası için yaklaşık 15–30 saniye sürer.
+487|Ayır
+488|Bir pencere seçin
+489|❚❚  DURAKLATILDI
+490|●  REC
+491|Pencere simge durumunda ya da kapatıldı.
+492|Önizleme yükleniyor…
+493|Ekranı kaydet
+494|Tüm ekranı, bir monitörü, bir pencereyi veya bir alanı mikrofonlu ya da mikrofonsuz MP4 olarak kaydedin.
+495|Kaydet:
+496|Tüm ekran
+497|Bir monitör
+498|Bir pencere
+499|Bir alan
+500|Birden fazla monitörde "Tüm ekran" hepsini birlikte kaydeder. Yalnızca birini kaydetmek için "Bir monitör"ü seçin.
+501|Monitör:
+502|monitör bulunamadı
+503|Monitör
+504|Pencere:
+505|pencere bulunamadı
+506|Alan (px):
+507|Genişlik
+508|Yükseklik
+509|Hafif (daha küçük dosya)
+510|En yüksek çözünürlük:
+511|Özgün
+512|Saniyedeki kare:
+513|Sessiz (mikrofonlar aranıyor…)
+514|Sessiz
+515|Seçenekler:
+516|İmleci göster
+517|Başlarken Conver'ı simge durumuna küçült
+518|❚❚  Duraklatıldı
+519|▶  Devam et
+520|❚❚  Duraklat
+521|İzle
+522|Duraklatmak veya durdurmak için Conver'a dönün (görev çubuğunda kalır). Duraklatılan parçalar tek bir MP4'te birleştirilir.
+523|Hazır ayarlar
+524|Sevdiğiniz ayarlar; tek tıkla, komut satırından veya bir yapay zekâ ajanıyla (MCP) kullanıma hazır.
+525|Henüz hazır ayar yok. İlkini aşağıda oluşturun.
+526|Sil
+527|Formu kapat
+528|+ Yeni hazır ayar
+529|Yerleşik olanları geri yükle
+530|Ad:
+531|Açıklama:
+532|Araç:
+533|Hazır ayarı kaydet
+534|✔ Hazır ayar kaydedildi: {}
+535|Komut satırı: conver-cli preset "{}" dosyalar…
+536|Hazır ayarı kullan
+537|Kullanılıyor: {}
+538|Bitti: {} tamam, {} hatalı.
+539|Kaydedildi: {}
+540|ana
+541|Nesne sil
+542|Kaldırmak istediğinizin üstünü boyayın, yapay zekâ arka planı doldursun.
+543|✖ görüntü açılamadı: {e}
+544|✔ Bitti. Silmeye devam etmek için boyayın veya görüntüyü kaydedin.
+545|Yapay zekâ dolduruyor…
+546|Kaldırmak istediğinizi boyayın. Fare tekerleği yakınlaştırır; boşluk veya orta düğme görseli sürükler.
+547|Görüntüyü kaydet
+548|Orijinale dön
+549|Siliniyor…
+550|Metinden sese
+551|Metinleri ve altyazıları doğal bir sesle seslendirmeye dönüştürün, bilgisayarınızda ve çevrimdışı.
+552|Temizle
+553|Dosya aç…
+554|Metinler ve altyazılar
+555|{n} karakter  •  ~{} konuşma
+556|Metni buraya yazın veya yapıştırın (ya da pencereye bir .txt veya .srt altyazı sürükleyin).
+557|Ses:
+558|{} (Kokoro)
+559|Hız:
+560|Yavaş
+561|Çok hızlı
+562|✔ Ses bu bilgisayarda hazır.
+563|Kokoro sesi: daha doğal. Model (92 MB) ilk kullanımda bir kez indirilir (imza denetlenir).
+564|Ses (yaklaşık 63 MB) ilk kullanımda bir kez indirilir (imzası denetlenir).
+565|Seslendirme oluştur
+566|Görüntü oluştur
+567|Bir görüntü tarif edin, yapay zekâ ekran kartını kullanarak bilgisayarınızda oluştursun. Çevrimdışı ve sınırsız.
+568|Görüntüde ne var
+569|örn.: gün batımında karlı bir ormanda ahşap bir kulübe, pencerelerde sıcak ışık
+570|İlk görseli oluştururken bir kez indirilir ({}).
+571|Uzun istekleri, elleri ve yüzleri en iyi anlayan, görsele yazı yazabilen model. En yavaşı: görsel başına birkaç dakika (hızlı kalitede 768 px, daha iyide 1024 px).
+572|Ayrıntılı 1024 px görseller; sıradan bir ekran kartında görsel başına yaklaşık 2 dakika.
+573|Birkaç saniyede 512 px görseller, zayıf ekran kartları için; el, yüz ve yazıda daha sık hata yapar.
+574|{}  {state}
+575|Kaçın:
+576|isteğe bağlı: görünmemesi gerekenler
+577|Kare
+578|Dikey
+579|Yatay
+580|Model İngilizce istekleri daha iyi anlar. Ayarlar'da bir yapay zekâ yapılandırılmışsa Conver kendisi çevirir.
+581|Ekran kartını kullanır (Vulkan). İlk görselden önce modelin yüklenmesi birkaç saniye sürer; 1024 px modeller 6 GB veya üzeri kart ister.
+582|Oluştur
+583|Oluşturuluyor…
+584|Canlı dikte
+585|Konuşun, metin siz konuşurken ekranda belirsin; bilgisayarınızdaki Whisper ile. Dikte, canlı altyazı veya not almak için.
+586|Hızlı (82 MB)
+587|Dengeli (264 MB, daha yavaş)
+588|Metin 1-2 saniye gecikmeyle görünür; bir duraklamada cümle onaylanır. Hiçbir şey bilgisayarınızdan çıkmaz.
+589|●  Dinleniyor
+590|Durduruldu
+591|●  Dikteye başla
+592|Dikte edilen metin burada görünür. İstediğiniz gibi düzenleyebilirsiniz.
+593|… {partial}
+594|✔ Kopyalandı.
+595|Yükleniyor…
+596|ilk sayfa okunamadı.
+597|Görüntüler, videolar ve PDF'ler
+598|Filigran
+599|Logonuz veya bir metin, tek seferde birçok görsel, video ve PDF üzerinde.
+600|Önizlemeyi görmek için dosya ekleyin.
+601|İşaret:
+602|Logo (görüntü)
+603|Logo:
+604|Görüntü seç…
+605|PNG, JPG, WEBP
+606|Arka planı saydam bir PNG en iyi sonucu verir.
+607|Metin:
+608|örn.: © Adınız 2026
+609|Çapraz, ortada
+610|Opaklık:
+611|Kenar boşluğu:
+612|Görüntüler ve PDF'ler aynı kalitede kalır; videolar işaretle yeniden kodlanır (ses kopyalanır).
+613|Uygula
+614|Fotoğraflar ve videolar
+615|Yüzleri bulanıklaştır
+616|Fotoğraf ve videolardaki yüzleri bilgisayarınızda bulup gizleyin.
+617|Önizlemeyi görmek için fotoğraf veya video ekleyin.
+618|Şununla gizle:
+619|Bulanıklaştırma
+620|Pikselleştirme
+621|Siyah şerit
+622|Hassasiyet:
+623|Daha hassas ayar küçük, yandan ya da karanlıktaki yüzleri bulur ama yüz olmayanları da işaretleyebilir.
+624|Önizlemede {n} yüz
+625|Videolar kare kare incelenir (ses kopyalanır); 1 dakikalık 1080p bir video yaklaşık 1-2 dakika sürer.
+626|Yüzleri gizle
+627|Renk ve bulanıklık
+628|Parlaklık, kontrast ve doygunluğu ayarlayarak videoları siyah beyaz, bulanık veya farklı renklerde yapın.
+629|Parlaklık:
+630|Karşıtlık:
+631|Doygunluk:
+632|Sıfırla
+633|Filtre:
+634|Bulanıklık:
+635|Önizleme karesi:
+636|Videonun sesi aynı kalır. Yalnızca bir bölümü değiştirmek için önce o bölümü kesin.
+637|Önizlemeyi görmek için video ekleyin.
+638|Ayarları uygula
+639|Altyazılar, videolar ve sesler
+640|Çevir ve seslendir
+641|Altyazıları başka bir dile çevirin ve isterseniz videoyu doğal bir sesle seslendirin; hepsi bilgisayarınızda ve çevrimdışı.
+642|Şu dile çevir:
+643|Çevirme (yalnızca seslendir)
+644|Seslendir:
+645|Konuşmayı doğal bir sesle oluştur
+646|Bu dil için henüz seslendirme sesi yok; çevrilen altyazı normal şekilde kaydedilir.
+647|Özgün ses:
+648|Her cümle altyazının zamanında girer; sığmazsa hızlandırılır (en fazla 1,5×). Altyazıyla aynı adlı video seslendirmeyi alır; video yoksa bir MP3 oluşur.
+649|Altyazısı olmayan video ve sesler önce metne dökülür (Whisper). Çeviriyi küçük bir yerel yapay zekâ yapar: isimleri ve teknik terimleri kontrol edin.
+650|Çevir
+651|Belge fotoğrafları
+652|Belge tara
+653|Bir sayfanın fotoğrafı, PDF veya görsel olarak düz ve temiz bir belgeye dönüşür.
+654|Önizlemeyi görmek için belge fotoğrafları ekleyin.
+655|Temizleme:
+656|Belge (siyah beyaz)
+657|Gri tonlama
+658|Kırpma:
+659|Sayfayı bul ve düzelt
+660|Fotoğrafın tamamı
+661|PDF (hepsi tek dosyada)
+662|Fotoğraf başına bir sayfa, liste sırasıyla (değiştirmek için ↑ ve ↓).
+663|Sayfanın tamamı fotoğrafta ve kâğıttan koyu bir masada olduğunda en iyi sonuç verir.
+664|⚠ Bu fotoğrafta sayfa bulunamadı: yalnızca temizlenecek, kırpılmayacak.
+665|Tara
+666|{n} sayfa
+667|yok
+668|Otomatik dikey
+669|Yatay videoları Reels, Shorts ve TikTok için dikeye çevirin; her zaman ortayı kesmek yerine konuşan kişinin yüzünü takip edin.
+670|9:16 (Reels, Shorts, TikTok)
+671|4:5 (akış)
+672|Takip:
+673|Yumuşak
+674|Yüz ortadayken kamera sabit kalır, çıkınca takip eder; sahne değişince doğrudan atlar. Yüz yoksa orta kalır. Çıktı 1080 px genişliğinde, özgün sesle.
+675|Dikey yap
+676|Videolar ve sesler
+677|En iyi anlar
+678|Yapay zekâ uzun videoları (podcast, canlı yayın, ders) dinler ve en güçlü bölümleri her birine bir başlıkla klip olarak seçer.
+679|Kaç an:
+680|Her birinin süresi:
+681|Seçen yapay zekâ:
+682|Yerel (internetsiz)
+683|Ayarlar'daki
+684|Sonra:
+685|Sadece öner (Bölüm kes'te gözden geçir)
+686|Hemen kes
+687|Konuşma Whisper ile yazıya dökülür ve ~10 dakikalık bölümler halinde okunur. Anlar videonun yanındaki <video>.cortes.json dosyasına kaydedilir: her birini zaman çizelgesinde görmek ve ayarlamak için videoyu Bölüm kes'te açın. Yerel yapay zekâ (1,3 GB) ve Whisper ilk kullanımda indirilir.
+688|Anları bul
+689|Fotoğraf onar
+690|Eski fotoğraflardaki bulanık veya yıpranmış yüzleri bilgisayarınızda yapay zekâyla onarın.
+691|Önizlemeyi görmek için bir fotoğraf ekleyin.
+692|Yoğunluk:
+693|Fotoğrafın geri kalanı:
+694|2× büyüt (daha net)
+695|Boyutu koru
+696|Yüzler GFPGAN'dan (340 MB) geçer, fotoğrafın geri kalanı Real-ESRGAN ile büyütülebilir. Önden yüzlerde en iyi sonucu verir. _restaurada ekiyle PNG olarak kaydedilir.
+697|Onar
+698|Fotoğrafı renklendir
+699|Siyah beyaz fotoğrafları bilgisayarınızda, internetsiz yapay zekâyla renklendirin.
+700|Yapay zekâ (DDColor, 206 MB) renkleri seçer; parlaklık ve ayrıntılar özgün fotoğraftaki gibi, tam çözünürlükte kalır. Renkli fotoğraflarla da çalışır (renkler yeniden oluşturulur).
+701|Renklendir
+702|Simgeler ve favicon
+703|Tüm boyutlarıyla bir .ico simgesi veya bir sitenin simge paketi.
+704|Önizlemeyi görmek için bir görsel ekleyin.
+705|Oluştur:
+706|.ico simgesi (Windows)
+707|Site paketi
+708|Kare olmayan görsel:
+709|Tamamını sığdır
+710|Ortayı kırp
+711|Görünümü:
+712|favicon.ico, 16-512 px PNG'ler, Apple simgesi, site.webmanifest ve sitenin <head> kısmına yapıştırılacak satırları içeren bir klasör.
+713|Kısayollar, klasörler ve programlar için 16, 24, 32, 48, 64, 128 ve 256 px'lik bir .ico. En az 256 px'lik bir görsel kullanın.
+714|Simgeleri oluştur
+716|{} yüz
+717|ffmpeg başlatılamadı: {e}
+718|geçersiz kare
+719|ffmpeg kareleri almayı bıraktı.
+720|ffmpeg başarısız: {}
+721|kare yok
+722|{n} kare • kare başına en fazla {most} yüz
+723|akışta bir döngü var (bir düğüm öncekine geri dönüyor).
+724|akışın bir adı olmalı.
+725|{} kimliğine sahip iki düğüm var.
+726|düğüm {}: bilinmeyen tür "{}" (bkz. flow_node_types).
+727|bağlantı {} → {}: {} düğümünün "{}" çıkışı yok (olanlar: {}).
+728|bağlantı {} → {}: {} düğümü giriş almıyor.
+729|bağlantı {} → {}: düğüm yok.
+730|GÖRSEL
+731|VİDEO
+732|SES
+733|İNDİRMELER
+734|ARAÇLAR
+735|Giriş dosyaları
+736|Klasöre kaydet
+737|YZ: talimat
+738|YZ: değerlendir
+739|Dosyaları filtrele
+740|Yerel YZ: sınıflandır
+741|Kalıpla yeniden adlandır
+742|Koşul
+743|Webhook çağır
+744|Buluta gönder
+745|"{}" akışı zaten var ve aynı dosyayı kullanıyor. Başka bir ad seçin.
+746|akış kaydedilemedi: {e}
+747|akış bulunamadı: {name}
+748|çalışma klasörü oluşturulamadı: {e}
+749|akış boş.
+750|hiçbir şey gelmedi
+751|▶ {title}
+752|{n} öğe
+753|✔ {title}: {note}
+754|✖ {title}: {e}
+755|giriş dosyası yok (düğüme dosya ekleyin veya "files" verin).
+756|{n} dosya
+757|metin boş.
+758|{} evet, {} hayır
+759|karşılaştırılacak değeri girin.
+760|en az iki seçenek yazın.
+761|{n} öğe {} içine kaydedildi
+762|gönderilecek bir şey yok
+763|{} dosya {} içinde
+764|webhook adresini girin.
+765|yapay zekâ için talimatı yazın.
+766|   YZ: {label}
+767|{label}: {e}
+768|{n} yanıt
+769|değerlendirme ölçütünü yazın.
+770|   {} {}: {reason}
+771|bilinmeyen tür: {other}
+772|bilinmeyen araç: {name}
+773|bu düğüme hiç dosya gelmedi.
+774|{} öğe, {failed} başarısız
+775|{} öğe
+776|GİRİŞ VE ÇIKIŞ
+777|Dosyaları almak için bir "Giriş dosyaları" düğümü ekleyin.
+778|Akış dışarıdan değiştirildi (MCP veya başka bir program) ve yeniden yüklendi.
+779|Yeni akış
+780|Otomasyon
+781|Bu adda bir akış zaten var.
+782|+ Yeni
+783|Çoğalt
+784|kopya
+785|Dışa aktar
+786|Conver akışı
+787|✔ Dışa aktarıldı: {}
+788|İçe aktar
+789|✔ İçe aktarıldı: {name}
+790|Silmek için tekrar tıklayın
+791|Sil
+792|🔍  Düğüm ara…
+793|dosyaları buraya sürükleyin
+794|{k} dosya veya klasör
+795|(boş)
+796|talimatı yazın
+797|ölçütü yazın
+798|seçenekleri yazın
+799|{n} seçenek
+800|en düşük güven %{min:.0}
+801|Belgeler\Conver
+802|adresi yapıştırın
+803|{what}: {}
+804|{what} {op} {v}
+805|her şey geçer
+806|varsayılan ayarlar
+807|"+ Yeni" ile bir akış oluşturun.
+808|çalışıyor…
+809|Kaldır
+810|Bu düğüm giriş almıyor.
+811|Bu bağlantı bir döngü oluşturur.
+812|+  Düğüm ekle
+813|Sığdır
+814|Tüm akışı göster
+815|Yakınlaştır
+816|Uzaklaştır
+817|"+ Düğüm ekle" düğmesiyle düğüm ekleyin.
+818|Bağlamak için bir düğümün sağındaki noktadan başka bir düğüme sürükleyin.
+819|Bağlantı
+820|hayır
+821|belirsiz
+822|Bağlantıyı kaldır
+823|İpucu: Delete tuşu da kaldırır.
+824|Akış
+825|Açıklama
+826|Kendi kendine çalıştır
+827|Bir klasöre yeni dosya geldiğinde
+828|Değiştir
+829|Conver açıkken çalışır (simge durumunda olabilir). Klasörde zaten olanlar sayılmaz.
+830|Belirli bir saatte
+831|SS:DD, örneğin 08:30
+832|Paz
+833|Pzt
+834|Sal
+835|Çar
+836|Per
+837|Cum
+838|Cmt
+839|Windows Görev Zamanlayıcı'yı kullanır: Conver kapalıyken bile çalışır. Gün seçilmezse her gün çalışır.
+840|Bitince haber ver (Windows bildirimi)
+841|Nasıl çalışır
+842|1. "+ Düğüm ekle" düğmesiyle düğüm ekleyin (araçlar, YZ, filtreler).
+843|2. Bağlamak için bir düğümün sağındaki noktadan diğerine sürükleyin: birinin sonucu sonrakine geçer.
+844|3. Ayarlamak için bir düğüme tıklayın; girişe koymak için dosyaları pencereye sürükleyin.
+845|4. Akışı çalıştır'a tıklayın.
+846|YZ düğümleri Ayarlar'da belirlenen API'yi kullanır. YZ ajanları da MCP üzerinden akış oluşturup çalıştırabilir (flow_save, flow_run).
+847|⚠ YZ: {e}
+848|Yapay zekâyı ayarla
+849|Bilinmeyen tür: {}
+850|Panodaki ad
+851|Hedef klasör
+852|Belgeler\Conver\<akış>
+853|Metinlerde {text} gelen metne, {file} dosya adına dönüşür.
+854|Düğümü kaldır
+855|Dosyalar ve klasörler
+856|Henüz yok: dosyaları pencereye sürükleyin veya aşağıdaki düğmeleri kullanın.
+857|Listeden kaldır
+858|+ Dosyalar…
+859|+ Klasör…
+860|Komut satırından veya MCP'den flow_run'a verilen dosyalar bunların yerine geçer.
+861|▶  Akışı çalıştır
+862|“{}” çalışıyor…
+863|Tamamlandı, {failed} düğümde hata var.
+864|Tamamlandı: {n} sonuç.
+865|Son çalıştırmanın sonucu
+866|Bu düğüm son çalıştırmada çalışmadı.
+867|Bu düğüme hiçbir şey gelmedi.
+868|{name} ({})
+869|ve {} tane daha
+870|Bu düğümden hiçbir şey çıkmadı.
+871|Dosyayı göster
+872|Son çalıştırmalar
+873|Akış henüz çalıştırılmadı.
+874|{when}  •  {secs:.0} s
+875|{outs} sonuç
+876|{outs} sonuç, {bad_nodes} düğümde hata
+877|{outs} sonuç, {} dosyada hata
+878|Klasör
+879|Hataları tekrarla
+880|(varsayılan)
+881|(otomatik)
+882|satır başına bir
+883|Görsel
+884|Ses
+885|Video
+886|Altyazı
+887|Kesim dosyası
+888|#ffffff
+889|Listedeki ilk
+890|Mikrofon yok
+891|dosya bir Conver akışı değil.
+892|İçe aktarılan akış
+893|akış, bu Conver'da olmayan bir düğüm kullanıyor: {} (Conver'ı güncelleyin).
+894|Animasyonlu (kelime kelime)
+895|Kutu rengi
+896|Kutu opaklığı (%)
+897|Kaç tane
+898|Gürültüyü de gider
+899|Seslendir
+900|Efekt
+901|Yazı tipi
+902|Metin boyutu
+903|Vurgu rengi
+904|.ass dosyasını sakla
+905|Son ses düzeyi
+906|Kenar boşluğu (%)
+907|Maske
+908|Kaçın
+909|Opaklık (%)
+910|Sayfa sırası
+911|Orijinal ses (%)
+912|Kontur rengi
+913|Hazır stil
+914|Alanlar
+915|Tohum
+916|Hassasiyet
+917|Gölge
+918|Biçim
+919|Klasörlere ayır
+920|Hız
+921|Güç
+922|Şununla gizle
+923|Altyazı dosyası
+924|Metin rengi
+925|Şu dile çevir
+926|İsteği İngilizceye çevir
+927|Ses
+928|Satır başına kelime
+929|Yatay konum (%)
+930|Dikey konum (%)
+931|Seçenekler (her satıra bir)
+932|Neyi denetle
+933|Hassasiyet (%)
+934|Kenarı ayarla (px)
+935|Kenarı yumuşat (px)
+936|Kenar yumuşatma
+937|Nasıl düzenlensin
+938|Yön
+939|Temizleme
+940|Karşılaştırma
+941|Değer
+942|Temel ad
+943|Bul
+944|Şununla değiştir
+945|Addan önce
+946|Addan sonra
+947|Ayırıcı
+948|Harfler
+949|Hata düzeltme
+950|Ad kalıbı
+951|Numaranın basamakları
+952|Her seçenek için ayrı say
+953|En düşük güven (%)
+954|Neye bakılsın
+955|Kalite
+956|Seviye
+957|Dil
+958|Yüzde
+959|En boy oranını koru
+960|Başlangıç
+961|Bitiş
+962|Süre (sn)
+963|Boyut
+964|Döndür (derece)
+965|Hassas kesim
+966|Kesim dosyası (JSON veya auto)
+967|Hizmet
+968|Buluttaki klasör
+969|Webhook adresi
+970|Gönder
+971|Mesaj
+972|Ses sınırı (dB)
+973|En kısa duraklama (sn)
+974|Pay (sn)
+975|Takip
+976|En kısa süre (sn)
+977|En uzun süre (sn)
+978|Seçen yapay zekâ
+979|Fotoğrafı 2× büyüt
+980|Kesim modu
+981|Korunacak bölümler
+982|Çıkarılacak bölümler
+983|Sayfalar
+984|Saniyedeki kare
+985|Yatay çevir
+986|Dikey çevir
+987|Kodlama
+988|Pencere
+989|Ses düzeyi
+990|Bağlantılar
+991|Son boyut (MB)
+992|Altyazıları indir
+993|Zaten metni olan sayfaları atla
+994|Saniye
+995|Ölçek
+996|Doygunluk
+997|Çözünürlük
+998|Sesi değiştir
+999|Alan
+1000|Konum
+1001|Tüm oynatma listesi
+1002|Sayfa boyutu
+1003|Sahip parolası
+1004|Parola
+1005|Müzik
+1006|Mono
+1007|Model
+1008|Mikrofon
+1009|Hedef ses yüksekliği (LUFS)
+1010|Döngü
+1011|Tür
+1012|Sesi koru
+1013|Kbps
+1014|Farklı kaydet
+1015|Filtre
+1016|Çarpan
+1017|Her (sn)
+1018|Çözünürlük (DPI)
+1019|Kırp
+1020|Kapağı indir
+1021|Kontrast
+1022|Tarayıcı oturumu
+1023|Altyazı dili
+1024|Altyazı biçimi
+1025|Parlaklık
+1026|Arka plan
+1027|Ses (kbps)
+1028|En boy oranı
+1029|Yazdırmaya izin ver
+1030|Kopyalamaya izin ver
+1031|Çıktı dosyası
+1032|Ad
+1033|YZ için talimat
+1034|Dosya başına bir yanıt
+1035|Dosyaları ilet
+1036|Yanıtı farklı kaydet
+1037|Ölçüt
+1038|Kabul edilen türler
+1039|Kabul edilen uzantılar
+1040|En küçük boyut (MB)
+1041|En büyük boyut (MB)
+1042|Kopyalamak yerine taşı
+1043|Metinleri .txt olarak kaydet
+1044|Ayrıntılı (daha yavaş)
+1045|Dengeli
+1046|Hassas
+1047|Vokal ve enstrümantal
+1048|Yalnızca vokal
+1049|Yalnızca enstrümantal
+1050|Yok
+1051|Siyah beyaz
+1052|Sepya
+1053|Ters çevir
+1054|Küçük
+1055|Büyük
+1056|Akıllı
+1057|Tek dosyada birleştir
+1058|Veriler (JSON)
+1059|Dosyaların kendisi
+1060|.ico simgesi
+1061|Sadece altyazı
+1062|Sadece kapak
+1063|Her bölüme bir dosya
+1064|Sesler
+1065|PDF'ler
+1066|Metinler
+1067|Ses
+1068|A4 dikey
+1069|A4 yatay
+1070|Sol üst
+1071|Sağ üst
+1072|Sol alt
+1073|Sağ alt
+1074|Ortada
+1075|Solda
+1076|Sağda
+1077|Podcast (−16 LUFS)
+1078|Reels ve YouTube (−14 LUFS)
+1079|Genişlik (px)
+1080|Yükseklik (px)
+1081|Boyut (MB)
+1082|PDF sayfaları
+1083|Sesi var
+1084|Dikey
+1085|Yatay
+1086|Büyüktür
+1087|Küçüktür
+1088|Akışın başı: düğümlerden geçecek dosyalar.
+1089|Sizin yazdığınız ve sonraki düğümlere geçen bir metin.
+1090|Gelen her şeyi (dosya ve metin) bir klasöre kaydeder.
+1091|Dosyaları bilgisayardaki OneDrive, Google Drive veya Dropbox klasörüne kopyalar; hizmetin uygulaması onları buluta yükler.
+1092|Webhook URL'si üzerinden başka bir hizmete (n8n, Zapier, Make, Discord) verileri veya dosyaların kendisini gönderir.
+1093|Ayarlar'da kurulan yapay zekâdan gelenle bir şey yapmasını ister: açıklamak, özetlemek, çevirmek, altyazı yazmak… Yanıt metin olarak devam eder.
+1094|Kurulu yapay zekâ her öğeyi yazdığınız ölçüte göre denetler ve "evet" ya da "hayır" çıkışına gönderir.
+1095|Yalnızca seçilen tür, uzantı veya boyuttaki dosyaları geçirir.
+1096|Telefonla çekilmiş kâğıt fotoğrafı düz ve temiz bir belgeye dönüşür: Conver sayfayı bulur, düzeltir ve gölgeleri siler. PDF veya OCR için.
+1097|Bir görseli bilgisayarınızda YZ ile değiştirin: ne değişeceğini yazın, bir alanı boyayıp oraya ne geleceğini söyleyin ya da benzer bir sürüm oluşturun.
+1098|Dosyaları bir özelliğe göre ayırır: yön, süre, genişlik, yükseklik, boyut, PDF sayfaları veya ses olup olmadığı.
+1099|Dosyaları yeni adlarla kopyalar: temel ad, bul ve değiştir, addan önce ve sonra, harfler ve numaralandırma.
+1100|Her dosyayı yapay zekânın seçtiği seçenek, tarih, sayaç veya özgün adla oluşan yeni bir adla kopyalar.
+1101|Kendi bilgisayarınızdaki bir yapay zekâ her görsele bakar, her sesi dinler veya her metni okur ve en uygun seçeneğin çıkışına gönderir.
+1102|PNG, JPG, WEBP, BMP, GIF, TIFF ve ICO arasında dönüştürün.
+1103|Bir veya daha fazla görselin boyutlarını yüzde veya piksel olarak değiştirin.
+1104|Biçimi koruyarak dosya boyutunu küçültün (JPG, PNG, WEBP…).
+1105|1 ile 100 arasında seçin. JPG ve WEBP biçimini korur; diğerleri JPG'ye (saydamlık varsa WEBP'ye) dönüşür.
+1106|Görselleri döndürün, aynalayın veya hazır bir orana göre kırpın (kırpma ortalıdır).
+1107|Parlaklığı, karşıtlığı ve doygunluğu değiştirin veya hazır bir filtre uygulayın. Kaydetmeden önce önizlemeye bakın.
+1108|Fotoğraftaki gizli bilgileri (EXIF, GPS konumu, kamera, tarih) kalite kaybı olmadan siler.
+1109|İnsan, ürün ve hayvan fotoğraflarının arka planını yapay zekâyla, bilgisayarınızda ve internetsiz kaldırın.
+1110|Görüntüleri bulanıklaştırmadan 2× veya 4× büyütün: yapay zekâ ayrıntıları yeniden oluşturur. Bilgisayarınızda, çevrimdışı çalışır.
+1111|Birden çok görseli listedeki sırayla, sayfa başına bir görsel olacak şekilde tek PDF'te birleştirin.
+1112|MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF arasında dönüştürün veya sesi MP3 olarak çıkarın.
+1113|Bir sıkıştırma seviyesi ya da MB cinsinden son boyutu seçerek videoları küçültün.
+1114|Videolardaki ve seslerdeki duraklamaları kaldırır, konuşmayı kesintisiz bırakır.
+1115|Videoyu konuşanın yüzünü takip ederek dikey (9:16) yapar.
+1116|Yapay zekâ uzun videoların en iyi bölümlerini seçer ve önerilen kesimleri kaydeder.
+1117|Eski fotoğraflardaki bulanık yüzleri yapay zekâyla kurtarır.
+1118|Siyah beyaz fotoğrafları yapay zekâyla renklendirir.
+1119|Bir görselden .ico simgesi veya site simge paketi oluşturur.
+1120|Başlangıç ve bitişi veya korunacak ve çıkarılacak birkaç bölümü seçin (0:10-1:00; 2:00-3:30).
+1121|Birden çok videoyu listedeki sırayla tek videoda birleştirin.
+1122|Hızlandırın veya yavaşlatın (0,25× ile 4× arası). Ses incelmeden veya kalınlaşmadan eşlik eder.
+1123|Videoyu sessiz yapın veya belirli aralıklarla videodan görsel kaydedin.
+1124|Videonun yalnızca bir bölümünü hareketli GIF'e çevirin.
+1125|Yan çekilmiş videoları döndürün veya 9:16 (Reels/TikTok), 1:1, 4:5 ya da 16:9 olarak kırpın.
+1126|Altyazıyı (.srt, .ass veya .vtt) videoya gömün; her oynatıcıda ve sosyal ağda görünsün.
+1127|Videoya müzik ekleyin; özgün sesle karıştırın ya da onun yerine koyun.
+1128|MP3, WAV, FLAC, OGG, M4A ve OPUS arasında dönüştürün. Videolardan da ses çıkarır.
+1129|Birden çok şarkıyı veya kaydı listedeki sırayla tek dosyada birleştirin.
+1130|Birden çok sesin (veya videonun) ses düzeyini bozulma olmadan aynı seviyeye getirin.
+1131|Ses kayıtlarından cızırtıyı, fanı, sokak ve arka plan gürültüsünü kaldırın; ses ve videolarda.
+1132|Tek tıkla sese podcast tınısı verin: daha az gürültü, daha net ve yakın, tepe olmadan ve doğru seviyede.
+1133|Bit hızını seçerek ses dosyalarını küçültün.
+1134|Logonuzu veya bir metni birçok görüntü, video ve PDF'e aynı anda, konum ve saydamlıkla ekleyin.
+1135|Gizliliği korumak için fotoğraf ve videolardaki yüzleri bulup gizleyin, bilgisayarınızda ve çevrimdışı.
+1136|Bir nesnenin, kişinin, metnin veya filigranın üzerini boyayın, yapay zekâ arka planı doldursun. Bilgisayarınızda, çevrimdışı.
+1137|Yüzlerce siteden bağlantıyla video ve müzik indirin.
+1138|Kayıtlı bir hazır ayarı kullanır: kaydettiğiniz ayarlarla birlikte araç.
+1139|bu dosyada neredeyse hiç konuşma yok: en iyi anlar söylenenlere göre seçilir.
+1140|yapay zekâ geçerli bir an döndürmedi; tekrar deneyin veya başka bir yapay zekâ kullanın.
+1141|{} an: {}
+1142|{} an kesildi: {}
+1143|altyazılar
+1144|7 boyut (16-256 px)
+1145|görsel 256 px'den küçük: büyük boyutlar bulanık olur
+1146|klasör oluşturulamadı: {e}
+1147|site için 10 dosya
+1148|görsel 512 px'den küçük: büyük PNG'ler bulanık olur
+1149|görüntüyü tarif edin.
+1150|görselde neyin değişeceğini yazın.
+1151|oluşturucu başlatılamadı: {e}
+1152|oluşturucu görüntüyü kaydetmeden durdu.
+1153|ekran kartının belleği yetmedi; kare formatı deneyin. ({why})
+1154|Kırpma yok
+1155|Renkleri ters çevir
+1156|Genişliği ve/veya yüksekliği girin.
+1157|Oran korunmadan genişlik VE yükseklik girin.
+1158|{w}x{h} → {nw}x{nh}
+1159| • PNG olarak kaydedildi
+1160|kalite {q} • {}
+1161|{rotate}° döndürüldü
+1162|aynalandı ↔
+1163|aynalandı ↕
+1164|kırpma {}
+1165|değişiklik yok
+1166|{what} • {}×{}
+1167|meta veriler kaldırıldı (kamera döndürmesi görsele uygulandı)
+1168|meta veriler kaldırıldı ({})
+1169|meta veri bulunamadı
+1170|doygunluk
+1171|{name} {v:+}
+1172|{w}x{h} → {}x{} (YZ {scale}×)
+1173|Görsel boyutu
+1174|A4 dikey
+1175|A4 yatay
+1176|{d} gün önce
+1177|{} ay önce
+1178|{} yıl önce
+1179|Fotoğraf tarihi
+1180|Pozlama
+1181|Diyafram
+1182|Odak uzaklığı
+1183|Yazılım
+1184|Yazar
+1185|Telif hakkı
+1186|Konum (GPS)
+1187|{lat:.6}, {lon:.6}
+1188|Toplam EXIF alanı
+1189|Fotoğraf (EXIF)
+1190|Süre
+1191|Toplam bit hızı
+1192|Kapak
+1193|Medya
+1194|Parçalar
+1195|Etiketler
+1196|{} ({} bayt)
+1197|Değiştirilme
+1198|Oluşturulma
+1199|Dosya
+1200|Boyutlar
+1201|{w} × {h} px ({mp:.1} megapiksel)
+1202|Renkler
+1203| (saydamlıkla)
+1204|okunamadı (hasarlı veya korumalı)
+1205|maske görüntüyle aynı boyutta olmalı.
+1206|silinecek yeri boyayın.
+1207|GitHub'a danışılamadı: {e}
+1208|GitHub'a erişilemedi: {e}
+1209|indirme başarısız: {e}
+1210|indirilen dosya yayımlanan imzayla eşleşmiyor; hiçbir şey değiştirilmedi.
+1211|yt-dlp değiştirilemedi (kullanımda mı?): {e}
+1212|indirilen sürüm çalışmadı; önceki sürüm korundu.
+1213|İptal ediliyor…
+1214|Başlatılıyor…
+1215|Beklenmeyen hata.
+1216|Portekizce (Brezilya) — Dora, kadın
+1217|Portekizce (Brezilya) — Alex, erkek
+1218|Portekizce (Brezilya) — Santa, erkek
+1219|İngilizce (ABD) — Heart, kadın
+1220|İngilizce (ABD) — Michael, erkek
+1221|İspanyolca (İspanya) — Dora, kadın
+1222|İspanyolca (İspanya) — Alex, erkek
+1223|Fransızca — Siwis, kadın
+1224|İtalyanca — Sara, kadın
+1225|İtalyanca — Nicola, erkek
+1226|Hintçe — Alpha, kadın
+1227|Hintçe — Omega, erkek
+1228|bu ses kullanılamıyor.
+1229|geçersiz ses dosyası.
+1230|Qwen 3.5 2B (1,3 GB)
+1231|llama.cpp çıkarılamadı.
+1232|işlem kapandı
+1233|yerel yapay zekânın başlaması çok uzun sürdü.
+1234|yerel yapay zekâ başlatılamadı: {last}
+1235|yerel yapay zekâ yanıt vermedi: {e}
+1236|yerel yapay zekâ metin döndürmedi.
+1237|yerel yapay zekâ bir seçenek seçmedi.
+1238|yerel yapay zekâ çeviriyi beklenen biçimde döndürmedi.
+1239|çeviri farklı sayıda cümleyle döndü.
+1240|İndirilenler
+1241|OTOMASYON
+1242|Otomasyon akışları
+1243|Görsel düzenleyici
+1244|Yeniden boyutlandır
+1245|Kaliteyi düşür
+1246|Biçimi dönüştür
+1247|Yapay zekâyla büyüt
+1248|Döndür / kırp
+1249|Renk ayarları
+1250|Meta verileri kaldır
+1251|Görseller → PDF
+1252|Video düzenleyici
+1253|Bölüm kes
+1254|Sessizlikleri kes
+1255|Videoları birleştir
+1256|Hızı değiştir
+1257|Video → GIF
+1258|Altyazı göm
+1259|Arka plan müziği
+1260|Sesi kaldır / kareler
+1261|Sesi kes
+1262|Sesleri birleştir
+1263|Ses düzeyini eşitle
+1264|Gürültüyü kaldır
+1265|Sesi iyileştir
+1266|PDF → görüntüler
+1267|Tablolar Excel'e
+1268|Parolayla koru
+1269|Videolar ve müzik
+1270|Yapay zekâ (otomasyon akışları)
+1271|"YZ: talimat" ve "YZ: değerlendir" düğümleri tarafından kullanılır. Bu düğümlerden geçen dosyalar seçilen hizmete gönderilir; Conver'ın geri kalanı çevrimdışı kalır.
+1272|Hizmet:
+1273|Anthropic (Claude)
+1274|OpenAI uyumlu
+1275|örn.: gpt-4o-mini, llama3.1 (Ollama)
+1276|Kısayollar:
+1277|API adresi:
+1278|API anahtarı:
+1279|kaydedildi (Windows tarafından korunuyor)
+1280|anahtarı buraya yapıştırın
+1281|Anahtarı kaydet
+1282|Bağlantıyı test et
+1283|Test ediliyor…
+1284|✔ Yapay zekâ yanıt verdi.
+1285|Bu hesabın modelleri ({}): kullanmak için tıklayın
+1286|Yapay zekâ modelleri
+1287|Her araç eksik modeli ilk kullandığınızda indirir. Burada önceden indirebilir veya yer açmak için silebilirsiniz.
+1288|{} silinsin mi?
+1289|✔ İndirildi • {}
+1290|İndiriliyor… %{:.0}
+1291|Sırada
+1292|İndir
+1293|Kullanılan alan: {}
+1294|Klasörü aç
+1295|İndirmeleri iptal et
+1296|evrensel dönüştürücü
+1297|🔍  Araç ara…
+1298|Ctrl+F
+1299|İzlenen klasör  ●
+1300|Ses kaydedici  ●
+1301|Ekranı kaydet  ●
+1302|Canlı dikte  ●
+1303|Araç bulunamadı.
+1304|⚙  Ayarlar
+1305|🕘  Geçmiş
+1306|Yapay zekâ modelleri indiriliyor… %{:.0}
+1307|Ayarlar
+1308|Conver'ı kişiselleştirin.
+1309|({here})  {native}
+1310|{native}  ({here})
+1311|Dünyada en çok konuşulan 20 dil. Dosya adları ile FFmpeg ve yt-dlp mesajları çevrilmez.
+1312|Görünüm
+1313|Açık
+1314|Koyu
+1315|Arayüz
+1316|Yeni (Windows 11)
+1317|Yenisi dosyayla başlar: dosyayı bırakın veya yapıştırın, yalnızca uygun araçları görün. Ctrl+K her aracı bulur, Sıra tüm görevleri gösterir.
+1318|Uyarılar
+1319|Uzun bir görev bittiğinde Windows bildirimi (Conver arka plandayken)
+1320|Bitince ses çal
+1321|Pencereye dosya bırakınca ses çal
+1322|Uyarıyı dene
+1323|Bir görev bittiğinde uyarı böyle görünecek.
+1324|bildirim "Windows PowerShell" adıyla görünür; Windows yükleyicisi olmayan uygulamaları böyle gösterir.
+1325|Varsayılan klasör:
+1326|Değiştir…
+1327|Varsayılan indirme klasörü
+1328|Hakkında
+1329|Sürüm:
+1330|bulunamadı
+1331|kontrol ediliyor…
+1332|Proje:
+1333|Otomasyon (yapay zekâ ajanları ve komut satırı)
+1334|Yapay zekâ ajanları (Claude, Cursor, VS Code…) MCP üzerinden Conver'ın tüm araçlarını kullanabilir. Aşağıdaki yapılandırmayı ajanınızın MCP dosyasına yapıştırın.
+1335|Program:
+1336|MCP yapılandırmasını kopyala
+1337|Komut satırı örneğini kopyala
+1338|"{}" image_convert foto.png --format webp
+1339|Komut satırında: conver-cli help  •  conver-cli <araç> dosyalar… --seçenek değer
+1340|Windows ile tümleşme
+1341|Sağ tık menüsünde "Conver ile aç" seçeneğini göster (görseller, videolar, sesler ve PDF'ler)
+1342|Menü değiştirilemedi: {e}
+1343|Windows 11'de seçenek "Daha fazla seçenek göster" altındadır. Conver klasörünü taşırsanız bunu kaldırıp yeniden işaretleyin.
+1344|Güncellemeler
+1345|Açılışta Conver'ın yeni sürümü var mı kontrol et (GitHub'a sorar)
+1346|✔ en yeni sürümü kullanıyorsunuz ({})
+1347|{} sürümü mevcut
+1348|Şimdi kontrol et
+1349|"Şimdi güncelle" yeni kurulum dosyasını indirir, imzasını denetler ve soru sormadan kurar: Conver kapanır ve aynı ayarlarla kendiliğinden yeniden açılır.
+1350|"Şimdi güncelle" yeni taşınabilir sürümü indirir, imzasını denetler ve bu klasördeki dosyaları değiştirir (dados klasörü korunur): Conver kapanır ve kendiliğinden yeniden açılır.
+1351|Bu kopya kurulum dosyasıyla kurulmadı ve taşınabilir sürüm değil: yeni sürümü siteden indirin.
+1352|yt-dlp (indirme motoru)
+1353|Siteler sık değişir. İndirmeler çalışmazsa yt-dlp'yi güncelleyin (GitHub'dan resmi sürümü indirir ve imzayı denetler).
+1354|yt-dlp'yi güncelle
+1355|yt-dlp'nin en yeni sürümü indiriliyor…
+1356|Zaten en yeni sürüme sahiptiniz ({after}).
+1357|Güncellendi: {before} → {after}.
+1358|✔ {text}
+1359|Güncelleme başarısız.
+1360|Conver {} indiriliyor…
+1361|Kuruluyor… Conver kapanıp kendiliğinden yeniden açılacak.
+1362|Güncelleme hazır ve Conver'ı kapatacak.
+1363|Devam eden işler var (dışa aktarma, dönüştürme…), durdurulacaklar.
+1364|Video düzenleyici projesinde kaydedilmemiş değişiklikler var.
+1365|Görsel düzenleyicideki görselde kaydedilmemiş değişiklikler var.
+1366|Yine de kapatılsın mı?
+1367|Şimdi güncelle
+1368|Conver'ın yeni sürümü mevcut: {}
+1369|Yenilikler
+1370|Şimdi değil
+1371|başlangıç ({}) dosyanın sonunu ({}) geçiyor.
+1372|bitiş başlangıçtan sonra olmalı.
+1373| ({} video, ana kareden itibaren)
+1374|{range} • {}
+1375|hiç bölüm kalmadı.
+1376|dosyanın süresi okunamadı.
+1377|parçalar bölümleri tekrarlardı (videoda az anahtar kare var)
+1378|{} dosya • {} • {}
+1379|Hassas modda yapıldı: {}
+1380|bu ayarlarla duraklama bulunamadı (daha yüksek bir ses sınırı veya daha kısa bir duraklama deneyin).
+1381|geriye yalnızca sessizlik kalırdı: dosya bu ayarlarla sessiz görünüyor.
+1382|{} duraklama kaldırıldı • {} → {} • {}
+1383|en az 2 video ekleyin.
+1384|{} içinde video yok.
+1385|{} video • {}{extra} • {}
+1386|{e} — videolar birbirinden farklıysa "Yeniden kodla"yı kullanın
+1387|{label}×{d}
+1388|ses kaldırıldı • {}
+1389|{} klasöründe {n} görsel
+1390|ses düzeyi {lufs} LUFS olarak ayarlandı
+1391|gürültü kaldırıldı (YZ)
+1392|gürültü kaldırıldı (güçlü)
+1393|cızırtı kaldırıldı
+1394|ses iyileştirildi • {lufs} LUFS
+1395|başlangıç videonun sonunu geçiyor.
+1396|{} → {} • {} fps • {}
+1397|9:16 (Reels/TikTok)
+1398|1:1 (akış)
+1399|4:5 (Instagram)
+1400|16:9 (YouTube)
+1401|bir döndürme, aynalama veya kırpma seçin.
+1402|altyazı okunamadı: {e}
+1403|altyazı: {}
+1404|{} içinde ses yok.
+1405|videonun süresi okunamadı.
+1406|özgün sesle karıştırıldı
+1407|özgün sesin yerine
+1408|{} {how} • ses düzeyi %{volume}
+1409|en az 2 dosya ekleyin.
+1410|{} dosya • {} • {}
+1411|bulanıklık {}
+1412|en az bir ayar seçin.
+1413|Video biçimini dönüştür
+1414|Videoyu sıkıştır
+1415|Video bölümü kes
+1416|Korunacak veya çıkarılacak bir ya da birkaç bölümü işaretleyin; biri diğerinin içinde bile olabilir.
+1417|Kes
+1418|Sesi kaldır / kare çıkar
+1419|Ses biçimini dönüştür
+1420|Bir şarkının veya kaydın korunacak ya da çıkarılacak bölümlerini işaretleyin.
+1421|Eşitle
+1422|Sesi sıkıştır
+1423|Videodan GIF'e
+1424|GIF oluştur
+1425|Videoyu döndür ve kırp
+1426|Videolardaki ve seslerdeki duraklamaları otomatik kaldırın, konuşma kesintisiz kalsın (jump cut).
+1427|İyileştir
+1428|Çıkış biçimi:
+1429|Şuna göre sıkıştır:
+1430|Son boyut
+1431|İstenen boyut:
+1432|her video yaklaşık bu boyutta olur (2 geçiş, daha yavaş)
+1433|Kodlama:
+1434|H.264 (uyumlu)
+1435|H.265 (daha küçük, daha yavaş)
+1436|Ses:
+1437|64 kbps
+1438|96 kbps
+1439|Sonuç _comprimido sonekiyle MP4 olarak kaydedilir.
+1440|Hızlı (kayıpsız)
+1441|Hassas (yeniden kodlar)
+1442|Tam belirtilen zamanlarda keser; dosyayı yeniden kodladığı için daha uzun sürer.
+1443|Tam noktada; her bölümün yalnızca başı ve sonu yeniden yazılır, videonun geri kalanı kayıpsız kopyalanır. Ses yeniden yazılır. MP4, MOV ve MKV içindeki H.264 için; diğer durumlarda Hassas kullanılır.
+1444|Anında ve kayıpsız; videolarda kesim başlangıçtan birkaç saniye önceye denk gelebilir.
+1445|Yeniden kodla (önerilen)
+1446|Hızlı (yalnızca ekle)
+1447|Farklı videolarla çalışır: hepsi ilk videonun çözünürlüğünü alır, gerekirse kenarlıkla. MP4 olarak kaydeder.
+1448|Anında, ama yalnızca tüm videolar aynı biçim, çözünürlük ve kodlamaya sahipse çalışır.
+1449|Sırayı değiştirmek için listede ↑ ve ↓ kullanın.
+1450|Özel:
+1451|Sesi koru (birlikte hızlandırılır/yavaşlatılır)
+1452|Sesi kaldır
+1453|Kare çıkar
+1454|Şu aralıkla bir görsel:
+1455|PNG (kayıpsız)
+1456|Görseller <video adı>_frames klasörüne kaydedilir.
+1457|Video yeniden kodlanmadan kopyalanır: hızlı ve kalite kaybı olmadan.
+1458|WAV ve FLAC kayıpsızdır: seçilecek bir kalite yok.
+1459|Hedef ses düzeyi:
+1460|Yüksek (−14, yayın)
+1461|Standart (−16)
+1462|Yumuşak (−23, TV)
+1463|Videolarda görüntü kayıpsız kopyalanır; yalnızca ses yeniden kodlanır.
+1464|Güç:
+1465|Hafif (yalnızca cızırtı)
+1466|Orta (YZ)
+1467|YZ seçeneği (RNNoise) ses için eğitildi: konuşmayı, podcast'leri ve dersleri iyi temizler ama müziği boğuklaştırabilir.
+1468|En kısa duraklama:
+1469|Ses sınırı:
+1470|Pay:
+1471|En kısadan uzun ve sınırdan sessiz duraklamalar kaldırılır. Pay, konuşmadan önce ve sonra bir nefeslik boşluk bırakır. Arka plan gürültüsü varsa sınırı yükseltin (ör. −30 dB).
+1472|Son ses seviyesi:
+1473|Gürültü:
+1474|Arka plan gürültüsünü de kaldır (YZ)
+1475|Sesi boğan basları keser, konuşmayı öne çıkarır, "s" seslerini yumuşatır, tepeleri tutar ve ses seviyesini ayarlar. Videolarda görüntü kayıpsız kopyalanır.
+1476|MP3 (uyumlu)
+1477|OPUS (daha küçük)
+1478|Bit hızı:
+1479|160 kbps
+1480|Kanallar:
+1481|Mono'ya dönüştür (yarı boyut; konuşma için iyi)
+1482|64–96 kbps konuşma ve podcast için harikadır; müzik için 128–160 kbps.
+1483|Başlangıç:
+1484|seçili video: {}
+1485|Süre:
+1486|Genişlik:
+1487|320 px
+1488|480 px
+1489|640 px
+1490|800 px
+1491|GIF'ler hızla büyür: kısa bölümler, 480 px ve 12 fps genelde 5 MB'ın altında kalır.
+1492|Geçersiz başlangıç. 00:01:30 biçimini (veya yalnızca saniye) kullanın.
+1493|Döndür:
+1494|Döndürme
+1495|Aynala:
+1496|Yatay ↔
+1497|Kırp:
+1498|Kırpma ortalıdır. Ses kayıpsız kopyalanır.
+1499|Altyazı:
+1500|otomatik (videoyla aynı ad)
+1501|Altyazıyı seç
+1502|Otomatik
+1503|Seçili video için bulundu: {}
+1504|Seçili videoyla aynı adda altyazı yok. Dosyayı seçin.
+1505|Her video kendi adındaki altyazıyı (video.srt) kullanır ya da hepsi için bir tane seçin.
+1506|Metin boyutu:
+1507|Müzik:
+1508|Tüm dosyalar
+1509|Müziği seç
+1510|Müzikle karıştır
+1511|Müzikle değiştir
+1512|Müzik ses düzeyi:
+1513|Tekrarla:
+1514|Müzik videodan kısaysa tekrarla
+1515|Konuşmanın altındaki fon müziği için genelde %20–40 iyi olur. Görüntü kayıpsız kopyalanır.
+1516|Sırayı değiştirmek için listede ↑ ve ↓ kullanın. Videolar da kabul edilir (sesleri kullanılır).
+1517|{} dosya
+1518|{} video
+1519|videoyla aynı adda altyazı yok; altyazı dosyasını seçin.
+1520|müziği seçin.
+1521|⚠ ffmpeg bulunamadı — ffmpeg.exe dosyasını bin klasörüne koyun.
+1522|Transkripsiyon (Whisper)
+1523|Vokal ve enstrümantali ayır (UVR)
+1524|Nesne sil (LaMa)
+1525|Tek tıkla nesne kaldır (SlimSAM)
+1526|Görsel oluştur — hızlı (DreamShaper 8)
+1527|Görsel oluştur — SDXL Lightning
+1528|Görsel oluştur — Z-Image Turbo (en iyisi)
+1529|Görsel düzenle (FLUX.2 klein)
+1530|Görselleri sınıflandır (SigLIP 2)
+1531|Sesleri sınıflandır (CLAP)
+1532|Dil yapay zekâsı (Qwen 3.5 2B)
+1533|Ses (Piper)
+1534|Doğal ses (Kokoro)
+1535|Fotoğraf onar (GFPGAN)
+1536|Fotoğrafı renklendir (DDColor)
+1537|Ayrıntılı kesim (BiRefNet)
+1538|Altyazılar, Yazıya dök, Canlı dikte ve Çevir ve seslendir
+1539|Arka planı kaldır: görselin bir parçasına tıklayın, saydamlık bırakarak kaybolsun
+1540|512 px görsel oluştur: en hafifi, zayıf ekran kartları için
+1541|1024 px görsel oluştur (6 GB veya üzeri ekran kartı)
+1542|1024 px görsel oluştur: en iyi sonuç, uzun istekleri anlar ve görsele yazı yazar
+1543|Ne değişeceğini yazarak görseli düzenleyin ("gece yap", "kıyafeti değiştir")
+1544|Akışlardaki "Yerel YZ: sınıflandır" düğümü, görsel ve videolarla
+1545|Akışlardaki "Yerel YZ: sınıflandır" düğümü, seslerle
+1546|Altyazı çevirmek ve akışlarda metin sınıflandırmak
+1547|Metinden sese ve seslendirme, Conver dilinin sesiyle
+1548|Seslendirme ve anlatım için en doğal sesler: Portekizce, İngilizce, İspanyolca, Fransızca, İtalyanca ve Hintçe
+1549|Fotoğraf onar: eski fotoğraflardaki bulanık yüzleri kurtarır
+1550|Fotoğrafı renklendir: siyah beyaz fotoğraflara renk verir
+1551|Arka planı kaldırma ve görsel düzenleyici, "Ayrıntılı" seçeneği: saçta ve hareket eden ellerde daha başarılıdır ama çok daha yavaştır (fotoğraf başına yaklaşık 15 sn, normal kesimde ise 1-2 sn)
+1552|{} silinemedi (kullanımda mı?).
+1553|Dönüştür ve sıkıştır
+1554|Sosyal medya videoları
+1555|Podcast ve ses
+1556|Belgeler ve PDF
+1557|Akışlarla otomasyon
+1558|Yapay zekâ ile üret
+1559|Başka biçimde veya daha küçük görsel, video ve sesler
+1560|Altyazı, kesme, dikey video, çeviri
+1561|Sesi iyileştir, yazıya dök, sesi ve müziği ayır
+1562|PDF birleştir ve böl, OCR, tabloları Excel'e aktar
+1563|Fotoğrafları, sesleri ve metinleri konuya göre kendiliğinden ayır
+1564|Görsel oluştur, nesne sil, metin seslendir
+1565|Conver ile birlikte gelir, indirme gerekmez: arka plan kaldırma, YZ ile büyütme, gürültü giderme, yüz bulanıklaştırma ve OCR.
+1566|{} {name}…
+1567|İndiriliyor:
+1568|✔ {name}
+1569|✖ {name}: {}
+1570|{ok} paket indirildi.
+1571|✔ {} bu bilgisayarda hazır.
+1572|{} ({}) bir kez indirilir: ilk kullandığınızda ya da şimdi Ayarlar → Yapay zekâ modelleri bölümünden.
+1573|Conver — hazır
+1574|Conver — hata
+1575|{lang} dili Windows'ta OCR için yüklü değil.
+1576|Görüntü dönüştür
+1577|Görseli sıkıştır
+1578|Döndür ve kırp
+1579|Renkleri ayarla
+1580|Görsellerden PDF'e
+1581|Video dönüştür
+1582|Videoda altyazı
+1583|Ses dönüştür
+1584|Altyazıları çevir ve seslendir
+1585|Yerel yapay zekâ ile sınıflandır
+1586|İndirme
+1587|Altyazı dilleri
+1588|Mikrofonlar ve pencereler
+1589|Hazır ayarları listele
+1590|Akışları listele
+1591|Akışı görüntüle
+1592|Düğüm türleri
+1593|Akışı kaydet
+1594|Akışı sil
+1595|Akış geçmişi
+1596|Akışı çalıştır
+1597|Görsel oluştur (düzenleyici)
+1598|Video oluştur (düzenleyici)
+1599|Video projesini gör
+1600|Düzenleyici projesini gör
+1601|Kullanıcı tarafından iptal edildi.
+1602|[{}/{n}] {name}
+1603|✔ {name}   {info}
+1604|Tamamlandı: {n} dosyadan {ok} tanesi.
+1605|İşleniyor…
+1606|✔ {}   {info}
+1607|Tamamlandı.
+1608|Görseli yeniden boyutlandır
+1609|Birçok görselin boyutunu yüzde veya piksel olarak değiştirin.
+1610|1 ile 100 arasında seçin; JPG ve WEBP biçimini korur.
+1611|Görsel biçimini dönüştür
+1612|Döndür, aynala ve kırp
+1613|Döndürün, yansıtın veya hazır bir orana göre kırpın.
+1614|EXIF, GPS, kamera ve tarihi kalite kaybı olmadan siler.
+1615|Görselleri bilgisayarınızda yapay zekâyla bulanıklaştırmadan 2× veya 4× büyütün.
+1616|Büyüt
+1617|Parlaklık, kontrast, doygunluk ve hazır filtreler.
+1618|Görselleri liste sırasına göre, her sayfaya bir tane olacak şekilde PDF'te birleştirin.
+1619|PDF oluştur
+1620|Genişlik ve yükseklik pozitif tam sayı olmalı.
+1621|Genişliği ve/veya yüksekliği piksel olarak girin.
+1622|önizleme yok
+1623|Piksel
+1624|Oranı koru
+1625|Oran korunduğunda görsel belirtilen genişlik/yüksekliğin içine sığar.
+1626|Hafif = neredeyse görünür kayıp yok  •  Güçlü = çok daha küçük dosya
+1627|Simgeler en fazla 256×256 olur; daha büyük görseller küçültülür.
+1628|Dikey ↕
+1629|JPG, PNG ve WEBP: yalnızca meta veriler silinir, görsel yeniden sıkıştırılmaz.
+1630|Fotoğrafta kamera döndürmesi varsa görsel yan durmasın diye önce o uygulanır.
+1631|Yeni arka plan:
+1632|Kenar:
+1633|Saydam PNG olarak kaydedilir. Model yüklenirken ilk görsel birkaç saniye sürer.
+1634|⚠ Yapay zekâ modeli bulunamadı: silueta.onnx dosyasını modelos klasörüne koyun.
+1635|Büyüt:
+1636|Küçük fotoğraflar, ekran görüntüleri ve eski resimler için ideal. Büyük görüntüler daha uzun sürer (önizleme de).
+1637|⚠ Yapay zekâ modeli bulunamadı: realesr-general-x4v3.onnx dosyasını modelos klasörüne koyun.
+1638|Sayfa boyutu:
+1639|Sayfaların sırasını değiştirmek için listede ↑ ve ↓ kullanın.
+1640|Sayfa {}  •
+1641|Önizlemeyi görmek için bir görsel ekleyin
+1642|Önizleme oluşturuluyor…
+1643|Bu görsel açılamadı.
+1644|{} görsel
+1645|{pages} sayfa • {}
+1646|Kullanma
+1647|videonun
+1648|otomatik
+1649|otomatik çeviri
+1650|Orijinal (videoda konuşulan dil)
+1651|Diller aranıyor…
+1652|bu videonun altyazısı yok.
+1653|{} dil
+1654|Dilleri gör
+1655|Dosya:
+1656|SRT (zamanlamalı)
+1657|TXT (yalnızca metin)
+1658|Videoyu indirmeden tek bir altyazı indirir: konuşulan dildekini ya da Dilleri gör'de seçtiğinizi (videonun kendi altyazıları ve YouTube'un otomatik çevirileri). Otomatik olanlar tekrarlanan satırlar olmadan gelir.
+1659|Video ve müzik indir
+1660|{n} bağlantı — sırayla indirilecek
+1661|Video, şarkı veya oynatma listesinin bağlantısını buraya yapıştırın (bir veya birkaç, her satıra bir tane)
+1662|MP4 (video)
+1663|MP3 (ses)
+1664|Videoyu indirmeden yalnızca kapak görselini (.jpg) indirir.
+1665|Tarayıcı oturumu:
+1666|hesap isteyen siteler için (Instagram, Facebook). İndirmeden önce tarayıcıyı kapatın.
+1667|Ayrıca indir:
+1668|Altyazı (.srt, orijinal dilde)
+1669|Kapak görseli (.jpg)
+1670|Oynatma listesinin tamamını indir (bağlantı bir listeyse)
+1671|Yalnızca indirme hakkınız olan içerikleri indirin.
+1672|Geçerli bir çıkış klasörü seçin.
+1673|[bağlantı {}/{n}]
+1674|{prefix}Bilgiler alınıyor…
+1675| ({failed} bağlantıda hata)
+1676|Tamamlandı: {total} dosya indirildi{errors}.
+1678|geçersiz görsel.
+1679|{}: PDF açılamadı ({e})
+1680|{} parola korumalı.
+1681|en az 2 PDF ekleyin.
+1682|geçersiz aralık: "{part}". Örneğin 1-3, 7, 10- kullanın
+1683|{a}. sayfa yok (PDF'te {total} sayfa var).
+1684|sayfaları girin, örneğin 1-3, 7
+1685|geçersiz sayfa: "{part}" (PDF'te {total} var).
+1686|en az bir sayfa girin.
+1687|PDF'te en az bir sayfa kalmalı.
+1688|PDF'in sayfa ağacı yok.
+1689|PDF'te {n}. sayfa yok ({total} var).
+1690|{n}. sayfa okunamadı.
+1691|{n} sayfa ({removed} kaldırıldı)
+1692|{n} sayfa
+1693|{total} sayfadan {}
+1694|{} klasöründe {total} PDF
+1695|{} parolayla korunuyor; önce parolayı kaldırın.
+1696|PDF zaten optimize edilmişti (küçülme yok)
+1697|{changed} görüntü yeniden sıkıştırıldı • {}
+1698|parolayı girin.
+1699|{} zaten parolayla korunuyor.
+1700|korunamadı: {e}
+1701|parolayla korundu (AES-128)
+1702|yanlış parola.
+1703|parola kaldırıldı
+1704|Korumalı PDF: parolayı girin.
+1705|PDF açılamadı ({})
+1706|{} görüntü {} klasöründe
+1707|{done} sayfada metin tanındı • {words_total} kelime
+1708| • {skipped} sayfada zaten metin vardı
+1709|PDF'te tablo bulunamadı.
+1710|PDF'te metin bulunamadı.
+1711|{} sayfada {rows} satır
+1712|Çoğalt
+1713|Ekran
+1714|Kaplama
+1715|Koyulaştır
+1716|Açıklaştır
+1717|tuval boyutu
+1718|i̇talik
+1719|katman görseli bulunamadı.
+1720|proje kaydedilemedi: {}
+1721|bu dosya bir Conver projesi değil.
+1722|kaydedilemedi: {}
+1723|kalite {q}
+1724|{w} × {h} boyutuna küçültüldü
+1725|istenen boyuta sığdırılamadı.
+1726|Taşı ve dönüştür
+1727|Seçim
+1728|Metin kutusu
+1729|Şekiller
+1730|Silgi
+1731|Rötuş (bulanıklaştır, keskinleştir, açıklaştır, koyulaştır)
+1732|Boya kovası
+1733|Gradyan
+1734|Damlalık
+1735|Kırpma ve tuval boyutu
+1736|Serbest
+1737|Kare (Instagram)
+1738|Dikey (Stories, Reels, TikTok)
+1739|YouTube küçük resmi
+1740|A4 sayfa (300 dpi)
+1741|Bu görseldeki değişiklikler atılsın mı?
+1742|Ok
+1743|Elips
+1744|Vurgular
+1745|Adsız
+1746|Dışa aktar…
+1747|Birden çok boyut…
+1748|Projeyi kaydet
+1749|Şablon olarak kaydet…
+1750|Yinele
+1751|Aç…
+1752|Yeni
+1753|Diğer işlemler
+1754|Görseller ve projeler
+1755|Açılıyor…
+1756|Düzenleyicideki bir çalışma kaydedilmedi
+1757|Kopya şurada saklanıyor: {}
+1758|Kurtar
+1759|At
+1760|Görsel aç
+1761|Düzenleme görselin kendisiyle, kendi boyutunda başlar. Orijinali değişmez.
+1762|veya buraya bırakın
+1763|Ctrl+V ekran görüntüsünü yapıştırır
+1764|Proje aç (.conver)…
+1765|Conver projesi
+1766|Proje, düzenlemeye sonra devam etmek için katmanları saklar.
+1767|Videodan bir kare kullan…
+1768|Videodaki anı seçin: kare, düzenlenecek görsel olur.
+1769|Sıfırdan oluştur
+1770|İstediğiniz boyutta boş bir tuval.
+1771|Genişlik ve yüksekliği değiştir
+1772|Saydam (PNG)
+1773|Oluştur
+1774|Bir şablonla başla
+1775|Bir görsel açıkken "Şablon olarak kaydet…" düzeni (katmanlar, metinler, efektler) saklar; böylece sonrakine ondan başlayıp yalnızca fotoğrafları ve metinleri değiştirirsiniz.
+1776|Bu şablonla başla (sağ tık: sil)
+1777|Şablonu sil
+1778|Şablonu sil
+1779|Şablon olarak kaydet
+1780|Şablon tüm düzeni saklar. Hiçbir şey açık değilken "Bir şablonla başla" bölümünde görünür; mevcut çalışma olduğu gibi kalır.
+1781|Şablon adı
+1783|Bu adda bir şablon zaten var. Değiştirilsin mi
+1784|✔ Şablon kaydedildi: {name}
+1785|Video karesi
+1786|Önceki kare
+1787|Sonraki kare
+1788|Anı bulmak için çubuğu sürükleyin; oklar bir kare ilerletir.
+1789|Bu kareyi kullan
+1790|Görseli katman olarak ekle
+1791|Video karesini katman olarak ekle
+1792|Renkleri değiştir
+1793|Ana renk
+1794|İkinci renk
+1795|Son kullanılanlar
+1796|Kod
+1797|Uzaklaştır (Ctrl+-)
+1798|Yakınlaştırmayı yazmak için tıklayın. Ctrl+1: gerçek boyut
+1799|Yakınlaştır (Ctrl+=)
+1800|Görselin tamamını göster (Ctrl+0)
+1801|Cetveller
+1802|Izgara
+1803|Dikdörtgen
+1804|Çizgi
+1805|Katmanlar'dan bir görsel veya boyama katmanı seçin.
+1806|Boyama
+1807|Bir fotoğrafa veya görsele tıklayın.
+1808|yeni katman
+1809|Özellikler
+1810|Seçmek için tıklayın (birden çok için Ctrl veya Shift), taşımak için sürükleyin; tutamaçlar boyutu değiştirir, üstteki döndürür. Shift oranı ve açıyı kilitler; Alt merkezden değiştirir ve katmanı sürüklerken kopyasını götürür. Kılavuzlardan kurtulmak için Ctrl'yi basılı tutun.
+1811|Doğrudan görselin üstüne yazmak için tıklayın (kutu metinle büyür) veya metnin alt satıra geçeceği doğru genişlikte bir kutu için sürükleyin. Yazıyı değiştirmek için metne tıklayın; kelimeleri seçip renkle vurgulamak için sürükleyin veya çift tıklayın. Esc veya dışarı tıklamak bitirir.
+1812|Ana renkle doldur
+1813|Yuvarlatılmış köşeler
+1814|Kenarlık kalınlığı
+1815|Çizmek için görselde sürükleyin. Shift: kare, daire veya düz çizgi.
+1816|Kement
+1817|Değnek
+1818|Nesne (YZ)
+1819|Tolerans
+1820|Yalnızca noktaya bağlı alan
+1821|Bir renge tıklayın: tüm görsele bakarak benzer renkli alanı seçer.
+1822|Fotoğraftaki bir kişiye veya nesneye tıklayın: yapay zekâ ana hattı seçer. Parça eklemek için yeniden tıklayın, çıkarmak için Alt-tık. Enter bitirir; Shift-tık başka bir nesne eklemeye başlar.
+1823|{} ekleme, {} çıkarma noktası
+1824|Bitir
+1825|Çokgen
+1826|Manyetik
+1827|Seçmek istediğinizin çevresinde sürükleyin; kapatmak için bırakın.
+1828|Nokta nokta tıklayın. İlk noktaya tıklayarak, çift tıklayarak veya Enter ile kapatın; Backspace son noktayı geri alır, Esc iptal eder.
+1829|Nesnenin kenarına tıklayın ve fareyi çevresinde gezdirin: çizgi kenara kendiliğinden yapışır. Yanıldığı yere nokta sabitlemek için tıklayın; ilk noktada, çift tıkla veya Enter ile kapatın.
+1830|Alanı seçmek için sürükleyin.
+1831|Shift seçime ekler, Ctrl çıkarır. Ctrl+A tümü, Ctrl+D hiçbiri, Ctrl+Shift+I ters çevirir.
+1832|Tümü
+1833|Seçimi kaldır
+1834|Seçim kenarı
+1835|Yumuşat
+1836|Genişlet / daralt
+1837|Artı sayı seçimi büyütür; eksi sayı küçültür.
+1838|Seçimin dışını karart
+1839|Yeni katmana kopyala (Ctrl+J)
+1840|Alanı sil (Delete)
+1841|Katman maskesine dönüştür
+1842|Bulanıklaştır
+1843|Keskinlik
+1844|Fırçayı seçili görsel katmanında gezdirin: efekt yalnızca geçtiği yere (ve varsa seçimin içine) uygulanır.
+1845|Opaklık
+1846|Seçili katman görsel veya boyama katmanıysa ona boyar; değilse bir boyama katmanı oluşturur.
+1847|Yalnızca seçili katmanda (görsel veya boyama) siler ve saydam bırakır.
+1848|[ ve ] boyutu; Shift+[ ve Shift+] sertliği; 1-0 opaklığı değiştirir. Shift-tık son darbenin ucundan düz çizgi çeker; Alt-tık rengi alır.
+1849|Görselde benzer renkli alanı boyar; metin ve şekillerde rengi değiştirir; her şeyin dışında arka planı boyar.
+1850|Katmanda sürükleyin: ana renkten ikinci renge geçer. Metin ve şekillerde dolgu olur; katman seçili değilse yeni bir katman oluşturur.
+1851|Rengi ana renk olarak almak için görsele tıklayın.
+1852|Kırpmayı uygula
+1853|Enter veya çift tık uygular. Katmanlar kesilmez: sonra taşıyabilirsiniz.
+1854|Tuval boyutu
+1855|Tuval boyutunu değiştir
+1856|Katmanları germeden tuvali merkezden büyütür veya küçültür.
+1857|Yeni metinlerin stili
+1858|Seçili katmanlar arasında hizala
+1859|Tuvale hizala
+1860|Sola hizala
+1861|Yatayda ortala
+1862|Sağa hizala
+1863|Üste hizala
+1864|Dikeyde ortala
+1865|Alta hizala
+1866|Yatayda dağıt
+1867|Dikeyde
+1868|Özelliklerini görmek ve değiştirmek için bir katman seçin.
+1869|{} katman seçili
+1870|Döndürme
+1871|Yansıt
+1872|Ters çevir
+1873|Karışım
+1874|Saydamlığı kilitle (yalnızca piksel olan yeri boya)
+1875|Genişliğe sığdır
+1876|En uzun satır kutunun genişliğini kaplar (satır sonları yerinde kalır)
+1877|Hizalama
+1878|Sol
+1879|Orta
+1880|Sağ
+1881|Satır aralığı
+1882|Kelime renklerini kaldır
+1883|Yalnızca bazı kelimeleri renklendirmek için onları görseldeki metinde seçin (sürükleyin veya çift tıklayın) ve üstünde beliren küçük çubuktan bir renge tıklayın.
+1884|Metin stilleri
+1885|Bu metnin görünümünü (yazı tipi, renkler, kontur, gölge ve parıltı) tek tıkla yeniden kullanmak için kaydedin.
+1886|Bu metne uygula (sağ tık: sil)
+1887|Stili sil
+1888|Stil adı
+1889|Stili kaydet
+1890|Şekil
+1891|Dolgu
+1892|Çizgi rengi
+1893|Kalınlık
+1894|Işık ve renk
+1895|Yapay zekâ
+1896|Bu katmanın arka planını kaldırıp saydam bırakır
+1897|Arka planı kaldır (ayrıntılı)
+1898|"Arka planı kaldır" gibi, ama saçta ve hareket eden ellerde daha başarılı olan başka bir yapay zekâ modeliyle (BiRefNet); çok daha yavaştır ve ilk kullanımda indirilir (224 MB)
+1899|2× büyüt
+1900|Daha çok piksel ve keskinlik (Real-ESRGAN); katman tuvalde aynı boyutta kalır
+1901|Yüzü onar
+1902|Bulanık veya yıpranmış yüzleri onarır (GFPGAN)
+1903|Siyah beyaz fotoğrafı renklendirir (DDColor)
+1904|Seçimden maske
+1905|Maske ekle
+1906|Maskede boya
+1907|Maskeyi kaldır
+1908|"Maskede boya" açıkken fırça koyu renkle gizler, açık renkle (veya silgiyle) yeniden gösterir.
+1909|Kırpma maskesi: yalnızca alttaki katmanın üstünde görünür
+1910|Efektler
+1911|Mesafe
+1912|Kontur genişliği
+1913|Dış parıltı
+1914|Parıltı boyutu
+1915|Katmanı bulanıklaştır
+1916|Katmanlar
+1917|Katman için diğer işlemler
+1918|Katmanı sil (Delete)
+1919|Katmanı çoğalt (Ctrl+J)
+1920|Grubu çöz (Ctrl+Shift+G)
+1921|Grupla (Ctrl+G)
+1922|Aşağı al
+1923|Yukarı al
+1924|Yeni boyama katmanı
+1925|Gizle
+1926|Göster
+1927|Kilitle
+1928|Grubu aç veya kapat
+1929|Saydamlık kilitli
+1930|Kırpma maskesi
+1931|Ctrl+tık: katmanın ana hattını seç
+1932|Saydam arka plan
+1933|Kırpılacak saydam kenar yok.
+1934|Bunun altında birleştirilecek görünür katman yok.
+1935|Bunun üstünde birleştirilecek görünür katman yok.
+1936|Birleştirmeden önce katmanların kilidini açın.
+1937|Birleştirmek için iki veya daha çok görünür katman seçin.
+1938|Katmanlar'dan kopyalanacak görsel katmanını seçin.
+1939|✔ {} katman kopyalandı
+1940|Seçili harfleri ana renkle boya
+1941|Metnin tamamını ana renkle boya
+1942|Seçili harfleri bu renkle boya
+1943|Metnin tamamını bu renkle boya (yalnızca bazı harfler için önce onları seçin)
+1944|Seçili harfler metin rengine döner
+1945|Tüm harfler metin rengine döner
+1946|✔ Proje kaydedildi: {}
+1947|Dışa aktarılıyor…
+1948|✔ Dışa aktarıldı: {}   {}{}
+1949|En fazla şu boyutla dışa aktar
+1950|JPG ve WEBP kaliteyi düşürür, yetmezse görsel küçülür; PNG yalnızca küçülür. YouTube küçük resmi en fazla 2 MB olabilir.
+1951|Sertlik
+1952|Yeniden adlandır (F2)
+1953|Çoğalt (Ctrl+J)
+1954|Alttakiyle birleştir (Ctrl+E)
+1955|Üsttekiyle birleştir
+1956|Seçilenleri birleştir (Ctrl+E)
+1957|Kilidi aç
+1958|Saydamlığın kilidini aç
+1959|Saydamlığı kilitle
+1960|Ana hattı seç
+1961|Saydam kenarı kırp
+1962|Yazı tipi ara…
+1963|{} yazı tipi
+1964|Parlak alanlar
+1965|Gölgeler
+1966|Canlılık
+1967|Sıcaklık
+1968|Ton
+1969|Vinyet
+1970|Ton eğrisi
+1971|Işık ve rengi sıfırla
+1972|Katmanlar'dan silinecek görsel katmanını seçin.
+1973|Katmanlar'dan maskeyi alacak katmanı seçin.
+1974|Grup
+1975|Arka plan kaldırılıyor…
+1976|Arka plan kaldırılıyor (ayrıntılı, daha uzun sürer)…
+1977|Büyütülüyor…
+1978|Yüzler onarılıyor…
+1979|Renklendiriliyor…
+1980|✔ Hazır.
+1981|Birden çok boyutta dışa aktar
+1982|İşaretli her boyut için, aynı klasörde, adında boyutu olan bir dosya.
+1983|Portre (akış)
+1984|+ Başka boyut
+1985|Sığdırma
+1986|Doldur (kırpar)
+1987|Tamamı (kenarlıklı)
+1988|Klasörü seç ve dışa aktar
+1989|Kapat
+1990|✔ {} görsel dışa aktarıldı
+1991|Nesne tanınıyor…
+1992|Alanı yeni bir katmana kopyalar (Ctrl+J)
+1993|Alanı katmandan alıp yeni bir katmana koyar
+1994|Seçili katmanda alanı siler (Delete)
+1995|Doldur
+1996|Alanı ana renkle boyar
+1997|Alan, seçili katmanın maskesi olur
+1998|Buradan kırp
+1999|Görselin tamamını seçim kutusuna göre kırpar
+2000|Tersini seçer (Ctrl+Shift+I)
+2001|Seçimi kaldır (Ctrl+D)
+2002|Katmanlar'dan kesilecek görsel katmanını seçin.
+2005|gÖRSEL
+2006|metin QR kod için çok uzun.
+2007|kayıt durdu.
+2008|bu mikrofondan ses gelmedi. Listeden başka bir giriş seçin (ör.: "Mikrofon (…)").
+2009|mikrofon yanıt vermeyi bıraktı.
+2010|bu video zaten dikey (veya seçilen biçimden dar).
+2011|yüz bulunamadı: orta korundu
+2012|yüzü takip ediyor
+2013|boş ad
+2014|ad çok uzun
+2015|Windows'a ayrılmış ad
+2016|tekrarlanan ad
+2017|bu adda bir dosya zaten var
+2018|DDColor modeli çıkarılamadı.
+2019|yüz bulunamadı
+2020|{} yüz onarıldı
+2021|pencere simge durumunda ya da kapatıldı.
+2022|hiçbir şey kaydedilmedi.
+2023|geçici klasör oluşturulamadı: {e}
+2024|{e} — kaydedilen parçalar {} içine kaydedildi
+2025|{e} — kaydedilen parçalar hâlâ {} içinde
+2026|kaydın parçaları birleştirilemedi: {e}
+2027|UVR MDX-Net (67 MB)
+2028|Yalnızca enstrümantal (karaoke)
+2029|kaydedilemedi: {}
+2030|ses çok kısa (yarım saniyeden az).
+2031|{} • {dur}
+2032|yalnızca MP4, MOV ve MKV ile çalışır
+2033|dosyada video yok
+2034|yalnızca H.264 video ile çalışır
+2035|yalnızca 8 bit video ile çalışır
+2036|geçmeli video ile çalışmaz
+2037|telefon videoları gibi döndürülmüş videolarla çalışmaz
+2038|H.264 profili desteklenmiyor
+2039|video bilgileri okunamadı.
+2040|YouTube ara vermemizi istedi; {} sn sonra yeniden deneniyor…
+2041|YouTube otomatik çeviri isteklerini sınırladı. Birkaç dakika sonra yeniden deneyin ya da orijinal dildekini indirip Çevir ve seslendir'i kullanın.
+2042|YouTube istekleri sınırladı. Birkaç dakika sonra yeniden deneyin.
+2043|altyazı indirilirken hata {}
+2044|altyazı indirilemedi.
+2045|altyazı beklenmeyen bir biçimde geldi.
+2046|altyazı boş geldi.
+2047|altyazı kaydedilemedi: {}
+2048|Altyazılar aranıyor…
+2049|Altyazı indiriliyor: {}
+2050|altyazı bulunamadı.
+2051|{} → {} ({sign}{:.0}%)
+2052|Dengeli (264 MB)
+2053|Hassas (574 MB)
+2054|Whisper base (82 MB)
+2055|Whisper small (264 MB)
+2056|Whisper large-v3 turbo (574 MB)
+2057|Otomatik algıla
+2058|Portekizce
+2059|İngilizce
+2060|İspanyolca
+2061|Fransızca
+2062|Almanca
+2063|İtalyanca
+2064|Rusça
+2065|Çince
+2066|Japonca
+2067|Korece
+2068|Arapça
+2069|Hintçe
+2070|Türkçe
+2071|Lehçe
+2072|Ukraynaca
+2073|Felemenkçe
+2074|Endonezce
+2075|Vietnamca
+2076|Farsça
+2077|Whisper başlatılamadı: {e}
+2078|Whisper hatası: {}
+2079|Whisper hiçbir dosya oluşturmadı.
+2080|{words} kelime • {}
+2081|Whisper sonuç üretmedi.
+2082|geçersiz WAV
+2083|verisiz WAV
+2084|Piper bulunamadı (bin\piper klasörü).
+2085|ses, işitsel dosyayı oluşturmadı.
+2086|çevrilecek cümle yok.
+2087|bilinmeyen dil: {code}
+2088|seslendirme birleştirilemedi.
+2089| • sığması için {faster} cümle hızlandırıldı
+2090|{} cümle seslendirildi{extra}
+2091|yapılacak bir şey yok: çevirmeyi ve/veya seslendirmeyi seçin.
+2092|{} cümle çevrildi
+2093|Zamanlama yok.
+2094|geçersiz saat; 08:30 gibi SS:DD kullanın.
+2095|Görev Zamanlayıcı kullanılamadı: {e}
+2096|Görev Zamanlayıcı reddetti: {msg}
+2097|{h:02}:{m:02} için zamanlandı.
+2098|İzlenen klasör yok.
+2099|Klasör izleniyor.
+2100|{n} yeni dosyayla çalışıyor…
+2101|{when}: {n} dosya, {outs} sonuç{}
+2102|, {fails} hata
+2103|{when}: hata — {e}
+2104|Conver — akış bitti
+2105|Conver — akışta hata var
+2106|Geçersiz bitiş. 00:02:45 biçimini (veya yalnızca saniye) kullanın.
+2107|Bitiş başlangıçtan sonra olmalı.
+2108|Bitiş:
+2109|sona kadar
+2110|Bu bölümü çıkar
+2111|+ Korunacak bölüm
+2112|+ Çıkarılacak bölüm
+2113|Başlangıç burası
+2114|Bitiş burası
+2115|Sonuç: {} dosya • {} / {}
+2116|Kesim dosyasını oku
+2117|Kesim dosyasını kaydet
+2118|Birden çok dosyada, yanında kendi adıyla .cortes.json olanlar onu kullanır; diğerleri yukarıdaki bölümleri kullanır.
+2119|Korunacak bölümün içindeki çıkarılacak bölüm orada bir boşluk açar. Her bölüme bir dosyada, bir bölüm diğerinin içinde olabilir ve ikisi de tam çıkar.
+2120|Hızlı modda bir kesim, işaretten {} sn önce, önceki anahtar karede başlar. Tam nokta için Akıllı kullanın.
+2121|Hızlı modda her ek en yakın anahtar kareye denk gelir ve çıkardığınızdan biraz kalabilir. Tam noktadan kesmek için Hassas modunu kullanın.
+2122|Portekizce (Brezilya) — Faber, erkek
+2123|Portekizce (Brezilya) — Cadu, erkek
+2124|Portekizce (Brezilya) — Jeff, erkek
+2125|İngilizce (ABD) — Amy, kadın
+2126|İngilizce (ABD) — Lessac, kadın
+2127|İspanyolca (İspanya) — Davefx, erkek
+2128|İspanyolca (Meksika) — Claude, erkek
+2129|Almanca — Thorsten, erkek
+2130|İtalyanca — Paola, kadın
+2131|MP3 oluşturulamadı.
+2132|bu metinde söylenecek bir şey yok.
+2133|Piper başlatılamadı: {e}
+2134|Piper sesi üretmedi.
+2135|MP3'e dönüştürülemedi.
+2136|Windows ile aynı
+2137|Gece yarısı
+2138|Orman
+2139|Ametist
+2140|Kum
+2141|Yüksek karşıtlık
+2142|video
+2143|video
+2144|ses
+2145|ses
+2146|Kenar çubuğundan kaldır
+2147|Kenar çubuğuna sabitle
+2148|Ara
+2149|Düzenleyici
+2150|Sıra
+2151|Kaydediliyor
+2152|Dikte ediliyor
+2153|Ayarlar
+2154|Araç ara
+2155|Ctrl+K
+2156|Başlamak için dosyaları buraya bırakın
+2157|veya seçmek için tıklayın
+2158|Son kullanılanlar
+2159|+ Ekle
+2160|Listeden çıkar
+2161|Bu dosya türünü açan araç yok.
+2162|Bunlarla ne yapılsın
+2163|↑ ↓ seçmek, Enter ana ekrandaki {} dosyayla açmak, Esc kapatmak için
+2164|↑ ↓ seçmek, Enter açmak, Esc kapatmak için
+2165|Diğer araçları kullanırken görevler sürer.
+2166|Henüz görev yok.
+2167|Görev
+2168|Bitenleri temizle
+2169|bu Conver kopyası kurulum dosyasıyla kurulmadı ve taşınabilir değil; siteden indirin.
+2170|yeni sürümde bu Conver kopyası için dosya yok; siteden indirin.
+2171|yeni sürüm sağlama toplamlarını yayımlamadı; siteden indirin.
+2172|güncelleme dosyası sağlama listesinde yok; siteden indirin.
+2173|güncelleme çıkarılamadı: {e}
+2174|güncelleme çıkarılamadı.
+2175|kurulum dosyası başlatılamadı: {e}
+2176|güncelleme başlatılamadı: {e}
+2177|bu kopya için otomatik güncelleme kullanılamıyor.
+2178|Güncelleme tamamlanamadı: {e}
+2179|büyütme modeli bulunamadı (modelos klasörü).
+2180|görüntünün bir kenarı {MAX_SIDE} pikselden fazla olurdu; önce küçültün veya 2× kullanın.
+2181|Sıcak
+2182|Soğuk
+2183|Canlı
+2184|Soluk
+2185|Basit
+2186|Hareket
+2187|Işık ve glitch
+2188|Çözülme
+2189|Siyaha geçiş
+2190|Beyaz flaş
+2191|Sola kaydır
+2192|Sağa kaydır
+2193|İt
+2194|Zum
+2195|Hızlı pan
+2196|Bulanık zum
+2197|Işık patlaması
+2198|Glitch
+2199|Yok
+2200|Belir
+2201|Kay
+2202|Büyü
+2203|geçersiz proje: {e}
+2204|Başlık
+2205|Sarı vurgu
+2206|Koyu
+2207|klip dosyası bulunamadı.
+2208|yankılanma oluşturulamadı.
+2209|zaman çizelgesi boş.
+2210|katman görseli bulunamadı.
+2211|katman videosu bulunamadı.
+2212|ffmpeg başarısız oldu.
+2213|hedef dosya projede kullanılan dosyalardan biri: başka bir ad seçin.
+2214|desteklenmeyen çıkış biçimi: .{ext} (video: .mp4, .mov veya .mkv; ses: .mp3, .m4a veya .wav).
+2215|{} kaydedilemedi: {e}
+2216|yeniden kodlamadan kopyalandı
+2217|katmanlar uygulandı
+2218|yeniden kodlamadan birleştirildi
+2219|Atmosfer ve ışık
+2220|Glitch ve retro
+2221|Ortam
+2222|Cihaz
+2223|Hızlı zum
+2224|Yavaş zum
+2225|Sarsıntı
+2226|Vuruş
+2227|Elde kamera
+2228|Büyüteç
+2229|Gerisini karart
+2230|Bir alanı bulanıklaştır
+2231|Daire
+2232|Fosforlu kalem
+2233|Gren
+2234|Işık sızıntısı
+2235|Sinema şeritleri
+2236|Dijital bozulma
+2237|Renk ayrışması
+2238|Eski TV
+2239|Yankı
+2240|Salon
+2241|Mağara
+2242|Boğuk
+2243|Su altında
+2244|Kalın ses
+2245|İnce ses
+2246|Robot
+2247|Telefon
+2248|Eski radyo
+2249|Megafon
+2250|Kalınlık
+2251|Perde
+2252|Yuvarlak
+2253|Dikdörtgen
+2254|Videodaki ses
+2255|Tüm ses
+2256|Doğrusal
+2257|Esnek
+2258|Baslar
+2259|Tizler
+2260|En yüksek zum
+2261|Eğ
+2262|İz
+2263|Tempo
+2264|Sabit
+2265|Hızlanır
+2266|Yavaşlar
+2267|Yana
+2268|Yukarı
+2269|Gecikme
+2270|Hız
+2271|Parlama
+2272|Nefes
+2273|Dışını karart
+2274|Yumuşaklık
+2275|Köşeler
+2276|Dışını bulanıklaştır
+2277|Rengi kaldır
+2278|Mozaik
+2279|Dolu bant
+2280|Nerede
+2281|İçeride
+2282|Dışarıda
+2283|Çizgi türü
+2284|Düz
+2285|Kesikli
+2286|Uç
+2287|Bük
+2288|Nabız
+2289|Oval
+2290|Turlar
+2291|Serbest el
+2292|Vurgula
+2293|Altını çiz
+2294|Üstünü çiz
+2295|Satırlar
+2296|Düzensizlik
+2297|Yuvarlat
+2298| fps
+2299|Renkli
+2300|Başlangıç
+2301|Yay
+2302|Pembe
+2303|Mavi
+2304|Karışık
+2305|Yan
+2306|Her ikisi
+2307|Yön
+2308|Üstte ve altta
+2309|Yanlarda
+2310|Kaydır
+2311|Renkleri ayır
+2312|Bloklar
+2313|Kırmızı ve mavi
+2314|Yeşil ve pembe
+2315|Yalnızca kenarlarda
+2316|Titreme
+2317|Akan renk
+2318|Karlanma
+2319|Gürültü bandı
+2320|Gri
+2321|Yeşil
+2322|Mavimsi
+2323|Kavis
+2324|Titreşim
+2325|Tını
+2326|Birlikte değişir
+2327|Doğal
+2328|Vızıltı
+2329|Tiz
+2330|Pes
+2331|Metalik
+2332|Aralık
+2333|Tekrarlar
+2334|Yanlar
+2335|Dönüşümlü
+2336|Orijinal ses
+2337|Boğuklaştır
+2338|Yan oda
+2339|Dalgalanma
+2340|Derinlik
+2341|Bozulma
+2342|Hışırtı
+2343|Kesintiler
+2344|Salınım
+2345|Sokak yankısı
+2346|MP3 (yalnızca ses)
+2347|videodan kare alınamadı.
+2348|{:.0} sn video için {mb} MB çok az (en az ≈ {:.1} MB).
+2349|Altyazılar ve döküm
+2350|Geçişler
+2351|dosya okunamadı.
+2352|✔ Zaman çizelgesinin sonuna eklendi.
+2353|Metniniz buraya
+2354|Video projesini kaydet
+2355|Conver video projesi
+2356|proje
+2357|✔ Proje kaydedildi.
+2358|{} fps
+2359|Yeni proje
+2360|Proje aç…
+2361|Farklı kaydet…
+2362|Kaydedilmemiş bir video projesi var.
+2363|Video biçimi
+2364|Shorts, Reels, TikTok (9:16)
+2365|Kare (1:1)
+2366|Dikey akış (4:5)
+2367|Sinema (21:9)
+2368|+ Video içe aktar…
+2369|Henüz video yok. Dosyaları pencereye bırakın.
+2370|+ Görsel içe aktar…
+2371|Henüz görsel yok. Dosyaları pencereye bırakın.
+2372|+ Ses içe aktar…
+2373|Henüz ses yok. Müzik ve kayıtları pencereye bırakın.
+2374|İmlece koy
+2375|Videonun sonuna koy
+2376|Videonun üstüne, imlece koy
+2377|Projeden çıkar (dosya bilgisayarda kalır)
+2378|Projeden çıkar
+2379|✔ {name} projeden ve zaman çizelgesinden çıkarıldı. Ctrl+Z geri alır.
+2380|+ Metin ekle
+2381|İmlece 3 saniyeliğine eklenir. Yerini değiştirmek için önizlemede sürükleyin.
+2382|Hazır stiller
+2383|Bu stille ekle
+2384|Bir metin seçiliyken uygulamak için stile sağ tıklayın.
+2385|İmlece koymak için tıklayın veya zaman çizelgesine sürükleyin.
+2386|Efektler videoyu değiştirir: önce zaman çizelgesine bir klip koyun.
+2387|İmlece koyup dinlemek için tıklayın veya zaman çizelgesine sürükleyin.
+2388|Efektler projenin sesini değiştirir: önce bir video veya ses ekleyin.
+2389|Bir geçişe tıklayın: seçili her klipten önceki kesime eklenir.
+2390|Bir geçişe tıklayın: seçili kesime eklenir ve önizlemede oynar.
+2391|Bir geçişe tıklayın: seçili klipten önceki kesime eklenir ve önizlemede oynar.
+2392|Geçişler iki klip arasında durur. Videoyu bölün (S) veya arkasına başka bir klip koyun.
+2393|İlk klipten önce kesim yok. Zaman çizelgesinde iki klip arasındaki düğmeye tıklayın.
+2394|Zaman çizelgesinde iki klip arasındaki düğmeye tıklayın ve geçişi seçin.
+2395|Geçişsiz
+2396|Geçişi gör
+2397|Tüm kesimlere uygula
+2398|Tümünü kaldır
+2399|Bölge
+2400|İşaretçi
+2401|Döküm
+2402|Yeniden dök
+2403|Konuşma bulunamadı. Dili veya daha hassas bir modeli seçin ya da kısık sesi işaretleyip yeniden deneyin.
+2404|Metne göre kesmek ve altyazı oluşturmak için konuşmanın dökümünü alın. Bir dahaki sefere saklanır.
+2405|Kısık ses: önce sesi yükselt
+2406|Yeniden dene
+2407|Seçimi sil
+2408|Altyazı oluştur
+2409|Gitmek için bir kelimeye tıklayın; Shift+tık bir bölüm seçer.
+2410|Döküm yapılıyor
+2411|+ Altyazı
+2412|Yükle…
+2413|Kaydet…
+2414|Süreleri hangi videoya ait?
+2415|Orijinale, kesimlerden önce
+2416|Bu projeye
+2417|İmlece yazın, .srt, .vtt veya .ass dosyası yükleyin ya da dökümden oluşturun.
+2418|Bu dosyada altyazı bulunamadı.
+2419|Projede kalan bölümlere denk gelen altyazı yok.
+2420|altyazı projede.
+2421|Eskileri kaldırıldı (Ctrl+Z geri getirir).
+2422|altyazı • gitmek için süreye tıklayın
+2423|Stil
+2424|Tümüne uygula…
+2425|Orta
+2426|Altyazıyı yazın
+2427|Bu altyazıyı sil
+2428|Tüm altyazıları sil
+2429|Başlangıç
+2430|İmleçte başlat
+2431|İmleçte bitir
+2432|Ana izdeki duraklamaları kaldırır; gerisi yanaşır.
+2433|Sessizlik sınırı
+2434|Şundan uzun duraklamalar
+2435|Duraklamalar aranıyor…
+2436|Yapay zekâ konuşmayı okur ve tek başına anlamlı bölümleri bölge olarak işaretler.
+2437|En iyi anları bul
+2438|En iyi anlar aranıyor…
+2439|An
+2440|Yüzü izle
+2441|Seçili klibi saniyede bir noktayla ana yüze göre kadrajlar. 9:16 projeler için idealdir.
+2442|Seçili klipte yüzü izle
+2443|Yüz aranıyor…
+2444|Vuruşlar
+2445|Vuruşları ayarla
+2446|Ritmini işaretlemek için ses izine bir müzik koyun.
+2447|bu seste ritim net değil. Kullanmadan önce işaretleri kontrol edin.
+2448|✔ {name}: {n} {}, {bpm:.0} BPM.
+2449|vuruş
+2450|Döküm, {} içinde konuşma bulamadı.
+2451|Bu ayarlarla duraklama bulunamadı.
+2452|✔ {} duraklama kesildi ({} kısaldı).
+2453|✔ {n} an bölge olarak işaretlendi.
+2454|✔ Kadraj yüzü izliyor.
+2455|Video, fotoğraf ve müzikleri buraya bırakın
+2456|Başa dön (Home)
+2457|Önceki kare (←)
+2458|Oynat / duraklat (boşluk)
+2459|Sonraki kare (→)
+2460|İmleçteki klibin kare kenarlarını kırp
+2461|Sığdır
+2462|Önizleme yakınlaştırması (fare tekerleği); videoyu değiştirmez
+2463|Bu kareyi görsel düzenleyicide aç
+2464|Sıfırla
+2465|Kareler
+2466|{} seçili
+2467|Sil (Delete)
+2468|Çoğalt (Ctrl+D)
+2469|Hepsini birlikte taşıyın, çoğaltın veya silin. Ayarları değiştirmek için yalnızca aynı türdekileri seçin.
+2470|Burada değiştirdiğiniz hepsi için geçerlidir.
+2471|Kesim
+2472|Geçişi seç
+2473|Proje
+2474|Ayarlarını görmek için bir klibe, metne veya sese tıklayın.
+2475|Boşluk
+2476|oynat / duraklat
+2477|geri, duraklat, oynat
+2478|S  veya  Ctrl+B
+2479|imleçten böl
+2480|öncesini at, sonrasını at
+2481|mıknatısı aç ve kapat
+2482|sil (gerisi yanaşır)
+2483|kare kare (Shift: 1 sn)
+2484|başı ve sonu işaretle
+2485|geri al, yinele
+2486|kopyala, imlece yapıştır
+2487|Ctrl+tık
+2488|bir tane daha seç
+2489|Shift+tık
+2490|oraya kadar seç
+2491|tümünü seç
+2492|Tekerlek
+2493|Shift+tekerlek
+2494|zaman çizelgesinde gezin
+2495|Boşluğu sürükle
+2496|yakınlaştırılmış önizlemeyi taşı
+2497|Klip
+2498|Sessiz
+2499|Belirme
+2500|Kaybolma
+2501|Belirme ve kaybolma hem ses hem görüntü için geçerlidir.
+2502|Sesi ayır
+2503|Rengi sıfırla
+2504|Filtreler
+2505|Ekranın ortasına uzaklık, piksel olarak. Sürükleyin veya yazmak için tıklayın.
+2506|Canlandır
+2507|Önceki noktaya git
+2508|İmleçteki noktayı kaldır
+2509|Burada nokta oluştur: sonra imleci taşıyıp boyutu veya konumu değiştirin
+2510|Sonraki noktaya git
+2511|Sıçrama
+2512|Boyutu ve konumu değiştirmek için imleci klibin üstüne getirin.
+2513|Tamamını sığdır
+2514|Bulanık arka plan
+2515|Önizlemede kare kenarlarını kırp
+2516|Döndür
+2517|Saat yönünde 90° döndür
+2518|Baş aşağı çevir
+2519|Her şeyi sıfırla
+2520|Üstteki video
+2521|*Yıldızlar* arasındaki kelimeler vurgu renginde çıkar.
+2522|Süre ve animasyon
+2523|Giriş
+2524|Çıkış
+2525|Tam ekran
+2526|Müziğin ritmini zaman çizelgesinde işaretler. Mıknatıs işaretlere yapışır.
+2527|Vuruşları bul
+2528|Vuruşlar aranıyor…
+2529|Vuruşları kaldır
+2530|Vuruşlar ve yarımlar
+2531|Tüm vuruşlar
+2532|Birer atlayarak
+2533|Yalnızca güçlü vuruş
+2534|Her 2 ölçüde
+2535|Her 4 ölçüde
+2536|Güçlü vuruş
+2537|Bir vuruş önce
+2538|Bir vuruş sonra
+2539|Kesimleri vuruşlara taşı
+2540|kesim vuruşlara taşındı.
+2541|Videoyu vuruşlarda böl
+2542|kesim vuruşlarda.
+2543|Kesimler zaten vuruşlarda.
+2544|Konuşmada kıs
+2545|Biri konuşunca kendiliğinden kıs
+2546|Ne kadar
+2547|Efekti gör
+2548|Ayarları varsayılana döndür
+2549|Önizlemede yakınlaştırılacak noktaya tıklayın.
+2550|Önizlemede alanı sürükleyin veya başka bir alan çizin.
+2551|Önizlemede ucu ve kuyruğu sürükleyin veya başka bir ok çizin.
+2552|Vuruş/dk
+2553|Müziği izle
+2554|Başka renk
+2555|Giriş ve çıkış
+2556|Ses düzeyi ve ton
+2557|Üstteki metin, görsel ve videolar: buraya sürükleyin
+2558|Müzik ve sesler: buraya sürükleyin
+2559|Ses efektleri: buraya sürükleyin
+2560|Efektler: buraya sürükleyin
+2561|küçük resimler hazırlanıyor…
+2562|Bu kesime geçiş koy
+2563|Bölgeyi oynat
+2564|Bölgeyi dışa aktar…
+2565|Geçişi kaldır
+2566|İmleçten böl (S)
+2567|İmleçten öncesini çıkar (Q)
+2568|İmleçten sonrasını çıkar (W)
+2569|İmlece işaretçi koy (M)
+2570|İşaretli aralıktan bölge (I ve O)
+2571|Projenin tamamını gör
+2572|Geri al (Ctrl+Z)
+2573|Yinele (Ctrl+Y)
+2574|Seçileni sil (Delete)
+2575|Yakınlaştır (+)
+2576|Zaman çizelgesi yakınlaştırması (fare tekerleği)
+2577|Uzaklaştır (-)
+2578|Mıknatıs açık: imleç ve klipler kesim ve işaretçilere yapışır (N)
+2579|Mıknatıs kapalı (N)
+2580|Sesi hız 1× iken ayırın.
+2581|✔ Ses, bir ses izine ayrıldı.
+2582|Video (MP4)
+2583|Yalnızca ses (MP3)
+2584|Küçük dosya
+2585|Ekran kartını kullan
+2586|Uyumlu ekran kartı yok: dışa aktarma işlemciyi kullanır.
+2587|Projeninki
+2588|Aralık
+2589|İşaretli aralık (I/O)
+2590|Değiştir…
+2591|Düzenlemeye devam edebilirsiniz: dışa aktarma Sıra'da görünür. Efektsiz bölümler yeniden kodlanmadan kopyalanır.
+2592|Dışa aktarmayı iptal et
+2593|Projeyi olduğu gibi (giriş, logo, metinler, stil) saklar; yenilerine ondan başlarsınız.
+2594|Şablonu kaydet
+2596|Şablon için başka bir ad seçin.
+2597|✔ Şablon kaydedildi.
+2598|Projede kaydedilmemiş değişiklikler var. Yine de devam edilsin mi?
+2599|video okunamadı.
+2600|video
+2601|{}: video da ses de yok.
+2602|{}: süre okunamadı.
+2603|sessiz
+2604|Görselleri sıkıştır
+2605|Görselleri dönüştür
+2606|Videoları sıkıştır
+2607|Videoları dönüştür
+2608|Sesleri dönüştür
+2609|✖ {OUT_FOLDER} klasörü oluşturulamadı: {e}
+2610|İzleniyor: {} — {}
+2611|Sonuçlar "{OUT_FOLDER}" alt klasörüne gider.
+2612|Klasör izleniyor… ({count} işlendi)
+2613|{name} işleniyor…
+2614|{name}: {info}
+2615|{name}: {e}
+2616|Durduruldu. {count} dosya işlendi.
+2617|filigran metnini yazın.
+2618|logo görüntüsünü seçin.
+2619|{} okunamadı: {e}
+2620|videoda filigran
+2621|filigran
+2622|{label} • {}
+2623|filigran metni çizilemedi.
+2624|Conver'a hoş geldiniz
+2625|Conver'ı ne için kullanacaksınız? İstediğiniz kadarını işaretleyin: Conver indirmeye değer yapay zekâ modellerini önerir. Araçlar değişmez, hepsi menüde kalır.
+2626|Hiçbir şey işaretlenmezse Conver tüm modelleri gösterir.
+2627|Devam
+2628|Bazı araçlar Conver indirmesinde olmayan modeller kullanır. Kullanacaklarınızı şimdi indirin ya da aracı ilk açtığınız zamana bırakın: önce boyutu söyler.
+2629|Siz Conver'ı kullanırken indirme arka planda sürer.
+2630|Geri
+2631|Başla
+2632|{} indir ve başla
+2633|İndirmeden başla
+2634|Listeyi temizle
+2635|Bu dosyayı listeden çıkar
+2636|Aşağı taşı
+2637|Yukarı taşı
+2638|Yapıştır (Ctrl+V)
+2639|Dosya ekle
+2640|Dosyaları buraya bırakın veya + simgesine tıklayın
+2641|Dosyaları seçin
+2642|Dosya yok
+2643|1 dosya
+2644|{n} dosya
+2645|sıra:
+2646|Dosyaları buraya sürükleyin
+2647|veya seçmek için tıklayın
+2648|{w}×{h}  •  {size}
+2649|{t}  •  {size}
+2650|{}º  •  {sub}
+2651|Ses izi burada görünür
+2652|0 dB
+2653|{d:.1} dB
+2654|Mikrofondan ses bekleniyor…
+2655|⚠ Neredeyse hiç ses yok: daha yakından konuşun veya Windows'ta mikrofon sesini artırın.
+2656|Biraz düşük: mikrofona daha yakın konuşun.
+2657|✔ Seviye iyi.
+2658|Özgün dosyayla aynı klasör
+2659|Çıkış klasörünü seçin
+2660|Orijinal dosyanın klasörüne dön
+2661|Klasörü seç
+2662|orijinal dosyanın klasörü
+2663|Video düzenleyicide aç
+2664|Eklemek için bırakın
+2665|Görseller ve videolar doğru araca gider

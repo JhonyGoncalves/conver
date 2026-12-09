@@ -81,6 +81,9 @@ pub fn single_instance(args: &[PathBuf], inbox: Arc<Mutex<Vec<PathBuf>>>) -> boo
         Ok(listener) => {
             std::thread::spawn(move || {
                 for stream in listener.incoming().flatten() {
+                    // quem conecta e não manda nada não trava a entrega dos próximos
+                    let _ = stream.set_read_timeout(Some(std::time::Duration::from_secs(2)));
+                    let mut reply = stream.try_clone().ok();
                     let mut lines = Vec::new();
                     let mut reader = BufReader::new(stream);
                     let mut first = String::new();
@@ -93,7 +96,11 @@ pub fn single_instance(args: &[PathBuf], inbox: Arc<Mutex<Vec<PathBuf>>>) -> boo
                             lines.push(PathBuf::from(line));
                         }
                     }
-                    let mut inbox = inbox.lock().unwrap();
+                    if let Some(r) = reply.as_mut() {
+                        let _ = r.write_all(b"CONVER/1 OK
+");
+                    }
+                    let mut inbox = inbox.lock().unwrap_or_else(|e| e.into_inner());
                     inbox.push(PathBuf::new()); // só traz a janela para a frente
                     inbox.extend(lines);
                 }
@@ -107,7 +114,14 @@ pub fn single_instance(args: &[PathBuf], inbox: Arc<Mutex<Vec<PathBuf>>>) -> boo
                 msg.push_str(&a.display().to_string());
                 msg.push('\n');
             }
-            s.write_all(msg.as_bytes()).is_ok()
+            if s.write_all(msg.as_bytes()).is_err() {
+                return false;
+            }
+            // só conta como entregue se quem respondeu é mesmo o Conver; outro programa na porta: abre a janela normalmente
+            let _ = s.shutdown(std::net::Shutdown::Write);
+            let _ = s.set_read_timeout(Some(std::time::Duration::from_secs(3)));
+            let mut answer = String::new();
+            BufReader::new(s).read_line(&mut answer).is_ok() && answer.trim() == "CONVER/1 OK"
         }
     }
 }
@@ -116,7 +130,10 @@ pub fn single_instance(args: &[PathBuf], inbox: Arc<Mutex<Vec<PathBuf>>>) -> boo
 
 pub(crate) fn agent() -> ureq::Agent {
     ureq::AgentBuilder::new()
-        .timeout(std::time::Duration::from_secs(20))
+        // sem prazo total: um download grande numa internet lenta não pode cair no meio; só para se ficar sem dados
+        .timeout_connect(std::time::Duration::from_secs(20))
+        .timeout_read(std::time::Duration::from_secs(60))
+        .timeout_write(std::time::Duration::from_secs(60))
         .user_agent(&format!("Conver/{}", env!("CARGO_PKG_VERSION")))
         .build()
 }

@@ -4,7 +4,7 @@
 
 use std::path::PathBuf;
 
-use eframe::egui::{self, Align, Align2, Color32, CursorIcon, FontFamily, FontId, Frame, Margin, RichText, Sense, Stroke, StrokeKind, Ui, vec2};
+use eframe::egui::{self, Align, Align2, Color32, CursorIcon, FontId, Frame, Margin, RichText, Sense, Stroke, StrokeKind, Ui, vec2};
 
 use super::{ConverApp, NAV, Page, page_id};
 use crate::theme::{Palette, bold};
@@ -54,32 +54,20 @@ pub struct State {
 
 // ------------------------------------------------------------------ ícones e cores
 
-/// Ícones da fonte de símbolos do Windows (Segoe Fluent Icons no 11, Segoe MDL2 Assets no 10): mesmos códigos.
+/// Ícones do app (desenhados em `ico.rs`), pelo nome.
 pub mod icon {
-    pub const HOME: char = '\u{E80F}';
-    pub const SEARCH: char = '\u{E721}';
-    pub const APPS: char = '\u{E71D}';
-    pub const QUEUE: char = '\u{E8FD}';
-    pub const HISTORY: char = '\u{E81C}';
-    pub const SETTINGS: char = '\u{E713}';
-    pub const UPLOAD: char = '\u{E898}';
-    pub const CLOSE: char = '\u{E711}';
-    pub const CHECK: char = '\u{E73E}';
-    pub const ERROR: char = '\u{E783}';
+    pub const HOME: &str = "inicio";
+    pub const SEARCH: &str = "buscar";
+    pub const APPS: &str = "apps";
+    pub const QUEUE: &str = "fila";
+    pub const HISTORY: &str = "historico";
+    pub const SETTINGS: &str = "ajustes";
+    pub const UPLOAD: &str = "enviar";
+    pub const CLOSE: &str = "fechar";
+    pub const CHECK: &str = "ok";
+    pub const ERROR: &str = "erro";
     /// Um por seção do menu, na ordem de `NAV`.
-    pub const SECTIONS: [char; 7] = ['\u{E895}', '\u{EB9F}', '\u{E714}', '\u{E8D6}', '\u{E8A5}', '\u{E896}', '\u{E90F}'];
-}
-
-pub fn icons() -> FontFamily {
-    FontFamily::Name("icons".into())
-}
-
-/// Põe a fonte de ícones do Windows, se houver, nas fontes que vão ser instaladas (chamado por `theme::install_fonts`).
-pub fn add_icons(fonts: &mut egui::FontDefinitions) {
-    let windir = std::env::var("WINDIR").unwrap_or_else(|_| "C:\\Windows".into());
-    let Some(bytes) = ["SegoeIcons.ttf", "segmdl2.ttf"].iter().find_map(|f| std::fs::read(format!("{windir}\\Fonts\\{f}")).ok()) else { return };
-    fonts.font_data.insert("icons".into(), std::sync::Arc::new(egui::FontData::from_owned(bytes)));
-    fonts.families.insert(icons(), vec!["icons".into()]);
+    pub const SECTIONS: [&str; 7] = ["conversao", "imagem", "video", "audio", "documento", "baixar", "ferramentas"];
 }
 
 fn reg_dword(path: &str, name: &str) -> Option<u32> {
@@ -219,75 +207,68 @@ pub fn crumb(page: Page) -> &'static str {
     section_of(page).map_or("", |s| NAV[s].0)
 }
 
-/// Ícone de cada ferramenta (fonte de ícones do Windows); as que não têm um próprio usam o da seção.
-pub fn tool_icon(page: Page) -> char {
+/// Ícone de cada ferramenta; as que não têm um próprio usam o da seção.
+pub fn tool_icon(page: Page) -> &'static str {
     match page_id(page) {
-        "img_resize" => '\u{E740}',
-        "img_compress" => '\u{E8A0}',
-        "img_quality" => '\u{E9A6}',
-        "img_convert" => '\u{E8AB}',
-        "img_transform" => '\u{E7A8}',
-        "img_strip" => '\u{E72E}',
-        "img_pdf" => '\u{EA90}',
-        "img_adjust" => '\u{E790}',
-        "img_removebg" => '\u{E8B3}',
-        "img_removebg_lote" => '\u{E8B3}',
-        "img_upscale" => '\u{E8A3}',
-        "img_erase" => '\u{E75C}',
-        "img_faces" => '\u{E77B}',
-        "img_generate" => '\u{E945}',
-        "img_edit" => '\u{E70F}',
-        "ocr" => '\u{E8E9}',
-        "img_scan" => '\u{E8FE}',
-        "v_convert" => '\u{E895}',
-        "v_compress" => '\u{E8A0}',
-        "v_trim" => '\u{E8C6}',
-        "v_merge" => '\u{EA86}',
-        "v_speed" => '\u{E916}',
-        "v_transform" => '\u{E7AD}',
-        "v_adjust" => '\u{E706}',
-        "v_gif" => '\u{E8B2}',
-        "v_subs" => '\u{E8BC}',
-        "v_captions" => '\u{E7F0}',
-        "v_translate" => '\u{E8C1}',
-        "v_music" => '\u{EC4F}',
-        "v_audioframes" => '\u{E74F}',
-        "screen" => '\u{E7F4}',
-        "recorder" => '\u{E7C8}',
-        "transcribe" => '\u{E8E4}',
-        "dictation" => '\u{E720}',
-        "tts" => '\u{E767}',
-        "separate" => '\u{E9E9}',
-        "a_convert" => '\u{E895}',
-        "a_trim" => '\u{E8C6}',
-        "a_merge" => '\u{EA86}',
-        "a_normalize" => '\u{E9D9}',
-        "a_denoise" => '\u{E7EF}',
-        "a_voice" => '\u{E95E}',
-        "a_compress" => '\u{E8A0}',
-        "pdf_merge" => '\u{EA86}',
-        "pdf_split" => '\u{E8C6}',
-        "pdf_organize" => '\u{E8F1}',
-        "pdf_compress" => '\u{E8A0}',
-        "pdf_images" => '\u{E91B}',
-        "pdf_protect" => '\u{E72E}',
-        "pdf_unlock" => '\u{E8D7}',
-        "pdf_ocr" => '\u{E8E9}',
-        "pdf_tables" => '\u{E8A1}',
-        "download" => '\u{E896}',
-        "presets" => '\u{E81E}',
-        "info" => '\u{E946}',
-        "watch" => '\u{E7B3}',
-        "rename" => '\u{E8AC}',
-        "watermark" => '\u{E8EC}',
-        "qr" => '\u{ED14}',
-        "flows" => '\u{E9F5}',
-        "v_silence" => '\u{E74F}',
-        "img_restore" => '\u{E95E}',
-        "img_colorize" => '\u{E790}',
-        "v_reframe" => '\u{E77B}',
-        "v_highlights" => '\u{E945}',
-        "img_icons" => '\u{E8B9}',
+        "img_resize" => "redimensionar",
+        "img_compress" | "v_compress" | "a_compress" | "pdf_compress" => "comprimir",
+        "img_quality" => "qualidade",
+        "img_convert" | "v_convert" | "a_convert" => "converter",
+        "img_transform" => "recortar",
+        "img_strip" => "metadados",
+        "img_pdf" => "imagens_pdf",
+        "img_adjust" => "cor",
+        "img_removebg" | "img_removebg_lote" => "remover_fundo",
+        "img_upscale" => "ampliar",
+        "img_erase" => "borracha",
+        "img_faces" => "rosto_borrado",
+        "img_generate" => "ia",
+        "img_edit" => "editar_ia",
+        "ocr" | "pdf_ocr" => "texto_imagem",
+        "img_scan" => "escanear",
+        "v_trim" | "a_trim" => "dividir",
+        "v_merge" | "a_merge" => "juntar",
+        "v_speed" => "velocidade",
+        "v_transform" => "girar",
+        "v_adjust" => "sol",
+        "v_gif" => "filme",
+        "v_subs" => "legenda_fixa",
+        "v_captions" => "legendas",
+        "v_translate" => "traduzir",
+        "v_music" => "audio",
+        "v_audioframes" => "mudo",
+        "v_silence" => "silencio",
+        "screen" => "gravar_tela",
+        "recorder" => "gravador",
+        "transcribe" => "transcrever",
+        "dictation" => "microfone",
+        "tts" => "som",
+        "separate" => "separar",
+        "a_normalize" => "normalizar",
+        "a_denoise" => "tirar_ruido",
+        "a_voice" => "melhorar_voz",
+        "pdf_merge" => "juntar_pdf",
+        "pdf_split" => "dividir_pdf",
+        "pdf_organize" => "organizar",
+        "pdf_images" => "pdf_imagens",
+        "pdf_protect" => "cadeado",
+        "pdf_unlock" => "cadeado_aberto",
+        "pdf_tables" => "tabela",
+        "download" => "baixar",
+        "presets" => "predefinicoes",
+        "info" => "info",
+        "watch" => "pasta_vigiada",
+        "rename" => "renomear",
+        "watermark" => "carimbo",
+        "qr" => "qr",
+        "flows" => "fluxos",
+        "img_restore" => "restaurar",
+        "img_colorize" => "colorir",
+        "photo" => "editor",
+        "video" => "video",
+        "v_reframe" => "vertical",
+        "v_highlights" => "melhores",
+        "img_icons" => "icones",
         _ => section_of(page).map_or(icon::APPS, |s| icon::SECTIONS[s]),
     }
 }
@@ -325,7 +306,7 @@ fn summary(files: &[PathBuf]) -> String {
 // ------------------------------------------------------------------ peças
 
 /// Botão da barra de navegação: ícone em cima, nome embaixo, como o NavigationView do Windows.
-fn rail_item(ui: &mut Ui, p: &Palette, glyph: char, label: &str, selected: bool, badge: usize) -> bool {
+fn rail_item(ui: &mut Ui, p: &Palette, glyph: impl crate::ico::IconId + Copy, label: &str, selected: bool, badge: usize) -> bool {
     let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 56.0), Sense::click());
     let painter = ui.painter();
     if selected || resp.hovered() {
@@ -337,7 +318,7 @@ fn rail_item(ui: &mut Ui, p: &Palette, glyph: char, label: &str, selected: bool,
         painter.rect_filled(egui::Rect::from_center_size(egui::pos2(x + 1.5, rect.center().y), vec2(3.0, 18.0)), 2, p.action);
     }
     let color = if selected { p.accent } else { p.text };
-    painter.text(rect.center() - vec2(0.0, 9.0), Align2::CENTER_CENTER, glyph, FontId::new(19.0, icons()), color);
+    crate::ico::text(&painter, rect.center() - vec2(0.0, 9.0), Align2::CENTER_CENTER, glyph, 19.0, color);
     painter.text(rect.center() + vec2(0.0, 14.0), Align2::CENTER_CENTER, crate::i18n::tr(label), FontId::proportional(11.0), if selected { p.text } else { p.muted });
     if badge > 0 {
         let c = rect.center() + vec2(12.0, -18.0);
@@ -348,22 +329,56 @@ fn rail_item(ui: &mut Ui, p: &Palette, glyph: char, label: &str, selected: bool,
 }
 
 /// Cartão de ferramenta: ícone da seção e nome.
-fn tool_card(ui: &mut Ui, p: &Palette, page: Page, label: &str, width: f32) -> bool {
+/// O que foi feito num cartão de ferramenta.
+#[derive(Clone, Copy)]
+enum Card {
+    Open(Page),
+    /// Fixar ou tirar da barra lateral.
+    Pin(Page),
+}
+
+fn tool_card(ui: &mut Ui, p: &Palette, page: Page, label: &str, width: f32, fav: bool) -> Option<Card> {
     let (rect, resp) = ui.allocate_exact_size(vec2(width, 52.0), Sense::click());
+    // a estrela aparece com o mouse em cima (e fica, cheia, se a ferramenta está na barra lateral)
+    let star = if widgets::rtl() { egui::Rect::from_min_size(rect.left_top() + vec2(4.0, 12.0), vec2(28.0, 28.0)) } else { egui::Rect::from_min_size(rect.right_top() + vec2(-32.0, 12.0), vec2(28.0, 28.0)) };
+    let pinnable = can_pin(page);
+    let star_resp = ui.interact(star, resp.id.with("estrela"), if pinnable { Sense::click() } else { Sense::hover() });
     let painter = ui.painter();
-    let hover = resp.hovered();
+    let hover = resp.hovered() || star_resp.hovered();
     painter.rect_filled(rect, 6, if hover { mix(p.card, p.accent_soft, 0.5) } else { p.card });
     painter.rect_stroke(rect, 6, Stroke::new(1.0f32, if hover { p.accent } else { p.border }), StrokeKind::Inside);
     let glyph = tool_icon(page);
     let (icon_x, text_x, align) = if widgets::rtl() { (rect.right() - 26.0, rect.right() - 48.0, Align2::RIGHT_CENTER) } else { (rect.left() + 26.0, rect.left() + 48.0, Align2::LEFT_CENTER) };
-    painter.text(egui::pos2(icon_x, rect.center().y), Align2::CENTER_CENTER, glyph, FontId::new(18.0, icons()), p.accent);
+    crate::ico::text(&painter, egui::pos2(icon_x, rect.center().y), Align2::CENTER_CENTER, glyph, 18.0, p.accent);
     let text = crate::i18n::tr(label);
     let mut job = egui::text::LayoutJob::simple_singleline(text, FontId::proportional(14.0), p.text);
-    job.wrap = egui::text::TextWrapping { max_width: width - 60.0, max_rows: 1, break_anywhere: true, overflow_character: Some('…') };
+    job.wrap = egui::text::TextWrapping { max_width: width - 84.0, max_rows: 1, break_anywhere: true, overflow_character: Some('…') };
     let galley = ui.fonts(|f| f.layout_job(job));
-    let pos = align.align_size_within_rect(galley.size(), egui::Rect::from_x_y_ranges(if widgets::rtl() { rect.left() + 10.0..=text_x } else { text_x..=rect.right() - 10.0 }, rect.y_range())).min;
+    let pos = align.align_size_within_rect(galley.size(), egui::Rect::from_x_y_ranges(if widgets::rtl() { rect.left() + 34.0..=text_x } else { text_x..=rect.right() - 34.0 }, rect.y_range())).min;
     painter.galley(pos, galley, p.text);
-    resp.on_hover_cursor(CursorIcon::PointingHand).clicked()
+    if pinnable && (hover || fav) {
+        widgets::star_at(ui, p, star, fav, star_resp.hovered(), 18.0);
+    }
+    let tip = if fav { "Tirar da barra lateral" } else { "Fixar na barra lateral" };
+    let mut out = None;
+    if pinnable && star_resp.on_hover_cursor(CursorIcon::PointingHand).on_hover_text(crate::i18n::tr(tip)).clicked() {
+        out = Some(Card::Pin(page));
+    }
+    let resp = resp.on_hover_cursor(CursorIcon::PointingHand);
+    if resp.clicked() {
+        out = Some(Card::Open(page));
+    }
+    resp.context_menu(|ui| {
+        if ui.button(crate::i18n::tr("Abrir")).clicked() {
+            out = Some(Card::Open(page));
+            ui.close_menu();
+        }
+        if pinnable && ui.button(crate::i18n::tr(tip)).clicked() {
+            out = Some(Card::Pin(page));
+            ui.close_menu();
+        }
+    });
+    out
 }
 
 /// Título de seção do Fluent: texto em negrito, sem caixa alta.
@@ -374,19 +389,75 @@ fn section_title(ui: &mut Ui, p: &Palette, text: &str) {
 }
 
 /// Cartões em grade, com a largura certa para preencher a linha.
-fn grid(ui: &mut Ui, p: &Palette, tools: &[(Page, &'static str)]) -> Option<Page> {
+fn grid(ui: &mut Ui, p: &Palette, tools: &[(Page, &'static str)], favs: &[String]) -> Option<Card> {
     let cols = ((ui.available_width() + 8.0) / 218.0).floor().max(1.0);
     let width = (ui.available_width() - 8.0 * (cols - 1.0)) / cols;
     let mut chosen = None;
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = vec2(8.0, 8.0);
         for (page, label) in tools {
-            if tool_card(ui, p, *page, label, width) {
-                chosen = Some(*page);
+            let fav = favs.iter().any(|f| f == page_id(*page));
+            if let Some(c) = tool_card(ui, p, *page, label, width, fav) {
+                chosen = Some(c);
             }
         }
     });
     chosen
+}
+
+/// Ferramentas que podem ir para a barra lateral (o Editor já está nela).
+pub fn can_pin(page: Page) -> bool {
+    !matches!(page, Page::Home | Page::History | Page::Settings | Page::Photo | Page::Video) && all_tools().any(|(p, _, _)| p == page)
+}
+
+/// Gravação em andamento noutra tela: ícone e nome em vermelho, com a bolinha piscando.
+fn rail_live(ui: &mut Ui, p: &Palette, glyph: impl crate::ico::IconId + Copy, label: &str, dot: bool) -> egui::Response {
+    let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 56.0), Sense::click());
+    let painter = ui.painter();
+    painter.rect_filled(rect.shrink2(vec2(4.0, 2.0)), 6, if resp.hovered() { mix(p.sidebar, p.action, 0.25) } else { mix(p.sidebar, p.action, 0.12) });
+    crate::ico::text(&painter, rect.center() - vec2(0.0, 9.0), Align2::CENTER_CENTER, glyph, 19.0, p.action);
+    painter.text(rect.center() + vec2(0.0, 14.0), Align2::CENTER_CENTER, crate::i18n::tr(label), FontId::new(11.0, bold()), p.action);
+    if dot {
+        painter.circle_filled(rect.center() + vec2(14.0, -18.0), 4.0, p.action);
+    }
+    resp.on_hover_cursor(CursorIcon::PointingHand)
+}
+
+/// Item fixado da barra lateral: ícone e o nome em até duas linhas.
+fn rail_fav(ui: &mut Ui, p: &Palette, page: Page, selected: bool) -> egui::Response {
+    let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 58.0), Sense::click());
+    let painter = ui.painter();
+    if selected || resp.hovered() {
+        painter.rect_filled(rect.shrink2(vec2(4.0, 2.0)), 6, if selected { p.card } else { mix(p.sidebar, p.card, 0.6) });
+    }
+    if selected {
+        let x = if widgets::rtl() { rect.right() - 6.0 } else { rect.left() + 4.0 };
+        painter.rect_filled(egui::Rect::from_center_size(egui::pos2(x + 1.5, rect.center().y), vec2(3.0, 18.0)), 2, p.action);
+    }
+    crate::ico::text(&painter, rect.center_top() + vec2(0.0, 17.0), Align2::CENTER_CENTER, tool_icon(page), 18.0, if selected { p.accent } else { p.text });
+    let mut job = egui::text::LayoutJob::simple(pinned_name(page), FontId::proportional(10.5), if selected { p.text } else { p.muted }, rect.width() - 8.0);
+    job.halign = Align::Center;
+    job.wrap.max_rows = 2;
+    job.wrap.overflow_character = Some('…');
+    let galley = ui.fonts(|f| f.layout_job(job));
+    painter.galley(egui::pos2(rect.center().x, rect.top() + 31.0), galley, p.text);
+    resp.on_hover_cursor(CursorIcon::PointingHand).on_hover_text(pinned_name(page))
+}
+
+/// Nome de uma ferramenta fixada: com a seção quando outra tem o mesmo nome ("Comprimir" de vídeo e de imagem).
+fn pinned_name(page: Page) -> String {
+    let label = label_of(page);
+    let name = crate::i18n::tr(label);
+    if all_tools().filter(|(_, l, _)| *l == label).count() < 2 {
+        return name;
+    }
+    let section = match section_of(page) {
+        Some(s) if NAV[s].0 == "PDF" => "PDF".to_string(),
+        Some(s) => crate::i18n::tr(NAV[s].0).to_lowercase(),
+        None => return name,
+    };
+    // o texto já vem na ordem de exibição: em árabe, urdu e persa a seção vai antes (à esquerda)
+    if widgets::rtl() { format!("{section} {name}") } else { format!("{name} {section}") }
 }
 
 // ------------------------------------------------------------------ telas
@@ -403,6 +474,10 @@ impl ConverApp {
         if !files.is_empty() {
             if page == Page::Flows {
                 self.flows.add_files(files);
+            } else if page == Page::Photo {
+                self.photo.open(files);
+            } else if page == Page::Video {
+                self.video.open(files);
             } else if let Some(q) = self.queue_of(page) {
                 let first = q.files.len();
                 if q.add(files) > 0 {
@@ -420,12 +495,39 @@ impl ConverApp {
         }
     }
 
+    pub(super) fn is_favorite(&self, page: Page) -> bool {
+        self.cfg.favorites.iter().any(|f| f == page_id(page))
+    }
+
+    /// Fixa a ferramenta na barra lateral, ou tira de lá.
+    pub(super) fn toggle_favorite(&mut self, page: Page) {
+        if !can_pin(page) {
+            return;
+        }
+        let id = page_id(page).to_string();
+        if self.is_favorite(page) {
+            self.cfg.favorites.retain(|f| *f != id);
+        } else {
+            self.cfg.favorites.push(id);
+        }
+        self.cfg.save();
+    }
+
+    fn on_card(&mut self, c: Card) {
+        match c {
+            Card::Open(pg) => self.open_tool(pg),
+            Card::Pin(pg) => self.toggle_favorite(pg),
+        }
+    }
+
     /// Ferramentas que aceitam algum dos arquivos esperando.
     fn tools_for(&mut self, files: &[PathBuf]) -> Vec<(Page, &'static str, usize)> {
         let mut out = Vec::new();
         for (page, label, s) in all_tools() {
             let ok = match page {
                 Page::Flows => true,
+                Page::Photo => files.iter().any(|f| crate::photo_page::PhotoPage::accepts(f)),
+                Page::Video => files.iter().any(|f| crate::video_page::VideoPage::accepts(f)),
                 Page::Tts => files.iter().any(|f| crate::extras5::TtsPage::accepts(f)),
                 _ => self.queue_of(page).is_some_and(|q| files.iter().any(|f| q.accepts(f))),
             };
@@ -451,9 +553,62 @@ impl ConverApp {
         if rail_item(ui, &p, icon::SEARCH, "Buscar", self.v2.as_ref().is_some_and(|s| s.palette.is_some()), 0) {
             self.v2().palette = Some((String::new(), 0));
         }
+        if rail_item(ui, &p, "editor", "Editor", self.page == Page::Photo, 0) {
+            self.open_tool(Page::Photo);
+        }
+        if rail_item(ui, &p, "video", "Vídeo", self.page == Page::Video, 0) {
+            self.open_tool(Page::Video);
+        }
         let open = self.v2.as_ref().is_some_and(|s| s.queue_open);
         if rail_item(ui, &p, icon::QUEUE, "Fila", open, running) {
             self.v2().queue_open = !open;
+        }
+        // gravações que continuam com a tela delas fechada: um atalho de volta, em vermelho
+        let live = [
+            (self.screen.recording(), Page::Screen, '\u{E7C8}', "Gravando"),
+            (self.recorder.recording(), Page::Recorder, '\u{E720}', "Gravando"),
+            (self.dictation.listening(), Page::Dictation, '\u{E720}', "Ditando"),
+        ];
+        for (on, page, glyph, label) in live {
+            if on && self.page != page {
+                let blink = (ui.input(|i| i.time) * 2.0).floor() as i64 % 2 == 0;
+                let r = rail_live(ui, &p, glyph, label, blink);
+                ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
+                if r.on_hover_text(crate::i18n::tr(label_of(page))).clicked() {
+                    self.open_tool(page);
+                }
+            }
+        }
+        // as ferramentas fixadas (pela estrela), entre a Fila e o Histórico
+        let favs: Vec<Page> = self.cfg.favorites.iter().filter_map(|id| page_by_id(id)).filter(|pg| can_pin(*pg)).collect();
+        if !favs.is_empty() {
+            ui.add_space(4.0);
+            let y = ui.cursor().top();
+            ui.painter().hline(ui.max_rect().x_range().shrink(14.0), y, Stroke::new(1.0f32, p.border));
+            ui.add_space(5.0);
+            let room = (ui.available_height() - 2.0 * 56.0 - 14.0).max(58.0);
+            let mut open_pg = None;
+            let mut unpin = None;
+            egui::ScrollArea::vertical().id_salt("fixadas").max_height(room).auto_shrink([false, true]).scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden).show(ui, |ui| {
+                for pg in &favs {
+                    let r = rail_fav(ui, &p, *pg, self.page == *pg);
+                    if r.clicked() {
+                        open_pg = Some(*pg);
+                    }
+                    r.context_menu(|ui| {
+                        if ui.button(crate::i18n::tr("Tirar da barra lateral")).clicked() {
+                            unpin = Some(*pg);
+                            ui.close_menu();
+                        }
+                    });
+                }
+            });
+            if let Some(pg) = open_pg {
+                self.open_tool(pg);
+            }
+            if let Some(pg) = unpin {
+                self.toggle_favorite(pg);
+            }
         }
         ui.with_layout(egui::Layout::bottom_up(Align::Center), |ui| {
             ui.add_space(6.0);
@@ -482,7 +637,7 @@ impl ConverApp {
         } else {
             (bar.left_center(), bar.right_center(), Align2::LEFT_CENTER, Align2::RIGHT_CENTER, 1.0)
         };
-        painter.text(start + vec2(16.0 * dir, 0.0), a_start, icon::SEARCH, FontId::new(14.0, icons()), p.muted);
+        crate::ico::text(&painter, start + vec2(16.0 * dir, 0.0), a_start, icon::SEARCH, 14.0, p.muted);
         painter.text(start + vec2(40.0 * dir, 0.0), a_start, crate::i18n::tr("Buscar ferramenta"), FontId::proportional(14.0), p.muted);
         painter.text(end - vec2(12.0 * dir, 0.0), a_end, "Ctrl+K", FontId::proportional(12.0), p.muted);
         if resp.on_hover_cursor(CursorIcon::Text).clicked() {
@@ -497,7 +652,7 @@ impl ConverApp {
             let painter = ui.painter();
             painter.rect_filled(rect, 8, if hover { mix(p.card, p.accent_soft, 0.5) } else { p.card });
             painter.rect_stroke(rect, 8, Stroke::new(1.0f32, if hover { p.accent } else { p.border }), StrokeKind::Inside);
-            painter.text(rect.center() - vec2(0.0, 34.0), Align2::CENTER_CENTER, icon::UPLOAD, FontId::new(30.0, icons()), p.accent);
+            crate::ico::text(&painter, rect.center() - vec2(0.0, 34.0), Align2::CENTER_CENTER, icon::UPLOAD, 30.0, p.accent);
             painter.text(rect.center() + vec2(0.0, 8.0), Align2::CENTER_CENTER, crate::i18n::tr("Solte arquivos aqui para começar"), FontId::new(18.0, bold()), p.text);
             painter.text(rect.center() + vec2(0.0, 36.0), Align2::CENTER_CENTER, format!("{}   •   {}", crate::i18n::tr("ou clique para escolher"), crate::i18n::tr("Ctrl+V cola um print")), FontId::proportional(13.0), p.muted);
             if resp.on_hover_cursor(CursorIcon::PointingHand).clicked() {
@@ -509,8 +664,8 @@ impl ConverApp {
             if !recent.is_empty() {
                 section_title(ui, &p, "Usadas por último");
                 let list: Vec<(Page, &str)> = recent.iter().take(4).map(|pg| (*pg, label_of(*pg))).collect();
-                if let Some(pg) = grid(ui, &p, &list) {
-                    self.open_tool(pg);
+                if let Some(c) = grid(ui, &p, &list, &self.cfg.favorites) {
+                    self.on_card(c);
                 }
             }
             for (s, (section, items)) in NAV.iter().enumerate() {
@@ -518,8 +673,8 @@ impl ConverApp {
                 let cap = crate::widgets::capitalize(&title);
                 section_title(ui, &p, &cap);
                 let list: Vec<(Page, &str)> = items.iter().map(|(pg, l)| (*pg, *l)).collect();
-                if let Some(pg) = grid(ui, &p, &list) {
-                    self.open_tool(pg);
+                if let Some(c) = grid(ui, &p, &list, &self.cfg.favorites) {
+                    self.on_card(c);
                 }
                 let _ = s;
             }
@@ -571,8 +726,8 @@ impl ConverApp {
         let recent = self.v2().recent.clone();
         let first: Vec<(Page, &str)> = recent.iter().filter_map(|r| fits.iter().find(|(pg, _, _)| pg == r).map(|(pg, l, _)| (*pg, *l))).take(4).collect();
         if !first.is_empty() {
-            if let Some(pg) = grid(ui, &p, &first) {
-                self.open_tool(pg);
+            if let Some(c) = grid(ui, &p, &first, &self.cfg.favorites) {
+                self.on_card(c);
             }
             ui.add_space(4.0);
         }
@@ -584,8 +739,8 @@ impl ConverApp {
             let title = crate::i18n::tr(*section);
             ui.add_space(6.0);
             ui.label(RichText::new(title).size(12.0).color(p.muted));
-            if let Some(pg) = grid(ui, &p, &list) {
-                self.open_tool(pg);
+            if let Some(c) = grid(ui, &p, &list, &self.cfg.favorites) {
+                self.on_card(c);
             }
         }
     }
@@ -619,13 +774,14 @@ impl ConverApp {
             sel = sel.saturating_sub(1);
         }
         let mut open = None;
+        let mut pin = None;
         let mut close = esc;
         let modal = egui::Modal::new(egui::Id::new("busca_central"))
             .frame(Frame::default().fill(p.card).stroke(Stroke::new(1.0f32, p.border)).corner_radius(8).inner_margin(Margin::same(10)))
             .show(ctx, |ui| {
                 ui.set_width(560.0);
                 let id = egui::Id::new("busca_central_texto");
-                let r = ui.add(egui::TextEdit::singleline(&mut query).id(id).margin(widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("Buscar ferramenta")).desired_width(f32::INFINITY).font(FontId::proportional(16.0)));
+                let r = ui.add(egui::TextEdit::singleline(&mut query).id(id).margin(widgets::field_margin()).hint_text(crate::i18n::tr("Buscar ferramenta")).desired_width(f32::INFINITY).font(FontId::proportional(16.0)));
                 r.request_focus();
                 if r.changed() {
                     sel = 0;
@@ -637,10 +793,21 @@ impl ConverApp {
                     if i == sel || resp.hovered() {
                         ui.painter().rect_filled(rect, 4, if i == sel { p.accent_soft } else { p.input });
                     }
-                    ui.painter().text(rect.left_center() + vec2(16.0, 0.0), Align2::CENTER_CENTER, tool_icon(*pg), FontId::new(15.0, icons()), p.accent);
+                    crate::ico::text(ui.painter(), rect.left_center() + vec2(16.0, 0.0), Align2::CENTER_CENTER, tool_icon(*pg), 15.0, p.accent);
                     ui.painter().text(rect.left_center() + vec2(36.0, 0.0), Align2::LEFT_CENTER, crate::i18n::tr(*label), FontId::proportional(14.0), p.text);
-                    ui.painter().text(rect.right_center() - vec2(10.0, 0.0), Align2::RIGHT_CENTER, crate::i18n::tr(NAV[*s].0), FontId::proportional(11.5), p.muted);
-                    if resp.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                    // estrela na ponta: fixa na barra lateral sem fechar a busca
+                    let star = egui::Rect::from_center_size(rect.right_center() - vec2(17.0, 0.0), vec2(28.0, 28.0));
+                    let star_resp = ui.interact(star, egui::Id::new(("busca_estrela", page_id(*pg))), Sense::click());
+                    let fav = self.cfg.favorites.iter().any(|f| f == page_id(*pg));
+                    let pinnable = can_pin(*pg);
+                    let right = if pinnable { 40.0 } else { 10.0 };
+                    ui.painter().text(rect.right_center() - vec2(right, 0.0), Align2::RIGHT_CENTER, crate::i18n::tr(NAV[*s].0), FontId::proportional(11.5), p.muted);
+                    if pinnable && (fav || resp.hovered() || star_resp.hovered() || i == sel) {
+                        widgets::star_at(ui, &p, star, fav, star_resp.hovered(), 16.0);
+                    }
+                    if pinnable && star_resp.on_hover_cursor(CursorIcon::PointingHand).on_hover_text(crate::i18n::tr(if fav { "Tirar da barra lateral" } else { "Fixar na barra lateral" })).clicked() {
+                        pin = Some(*pg);
+                    } else if resp.on_hover_cursor(CursorIcon::PointingHand).clicked() {
                         open = Some(*pg);
                     }
                 }
@@ -657,6 +824,9 @@ impl ConverApp {
         if enter {
             open = open.or_else(|| hits.get(sel).map(|(pg, _, _)| *pg));
         }
+        if let Some(pg) = pin {
+            self.toggle_favorite(pg);
+        }
         if let Some(pg) = open {
             self.v2().palette = None;
             self.open_tool(pg);
@@ -671,9 +841,9 @@ impl ConverApp {
     pub(super) fn queue_ui(&mut self, ui: &mut Ui) {
         let p = self.pal;
         ui.horizontal(|ui| {
-            ui.label(RichText::new(crate::i18n::tr("Fila")).family(bold()).size(18.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Fila")).family(bold()).size(16.0).color(p.text));
             ui.with_layout(widgets::back(Align::Center), |ui| {
-                if ui.add(egui::Button::new(RichText::new(icon::CLOSE).family(icons()).size(12.0)).frame(false)).clicked() {
+                if ui.add(egui::Button::image(crate::ico::img(icon::CLOSE, 12.0)).frame(false)).clicked() {
                     self.v2().queue_open = false;
                 }
             });
@@ -704,7 +874,7 @@ impl ConverApp {
                         } else {
                             (icon::CHECK, p.ok)
                         };
-                        ui.label(RichText::new(glyph).family(icons()).size(14.0).color(color));
+                        ui.add(crate::ico::img_c(glyph, 14.0, color));
                         ui.label(RichText::new(crate::i18n::tr(page.map_or("Tarefa", label_of))).family(bold()).color(p.text));
                     });
                     ui.add(egui::Label::new(RichText::new(crate::i18n::tr(&status)).size(12.0).color(p.muted)).truncate());

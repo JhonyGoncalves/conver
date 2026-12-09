@@ -161,7 +161,7 @@ pub fn burn_subtitles(
     // copia para a pasta temporária com nome simples: o filtro de legenda não lida bem com caminhos do Windows
     let ext = tools::ext_lower(subtitle);
     let tmp = std::env::temp_dir();
-    let name = format!("conver_sub_{}.{ext}", std::process::id());
+    let name = format!("conver_sub_{}.{ext}", crate::tools::temp_tag());
     std::fs::write(tmp.join(&name), &bytes).map_err(|e| e.to_string())?;
     let charenc = if std::str::from_utf8(&bytes).is_ok() { "" } else { ":charenc=CP1252" };
     let font = match size {

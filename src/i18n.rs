@@ -289,6 +289,11 @@ fn visual_rtl(s: &str) -> String {
         .join("\n")
 }
 
+/// Texto escrito pelo usuário pronto para desenhar (árabe, urdu, persa e hebraico com as letras juntas e na ordem de exibição).
+pub fn visual_text(s: &str) -> String {
+    visual_rtl(s)
+}
+
 /// Nome de um idioma na própria escrita, pronto para a tela (árabe, urdu e persa com as letras juntas e na ordem
 /// de exibição, qualquer que seja o idioma da interface).
 pub fn native_name(l: &Lang) -> String {

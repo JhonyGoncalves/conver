@@ -116,6 +116,8 @@ pub fn keywords(id: &str) -> &'static str {
         "v_reframe" => "vertical automatico 9:16 reels shorts tiktok seguir rosto reframe recortar vertical horizontal para vertical auto crop",
         "v_highlights" => "melhores momentos cortes podcast live trechos virais highlights clipes ia escolher partes boas",
         "img_restore" => "restaurar foto antiga recuperar rosto borrado melhorar foto velha escaneada gfpgan restore old photo face",
+        "video" => "editor de video edicao editar montar linha do tempo timeline clipes capcut premiere zoom dinamico transicao texto musica trilha legendas cortes video editor",
+        "photo" => "editor de imagens fotos photoshop camadas criar do zero montar thumbnail editar foto imagem cortar recortar girar endireitar brilho contraste exposicao saturacao cor ajustes desenhar escrever texto seta legenda filtro photo editor crop rotate draw text",
         "img_colorize" => "colorir foto preto e branco colorizar dar cor foto antiga colorize black white",
         "v_silence" => "cortar silencios pausas silencio jump cut tirar pausas respiro fala corrida podcast aula editar silence remover silencio",
         "img_icons" => "icone icones favicon ico atalho site logo app icon pacote apple android",

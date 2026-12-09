@@ -331,7 +331,7 @@ impl FlowsPage {
             ui.add_space(10.0);
             let current = self.flow.as_ref().map(|f| f.name.clone()).unwrap_or_default();
             if let Some(name) = &mut self.renaming {
-                let r = ui.add(egui::TextEdit::singleline(name).margin(widgets::FIELD_MARGIN).desired_width(300.0));
+                let r = ui.add(egui::TextEdit::singleline(name).margin(widgets::field_margin()).desired_width(300.0));
                 r.request_focus();
                 let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
                 let done = widgets::secondary(ui, p, "OK", true) || enter;
@@ -445,7 +445,7 @@ impl FlowsPage {
             ui.set_width(260.0);
             let r = ui.add(
                 egui::TextEdit::singleline(&mut self.query)
-                    .margin(widgets::FIELD_MARGIN)
+                    .margin(widgets::field_margin())
                     .hint_text(crate::i18n::tr("🔍  Procurar node…"))
                     .desired_width(f32::INFINITY),
             );
@@ -840,11 +840,9 @@ impl FlowsPage {
         let add_bar = crate::widgets::mirror(Rect::from_min_size(pos2(rect.left() + 10.0, rect.top() + 10.0), vec2(220.0, 30.0)), rect);
         {
             let ui = &mut ui.new_child(egui::UiBuilder::new().max_rect(add_bar).layout(crate::widgets::fwd(Align::Center)));
-            let b = egui::Button::new(RichText::new(crate::i18n::tr("+  Adicionar node")).family(bold()).color(p.text))
-                .fill(p.card)
-                .stroke(Stroke::new(1.0f32, p.border))
-                .corner_radius(8)
-                .min_size(vec2(0.0, 30.0));
+            let label = crate::i18n::tr("+  Adicionar node");
+            let b = egui::Button::image_and_text(crate::ico::img_c("mais", 14.0, p.text), RichText::new(label.trim_start_matches('+').trim_start()).color(p.text))
+                .min_size(vec2(0.0, 28.0));
             egui::menu::menu_custom_button(ui, b, |ui| self.palette(ui, p));
         }
         let bar = crate::widgets::mirror(Rect::from_min_size(pos2(rect.right() - 136.0, rect.top() + 10.0), vec2(126.0, 30.0)), rect);
@@ -854,10 +852,10 @@ impl FlowsPage {
             if ui.add(egui::Button::new(crate::i18n::tr("Ajustar")).min_size(vec2(0.0, 28.0))).on_hover_text(crate::i18n::tr("Mostrar o fluxo inteiro")).clicked() {
                 self.fit_pending = true;
             }
-            if ui.add(egui::Button::new("+").min_size(vec2(28.0, 28.0))).clicked() {
+            if ui.add(egui::Button::image(crate::ico::img("zoom_mais", 15.0)).min_size(vec2(28.0, 28.0))).on_hover_text(crate::i18n::tr("Aproximar")).clicked() {
                 self.zoom_at(rect, 1.15);
             }
-            if ui.add(egui::Button::new("−").min_size(vec2(28.0, 28.0))).clicked() {
+            if ui.add(egui::Button::image(crate::ico::img("zoom_menos", 15.0)).min_size(vec2(28.0, 28.0))).on_hover_text(crate::i18n::tr("Afastar")).clicked() {
                 self.zoom_at(rect, 1.0 / 1.15);
             }
         }
@@ -940,7 +938,7 @@ impl FlowsPage {
                     let f = self.flow.as_ref().unwrap();
                     let l = &f.links[i];
                     let name = |id: u32| f.node(id).map(|n| self.title_of(n)).unwrap_or_default();
-                    ui.label(RichText::new(crate::i18n::tr("Ligação")).family(bold()).size(16.0).color(p.text));
+                    ui.label(RichText::new(crate::i18n::tr("Ligação")).family(bold()).size(15.0).color(p.text));
                     let port = match l.port.as_str() {
                         "yes" => format!(" ({})", crate::i18n::tr("sim")),
                         "no" => format!(" ({})", crate::i18n::tr("não")),
@@ -963,7 +961,7 @@ impl FlowsPage {
     fn flow_inspector(&mut self, ui: &mut Ui, p: &Palette) {
         let ai = self.ai();
         let Some(f) = self.flow.as_mut() else { return };
-        ui.label(RichText::new(crate::i18n::tr("Fluxo")).family(bold()).size(16.0).color(p.text));
+        ui.label(RichText::new(crate::i18n::tr("Fluxo")).family(bold()).size(15.0).color(p.text));
         ui.label(RichText::new(crate::i18n::tr(&f.name)).color(p.muted));
         ui.add_space(8.0);
         ui.label(RichText::new(crate::i18n::tr("Descrição")).color(p.text));
@@ -1015,7 +1013,7 @@ impl FlowsPage {
             ui.horizontal(|ui| {
                 ui.add_space(22.0);
                 let ok = crate::triggers::parse_time(&t.time).is_some();
-                let edit = egui::TextEdit::singleline(&mut t.time).desired_width(56.0).margin(widgets::FIELD_MARGIN).text_color(if ok { p.text } else { p.accent });
+                let edit = egui::TextEdit::singleline(&mut t.time).desired_width(56.0).margin(widgets::field_margin()).text_color(if ok { p.text } else { p.accent });
                 if ui.add(edit).on_hover_text(crate::i18n::tr("HH:MM, por exemplo 08:30")).changed() {
                     changed = true;
                 }
@@ -1076,10 +1074,10 @@ impl FlowsPage {
         };
         let mut n = node.clone();
         ui.label(RichText::new(crate::i18n::tr(info.category)).family(bold()).size(11.0).color(p.muted));
-        ui.label(RichText::new(crate::i18n::tr(&info.title)).family(bold()).size(16.0).color(p.text));
+        ui.label(RichText::new(crate::i18n::tr(&info.title)).family(bold()).size(15.0).color(p.text));
         ui.add_space(4.0);
         ui.label(RichText::new(crate::i18n::tr("Nome no quadro")).color(p.text));
-        ui.add(egui::TextEdit::singleline(&mut n.title).margin(widgets::FIELD_MARGIN).hint_text(crate::i18n::tr(&info.title)).desired_width(f32::INFINITY));
+        ui.add(egui::TextEdit::singleline(&mut n.title).margin(widgets::field_margin()).hint_text(crate::i18n::tr(&info.title)).desired_width(f32::INFINITY));
         ui.add_space(6.0);
         match n.kind.as_str() {
             "input" => self.input_editor(ui, p, &mut n),
@@ -1087,7 +1085,7 @@ impl FlowsPage {
                 ui.label(RichText::new(crate::i18n::tr("Pasta de destino")).color(p.text));
                 let mut folder = n.args.get("folder").and_then(Value::as_str).unwrap_or_default().to_string();
                 ui.horizontal(|ui| {
-                    if ui.add(egui::TextEdit::singleline(&mut folder).margin(widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("Documentos\\Conver\\<fluxo>")).desired_width(ui.available_width() - 90.0)).changed() {
+                    if ui.add(egui::TextEdit::singleline(&mut folder).margin(widgets::field_margin()).hint_text(crate::i18n::tr("Documentos\\Conver\\<fluxo>")).desired_width(ui.available_width() - 90.0)).changed() {
                         n.args.insert("folder".into(), json!(folder));
                     }
                     if widgets::secondary(ui, p, "Escolher…", true) {
@@ -1164,7 +1162,7 @@ impl FlowsPage {
         let mut remove = None;
         for (i, f) in files.iter().enumerate() {
             ui.horizontal(|ui| {
-                if ui.small_button("×").on_hover_text(crate::i18n::tr("Remover da lista")).clicked() {
+                if crate::ico::button(ui, "fechar", "Remover da lista", true) {
                     remove = Some(i);
                 }
                 let name = tools::file_name(std::path::Path::new(f));
@@ -1533,7 +1531,7 @@ fn arg_editor(ui: &mut Ui, p: &Palette, key: &str, prop: &Value, args: &mut Map<
                 let r = if slider {
                     ui.spacing_mut().slider_width = (ui.available_width() - 70.0).clamp(80.0, 200.0);
                     {
-                        let sl = egui::Slider::new(&mut v, min..=max).max_decimals(if ty == "integer" { 0 } else { 2 });
+                        let sl = crate::widgets::Slider::new(&mut v, min..=max).max_decimals(if ty == "integer" { 0 } else { 2 });
                         ui.add(if ty == "integer" { sl.integer() } else { sl })
                     }
                 } else {
@@ -1589,7 +1587,7 @@ fn arg_editor(ui: &mut Ui, p: &Palette, key: &str, prop: &Value, args: &mut Map<
             let edit = if long {
                 egui::TextEdit::multiline(&mut s).desired_rows(4)
             } else {
-                egui::TextEdit::singleline(&mut s).margin(widgets::FIELD_MARGIN)
+                egui::TextEdit::singleline(&mut s).margin(widgets::field_margin())
             };
             if ui.add(edit.desired_width(f32::INFINITY)).changed() {
                 if s.is_empty() {
@@ -1714,7 +1712,7 @@ fn special_editor(ui: &mut Ui, p: &Palette, key: &str, cur: Option<&str>, args: 
     ui.allocate_ui_with_layout(vec2(ui.available_width(), 30.0), widgets::back(egui::Align::Center), |ui| {
         let mut s = cur.unwrap_or_default().to_string();
         let pick = widgets::secondary(ui, p, "Escolher…", true);
-        if ui.add(egui::TextEdit::singleline(&mut s).margin(widgets::FIELD_MARGIN).desired_width(ui.available_width())).changed() {
+        if ui.add(egui::TextEdit::singleline(&mut s).margin(widgets::field_margin()).desired_width(ui.available_width())).changed() {
             if s.trim().is_empty() {
                 args.remove(key);
             } else {
@@ -1959,6 +1957,7 @@ pub(crate) fn enum_label(v: &str) -> &str {
         "low" => "Baixa",
         "high" => "Alta",
         "fast" => "Rápido",
+        "detailed" => "Detalhado (mais lento)",
         "balanced" => "Equilibrado",
         "accurate" => "Preciso",
         "both" => "Voz e instrumental",

@@ -188,11 +188,37 @@ pub fn probe(src: &Path) -> Probe {
             }
         }
     }
+    // vídeo de celular gravado em pé: o arquivo guarda o quadro deitado e um giro de 90°, e o ffmpeg já entrega girado
+    if let Some(v) = text.find("Video:") {
+        let rest = &text[v..];
+        let end = rest[1..].find("Stream #").map(|i| i + 1).unwrap_or(rest.len());
+        let block = &rest[..end];
+        let turned = ["rotation of -90", "rotation of 90", "rotation of 270", "rotation of -270", "rotate          : 90", "rotate          : 270"].iter().any(|k| block.contains(k));
+        if turned {
+            p.size = p.size.map(|(w, h)| (h, w));
+        }
+    }
     p
 }
 
 pub fn duration(src: &Path) -> Option<f64> {
     probe(src).duration
+}
+
+/// Um quadro do vídeo no tempo `t` (segundos), como imagem; `max_w` reduz (para prévias).
+pub fn frame_at(src: &Path, t: f64, max_w: Option<u32>) -> Result<image::RgbaImage, String> {
+    let ff = crate::tools::find_tool("ffmpeg").ok_or("ffmpeg não encontrado.")?;
+    let mut c = crate::tools::command(&ff);
+    c.args(["-hide_banner", "-loglevel", "error", "-ss", &format!("{:.3}", t.max(0.0)), "-i"]).arg(src).args(["-frames:v", "1"]);
+    if let Some(w) = max_w {
+        c.args(["-vf", &format!("scale='min({w},iw)':-2")]);
+    }
+    let out = c.args(["-f", "image2pipe", "-vcodec", "png", "-"]).output().map_err(|e| e.to_string())?;
+    if out.stdout.is_empty() {
+        let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
+        return Err(if err.is_empty() { "não foi possível tirar o quadro do vídeo.".into() } else { err });
+    }
+    image::load_from_memory(&out.stdout).map(|i| i.to_rgba8()).map_err(|e| e.to_string())
 }
 
 /// Aceita "90", "1:30", "01:02:03" e decimais ("1:30.5" ou "1:30,5").
@@ -399,7 +425,7 @@ pub fn compress(
             let bitrate = format!("{video_kbps}k");
             // dois passos: o 1º analisa o vídeo, o 2º grava com o tamanho certo
             let tmp = std::env::temp_dir();
-            let log_name = format!("conver_2pass_{}", std::process::id());
+            let log_name = format!("conver_2pass_{}", crate::tools::temp_tag());
             let pass = |n: u32| -> Vec<String> {
                 match opts.codec {
                     Codec::H264 => s(&["-pass", &n.to_string(), "-passlogfile", &log_name]),

@@ -404,7 +404,7 @@ impl ScreenPage {
                 });
                 row(ui, p, "Salvar em:", |ui| {
                     let dir = self.folder.display().to_string();
-                    ui.add(egui::TextEdit::singleline(&mut dir.as_str()).margin(widgets::FIELD_MARGIN).desired_width((ui.available_width() - 110.0).clamp(160.0, 460.0)));
+                    ui.add(egui::TextEdit::singleline(&mut dir.as_str()).margin(widgets::field_margin()).desired_width((ui.available_width() - 110.0).clamp(160.0, 460.0)));
                     if widgets::secondary(ui, p, "Escolher…", true) {
                         if let Some(d) = rfd::FileDialog::new().set_title(crate::i18n::tr("Pasta das gravações")).pick_folder() {
                             self.folder = d;
@@ -589,14 +589,14 @@ impl PresetsPage {
                     }
                     "array" => {
                         let mut s = cur.as_array().map(|a| a.iter().filter_map(Value::as_str).collect::<Vec<_>>().join(", ")).unwrap_or_default();
-                        if ui.add(egui::TextEdit::singleline(&mut s).margin(crate::widgets::FIELD_MARGIN).desired_width(200.0)).changed() || args.contains_key(k) {
+                        if ui.add(egui::TextEdit::singleline(&mut s).margin(crate::widgets::field_margin()).desired_width(200.0)).changed() || args.contains_key(k) {
                             let list: Vec<Value> = s.split(',').map(str::trim).filter(|x| !x.is_empty()).map(|x| Value::String(x.into())).collect();
                             args.insert(k.clone(), Value::Array(list));
                         }
                     }
                     _ => {
                         let mut s = cur.as_str().map(String::from).unwrap_or_default();
-                        ui.add(egui::TextEdit::singleline(&mut s).margin(crate::widgets::FIELD_MARGIN).desired_width(200.0));
+                        ui.add(egui::TextEdit::singleline(&mut s).margin(crate::widgets::field_margin()).desired_width(200.0));
                         if s.is_empty() {
                             args.remove(k);
                         } else {
@@ -663,10 +663,10 @@ impl PresetsPage {
             ui.add_space(4.0);
             card(ui, p, |ui| {
                 row(ui, p, "Nome:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.new_name).margin(crate::widgets::FIELD_MARGIN).desired_width(260.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.new_name).margin(crate::widgets::field_margin()).desired_width(260.0));
                 });
                 row(ui, p, "Descrição:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.new_desc).margin(crate::widgets::FIELD_MARGIN).desired_width(420.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.new_desc).margin(crate::widgets::field_margin()).desired_width(420.0));
                 });
                 row(ui, p, "Ferramenta:", |ui| {
                     let before = self.new_tool;

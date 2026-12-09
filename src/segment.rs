@@ -88,14 +88,34 @@ fn embedding(rgb: &RgbImage) -> Result<Tensors, String> {
 /// Máscara (branco = objeto) do objeto marcado pelos pontos, no tamanho da imagem.
 fn one(rgb: &RgbImage, e: &Tensors, dots: &[Dot]) -> Result<GrayImage, String> {
     let (w, h) = rgb.dimensions();
-    let (nw, nh, k) = scaled(w, h);
     let step = dots.len().div_ceil(MAX_POINTS).max(1);
-    let picked: Vec<&Dot> = dots.iter().step_by(step).collect();
-    let n = picked.len();
-    let points: Vec<f32> = picked.iter().flat_map(|d| [d.x * w as f32 * k, d.y * h as f32 * k]).collect();
+    let pts: Vec<(f32, f32, i64)> = dots.iter().step_by(step).map(|d| (d.x * w as f32, d.y * h as f32, 1)).collect();
+    let found = decode(rgb, e, &pts, false)?;
+    // a máscara do modelo é grosseira (256 px): uma folga para não sobrar um fio do objeto em volta do buraco
+    Ok(crate::bgremove::morph(&found, (w.max(h) / OUT).max(2), true))
+}
+
+/// Um objeto por pontos de somar (`pos`) e de tirar (`neg`), em pixels da imagem. Máscara com a borda suave
+/// (para seleção), no tamanho da imagem.
+pub fn object_points(rgb: &RgbImage, pos: &[(f32, f32)], neg: &[(f32, f32)]) -> Result<GrayImage, String> {
+    if pos.is_empty() {
+        return Ok(GrayImage::new(rgb.width(), rgb.height()));
+    }
+    let e = embedding(rgb)?;
+    let pts: Vec<(f32, f32, i64)> = pos.iter().map(|p| (p.0, p.1, 1)).chain(neg.iter().map(|p| (p.0, p.1, 0))).collect();
+    decode(rgb, &e, &pts, true)
+}
+
+/// Passa os pontos (x, y, rótulo: 1 objeto, 0 fundo) pelo decodificador.
+fn decode(rgb: &RgbImage, e: &Tensors, pts: &[(f32, f32, i64)], soft: bool) -> Result<GrayImage, String> {
+    let (w, h) = rgb.dimensions();
+    let (nw, nh, k) = scaled(w, h);
+    let n = pts.len();
+    let points: Vec<f32> = pts.iter().flat_map(|p| [p.0 * k, p.1 * k]).collect();
+    let label_values: Vec<i64> = pts.iter().map(|p| p.2).collect();
     let usize_shape = |s: &[i64]| s.iter().map(|v| *v as usize).collect::<Vec<_>>();
     let pts = Tensor::from_array(([1usize, 1, n, 2], points)).map_err(|e| e.to_string())?;
-    let labels = Tensor::from_array(([1usize, 1, n], vec![1i64; n])).map_err(|e| e.to_string())?;
+    let labels = Tensor::from_array(([1usize, 1, n], label_values)).map_err(|e| e.to_string())?;
     let emb = Tensor::from_array((usize_shape(&e.0), e.1.clone())).map_err(|e| e.to_string())?;
     let pos = Tensor::from_array((usize_shape(&e.2), e.3.clone())).map_err(|e| e.to_string())?;
     let (_, dec) = sessions()?;
@@ -116,9 +136,15 @@ fn one(rgb: &RgbImage, e: &Tensors, dots: &[Dot]) -> Result<GrayImage, String> {
     let (cw, ch) = (crop(nw), crop(nh));
     let logits: ImageBuffer<Luma<f32>, Vec<f32>> = ImageBuffer::from_fn(cw, ch, |x, y| Luma([m[(y * OUT + x) as usize]]));
     let big = image::imageops::resize(&logits, w, h, FilterType::Triangle);
-    let found = GrayImage::from_fn(w, h, |x, y| Luma([if big.get_pixel(x, y)[0] > 0.0 { 255 } else { 0 }]));
-    // a máscara do modelo é grosseira (256 px): uma folga para não sobrar um fio do objeto em volta do buraco
-    Ok(crate::bgremove::morph(&found, (w.max(h) / OUT).max(2), true))
+    if soft {
+        // borda suave: a passagem do "fora" para o "dentro" vira uma rampa de alguns pixels
+        let ramp = (w.max(h) as f32 / OUT as f32 / 2.0).max(1.0);
+        return Ok(GrayImage::from_fn(w, h, |x, y| {
+            let v = big.get_pixel(x, y)[0];
+            Luma([(1.0 / (1.0 + (-v * 4.0 / ramp).exp()) * 255.0).round() as u8])
+        }));
+    }
+    Ok(GrayImage::from_fn(w, h, |x, y| Luma([if big.get_pixel(x, y)[0] > 0.0 { 255 } else { 0 }])))
 }
 
 /// Reconhece cada objeto marcado (`objects`: os pontos de cada um) e junta tudo numa máscara, no tamanho da imagem.

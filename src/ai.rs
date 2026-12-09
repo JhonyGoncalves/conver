@@ -74,7 +74,6 @@ pub fn download_verified(
     let part = dst.with_file_name(format!("{}.baixando", dst.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()));
     let resp = crate::integration::agent()
         .get(url)
-        .timeout(std::time::Duration::from_secs(60 * 30))
         .call()
         .map_err(|e| format!("não foi possível baixar {label} ({e})."))?;
     let total: u64 = resp.header("Content-Length").and_then(|v| v.parse().ok()).unwrap_or(size_hint).max(1);

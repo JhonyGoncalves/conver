@@ -91,7 +91,7 @@ pub fn keyframes_quick(src: &Path) -> Vec<f64> {
 }
 
 /// Tempos exatos dos quadros-chave entre `from` e `to`.
-fn keyframes_in(src: &Path, from: f64, to: f64) -> Result<Vec<f64>, String> {
+pub(crate) fn keyframes_in(src: &Path, from: f64, to: f64) -> Result<Vec<f64>, String> {
     let args = s(&["-hide_banner", "-ss", &format!("{from:.3}"), "-t", &format!("{:.3}", to - from), "-copyts", "-skip_frame", "nokey", "-i", &path_s(src), "-map", "0:v:0", "-fps_mode", "passthrough", "-vf", "showinfo", "-f", "null", "-"]);
     Ok(pts_times(&String::from_utf8_lossy(&run_log(&args)?.stderr)))
 }
@@ -184,7 +184,7 @@ pub fn write(
     on_progress: &dyn Fn(f32),
     cancelled: &dyn Fn() -> bool,
 ) -> Result<(), String> {
-    let dir: PathBuf = std::env::temp_dir().join(format!("conver_inteligente_{}", std::process::id()));
+    let dir: PathBuf = std::env::temp_dir().join(format!("conver_inteligente_{}", crate::tools::temp_tag()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let result = (|| {

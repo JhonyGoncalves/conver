@@ -59,6 +59,20 @@ pub fn url_problem(url: &str) -> Option<&'static str> {
     site.iter().any(|s| u.contains(s)).then_some("Isso parece o endereço da página do site, não o da API. Use um dos botões acima ou o endereço da documentação do serviço (para a DeepSeek: https://api.deepseek.com).")
 }
 
+/// A chave não sai sem criptografia: `http://` só para uma IA no próprio PC ou na rede de casa.
+fn insecure(cfg: &Config) -> Result<(), String> {
+    let u = cfg.base_url.trim().to_lowercase();
+    let Some(rest) = u.strip_prefix("http://") else { return Ok(()) };
+    let host = rest.split(['/', '?']).next().unwrap_or("");
+    let host = host.rsplit_once(':').filter(|(h, p)| !h.is_empty() && p.chars().all(|c| c.is_ascii_digit())).map_or(host, |(h, _)| h);
+    let local = matches!(host, "localhost" | "127.0.0.1" | "[::1]" | "::1") || host.ends_with(".local") || host.starts_with("192.168.") || host.starts_with("10.") || (host.starts_with("172.") && host.split('.').nth(1).and_then(|n| n.parse::<u8>().ok()).is_some_and(|n| (16..=31).contains(&n)));
+    if local || cfg.key.trim().is_empty() {
+        Ok(())
+    } else {
+        Err("o endereço da IA começa com http:// (sem criptografia) e não é deste PC: a chave iria aberta pela internet. Use https://.".into())
+    }
+}
+
 /// Configuração salva (a chave vai protegida).
 #[derive(Clone, Debug, Serialize, Deserialize, Default, PartialEq)]
 #[serde(default)]
@@ -140,6 +154,7 @@ pub enum Part {
 
 /// Pede uma resposta à IA. `system` diz como ela deve se comportar.
 pub fn ask(cfg: &Config, system: &str, parts: &[Part], max_tokens: u32) -> Result<String, String> {
+    insecure(cfg)?;
     let agent = ureq::AgentBuilder::new().timeout(std::time::Duration::from_secs(180)).build();
     let (url, body, req) = match cfg.provider {
         Provider::Anthropic => {
@@ -202,6 +217,7 @@ pub fn ask(cfg: &Config, system: &str, parts: &[Part], max_tokens: u32) -> Resul
 
 /// Modelos que a conta pode usar (`GET /models`), em ordem alfabética.
 pub fn list_models(cfg: &Config) -> Result<Vec<String>, String> {
+    insecure(cfg)?;
     let agent = ureq::AgentBuilder::new().timeout(std::time::Duration::from_secs(30)).build();
     let url = format!("{}/models", cfg.base_url);
     let mut req = agent.get(&url);

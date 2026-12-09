@@ -1,5 +1,34 @@
 # Lista de mudanças
 
+## 2.5.0
+
+- **Editor de vídeo:** monte vídeos inteiros no Conver. Linha do tempo magnética com vários clipes, imagens, textos e músicas; dividir, aparar, mudar velocidade, volume e cor de cada clipe; zoom e enquadramento animados por quadros-chave; marcadores; desfazer e refazer. A prévia toca em tempo real, com som, e a exportação usa a placa de vídeo quando dá. Projetos em `.cvid`, com salvamento automático e recuperação.
+- **Efeitos e transições:** zoom rápido e lento, tremida, câmera na mão, lupa, escurecer o resto, desfocar uma área, seta, círculo, marca-texto, vinheta, granulado, brilho, barras de cinema, falha digital, VHS, TV antiga e mais, cada um com os seus ajustes. Transições simples e de movimento entre os clipes. Efeitos de som: eco, salão, caverna, abafado, debaixo d'água, voz grave ou fina, robô, telefone, rádio antigo e megafone.
+- **Legendas e transcrição no editor:** transcreve a fala, gera as legendas com estilos prontos e deixa editar cada frase; também abre .srt, .vtt e .ass.
+- **Batidas da música:** o Conver acha o ritmo da música, marca as batidas na linha do tempo, encaixa os cortes nelas ou divide o vídeo em cada uma. A música abaixa sozinha quando alguém fala.
+- **Automático:** cortar silêncios e achar os melhores momentos direto no projeto.
+- **Vários clipes de uma vez:** escolha com Ctrl, Shift, Ctrl+A ou arrastando uma caixa; apagar, duplicar, copiar, dividir, mover e mudar ajustes valem para todos.
+- **Projetos longos:** centenas de cortes num podcast de horas continuam leves na prévia e na exportação.
+- **Editor de imagens:** camadas com grupos, mesclagem, máscaras e máscara de recorte; texto com palavras em destaque, sombra e contorno; formas, setas, pincel, borracha, retoque, balde, degradê e conta-gotas; seleção por retângulo, laço magnético ou objeto com IA; remover fundo de uma camada; curva de tons e ajustes de cor; cortar e mudar o tamanho da tela; inserir um quadro de vídeo como camada. Modelos prontos e salvos por você, exportação em vários tamanhos de uma vez e projetos com recuperação.
+- **Visual mais denso, no estilo do Windows 11:** controles menores e alinhados, ícones próprios desenhados para o Conver e sliders e caixas de seleção novos.
+- **Correções (revisão completa do app):**
+  - Exportar por cima de uma mídia do projeto não apaga mais o original. Um arquivo que já existe só é trocado quando a exportação termina.
+  - Fechar o app ou aplicar uma atualização com trabalho em andamento ou edição sem salvar agora pergunta antes.
+  - Os programas abertos pelo Conver (FFmpeg, IA) fecham junto com ele.
+  - Dois trabalhos ao mesmo tempo não dividem mais arquivos temporários.
+  - Renomear em lote desfaz tudo se algo falhar no meio e recusa nomes reservados do Windows ou longos demais.
+  - Apagar um fluxo não apaga mais o histórico de outro com nome parecido. Fluxos, predefinições e projetos são gravados sem risco de ficarem pela metade.
+  - A exportação com foto JPG e texto não trava mais.
+  - O corte rápido não repete trechos: quando o vídeo tem poucos quadros-chave, o corte é feito no modo Preciso e o resultado avisa.
+  - Juntar vídeos de celular sai em pé, sem a marca de giro.
+  - Marca d'água em PDF com €, cirílico e outras letras sai certa.
+  - Arquivos com `%` no nome funcionam em todas as ferramentas.
+  - A gravação de tela guarda os pedaços se algo falhar no fim.
+  - Uma opção escrita errado na linha de comando agora dá erro e lista as certas.
+  - A chave da API não é mais enviada para endereços sem HTTPS, exceto os do próprio PC.
+  - Downloads de modelos grandes não param mais depois de 30 minutos.
+- **MCP e linha de comando:** ferramentas novas `video_compose` (monta um vídeo com clipes, textos, músicas, efeitos e transições) e `video_project_info`.
+
 ## 2.1.2
 
 - **Corte inteligente em mais vídeos:** em alguns vídeos o corte Inteligente falhava e o Conver refazia tudo no modo Preciso, bem mais devagar. Eram dois casos: vídeos com um bloco de informação (SEI) depois do quadro-chave, como os do Flow ("Error muxing a packet"), e vídeos cujo quadro-chave não é IDR, como os do Papo de Elite ("reference count overflow"). Os dois agora saem no modo Inteligente.

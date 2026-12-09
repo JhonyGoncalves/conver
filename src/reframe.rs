@@ -151,7 +151,7 @@ pub fn reframe(src: &Path, out_dir: Option<&Path>, o: Opts, on_progress: &dyn Fn
     let found = targets.iter().filter(|t| t.is_some()).count();
     let path = camera_path(&targets, w as f64, crop_w as f64, o.follow);
     // um comando por quadro de saída (a 30 por segundo), interpolando entre as amostras
-    let dir = std::env::temp_dir().join(format!("conver_vertical_{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("conver_vertical_{}", crate::tools::temp_tag()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let mut cmds = String::new();

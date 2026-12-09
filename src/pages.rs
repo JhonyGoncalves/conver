@@ -4,7 +4,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use eframe::egui::{self, Align, ColorImage, RichText, TextureHandle, TextureOptions, Ui, vec2};
+use eframe::egui::{self, ColorImage, RichText, TextureHandle, TextureOptions, Ui, vec2};
 
 use crate::download::{self, Kind};
 use crate::history;
@@ -73,7 +73,18 @@ pub fn run_single(ctl: &Ctl, tool: &str, input: &str, work: impl FnOnce() -> Res
     }
 }
 
-fn alert(text: impl Into<String>) {
+/// Pergunta com Sim e Não; `true` = Sim.
+pub fn confirm(text: &str) -> bool {
+    rfd::MessageDialog::new()
+        .set_title(crate::i18n::tr("Conver"))
+        .set_level(rfd::MessageLevel::Warning)
+        .set_description(text)
+        .set_buttons(rfd::MessageButtons::YesNo)
+        .show()
+        == rfd::MessageDialogResult::Yes
+}
+
+pub fn alert(text: impl Into<String>) {
     rfd::MessageDialog::new().set_title(crate::i18n::tr("Conver")).set_description(crate::i18n::tr(text.into())).show();
 }
 
@@ -141,7 +152,7 @@ impl ResultPreview {
         std::thread::spawn(move || {
             let result = imaging::process(&key.0, &key.1).and_then(|out| {
                 let img = image::load_from_memory(&out.bytes).map_err(|e| e.to_string())?;
-                let t = imaging::thumbnail(&img, 900);
+                let t = imaging::thumbnail(&img, 1600);
                 let ci = ColorImage::from_rgba_unmultiplied([t.width() as usize, t.height() as usize], t.as_raw());
                 let tex = ctx.load_texture("preview", ci, TextureOptions::LINEAR);
                 Ok(PrevData { tex, info: out.info, size: out.bytes.len() as u64, dims: out.dims })
@@ -192,6 +203,9 @@ pub struct ImagePage {
     bg_color: [u8; 3],
     hard: bool,
     scale: u32,
+    zoom: widgets::ZoomView,
+    /// O original em resolução boa para o zoom (as miniaturas da lista são pequenas).
+    orig: crate::extras6::LivePreview,
 }
 
 impl ImagePage {
@@ -226,6 +240,8 @@ impl ImagePage {
             bg_color: [0xF1, 0x30, 0x30],
             hard: true,
             scale: 2,
+            zoom: Default::default(),
+            orig: Default::default(),
         }
     }
 
@@ -233,7 +249,7 @@ impl ImagePage {
         match self.tool {
             ImgTool::Resize => (
                 "Redimensionar imagem",
-                "Altere as dimensões de uma ou várias imagens, por porcentagem ou em pixels.",
+                "Mude o tamanho de várias imagens, em porcentagem ou pixels.",
                 "Redimensionar",
             ),
             ImgTool::Compress => (
@@ -243,38 +259,38 @@ impl ImagePage {
             ),
             ImgTool::Quality => (
                 "Diminuir qualidade",
-                "Escolha de 1 a 100. JPG e WEBP mantêm o formato; os demais viram JPG (ou WEBP, se tiverem transparência).",
+                "Escolha de 1 a 100; JPG e WEBP mantêm o formato.",
                 "Aplicar",
             ),
             ImgTool::Convert => ("Converter formato de imagem", "Converta entre PNG, JPG, WEBP, BMP, GIF, TIFF e ICO.", "Converter"),
             ImgTool::Transform => (
                 "Girar, espelhar e recortar",
-                "Gire, espelhe ou recorte as imagens numa proporção pronta (o recorte é centralizado).",
+                "Gire, espelhe ou recorte numa proporção pronta.",
                 "Aplicar",
             ),
             ImgTool::Strip => (
                 "Remover metadados",
-                "Apaga informações escondidas da foto (EXIF, localização GPS, câmera, data) sem perder qualidade.",
+                "Apaga EXIF, GPS, câmera e data, sem perder qualidade.",
                 "Remover",
             ),
             ImgTool::RemoveBg => (
                 "Remover fundo",
-                "Tire o fundo de fotos de pessoas, produtos e animais com inteligência artificial, no seu PC e sem internet.",
+                "Tire o fundo de fotos com IA, no seu PC e sem internet.",
                 "Remover fundo",
             ),
             ImgTool::Upscale => (
                 "Ampliar com IA",
-                "Aumente imagens 2× ou 4× sem borrar: a inteligência artificial recria os detalhes. Roda no seu PC, sem internet.",
+                "Aumente imagens 2× ou 4× sem borrar, com IA no seu PC.",
                 "Ampliar",
             ),
             ImgTool::Adjust => (
                 "Ajustes de cor",
-                "Mude brilho, contraste e saturação ou aplique um filtro pronto. Confira na prévia antes de salvar.",
+                "Brilho, contraste, saturação e filtros prontos.",
                 "Aplicar",
             ),
             ImgTool::Pdf => (
                 "Imagens para PDF",
-                "Junte várias imagens num único PDF, uma por página, na ordem da lista.",
+                "Junte imagens num PDF, uma por página, na ordem da lista.",
                 "Criar PDF",
             ),
         }
@@ -331,17 +347,17 @@ impl ImagePage {
                 if self.px_mode {
                     row(ui, p, "Tamanho:", |ui| {
                         ui.label(crate::i18n::tr("Largura"));
-                        ui.add(egui::TextEdit::singleline(&mut self.w).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("px")).desired_width(70.0));
+                        ui.add(egui::TextEdit::singleline(&mut self.w).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("px")).desired_width(70.0));
                         ui.add_space(8.0);
                         ui.label(crate::i18n::tr("Altura"));
-                        ui.add(egui::TextEdit::singleline(&mut self.h).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("px")).desired_width(70.0));
+                        ui.add(egui::TextEdit::singleline(&mut self.h).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("px")).desired_width(70.0));
                         ui.add_space(8.0);
                         crate::widgets::check(ui, &mut self.keep, crate::i18n::tr("Manter proporção"));
                     });
                     hint(ui, p, "Com a proporção mantida, a imagem cabe dentro da largura/altura informada.");
                 } else {
                     row(ui, p, "Tamanho:", |ui| {
-                        ui.add(egui::Slider::new(&mut self.pct, 1..=200).suffix("%"));
+                        ui.add(crate::widgets::Slider::new(&mut self.pct, 1..=200).suffix("%"));
                     });
                 }
             }
@@ -354,7 +370,7 @@ impl ImagePage {
             }
             ImgTool::Quality => {
                 row(ui, p, "Qualidade:", |ui| {
-                    ui.add(egui::Slider::new(&mut self.quality, 1..=100));
+                    ui.add(crate::widgets::Slider::new(&mut self.quality, 1..=100));
                 });
             }
             ImgTool::Convert => {
@@ -426,7 +442,7 @@ impl ImagePage {
             ImgTool::Adjust => {
                 for (label, v) in [("Brilho:", &mut self.brightness), ("Contraste:", &mut self.contrast), ("Saturação:", &mut self.saturation)] {
                     row(ui, p, label, |ui| {
-                        ui.add(egui::Slider::new(v, -100..=100));
+                        ui.add(crate::widgets::Slider::new(v, -100..=100));
                         if *v != 0 && widgets::secondary(ui, p, "Zerar", true) {
                             *v = 0;
                         }
@@ -443,7 +459,7 @@ impl ImagePage {
                     segmented(ui, p, &mut self.page, &opts);
                 });
                 row(ui, p, "Nome do PDF:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.pdf_name).margin(crate::widgets::FIELD_MARGIN).desired_width(240.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.pdf_name).margin(crate::widgets::field_margin()).desired_width(200.0));
                     ui.label(RichText::new(crate::i18n::tr(".pdf")).color(p.muted));
                 });
                 hint(ui, p, "Use ↑ e ↓ na lista para mudar a ordem das páginas.");
@@ -451,91 +467,68 @@ impl ImagePage {
         }
     }
 
-    fn preview_ui(&mut self, ui: &mut Ui, p: &Palette, thumbs: &Thumbs, height: f32) {
-        card(ui, p, |ui| {
+    /// Prévia com zoom em `rect`: Original/Resultado e o tamanho numa linha em cima.
+    fn preview_ui(&mut self, ui: &mut Ui, p: &Palette, thumbs: &Thumbs, rect: egui::Rect) {
+        let path = self.queue.selected_path().cloned();
+        if let Some(src) = path.clone() {
+            self.orig.update(ui.ctx(), format!("{src:?}"), move || crate::extras6::base_image(&src).and_then(|f| std::fs::read(&f.0).map_err(|e| e.to_string())));
+        }
+        let original = path.as_ref().map(|f| thumbs.get(f));
+        let result = if self.show_result { self.preview.current() } else { None };
+        let orig_size = path.as_ref().map(|f| tools::human_size(tools::file_size(f))).unwrap_or_default();
+        let caption = match (&path, self.show_result, &result, &original) {
+            (None, ..) => String::new(),
+            (_, true, Some(Ok(d)), _) => format!("{}×{}  •  {}   ({})", d.dims.0, d.dims.1, tools::human_size(d.size), d.info),
+            (_, true, ..) => String::new(),
+            (_, false, _, Some(Thumb::Ready { dims, .. })) => {
+                let page = if self.tool == ImgTool::Pdf { format!("Página {}  •  ", self.queue.selected + 1) } else { String::new() };
+                format!("{page}{}×{}  •  {orig_size}", dims.0, dims.1)
+            }
+            _ => String::new(),
+        };
+        let bar = egui::Rect::from_min_size(rect.min, vec2(rect.width(), 34.0));
+        widgets::ws_at(ui, bar, |ui| {
             ui.horizontal(|ui| {
-                ui.label(RichText::new(crate::i18n::tr("Prévia")).family(bold()).color(p.text));
                 if self.tool != ImgTool::Pdf {
-                    ui.with_layout(crate::widgets::back(Align::Center), |ui| {
-                        segmented(ui, p, &mut self.show_result, &[(false, "Original"), (true, "Resultado")]);
-                    });
+                    segmented(ui, p, &mut self.show_result, &[(false, "Original"), (true, "Resultado")]);
+                    ui.add_space(8.0);
                 }
+                ui.add(egui::Label::new(RichText::new(crate::i18n::tr(caption)).size(13.0).color(p.muted)).truncate());
             });
-            ui.add_space(4.0);
-            let Some(path) = self.queue.selected_path().cloned() else {
-                ui.allocate_ui(vec2(ui.available_width(), height), |ui| {
-                    ui.centered_and_justified(|ui| {
-                        ui.label(RichText::new(crate::i18n::tr("Adicione uma imagem para ver a prévia")).color(p.muted));
-                    });
-                });
-                return;
-            };
-            let original = thumbs.get(&path);
-            let result = if self.show_result { self.preview.current() } else { None };
-            let area = vec2(ui.available_width(), height - 44.0);
-            let (rect, _) = ui.allocate_exact_size(area, egui::Sense::hover());
-            ui.painter().rect_filled(rect, 8, p.input);
-            let checker = self.tool == ImgTool::RemoveBg;
-            let draw = |ui: &mut Ui, tex: &TextureHandle| {
-                let s = tex.size_vec2();
-                let size = widgets::fit((s.x, s.y), area - vec2(16.0, 16.0));
-                if checker {
-                    widgets::checkerboard(ui.painter(), egui::Rect::from_center_size(rect.center(), size));
-                }
-                ui.painter().image(
-                    tex.id(),
-                    egui::Rect::from_center_size(rect.center(), size),
-                    egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
-                    egui::Color32::WHITE,
-                );
-            };
-            let center_text = |ui: &mut Ui, t: &str, c| {
-                ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, crate::i18n::tr(t), egui::FontId::proportional(14.0), c);
-            };
-            let orig_size = tools::human_size(tools::file_size(&path));
-            let caption = if self.show_result {
-                match &result {
-                    Some(Ok(d)) => {
-                        draw(ui, &d.tex);
-                        format!("Resultado: {}×{}  •  {}   ({})", d.dims.0, d.dims.1, tools::human_size(d.size), d.info)
-                    }
-                    Some(Err(e)) => {
-                        center_text(ui, e, p.accent);
-                        String::new()
-                    }
-                    None => {
-                        if let Thumb::Ready { tex, .. } = &original {
-                            draw(ui, tex);
-                            ui.painter().rect_filled(rect, 8, p.input.gamma_multiply(0.6));
-                        }
-                        center_text(ui, "Gerando prévia…", p.text);
-                        String::new()
-                    }
-                }
-            } else {
-                match &original {
-                    Thumb::Ready { tex, dims } => {
-                        draw(ui, tex);
-                        let page = if self.tool == ImgTool::Pdf {
-                            format!("Página {}  •  ", self.queue.selected + 1)
-                        } else {
-                            String::new()
-                        };
-                        format!("{page}Original: {}×{}  •  {orig_size}", dims.0, dims.1)
-                    }
-                    Thumb::Loading => {
-                        center_text(ui, "Carregando…", p.muted);
-                        String::new()
-                    }
-                    Thumb::Failed => {
-                        center_text(ui, "Não foi possível abrir esta imagem.", p.accent);
-                        String::new()
-                    }
-                }
-            };
-            ui.add_space(2.0);
-            ui.add(egui::Label::new(RichText::new(crate::i18n::tr(caption)).size(13.0).color(p.muted)).truncate());
         });
+        let area = egui::Rect::from_min_max(egui::pos2(rect.min.x, rect.min.y + 40.0), rect.max);
+        let checker = self.tool == ImgTool::RemoveBg;
+        let orig_dims = match &original {
+            Some(Thumb::Ready { dims, .. }) => Some((dims.0 as f32, dims.1 as f32)),
+            _ => None,
+        };
+        let empty = "Adicione uma imagem para ver a prévia";
+        if path.is_none() {
+            widgets::zoom_image(ui, p, &mut self.zoom, area, None, None, false, empty, true, true);
+            return;
+        }
+        match (self.show_result, &result) {
+            (true, Some(Ok(d))) => {
+                let size = (d.dims.0 as f32, d.dims.1 as f32);
+                widgets::zoom_image(ui, p, &mut self.zoom, area, Some(&d.tex), Some(size), checker, empty, true, true);
+            }
+            (true, Some(Err(e))) => {
+                widgets::zoom_image(ui, p, &mut self.zoom, area, None, None, false, e, true, true);
+            }
+            (true, None) => {
+                let tex = self.orig.tex.clone();
+                widgets::zoom_image(ui, p, &mut self.zoom, area, tex.as_ref(), orig_dims, false, "Gerando prévia…", true, true);
+                widgets::preview_chip(ui, area, 0, "Gerando prévia…");
+            }
+            (false, _) => {
+                let tex = self.orig.tex.clone();
+                let waiting = match &original {
+                    Some(Thumb::Failed) => "Não foi possível abrir esta imagem.",
+                    _ => "Carregando…",
+                };
+                widgets::zoom_image(ui, p, &mut self.zoom, area, tex.as_ref(), orig_dims, false, waiting, true, true);
+            }
+        }
     }
 
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette, thumbs: &Thumbs) {
@@ -545,23 +538,16 @@ impl ImagePage {
         let want = self.queue.selected_path().cloned().zip(self.op().ok());
         self.preview.update(ui.ctx(), if self.show_result { want } else { None });
 
-        let height = 300.0;
-        ui.horizontal_top(|ui| {
-            let total = ui.available_width();
-            let left = (total * 0.42).max(300.0);
-            ui.allocate_ui_with_layout(vec2(left, height + 80.0), crate::widgets::down(), |ui| {
-                widgets::file_list(ui, p, &mut self.queue, Some(thumbs), None, height);
-            });
-            ui.allocate_ui_with_layout(vec2(ui.available_width(), height + 80.0), crate::widgets::down(), |ui| {
-                self.preview_ui(ui, p, thumbs, height);
-            });
-        });
-        ui.add_space(4.0);
-        card(ui, p, |ui| self.options_ui(ui, p));
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
+        let ws = widgets::ws_begin(ui, p, 96.0);
+        let before = self.queue.selected_path().cloned();
+        widgets::ws_files(ui, p, &ws, &mut self.queue, Some(thumbs), None);
+        if self.queue.selected_path() != before.as_ref() {
+            self.zoom.reset();
+        }
+        self.preview_ui(ui, p, thumbs, ws.preview);
+        widgets::ws_body(ui, ws.body, "imagem_ajustes", |ui| self.options_ui(ui, p));
 
-        match widgets::action_bar(ui, p, &self.job, action, !self.queue.files.is_empty()) {
+        match widgets::ws_foot(ui, p, &ws, &mut self.out, &self.job, action, !self.queue.files.is_empty()) {
             Act::Start if self.tool == ImgTool::Pdf => self.start_pdf(ui.ctx(), title),
             Act::Start => match self.op() {
                 Ok(op) => {

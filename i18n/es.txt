@@ -28,1848 +28,2632 @@
 28|el archivo no tiene audio.
 29|falla de la IA: {e}
 30|indica al menos dos opciones.
-31|Imágenes
-32|Quitar fondo
-33|Quita el fondo de fotos de personas, productos y animales con inteligencia artificial, en tu PC y sin internet.
-34|Pincel:
-35|Solo ver
-36|Mantener
-37|Quitar
-38|Quitar objeto
-39|Borrar y rellenar (IA)
-40|Deshacer
-41|Limpiar
-42|Ver el original
-43|Elige "Mantener" o "Quitar" y pinta para corregir el recorte; "Quitar objeto" elimina una parte con un clic y la deja transparente.
-44|Pinta lo que debe quedarse en la imagen (verde).
-45|Pinta lo que debe irse con el fondo (rojo).
-46|Haz clic en un objeto: la IA reconoce su contorno y desaparece, dejando transparencia y nada nuevo en su lugar. ¿Tomó poco o demasiado? Usa Deshacer y haz clic en otro punto, o arrastra sobre él.
-47|Pinta un objeto, persona o texto: la IA lo borra y rellena con lo que habría detrás.
-48|Fondo nuevo:
-49|Transparente
-50|Blanco
-51|Negro
-52|Color
-53|Qué hacer:
-54|Quitar el fondo
-55|Quitar solo lo que marque
-56|Encontrar el objeto:
+31|el sonido es demasiado corto para tener un ritmo.
+32|no encontré un ritmo en este sonido.
+33|Imágenes
+34|Quitar fondo
+35|Quita el fondo de las fotos con IA, en tu PC y sin internet.
+36|Solo ver
+37|Mantener
+38|Quitar
+39|Quitar objeto
+40|Rellenar (IA)
+41|Tamaño del pincel
+42|Deshacer la última pincelada
+43|Borrar todas las pinceladas
+44|Ver el original
+45|Quitar lo que marqué
+46|Fondo nuevo
+47|Transparente
+48|Blanco
+49|Negro
+50|Color
+51|Qué hacer
+52|"Solo lo que yo marque" no quita el fondo: solo sale lo que pintes con "Quitar", "Quitar objeto" o "Rellenar (IA)".
+53|Quitar el fondo
+54|Solo lo que yo marque
+55|Encontrar el objeto
+56|Automático: los fondos de un solo color (logos, iconos, dibujos) se quitan por el color; las fotos, con la IA.
 57|Automático
 58|IA (fotos)
-59|Color de fondo (logos, dibujos)
-60|Interior del objeto:
-61|En un dibujo de contorno, "Mantener" conserva las partes oscuras de dentro; "Quitar" abre huecos, como el centro de la letra O. Si el contorno tiene un hueco, pinta "Mantener" encima para cerrarlo.
-62|Borde:
-63|Definido
-64|Suave (cabello, pelo)
-65|Precisión:
-66|Más alta recorta más (solo lo que seguro es el sujeto); más baja mantiene más (sombras, pelos sueltos).
-67|Ajustar el borde:
-68| px
-69|Suavizar el borde:
-70|Antialiasing:
-71|Borde liso, sin "escalones"
-72|Volver al predeterminado
-73|Los ajustes valen para todas las imágenes de la lista; las pinceladas, solo para la imagen en la que pintaste.
-74|Quitar lo que marqué
-75|nada marcado en esta imagen.
-76|no se pudo guardar: {e}
-77|fondo quitado • se mantuvo el {kept:.0}% de la imagen
-78|Agrega una imagen para empezar.
-79|Actualizando la vista previa…
-80|no se encontró el modelo para quitar el fondo (carpeta modelos).
-81|respuesta inesperada del modelo.
-82|Reels
-83|Caja de color
-84|Una palabra a la vez
-85|Apareciendo
-86|Clásica
-87|Franja oscura
-88|el archivo no tiene video.
-89|no se encontró habla en el video.
-90|no se pudo guardar el subtítulo: {e}
-91|{} palabras • {}
-92|ffmpeg falló
-93|Videos
-94|Así queda el subtítulo en tu vídeo
-95|Preparando…
-96|Haz clic derecho para borrar este estilo.
-97|Animación:
-98|Resaltar palabra por palabra
-99|Efecto:
-100|Palabra en color
-101|Caja
-102|Saltito
-103|Colores:
-104|Texto
-105|Resaltado
-106|Contorno
-107|Posición:
-108|Arriba
-109|En el medio
-110|Abajo
-111|Palabras juntas:
-112|En mayúsculas
-113|Más ajustes
-114|Fuente:
-115|Negrita
-116|Cursiva
-117|Tamaño:
-118|Contorno:
-119|Sombra:
-120|Franja detrás:
-121|Horizontal:
-122|Vertical:
-123|Guardar estilo:
-124|nombre del estilo
-125|Guardar
-126|Transcribir el vídeo
-127|Transcribiendo…
-128|{} palabras
-129|Error.
-130|Abrir subtítulo…
-131|✖ no se encontraron frases en el archivo.
-132|✔ {} frases
-133|✖ no se pudo leer el subtítulo: {e}
-134|Guardar .srt…
-135|✔ Guardado: {}
-136|✖ no se pudo guardar: {e}
-137|Añade un vídeo para empezar.
-138|Transcribe el vídeo (o abre un subtítulo .srt) para ver y corregir las frases aquí.
-139|Corrige el texto y los tiempos de cada frase. Haz clic en el número para ver la frase en la vista previa.
-140|Borrar la frase
-141|Nueva frase después de esta
-142|{n} frases  •  {words} palabras
-143|Subtítulos
-144|Subtitula vídeos con Whisper, en tu PC y sin internet: grábalos directamente o revisa el texto antes, con subtítulos fijos o animados palabra por palabra.
-145|✖ no se encontró habla en el vídeo.
-146|✔ {} frases. Corrige lo que necesites y grábalas en el vídeo.
-147|Modo:
-148|Revisar el texto antes
-149|Transcribe el vídeo elegido y muestra las frases para que las corrijas antes de grabar.
-150|Transcribe y graba el subtítulo en todos los vídeos de la lista, sin parar.
-151|Idioma hablado:
-152|Modelo:
-153|Haz clic o arrastra en la vista previa para cambiar la posición.
-154|Guardar también el subtítulo (.ass)
-155|Grabar en el vídeo
-156|Subtitular
-157|vocabulario no válido: {e}
-158|la IA no devolvió el vector esperado.
-159|no se pudo leer un fotograma del vídeo.
-160|no se pudo abrir la imagen: {e}
-161|el elemento no tiene texto.
-162|Dropbox
-163|Google Drive
-164|no se encontró OneDrive, Google Drive ni Dropbox en este PC (instala la aplicación del servicio e inicia sesión).
-165|servicio desconocido.
-166|no se encontró la carpeta de {} en este PC: instala su aplicación e inicia sesión en tu cuenta.
-167|no se pudo crear {}: {e}
-168|el webhook respondió error {}: {}
-169|no se pudo llamar al webhook: {}
-170|{} elemento(s) enviados (respuesta {})
-171|{} archivo(s) enviados
-172|corte {}: "{}" no es válido (usa segundos o 1:30).
-173|corte {}: se esperaba un objeto con "start" y "end".
-174|corte {}: campo desconocido "{}".
-175|corte {}: falta "start".
-176|corte {}: el fin debe ser después del inicio.
-177|corte {}: "action" debe ser "keep" o "remove".
-178|JSON no válido: {}
-179|campo desconocido "{}".
-180|falta la lista "cuts".
-181|la lista "cuts" está vacía.
-182|"output" debe ser "together" o "separate".
-183|"precise" debe ser true o false.
-184|"mode" debe ser "fast", "precise" o "smart".
-185|no se pudo leer {}: {}
-186|el reconocimiento de voz no respondió: {e}
-187|Preparando el modelo…
-188|Descargando el modelo… {:.0}%
-189|no hay puerto libre para el reconocimiento de voz.
-190|no se pudo iniciar el reconocimiento de voz: {e}
-191|el reconocimiento de voz se cerró al cargar el modelo.
-192|el reconocimiento de voz tardó demasiado en empezar.
-193|Escuchando… habla con libertad.
-194|Se detuvo: {e}
-195|Detenido.
-196|{size} • {}
-197|hoja no encontrada (foto entera)
-198|320 kbps
-199|192 kbps
-200|128 kbps
-201|no se encontró yt-dlp (debería estar en la carpeta bin).
-202|no se encontró ffmpeg (debería estar en la carpeta bin).
-203|Mejor
-204|no se pudo iniciar yt-dlp: {e}
-205|Procesando con ffmpeg…
-206|{prefix}Descargando: {title}   {speed}
-207|este video no tiene imagen de portada.
-208|este sitio pidió iniciar sesión. En "Sesión del navegador", elige el navegador en el que tienes la sesión iniciada y vuelve a intentarlo.
-209|la descarga falló.
-210|Editar imagen
-211|Cambia una imagen con IA en tu PC: escribe qué cambiar, pinta un área y di qué poner, o crea una versión parecida.
-212|Cómo editar:
-213|Pedir un cambio
-214|Pintar y pedir
-215|Variar la imagen
-216|Qué cambiar
-217|ej.: hazla de noche con cielo estrellado; cambia la camisa por una azul; quita a las personas del fondo
-218|Qué poner en el área pintada
-219|ej.: un sombrero de paja; una ventana; flores rojas
-220|Cómo debe quedar
-221|ej.: la misma escena en otoño; estilo acuarela
-222|Z-Image Turbo (el mejor)
-223|SDXL Lightning
-224|Rápido
-225|Cuánto cambiar:
-226|Poco
-227|Mediano
-228|Mucho
-229|Calidad:
-230|Rápida
-231|Mejor (más lenta)
-232|Cuántas:
-233|Idioma:
-234|Traducir el pedido al inglés con la IA configurada
-235|FLUX.2 klein 4B
-236|✔ Listo en este equipo.
-237|Se descarga una vez, en la primera edición ({}).
-238|Usa el modelo de edición {what}; cambia solo lo que pidas y mantiene el resto. Unos minutos por imagen.
-239|Solo cambia el área pintada; el resto de la imagen queda igual.
-240|Crea una imagen nueva parecida a la original: "Poco" mantiene casi todo, "Mucho" cambia bastante.
-241|Haz clic para abrir
-242|Seguir editando esta
-243|Editar
-244|Traduciendo el pedido…
-245|Pedido en inglés: {t}
-246|Sin traducción ({e}); se usa el texto tal cual.
-247|Editando…
-248|✔ {} imagen(es) en {}
-249|Listo.
-250|La IA está editando…
-251|Archivos
-252|Renombrar en lote
-253|Renombra muchos archivos a la vez. Revisa los nombres nuevos antes de aplicar; se puede deshacer.
-254|Nombres nuevos
-255|Agrega archivos para ver los nombres nuevos.
-256|→ {n}   ({why})
-257|Nombre base:
-258|vacío = mantener el nombre actual
-259|Reemplazar texto:
-260|buscar
-261|por
-262|reemplazar
-263|Agregar:
-264|antes (prefijo)
-265|después (sufijo)
-266|Numeración:
-267|Numerar
-268|empezando en
-269|dígitos
-270|separador
-271|Letras:
-272|minúsculas
-273|MAYÚSCULAS
-274|La extensión (.jpg, .mp4…) siempre se mantiene. Los archivos se renombran en la misma carpeta.
-275|Se renombrarán {changed} archivo(s).
-276|Renombrar
-277|✔ {} archivo(s) renombrados.
-278|Nombres originales restaurados.
-279|Generador de códigos QR
-280|Crea un código QR de un enlace, texto, Wi-Fi o contacto y guárdalo como imagen PNG.
-281|Contenido
-282|https://… o cualquier texto
-283|Pegar
-284|Plantilla de Wi-Fi
-285|En la plantilla de Wi-Fi, cambia NomeDaRede y SenhaDaRede por los datos de tu red.
-286|Color:
-287|Corrección de errores:
-288|Baja
-289|Media
-290|Alta
-291|La corrección alta hace el código más denso, pero se sigue leyendo aunque esté sucio o arrugado.
-292|Vista previa
-293|Escribe algo para generar
-294|Guardar PNG…
-295|Código QR
-296|✔ Guardado en {}
-297|Copiar imagen
-298|✔ Copiado; pega con Ctrl+V.
-299|Historial
-300|Las últimas conversiones y descargas hechas en Conver.
-301|Sí, borrar
-302|Cancelar
-303|Borrar historial
-304|Todavía no hay nada aquí
-305|Los archivos que conviertas o descargues aparecen en esta lista.
-306|{} → {out}
-307|el archivo ya no existe
-308|Mostrar en la carpeta
-309|Abrir
-310|Agrega un PDF para ver las páginas.
-311|Arrastra las páginas para cambiar el orden. ⟲ ⟳ giran y × borra.
-312|Deshacer todo
-313|Girar todas ⟳
-314|{}  •  pág. {page}
-315|Girar a la izquierda
-316|Girar a la derecha
-317|Borrar la página
-318|{} página(s) en el PDF nuevo{}. El original no se modifica.
-319|, {removed} borrada(s)
-320|Unir PDF
-321|Une varios PDF en uno solo, en el orden de la lista.
-322|Unir
-323|Dividir PDF
-324|Extrae páginas específicas (ej.: 1-3, 7) o guarda cada página como un PDF propio.
-325|Dividir
-326|Comprimir PDF
-327|Haz los PDF más pequeños recomprimiendo las imágenes que contienen (fotos, páginas escaneadas).
-328|Comprimir
-329|PDF a imágenes
-330|Guarda las páginas del PDF como imágenes PNG o JPG.
-331|Convertir
-332|Proteger PDF con contraseña
-333|Pon una contraseña para abrir el PDF y elige si se puede imprimir o copiar.
-334|Proteger
-335|Quitar contraseña del PDF
-336|Quita la contraseña de un PDF tuyo (necesitas saber la contraseña actual).
-337|Quitar contraseña
-338|PDF con búsqueda (OCR)
-339|Reconoce el texto de PDF escaneados con el OCR de Windows: luego puedes buscarlo, seleccionarlo y copiarlo.
-340|Reconocer texto
-341|Organizar páginas
-342|Cambia el orden, gira y borra páginas de un PDF viendo las miniaturas.
-343|Guardar PDF
-344|Tablas del PDF a Excel
-345|Saca las tablas de los PDF (también escaneados) a una hoja de Excel o un CSV, con los números listos para sumar.
-346|Extraer tablas
-347|Nombre del PDF:
-348|El PDF final tendrá {total_pages} páginas. Usa ↑ y ↓ para cambiar el orden.
-349|Extraer páginas
-350|Una página por archivo
-351|Páginas:
-352|"10-" = de la 10 hasta el final
-353|Las páginas se guardan en una carpeta <nombre del PDF>_paginas.
-354|El PDF seleccionado tiene {n} páginas.
-355|Nivel:
-356|Ligera
-357|Fuerte
-358|Leve = casi sin pérdida  •  Fuerte = imágenes de hasta 1200 px, mucho más pequeñas. El texto no pierde calidad.
-359|Formato:
-360|Resolución:
-361|96 dpi (pantalla)
-362|150 dpi
-363|300 dpi (impresión)
-364|vacío = todas  •  ej.: 1-3, 7
-365|Contraseña:
-366|solo si el PDF tiene
-367|Las imágenes se guardan en una carpeta <nombre del PDF>_imagens.
-368|Repite la contraseña:
-369|las contraseñas no coinciden
-370|Permitir:
-371|Imprimir
-372|Copiar el texto
-373|Contraseña del propietario:
-374|desbloquea todo para quien la sepa
-375|Guarda la contraseña: sin ella no hay forma de abrir el PDF.
-376|Contraseña actual:
-377|Úsalo solo en PDF tuyos o que tengas autorización para modificar.
-378|Guardar como:
-379|Excel (.xlsx)
-380|Qué extraer:
-381|Solo las tablas
-382|La página entera, en columnas
-383|Cada página se lee con el OCR de Windows, así que también funciona con PDF escaneados. En Excel, cada página es una hoja y los números (1.234,56 o 1,234.56) se vuelven números de verdad.
-384|Las tablas con celdas combinadas o texto partido en varias líneas pueden necesitar un ajuste en la hoja.
-385|Idioma del texto:
-386|Automático (idiomas de Windows)
-387|Páginas con texto:
-388|Omitir
-389|Reconocer de nuevo
-390|El PDF no cambia de aspecto: el texto reconocido queda en una capa invisible sobre las páginas.
-391|No se pudo leer el PDF seleccionado (puede estar dañado o protegido).
-392|{} PDF
-393|{n} páginas • {}
-394|Carpeta vigilada
-395|Elige una carpeta: todo lo que caiga en ella se convierte automáticamente mientras Conver esté abierto.
-396|Carpeta:
-397|ninguna elegida
-398|Elegir…
-399|Carpeta a vigilar
-400|Convertir a:
-401|Procesar también los archivos que ya están en la carpeta
-402|Los resultados van a la subcarpeta "{}". Los originales no se modifican.
-403|Vigilando…
-404|Empezar a vigilar
-405|Haz clic en "Cancelar" para dejar de vigilar.
-406|Grabadora de audio
-407|✔ Grabación guardada: {}  ({info})
-408|Graba el micrófono (u otra entrada de audio del PC) directamente en MP3, WAV o M4A.
-409|✖ La grabación se detuvo: {e}
-410|Micrófono:
-411|buscando micrófonos…
-412|no se encontró ninguna entrada de audio
-413|Actualizar lista
-414|WAV (sin pérdida)
-415|Guardar en:
-416|Carpeta de grabaciones
-417|●  Grabando
-418|Probando el micrófono (no se graba nada)
-419|Listo para grabar
-420|Pista de la última grabación.
-421|Usa "Probar micrófono" para ver el nivel antes de grabar.
-422|⚠ No llega sonido de esta entrada. Detén y elige otro micrófono de la lista.
-423|■  Detener
-424|●  Grabar
-425|Detener la prueba
-426|Probar micrófono
-427|Escuchar
-428|Consejo: si la lista está vacía, revisa en Configuración de Windows › Privacidad › Micrófono que las aplicaciones puedan usar el micrófono.
-429|el portapapeles no tiene ninguna imagen.
-430|Texto de imagen (OCR)
-431|Lee el texto de capturas, fotos de documentos y carteles con el reconocimiento del propio Windows, sin internet.
-432|Texto encontrado
-433|Guardar .txt
-434|Copiar
-435|✔ Texto copiado.
-436|Haz clic en "Leer texto" para reconocer el texto de esta imagen.
-437|No se encontró texto en esta imagen.
-438|El texto aparece aquí. Puedes corregirlo antes de copiarlo.
-439|Captura:
-440|Pegar imagen (Ctrl+V)
-441|haz una captura con Win+Shift+S y pégala aquí
-442|No hay ningún idioma de OCR instalado en Windows. Instálalo en Configuración › Hora e idioma › Idioma.
-443|Otros idiomas: Configuración de Windows › Hora e idioma › Idioma › agrega el idioma con "Reconocimiento óptico de caracteres".
-444|Leer texto
-445|[{}/{n}] Leyendo {name}…
-446|✔ {name}   {lines} línea(s)
-447|✖ {name}: {e}
-448|Listo: {ok} de {n} imagen(es).
-449|Información del archivo
-450|Mira los detalles de imágenes, videos, audios y PDF: resolución, duración, códecs, cámara, ubicación de la foto y más.
-451|Agrega o arrastra un archivo para ver su información.
-452|Copiar todo
-453|✔ Información copiada.
-454|Ver en el mapa
-455|⚠ Esta foto tiene la ubicación donde fue tomada. Usa "Quitar metadatos" antes de compartirla.
-456|Audios y videos
-457|Transcribir / subtitular
-458|Convierte el habla de audios y vídeos en texto y subtítulos (SRT/VTT) con Whisper, en tu PC y sin internet.
-459|Traducir al inglés
-460|Texto (.txt)
-461|Subtítulo (.srt)
-462|Subtítulo web (.vtt)
-463|El subtítulo .srt lleva el mismo nombre que el vídeo: Grabar subtítulos y los reproductores lo encuentran solos.
-464|Transcribir
-465|Canciones
-466|Separar voz e instrumental
-467|Quita la voz de una canción (karaoke) o aísla la voz con inteligencia artificial, en tu PC.
-468|Guardar:
-469|MP3 320 kbps
-470|Tarda unos 15 a 30 segundos por minuto de música, según el equipo.
-471|Separar
-472|Elige una ventana
-473|❚❚  EN PAUSA
-474|●  REC
-475|La ventana está minimizada o se cerró.
-476|Cargando la vista previa…
-477|Grabar la pantalla
-478|Graba la pantalla completa, un monitor, una ventana o un área en MP4, con o sin micrófono.
-479|Grabar:
-480|Pantalla completa
-481|Un monitor
-482|Una ventana
-483|Un área
-484|Con más de un monitor, "Pantalla completa" graba todos juntos. Para grabar solo uno, elige "Un monitor".
-485|Monitor:
-486|no se encontró ningún monitor
-487|Monitor
-488|Ventana:
-489|no se encontró ninguna ventana
-490|Área (px):
-491|Ancho
-492|Alto
-493|Ligera (archivo más pequeño)
-494|Resolución máxima:
-495|Original
-496|Fotogramas por segundo:
-497|Sin audio (buscando micrófonos…)
-498|Sin audio
-499|Opciones:
-500|Mostrar el cursor
-501|Minimizar Conver al empezar
-502|❚❚  En pausa
-503|▶  Continuar
-504|❚❚  Pausar
-505|Ver
-506|Para pausar o detener, vuelve a Conver (queda en la barra de tareas). Los tramos pausados se unen en un solo MP4.
-507|Ajustes guardados
-508|Tus configuraciones favoritas, listas para usar con un clic, desde la línea de comandos o con un agente de IA (MCP).
-509|Aún no hay ajustes guardados. Crea el primero abajo.
-510|Eliminar
-511|Cerrar formulario
-512|+ Nuevo ajuste
-513|Restaurar los que vienen incluidos
-514|Nombre:
-515|Descripción:
-516|Herramienta:
-517|Guardar ajuste
-518|✔ Ajuste guardado: {}
-519|Línea de comandos: conver-cli preset "{}" archivos…
-520|Usar ajuste
-521|Usando: {}
-522|Terminado: {} ok, {} con error.
-523|Guardado en: {}
-524|Borrar objeto
-525|Pinta encima de un objeto, persona, texto o marca de agua y la IA rellena el fondo. En tu PC, sin internet.
-526|✖ no se pudo abrir la imagen: {e}
-527|✔ Listo. Pinta más para seguir borrando o guarda la imagen.
-528|La IA está rellenando…
-529|Guardar imagen
-530|Volver al original
-531|Borrando…
-532|Texto a voz
-533|Convierte textos y subtítulos en narración con una voz natural, en tu PC y sin internet.
-534|Abrir archivo…
-535|Textos y subtítulos
-536|{n} caracteres  •  ~{} de habla
-537|Escribe o pega el texto aquí (o arrastra un .txt o un subtítulo .srt a la ventana).
-538|Voz:
-539|{} (Kokoro)
-540|Velocidad:
-541|Despacio
-542|Normal
-543|Muy rápida
-544|✔ Voz lista en este equipo.
-545|Voz Kokoro: más natural. El modelo (92 MB) se descarga una vez, la primera vez que la uses (se comprueba la firma).
-546|La voz (unos 63 MB) se descarga una vez, la primera vez que la uses (se verifica la firma).
-547|Generar narración
-548|Generar imagen
-549|Describe una imagen y la IA la crea en tu PC, usando la tarjeta gráfica. Sin internet y sin límites.
-550|Qué muestra la imagen
-551|ej.: una cabaña de madera en un bosque nevado al atardecer, luz cálida en las ventanas
-552|Se descarga una vez, al generar la primera imagen ({}).
-553|El que mejor entiende pedidos largos, manos y caras, y escribe textos en la imagen. El más lento: unos minutos por imagen (768 px en calidad rápida, 1024 px en la mejor).
-554|Imágenes de 1024 px muy detalladas; unos 2 minutos por imagen en una tarjeta gráfica común.
-555|Imágenes de 512 px en pocos segundos, para tarjetas gráficas débiles; falla más en manos, caras y textos.
-556|{}  {state}
-557|Evitar:
-558|opcional: lo que no debe aparecer
-559|Cuadrada
-560|Vertical
-561|Horizontal
-562|El modelo entiende mejor pedidos en inglés. Con una IA configurada en Configuración, Conver traduce solo.
-563|Usa la tarjeta gráfica (Vulkan). Antes de la primera imagen tarda unos segundos en cargar el modelo; los modelos de 1024 px necesitan una tarjeta de 6 GB o más.
-564|Generar
-565|Generando…
-566|Dictado en vivo
-567|Habla y el texto aparece en pantalla mientras hablas, con Whisper en tu PC. Para dictar, subtitular en vivo o tomar notas.
-568|Rápido (82 MB)
-569|Equilibrado (264 MB, más lento)
-570|El texto aparece con 1 a 2 segundos de retraso; en una pausa, la frase se confirma. Nada sale de tu equipo.
-571|●  Escuchando
-572|Detenido
-573|●  Empezar a dictar
-574|El texto dictado aparece aquí. Puedes editarlo libremente.
-575|… {partial}
-576|✔ Copiado.
-577|no se pudo leer la primera página.
-578|Imágenes, vídeos y PDF
-579|Marca de agua
-580|Pon tu logo o un texto en muchas imágenes, vídeos y PDF a la vez, con posición y transparencia.
-581|Marca:
-582|Logo (imagen)
-583|Logo:
-584|Elegir imagen…
-585|PNG, JPG, WEBP
-586|Un PNG con fondo transparente queda mejor.
-587|Texto:
-588|p. ej.: © Tu nombre 2026
-589|Diagonal, en el centro
-590|Opacidad:
-591|Margen:
-592|Añade archivos para ver la vista previa.
-593|Las imágenes y los PDF mantienen la calidad; los vídeos se recodifican con la marca (el audio se copia).
-594|Aplicar
-595|Fotos y vídeos
-596|Difuminar rostros
-597|Encuentra y oculta los rostros de fotos y vídeos para proteger la privacidad, en tu PC y sin internet.
-598|Ocultar con:
-599|Difuminado
-600|Pixelado
-601|Franja negra
-602|Sensibilidad:
-603|Más sensible encuentra rostros pequeños, de lado o en la oscuridad, pero puede marcar lo que no es un rostro.
-604|{n} rostro(s) en la vista previa
-605|Los vídeos se analizan fotograma a fotograma (el sonido se copia); un vídeo de 1 minuto en 1080p tarda unos 1 a 2 minutos.
-606|Añade fotos o vídeos para ver la vista previa.
-607|Ocultar rostros
-608|Color y desenfoque
-609|Pon vídeos en blanco y negro, desenfocados o con otros colores ajustando el brillo, el contraste y la saturación.
-610|Brillo:
-611|Contraste:
-612|Saturación:
-613|Restablecer
-614|Filtro:
-615|Desenfoque:
-616|Fotograma de la vista previa:
-617|El sonido del vídeo no cambia. Para modificar solo una parte, corta ese fragmento antes.
-618|Añade vídeos para ver la vista previa.
-619|Aplicar ajustes
-620|Subtítulos, vídeos y audios
-621|Traducir y doblar
-622|Traduce subtítulos a otro idioma y, si quieres, dobla el vídeo con una voz natural, todo en tu PC y sin internet.
-623|Traducir a:
-624|No traducir (solo doblar)
-625|Doblar:
-626|Generar el habla con una voz natural
-627|Todavía no hay voz para doblar en este idioma; el subtítulo traducido se guarda normalmente.
-628|Sonido original:
-629|Cada frase entra en el momento del subtítulo; si no cabe, se acelera (como máximo 1,5×). El vídeo con el mismo nombre que el subtítulo recibe el doblaje; sin vídeo, sale un MP3.
-630|Los vídeos y audios sin subtítulos se transcriben antes (Whisper). La traducción la hace una IA local pequeña: revisa nombres y términos técnicos.
-631|Traducir
-632|Fotos de documentos
-633|Escanear documento
-634|Una foto de papel hecha con el móvil se convierte en un documento recto y limpio: Conver encuentra la hoja, la endereza y quita las sombras. Para PDF u OCR.
-635|Limpieza:
-636|Documento (blanco y negro)
-637|Escala de grises
-638|Recorte:
-639|Encontrar la hoja y enderezar
-640|Foto entera
-641|PDF (todo en un archivo)
-642|Una página por foto, en el orden de la lista (usa ↑ y ↓ para cambiarlo).
-643|Funciona mejor con la hoja entera en la foto, sobre una mesa más oscura que el papel.
-644|⚠ No se encontró la hoja en esta foto: solo se limpiará, sin recorte.
-645|Añade fotos de documentos para ver la vista previa.
-646|Escanear
-647|{n} página(s)
-648|Vertical automático
-649|Convierte videos horizontales en verticales para Reels, Shorts y TikTok, siguiendo la cara de quien habla en lugar de recortar siempre el centro.
-650|9:16 (Reels, Shorts, TikTok)
-651|4:5 (feed)
-652|Seguir:
-653|Suave
-654|La cámara se queda quieta mientras la cara está en el centro y la sigue cuando sale; en un cambio de escena, salta directo. Sin cara, queda el centro. Sale con 1080 px de ancho y el audio original.
-655|Hacer vertical
-656|Videos y audios
-657|Mejores momentos
-658|La IA escucha videos largos (podcasts, directos, clases) y elige las partes más fuertes para convertirlas en cortes, con un título para cada una.
-659|Cuántos momentos:
-660|Duración de cada uno:
-661|IA que elige:
-662|Local (sin internet)
-663|La de Ajustes
-664|Después:
-665|Solo sugerir (revisar en Cortar fragmento)
-666|Cortar ya
-667|El habla se transcribe con Whisper y se lee en partes de ~10 minutos. Los momentos van a un <video>.cortes.json junto al video: abre el video en Cortar fragmento para verlos y ajustarlos en la línea de tiempo. La IA local (1,3 GB) y Whisper se descargan en el primer uso.
-668|Encontrar los momentos
-669|Restaurar foto
-670|Recupera caras borrosas, desgastadas o de baja resolución en fotos antiguas y escaneadas, con IA en tu propio PC.
-671|Intensidad:
-672|Resto de la foto:
-673|Ampliar 2× (más nítida)
-674|Mantener el tamaño
-675|Las caras pasan por GFPGAN (340 MB) y el resto de la foto puede ampliarse con Real-ESRGAN. Funciona mejor con caras de frente. Se guarda en PNG, con el sufijo _restaurada.
-676|Restaurar
-677|Colorear foto
-678|Da color a fotos en blanco y negro con IA, en tu PC y sin internet.
-679|La IA (DDColor, 206 MB) elige los colores; el brillo y los detalles siguen siendo los de la foto original, en resolución completa. También funciona con fotos en color (los colores se rehacen).
-680|Colorear
-681|Iconos y favicon
-682|De una imagen, un icono .ico con todos los tamaños de Windows o el paquete completo de iconos para un sitio web.
-683|Generar:
-684|Icono .ico (Windows)
-685|Paquete para sitios web
-686|Imagen no cuadrada:
-687|Encajar entera (bordes transparentes)
-688|Recortar el centro
-689|Cómo queda:
-690|Una carpeta con favicon.ico, PNG de 16 a 512 px, el icono de Apple, site.webmanifest y las líneas para pegar en el <head> del sitio.
-691|Un .ico con 16, 24, 32, 48, 64, 128 y 256 px, para accesos directos, carpetas y programas. Usa una imagen de al menos 256 px.
-692|Generar iconos
-693|{} rostro(s)
-694|no se pudo iniciar ffmpeg: {e}
-695|fotograma no válido
-696|ffmpeg dejó de recibir los fotogramas.
-697|falló ffmpeg: {}
-698|ningún fotograma
-699|{n} fotogramas • hasta {most} rostro(s) por fotograma
-700|el flujo tiene un ciclo (un nodo vuelve a uno anterior).
-701|el flujo necesita un nombre.
-702|hay dos nodos con el id {}.
-703|nodo {}: tipo desconocido "{}" (ver flow_node_types).
-704|enlace {} → {}: el nodo {} no tiene la salida "{}" (tiene: {}).
-705|enlace {} → {}: el nodo {} no recibe entradas.
-706|enlace {} → {}: nodo inexistente.
-707|IMAGEN
-708|VIDEO
-709|AUDIO
-710|DESCARGAS
-711|HERRAMIENTAS
-712|Archivos de entrada
-713|Guardar en carpeta
-714|IA: instrucción
-715|IA: evaluar
-716|Filtrar archivos
-717|IA local: clasificar
-718|Renombrar con patrón
-719|Condición
-720|Llamar webhook
-721|Enviar a la nube
-722|no se pudo guardar el flujo: {e}
-723|flujo no encontrado: {name}
-724|no se pudo crear la carpeta de trabajo: {e}
-725|el flujo está vacío.
-726|no llegó nada
-727|▶ {title}
-728|{n} elemento(s)
-729|✔ {title}: {note}
-730|✖ {title}: {e}
-731|no hay archivos de entrada (agrega archivos al nodo o pasa "files").
-732|{n} archivo(s)
-733|el texto está vacío.
-734|{} sí, {} no
-735|indica el valor para comparar.
-736|escribe al menos dos opciones.
-737|{n} guardado(s) en {}
-738|nada que enviar
-739|{} archivo(s) en {}
-740|indica la dirección del webhook.
-741|escribe la instrucción para la IA.
-742|   IA: {label}
-743|{label}: {e}
-744|{n} respuesta(s)
-745|escribe el criterio de evaluación.
-746|   {} {}: {reason}
-747|tipo desconocido: {other}
-748|herramienta desconocida: {name}
-749|ningún archivo llegó a este nodo.
-750|{} elemento(s), {failed} fallaron
-751|{} elemento(s)
-752|ENTRADA Y SALIDA
-753|Agrega un nodo "Archivos de entrada" para recibir los archivos.
-754|El flujo se cambió desde fuera (MCP u otro programa) y se recargó.
-755|Nuevo flujo
-756|Automatización
-757|Ya existe un flujo con ese nombre.
-758|+ Nuevo
-759|Duplicar
-760|copia
-761|Exportar
-762|Flujo de Conver
-763|✔ Exportado: {}
-764|Importar
-765|✔ Importado: {name}
-766|Haz clic de nuevo para eliminar
-767|Eliminar
-768|🔍  Buscar nodo…
-769|arrastra archivos aquí
-770|{k} archivo(s) o carpeta(s)
-771|(vacío)
-772|escribe la instrucción
-773|escribe el criterio
-774|escribe las opciones
-775|{n} opciones
-776|confianza mínima {min:.0}%
-777|Documentos\Conver
-778|pega la dirección
-779|{what}: {}
-780|{what} {op} {v}
-781|todo pasa
-782|ajustes predeterminados
-783|Crea un flujo con "+ Nuevo".
-784|ejecutando…
-785|Quitar
-786|Este nodo no recibe entradas.
-787|Ese enlace crearía un ciclo.
-788|+  Agregar nodo
-789|Ajustar
-790|Mostrar el flujo completo
-791|Agrega nodos con el botón "+ Agregar nodo".
-792|Arrastra desde el punto a la derecha de un nodo hasta otro nodo para conectarlos.
-793|Enlace
-794|no
-795|incierto
-796|Quitar enlace
-797|Consejo: la tecla Supr también quita.
-798|Flujo
-799|Descripción
-800|Ejecutar solo
-801|Cuando llegue un archivo nuevo a una carpeta
-802|Cambiar
-803|Funciona con Conver abierto (puede estar minimizado). Lo que ya estaba en la carpeta no cuenta.
-804|A una hora
-805|HH:MM, por ejemplo 08:30
-806|Dom
-807|Lun
-808|Mar
-809|Mié
-810|Jue
-811|Vie
-812|Sáb
-813|Usa el Programador de tareas de Windows: se ejecuta incluso con Conver cerrado. Sin días marcados, se ejecuta todos los días.
-814|Avisar al terminar (notificación de Windows)
-815|Cómo funciona
-816|1. Agrega nodos con el botón "+ Agregar nodo" (herramientas, IA, filtros).
-817|2. Arrastra desde el punto a la derecha de un nodo hasta otro para conectarlos: el resultado de uno pasa al siguiente.
-818|3. Haz clic en un nodo para ajustarlo; arrastra archivos a la ventana para ponerlos en la entrada.
-819|4. Haz clic en Ejecutar flujo.
-820|Los nodos de IA usan la API configurada en Configuración. Los agentes de IA también crean y ejecutan flujos por MCP (flow_save, flow_run).
-821|⚠ IA: {e}
-822|Configurar la IA
-823|Tipo desconocido: {}
-824|Nombre en el tablero
-825|Carpeta de destino
-826|Documentos\Conver\<flujo>
-827|En los textos, {text} se convierte en el texto que llega y {file} en el nombre del archivo.
-828|Quitar nodo
-829|Archivos y carpetas
-830|Ninguno aún: arrastra archivos a la ventana o usa los botones de abajo.
-831|Quitar de la lista
-832|+ Archivos…
-833|+ Carpeta…
-834|Desde la línea de comandos o el MCP, los archivos pasados a flow_run reemplazan a estos.
-835|▶  Ejecutar flujo
-836|Ejecutando “{}”…
-837|Terminado con {failed} nodo(s) con error.
-838|Terminado: {n} resultado(s).
-839|Resultado de la última ejecución
-840|Este nodo no se ejecutó en la última ejecución.
-841|No llegó nada a este nodo.
-842|{name} ({})
-843|y {} más
-844|No salió nada de este nodo.
-845|Mostrar archivo
-846|Últimas ejecuciones
-847|El flujo aún no se ha ejecutado.
-848|{when}  •  {secs:.0} s
-849|{outs} resultado(s)
-850|{outs} resultado(s), {bad_nodes} nodo(s) con error
-851|{outs} resultado(s), {} archivo(s) con error
-852|Carpeta
-853|Repetir fallos
-854|(predeterminado)
-855|(automático)
-856|uno por línea
-857|Imagen
-858|Audio
-859|Video
-860|Subtítulo
-861|Archivo de cortes
-862|#ffffff
-863|El primero de la lista
-864|Sin micrófono
-865|el archivo no es un flujo de Conver.
-866|Flujo importado
-867|el flujo usa un nodo que este Conver no tiene: {} (actualiza Conver).
-868|Animada (palabra por palabra)
-869|Color de la caja
-870|Opacidad de la caja (%)
-871|Cuántas
-872|Quitar también el ruido
-873|Doblar
-874|Efecto
-875|Fuente
-876|Tamaño del texto
-877|Color del resaltado
-878|Guardar el .ass
-879|Volumen final
-880|Margen (%)
-881|Máscara
-882|Evitar
-883|Opacidad (%)
-884|Orden de las páginas
-885|Sonido original (%)
-886|Color del contorno
-887|Estilo listo
-888|Áreas
-889|Semilla
-890|Sensibilidad
-891|Sombra
-892|Formato
-893|Separar en carpetas
-894|Velocidad
-895|Intensidad
-896|Ocultar con
-897|Archivo de subtítulos
-898|Color del texto
-899|Traducir a
-900|Traducir la petición al inglés
-901|Voz
-902|Palabras por línea
-903|Posición horizontal (%)
-904|Posición vertical (%)
-905|Opciones (una por línea)
-906|Qué comprobar
-907|Precisión (%)
-908|Ajustar el borde (px)
-909|Suavizar el borde (px)
-910|Antialiasing
-911|Encontrar el objeto
-912|Interior del objeto
-913|Cómo editar
-914|Orientación
-915|Limpieza
-916|Comparación
-917|Valor
-918|Nombre base
-919|Buscar
-920|Reemplazar por
-921|Antes del nombre
-922|Después del nombre
-923|Separador
-924|Letras
-925|Corrección de errores
-926|Patrón del nombre
-927|Dígitos del número
-928|Contar por separado por opción
-929|Confianza mínima (%)
-930|Qué mirar
-931|Calidad
-932|Nivel
-933|Idioma
-934|Porcentaje
-935|Mantener la proporción
-936|Inicio
-937|Fin
-938|Duración (s)
-939|Tamaño
-940|Girar (grados)
-941|Corte preciso
-942|Archivo de cortes (JSON o auto)
-943|Servicio
-944|Carpeta en la nube
-945|Dirección del webhook
-946|Enviar
-947|Mensaje
-948|Límite de volumen (dB)
-949|Pausa mínima (s)
-950|Margen (s)
-951|Seguir
-952|Duración mínima (s)
-953|Duración máxima (s)
-954|IA que elige
-955|Ampliar la foto 2×
-956|Modo de corte
-957|Partes para mantener
-958|Partes para quitar
-959|Páginas
-960|Fotogramas por segundo
-961|Voltear horizontalmente
-962|Voltear verticalmente
-963|Codificación
-964|Ventana
-965|Volumen
-966|Enlaces
-967|Tamaño final (MB)
-968|Descargar subtítulos
-969|Saltar páginas que ya tienen texto
-970|Segundos
-971|Escala
-972|Saturación
-973|Resolución
-974|Reemplazar el audio
-975|Área
-976|Posición
-977|Lista completa
-978|Tamaño de página
-979|Contraseña del propietario
-980|Contraseña
-981|Música
-982|Mono
-983|Modelo
-984|Micrófono
-985|Volumen objetivo (LUFS)
-986|Repetir
-987|Tipo
-988|Mantener el audio
-989|Kbps
-990|Guardar como
-991|Filtro
-992|Factor
-993|Cada (s)
-994|Borde
-995|Resolución (DPI)
-996|Recortar
-997|Descargar la portada
-998|Contraste
-999|Inicio de sesión del navegador
-1000|Idioma del subtítulo
-1001|Formato del subtítulo
-1002|Brillo
-1003|Fondo
-1004|Audio (kbps)
-1005|Proporción
-1006|Permitir imprimir
-1007|Permitir copiar
-1008|Archivo de salida
-1009|Nombre
-1010|Instrucción para la IA
-1011|Una respuesta por archivo
-1012|Pasar los archivos adelante
-1013|Guardar la respuesta como
-1014|Criterio
-1015|Tipos aceptados
-1016|Extensiones aceptadas
-1017|Tamaño mínimo (MB)
-1018|Tamaño máximo (MB)
-1019|Mover en lugar de copiar
-1020|Guardar los textos como .txt
-1021|Equilibrado
-1022|Preciso
-1023|Voz e instrumental
-1024|Solo la voz
-1025|Solo el instrumental
-1026|Ninguno
-1027|Blanco y negro
-1028|Sepia
-1029|Invertir
-1030|Pequeño
-1031|Grande
-1032|Inteligente
-1033|Unir en un archivo
-1034|Datos (JSON)
-1035|Los archivos
-1036|Icono .ico
-1037|Encajar entera
-1038|Solo el subtítulo
-1039|Solo la portada
-1040|Un archivo por parte
-1041|Audios
-1042|PDFs
-1043|Textos
-1044|Sonido
-1045|A4 vertical
-1046|A4 horizontal
-1047|Arriba a la izquierda
-1048|Arriba a la derecha
-1049|Abajo a la izquierda
-1050|Abajo a la derecha
-1051|En el centro
-1052|A la izquierda
-1053|A la derecha
-1054|Pódcast (−16 LUFS)
-1055|Reels y YouTube (−14 LUFS)
-1056|Ancho (px)
-1057|Alto (px)
-1058|Tamaño (MB)
-1059|Páginas del PDF
-1060|Tiene sonido
-1061|Vertical
-1062|Horizontal
-1063|Mayor que
-1064|Menor que
-1065|Inicio del flujo: los archivos que pasarán por los nodos.
-1066|Un texto escrito por ti, que sigue hacia los siguientes nodos.
-1067|Guarda en una carpeta todo lo que llega (archivos y textos).
-1068|Copia los archivos a la carpeta de OneDrive, Google Drive o Dropbox del PC; la aplicación del servicio los sube a la nube.
-1069|Avisa a otro servicio (n8n, Zapier, Make, Discord) por la URL del webhook, con los datos o los propios archivos.
-1070|Pide a la IA configurada en Configuración que haga algo con lo que llega: describir, resumir, traducir, escribir subtítulos… La respuesta sigue como texto.
-1071|La IA configurada revisa cada elemento según el criterio que escribas y lo envía a la salida "sí" o "no".
-1072|Deja pasar solo los archivos del tipo, extensión o tamaño elegidos.
-1073|Separa los archivos por una propiedad: orientación, duración, ancho, alto, tamaño, páginas del PDF o si tiene sonido.
-1074|Copia los archivos con nombres nuevos: nombre base, buscar y reemplazar, antes y después del nombre, letras y numeración.
-1075|Copia cada archivo con un nombre nuevo, formado con la opción que eligió la IA, la fecha, un contador o el nombre original.
-1076|Una IA en tu propio PC mira cada imagen, escucha cada sonido o lee cada texto y lo envía a la salida de la opción que mejor encaja.
-1077|Convierte entre PNG, JPG, WEBP, BMP, GIF, TIFF e ICO.
-1078|Cambia las dimensiones de una o varias imágenes, por porcentaje o en píxeles.
-1079|Reduce el tamaño del archivo manteniendo el formato (JPG, PNG, WEBP…).
-1080|Elige de 1 a 100. JPG y WEBP mantienen el formato; los demás pasan a JPG (o WEBP si tienen transparencia).
-1081|Gira, refleja o recorta las imágenes a una proporción predefinida (el recorte es centrado).
-1082|Cambia el brillo, el contraste y la saturación o aplica un filtro. Revisa la vista previa antes de guardar.
-1083|Borra la información oculta de la foto (EXIF, ubicación GPS, cámara, fecha) sin perder calidad.
-1084|Agranda imágenes 2× o 4× sin desenfocar: la inteligencia artificial recrea los detalles. Funciona en tu PC, sin internet.
-1085|Une varias imágenes en un único PDF, una por página, en el orden de la lista.
-1086|Convierte entre MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF o extrae el audio en MP3.
-1087|Haz los videos más pequeños eligiendo un nivel de compresión o el tamaño final en MB.
-1088|Quita las pausas de videos y audios, dejando el habla corrida.
-1089|Pone el video en vertical (9:16) siguiendo la cara de quien habla.
-1090|La IA elige las mejores partes de videos largos y guarda los cortes sugeridos.
-1091|Recupera caras borrosas de fotos antiguas con IA.
-1092|Da color a fotos en blanco y negro con IA.
-1093|Genera un icono .ico o el paquete de iconos para sitios web a partir de una imagen.
-1094|Elige el inicio y el fin, o varias partes para mantener y quitar (0:10-1:00; 2:00-3:30).
-1095|Une varios videos en uno solo, en el orden de la lista.
-1096|Acelera o pon en cámara lenta (0,25× a 4×). El audio acompaña sin sonar agudo ni grave.
-1097|Deja el video en silencio o guarda imágenes del video cada cierto tiempo.
-1098|Convierte solo una parte del video en un GIF animado.
-1099|Gira videos grabados de lado o recórtalos a 9:16 (Reels/TikTok), 1:1, 4:5 o 16:9.
-1100|Incrusta subtítulos (.srt, .ass o .vtt) en el video para que se vean en cualquier reproductor o red social.
-1101|Pon música en el video, mezclada con el sonido original o en su lugar.
-1102|Convierte entre MP3, WAV, FLAC, OGG, M4A y OPUS. También saca el audio de videos.
-1103|Une varias canciones o grabaciones en un solo archivo, en el orden de la lista.
-1104|Deja el volumen de varios audios (o videos) al mismo nivel, sin saturar.
-1105|Quita siseo, ventilador, ruido de calle y de fondo de grabaciones de voz, en audios y videos.
-1106|Deja la voz con sonido de pódcast en un clic: menos ruido, más clara y presente, sin picos y al volumen correcto.
-1107|Reduce el tamaño de archivos de audio eligiendo la tasa de bits.
-1108|Descarga videos y música de cientos de sitios por el enlace.
-1109|Usa un ajuste guardado: la herramienta con los ajustes que guardaste.
-1110|casi no hay habla en este archivo: los mejores momentos se eligen por lo que se dice.
-1111|la IA no devolvió ningún momento válido; inténtalo de nuevo o usa otra IA.
-1112|{} momento(s): {}
-1113|{} momento(s) cortados: {}
-1114|7 tamaños (16 a 256 px)
-1115|la imagen tiene menos de 256 px: los tamaños grandes quedan borrosos
-1116|no se pudo crear la carpeta: {e}
-1117|10 archivos para sitios web
-1118|la imagen tiene menos de 512 px: los PNG grandes quedan borrosos
-1119|describe la imagen.
-1120|escribe qué cambiar en la imagen.
-1121|no se pudo iniciar el generador: {e}
-1122|el generador se detuvo sin guardar la imagen.
-1123|faltó memoria en la tarjeta gráfica; prueba el formato cuadrado. ({why})
-1124|Sin recorte
-1125|Invertir colores
-1126|Indica el ancho y/o el alto.
-1127|Sin mantener la proporción, indica el ancho Y el alto.
-1128|{w}x{h} → {nw}x{nh}
-1129| • guardado como PNG
-1130|calidad {q} • {}
-1131|girada {rotate}°
-1132|reflejada ↔
-1133|reflejada ↕
-1134|recorte {}
-1135|sin cambios
-1136|{what} • {}×{}
-1137|metadatos eliminados (se aplicó la rotación de la cámara a la imagen)
-1138|metadatos eliminados ({})
-1139|no se encontraron metadatos
-1140|saturación
-1141|{name} {v:+}
-1142|{w}x{h} → {}x{} (IA {scale}×)
-1143|Tamaño de la imagen
-1144|A4 vertical
-1145|A4 horizontal
-1146|hace {d} días
-1147|hace {} meses
-1148|hace {} años
-1149|Fecha de la foto
-1150|Exposición
-1151|Apertura
-1152|Distancia focal
-1153|Programa
-1154|Autor
-1155|Derechos de autor
-1156|Ubicación (GPS)
-1157|{lat:.6}, {lon:.6}
-1158|Total de campos EXIF
-1159|Foto (EXIF)
-1160|Duración
-1161|Tasa de bits total
-1162|Portada
-1163|Multimedia
-1164|Pistas
-1165|Etiquetas
-1166|{} ({} bytes)
-1167|Modificado
-1168|Creado
-1169|Archivo
-1170|Dimensiones
-1171|{w} × {h} px ({mp:.1} megapíxeles)
-1172|Colores
-1173| (con transparencia)
-1174|no se pudo leer (dañado o protegido)
-1175|la máscara debe tener el tamaño de la imagen.
-1176|pinta lo que se debe borrar.
-1177|no se pudo consultar GitHub: {e}
-1178|no se pudo acceder a GitHub: {e}
-1179|falló la descarga: {e}
-1180|el archivo descargado no coincide con la firma publicada; no se cambió nada.
-1181|no se pudo reemplazar yt-dlp (¿está en uso?): {e}
-1182|la versión descargada no funcionó; se mantuvo la anterior.
-1183|Cancelando…
-1184|Iniciando…
-1185|Error inesperado.
-1186|Portugués (Brasil) — Dora, femenina
-1187|Portugués (Brasil) — Alex, masculina
-1188|Portugués (Brasil) — Santa, masculina
-1189|Inglés (EE. UU.) — Heart, femenina
-1190|Inglés (EE. UU.) — Michael, masculina
-1191|Español (España) — Dora, femenina
-1192|Español (España) — Alex, masculina
-1193|Francés — Siwis, femenina
-1194|Italiano — Sara, femenina
-1195|Italiano — Nicola, masculina
-1196|Hindi — Alpha, femenina
-1197|Hindi — Omega, masculina
-1198|esta voz no está disponible.
-1199|archivo de voz no válido.
-1200|Qwen 3.5 2B (1,3 GB)
-1201|no se pudo extraer llama.cpp.
-1202|el proceso se cerró
-1203|la IA local tardó demasiado en arrancar.
-1204|no se pudo iniciar la IA local: {last}
-1205|la IA local no respondió: {e}
-1206|la IA local no devolvió texto.
-1207|la IA local no eligió una opción.
-1208|la IA local no devolvió la traducción en el formato esperado.
-1209|la traducción volvió con un número distinto de frases.
-1210|Descargas
-1211|AUTOMATIZACIÓN
-1212|Flujos de automatización
-1213|Redimensionar
-1214|Bajar calidad
-1215|Convertir formato
-1216|Ampliar con IA
-1217|Girar / recortar
-1218|Ajustes de color
-1219|Quitar metadatos
-1220|Imágenes → PDF
-1221|Cortar fragmento
-1222|Cortar silencios
-1223|Unir videos
-1224|Cambiar velocidad
-1225|Video → GIF
-1226|Incrustar subtítulos
-1227|Música de fondo
-1228|Quitar audio / fotogramas
-1229|Cortar audio
-1230|Unir audios
-1231|Normalizar volumen
-1232|Quitar ruido
-1233|Mejorar voz
-1234|PDF → imágenes
-1235|Tablas a Excel
-1236|Proteger con contraseña
-1237|Videos y música
-1238|Inteligencia artificial (flujos de automatización)
-1239|La usan los nodos "IA: instrucción" e "IA: evaluar". Los archivos que pasan por esos nodos se envían al servicio elegido; el resto de Conver sigue sin internet.
-1240|Servicio:
-1241|Anthropic (Claude)
-1242|Compatible con OpenAI
-1243|ej.: gpt-4o-mini, llama3.1 (Ollama)
-1244|Atajos:
-1245|Dirección de la API:
-1246|Clave de la API:
-1247|guardada (protegida por Windows)
-1248|pega la clave aquí
-1249|Guardar clave
-1250|Probar conexión
-1251|Probando…
-1252|✔ La IA respondió.
-1253|Modelos de esta cuenta ({}): haz clic para usar
-1254|Modelos de IA
-1255|Cada herramienta descarga el modelo que le falta la primera vez que la usas. Aquí puedes descargarlo antes o borrarlo para liberar espacio.
-1256|¿Borrar {}?
-1257|✔ Descargado • {}
-1258|Descargando… {:.0}%
-1259|En cola
-1260|Descargar
-1261|Espacio usado: {}
-1262|Abrir carpeta
-1263|Cancelar descargas
-1264|convertidor universal
-1265|🔍  Buscar herramienta…
-1266|Ctrl+F
-1267|Carpeta vigilada  ●
-1268|Grabadora de audio  ●
-1269|Grabar la pantalla  ●
-1270|Dictado en vivo  ●
-1271|No se encontró ninguna herramienta.
-1272|⚙  Configuración
-1273|🕘  Historial
-1274|Descargando modelos de IA… {:.0}%
-1275|Configuración
-1276|Personaliza Conver.
-1277|({here})  {native}
-1278|{native}  ({here})
-1279|Los 20 idiomas más hablados del mundo. Los nombres de archivo y los mensajes de FFmpeg y yt-dlp no se traducen.
-1280|Apariencia
-1281|Claro
-1282|Oscuro
-1283|Interfaz
-1284|Nueva (Windows 11)
-1285|La nueva empieza por el archivo: suéltalo o pégalo y ve solo las herramientas que sirven. Ctrl+K busca cualquier herramienta, y la Cola muestra todas las tareas.
-1286|Avisos
-1287|Notificación de Windows cuando termine una tarea larga (con Conver en segundo plano)
-1288|Reproducir un sonido al terminar
-1289|Reproducir un sonido al soltar archivos en la ventana
-1290|Probar aviso
-1291|Así aparecerá el aviso cuando termine una tarea.
-1292|la notificación aparece con el nombre "Windows PowerShell"; es la forma de Windows para apps sin instalador.
-1293|Carpeta predeterminada:
-1294|Cambiar…
-1295|Carpeta predeterminada de descargas
-1296|Acerca de
-1297|Versión:
-1298|no encontrado
-1299|comprobando…
-1300|Proyecto:
-1301|Automatización (agentes de IA y línea de comandos)
-1302|Los agentes de IA (Claude, Cursor, VS Code…) pueden usar todas las herramientas de Conver mediante MCP. Pega la configuración de abajo en el archivo MCP de tu agente.
-1303|Programa:
-1304|Copiar configuración MCP
-1305|Copiar ejemplo de línea de comandos
-1306|"{}" image_convert foto.png --format webp
-1307|En la línea de comandos: conver-cli help  •  conver-cli <herramienta> archivos… --opción valor
-1308|Integración con Windows
-1309|Mostrar "Abrir con Conver" en el menú del botón derecho (imágenes, videos, audios y PDF)
-1310|No se pudo cambiar el menú: {e}
-1311|En Windows 11, la opción está en "Mostrar más opciones". Si mueves la carpeta de Conver, desmarca y vuelve a marcar esto.
-1312|Actualizaciones
-1313|Comprobar si hay una versión nueva de Conver al abrir (consulta GitHub)
-1314|✔ tienes la versión más reciente ({})
-1315|versión {} disponible
-1316|Comprobar ahora
-1317|"Actualizar ahora" descarga el instalador nuevo, verifica la firma e instala sin preguntas: Conver se cierra y se vuelve a abrir solo, con la misma configuración.
-1318|"Actualizar ahora" descarga la versión portátil nueva, verifica la firma y reemplaza los archivos de esta carpeta (la carpeta dados se conserva): Conver se cierra y se vuelve a abrir solo.
-1319|Esta copia no se instaló con el instalador ni es la versión portátil: descarga la versión nueva desde el sitio.
-1320|yt-dlp (motor de las descargas)
-1321|Los sitios cambian a menudo. Si las descargas dejan de funcionar, actualiza yt-dlp (descarga la versión oficial de GitHub y comprueba la firma).
-1322|Actualizar yt-dlp
-1323|Descargando la versión más reciente de yt-dlp…
-1324|Ya tenías la versión más reciente ({after}).
-1325|Actualizado: {before} → {after}.
-1326|✔ {text}
-1327|Error al actualizar.
-1328|Descargando Conver {}…
-1329|Instalando… Conver se cerrará y se volverá a abrir solo.
-1330|Actualizar ahora
-1331|Nueva versión de Conver disponible: {}
-1332|Novedades
-1333|Ahora no
-1334|el inicio ({}) pasa del final del archivo ({}).
-1335|el final debe ser después del inicio.
-1336|{range} • {}
-1337|no queda ninguna parte.
-1338|no se pudo leer la duración del archivo.
-1339|{} archivo(s) • {} • {}
-1340|hecho en modo Preciso: {}
-1341|no se encontró ninguna pausa con estos ajustes (prueba un límite de volumen más alto o una pausa mínima menor).
-1342|solo quedaría silencio: el archivo parece mudo con estos ajustes.
-1343|{} pausa(s) quitadas • {} → {} • {}
-1344|agrega al menos 2 videos.
-1345|{} no tiene video.
-1346|{} videos • {}{extra} • {}
-1347|{e} — si los videos son distintos entre sí, usa "Recodificar"
-1348|{label}×{d}
-1349|audio quitado • {}
-1350|{n} imágenes en la carpeta {}
-1351|volumen ajustado a {lufs} LUFS
-1352|ruido eliminado (IA)
-1353|ruido eliminado (fuerte)
-1354|siseo eliminado
-1355|voz mejorada • {lufs} LUFS
-1356|el inicio pasa del final del video.
-1357|{} → {} • {} fps • {}
-1358|9:16 (Reels/TikTok)
-1359|1:1 (feed)
-1360|4:5 (Instagram)
-1361|16:9 (YouTube)
-1362|elige un giro, reflejo o recorte.
-1363|no se pudieron leer los subtítulos: {e}
-1364|subtítulos: {}
-1365|{} no tiene audio.
-1366|no se pudo leer la duración del video.
-1367|mezclada con el sonido original
-1368|en lugar del sonido original
-1369|{} {how} • volumen {volume}%
-1370|agrega al menos 2 archivos.
-1371|{} archivos • {} • {}
-1372|desenfoque {}
-1373|elige al menos un ajuste.
-1374|Convertir formato de video
-1375|Comprimir video
-1376|Cortar fragmento de video
-1377|Marca una o varias partes para mantener o quitar, incluso una dentro de otra.
-1378|Cortar
-1379|Quitar audio / extraer fotogramas
-1380|Convertir formato de audio
-1381|Marca una o varias partes de una canción o grabación para mantener o quitar.
-1382|Normalizar
-1383|Comprimir audio
-1384|Video a GIF
-1385|Crear GIF
-1386|Girar y recortar video
-1387|Quita las pausas de videos y audios automáticamente, dejando el habla corrida (jump cut).
-1388|Mejorar
-1389|Formato de salida:
-1390|Comprimir por:
-1391|Tamaño final
-1392|Tamaño deseado:
-1393|cada video tendrá aproximadamente este tamaño (2 pasadas, más lento)
-1394|Codificación:
-1395|H.264 (compatible)
-1396|H.265 (más pequeño, más lento)
-1397|Audio:
-1398|64 kbps
-1399|96 kbps
-1400|El resultado se guarda en MP4 con el sufijo _comprimido.
-1401|Rápido (sin pérdida)
-1402|Preciso (recodifica)
-1403|Corta exactamente en los tiempos indicados; tarda más porque recodifica el archivo.
-1404|En el punto exacto, regrabando solo el inicio y el fin de cada parte; el resto del video se copia sin pérdida. El audio se regraba. Para H.264 en MP4, MOV y MKV; en otros casos usa Preciso.
-1405|Instantáneo y sin pérdida; en videos, el corte puede caer unos segundos antes del inicio.
-1406|Recodificar (recomendado)
-1407|Rápido (solo empalmar)
-1408|Funciona con videos distintos: todos quedan con la resolución del primero, con bordes si hace falta. Guarda en MP4.
-1409|Instantáneo, pero solo funciona si todos los videos tienen el mismo formato, resolución y codificación.
-1410|Usa ↑ y ↓ en la lista para cambiar el orden.
-1411|Personalizada:
-1412|Mantener el audio (acelerado/ralentizado junto)
-1413|Quitar audio
-1414|Extraer fotogramas
-1415|Una imagen cada:
-1416|PNG (sin pérdida)
-1417|Las imágenes se guardan en una carpeta <nombre del video>_frames.
-1418|El video se copia sin recodificar: rápido y sin pérdida de calidad.
-1419|WAV y FLAC no tienen pérdida: no hay calidad que elegir.
-1420|Volumen objetivo:
-1421|Alto (−14, streaming)
-1422|Estándar (−16)
-1423|Suave (−23, TV)
-1424|En los videos, la imagen se copia sin pérdida; solo se recodifica el audio.
-1425|Intensidad:
-1426|Ligera (solo siseo)
-1427|Media (IA)
-1428|La opción con IA (RNNoise) fue entrenada para voz: limpia bien habla, podcasts y clases, pero puede apagar la música.
-1429|Pausa mínima:
-1430|Límite de volumen:
-1431|Margen:
-1432|Se quitan las pausas más largas que la mínima y más bajas que el límite. El margen deja un respiro antes y después del habla. Con ruido de fondo, sube el límite (ej.: −30 dB).
-1433|Volumen final:
-1434|Ruido:
-1435|Quitar también el ruido de fondo (IA)
-1436|Corta graves que embarran la voz, realza el habla, suaviza las "s", contiene los picos y ajusta el volumen. En vídeos, la imagen se copia sin pérdida.
-1437|MP3 (compatible)
-1438|OPUS (más pequeño)
-1439|Tasa de bits:
-1440|160 kbps
-1441|Canales:
-1442|Convertir a mono (la mitad del tamaño; bueno para voz)
-1443|64–96 kbps es ideal para voz y podcasts; 128–160 kbps para música.
-1444|Inicio:
-1445|video seleccionado: {}
-1446|Duración:
-1447|Ancho:
-1448|320 px
-1449|480 px
-1450|640 px
-1451|800 px
-1452|Los GIF crecen rápido: fragmentos cortos, 480 px y 12 fps suelen quedar por debajo de 5 MB.
-1453|Inicio no válido. Usa el formato 00:01:30 (o solo segundos).
-1454|Girar:
-1455|No girar
-1456|Reflejar:
-1457|En horizontal ↔
-1458|Recortar:
-1459|El recorte es centrado. El audio se copia sin pérdida.
-1460|Subtítulos:
-1461|automático (mismo nombre que el video)
-1462|Elige los subtítulos
-1463|Automático
-1464|Encontrados para el video seleccionado: {}
-1465|No hay subtítulos con el mismo nombre que el video seleccionado. Elige el archivo.
-1466|Cada video usa los subtítulos con su mismo nombre (video.srt), o elige unos para todos.
-1467|Tamaño del texto:
-1468|Música:
-1469|Todos los archivos
-1470|Elige la música
-1471|Mezclar con la música
-1472|Reemplazar por la música
-1473|Volumen de la música:
-1474|Repetir:
-1475|Repetir la música si es más corta que el video
-1476|Para música de fondo con voz, un 20–40% suele quedar bien. La imagen se copia sin pérdida.
-1477|Usa ↑ y ↓ en la lista para cambiar el orden. También acepta videos (usa su sonido).
-1478|{} archivos
-1479|{} videos
-1480|no hay subtítulos con el mismo nombre que el video; elige el archivo de subtítulos.
-1481|elige la música.
-1482|Transcripción (Whisper)
-1483|Separar voz e instrumental (UVR)
-1484|Borrar objeto (LaMa)
-1485|Quitar objeto con un clic (SlimSAM)
-1486|Generar imagen — rápido (DreamShaper 8)
-1487|Generar imagen — SDXL Lightning
-1488|Generar imagen — Z-Image Turbo (el mejor)
-1489|Editar imagen (FLUX.2 klein)
-1490|Clasificar imágenes (SigLIP 2)
-1491|Clasificar sonidos (CLAP)
-1492|IA de lenguaje (Qwen 3.5 2B)
-1493|Voz (Piper)
-1494|Voz natural (Kokoro)
-1495|Restaurar foto (GFPGAN)
-1496|Colorear foto (DDColor)
-1497|Subtítulos, Transcribir, Dictado en vivo y Traducir y doblar
-1498|Quitar fondo: haz clic en una parte de la imagen y desaparece, dejando transparencia
-1499|Generar imagen a 512 px: el más ligero, para tarjetas gráficas débiles
-1500|Generar imagen a 1024 px (tarjeta gráfica de 6 GB o más)
-1501|Generar imagen a 1024 px: el mejor resultado, entiende pedidos largos y escribe textos en la imagen
-1502|Editar una imagen escribiendo qué cambiar ("hazla de noche", "cambia la ropa")
-1503|Nodo "IA local: clasificar" de los flujos, con imágenes y videos
-1504|Nodo "IA local: clasificar" de los flujos, con audios
-1505|Traducir subtítulos y clasificar textos en los flujos
-1506|Texto a voz y doblaje, con la voz del idioma de Conver
-1507|Las voces más naturales para doblar y narrar: portugués, inglés, español, francés, italiano e hindi
-1508|Restaurar foto: recupera caras borrosas de fotos antiguas
-1509|Colorear foto: da color a fotos en blanco y negro
-1510|no se pudo borrar {} (¿está en uso?).
-1511|Convertir y comprimir
-1512|Videos para redes sociales
-1513|Pódcast y audio
-1514|Documentos y PDF
-1515|Automatización con flujos
-1516|Crear con IA
-1517|Imágenes, videos y audios en otro formato o más pequeños
-1518|Subtítulos, recortes, video vertical, traducción
-1519|Mejorar voz, transcribir, separar voz y música
-1520|Unir y dividir PDF, OCR, tablas a Excel
-1521|Ordenar fotos, sonidos y textos por tema automáticamente
-1522|Generar imágenes, borrar objetos, narrar un texto
-1523|Ya vienen con Conver, sin descargar nada: quitar fondo, ampliar con IA, quitar ruido, difuminar rostros y OCR.
-1524|{} {name}…
-1525|Descargando
-1526|✔ {name}
-1527|✖ {name}: {}
-1528|{ok} paquete(s) descargado(s).
-1529|✔ {} listo en este equipo.
-1530|{} ({}) se descarga una vez, la primera vez que lo uses, o ahora en Configuración → Modelos de IA.
-1531|Conver — listo
-1532|Conver — error
-1533|el idioma {lang} no está instalado para OCR en Windows.
-1534|Convertir imagen
-1535|Comprimir imagen
-1536|Girar y recortar
-1537|Ajustar colores
-1538|Imágenes a PDF
-1539|Convertir vídeo
-1540|Subtítulos en el vídeo
-1541|Convertir audio
-1542|Traducir subtítulos y doblar
-1543|Clasificar con IA local
-1544|Descarga
-1545|Idiomas del subtítulo
-1546|Micrófonos y ventanas
-1547|Listar ajustes
-1548|Listar flujos
-1549|Ver flujo
-1550|Tipos de nodo
-1551|Guardar flujo
-1552|Borrar flujo
-1553|Historial del flujo
-1554|Ejecutar flujo
-1555|Cancelado por el usuario.
-1556|[{}/{n}] {name}
-1557|✔ {name}   {info}
-1558|Listo: {ok} de {n} archivo(s).
-1559|Procesando…
-1560|✔ {}   {info}
-1561|Listo.
-1562|Redimensionar imagen
-1563|Convertir formato de imagen
-1564|Girar, reflejar y recortar
-1565|Ampliar
-1566|Crear PDF
-1567|El ancho y el alto deben ser números enteros positivos.
-1568|Indica el ancho y/o el alto en píxeles.
-1569|sin vista previa
-1570|Píxeles
-1571|Mantener proporción
-1572|Con la proporción mantenida, la imagen cabe dentro del ancho/alto indicado.
-1573|Ligera = casi sin pérdida visible  •  Fuerte = archivo mucho más pequeño
-1574|Los iconos tienen como máximo 256×256; las imágenes más grandes se reducen.
-1575|En vertical ↕
-1576|JPG, PNG y WEBP: solo se borran los metadatos, la imagen no se recomprime.
-1577|Si la foto tiene rotación de la cámara, se aplica antes para que la imagen no quede de lado.
-1578|Transparente se guarda en PNG. La primera imagen tarda unos segundos mientras carga el modelo.
-1579|⚠ No se encontró el modelo de IA: pon silueta.onnx en la carpeta modelos.
-1580|Ampliar:
-1581|Ideal para fotos pequeñas, capturas de pantalla e imágenes antiguas. Las imágenes grandes tardan más (la vista previa también).
-1582|⚠ Modelo de IA no encontrado: pon realesr-general-x4v3.onnx en la carpeta modelos.
-1583|Tamaño de página:
-1584|Usa ↑ y ↓ en la lista para cambiar el orden de las páginas.
-1585|Resultado
-1586|Agrega una imagen para ver la vista previa
-1587|Resultado: {}×{}  •  {}   ({})
-1588|Generando vista previa…
-1589|Página {}  •
-1590|{page}Original: {}×{}  •  {orig_size}
-1591|Cargando…
-1592|No se pudo abrir esta imagen.
-1593|{} imágenes
-1594|{pages} página(s) • {}
-1595|No usar
-1596|del vídeo
-1597|automático
-1598|traducción automática
-1599|Original (el idioma hablado en el vídeo)
-1600|Buscando idiomas…
-1601|este vídeo no tiene subtítulos.
-1602|{} idioma(s)
-1603|Ver idiomas
-1604|Archivo:
-1605|SRT (con tiempos)
-1606|TXT (solo el texto)
-1607|Descarga un solo subtítulo, sin el vídeo: el del idioma hablado, o el que elijas en Ver idiomas (los del vídeo y las traducciones automáticas de YouTube). Los automáticos salen sin las líneas repetidas.
-1608|Descargar videos y música
-1609|{n} enlaces — se descargarán en cola
-1610|Pega aquí el enlace del video, canción o lista (uno o varios, uno por línea)
-1611|MP4 (video)
-1612|MP3 (audio)
-1613|Descarga solo la imagen de portada (.jpg), sin el video.
-1614|Sesión del navegador:
-1615|para sitios que piden cuenta (Instagram, Facebook). Cierra el navegador antes de descargar.
-1616|Descargar también:
-1617|Subtítulo (.srt, en el idioma original)
-1618|Imagen de portada (.jpg)
-1619|Descargar la lista completa (si el enlace es de una lista)
-1620|Descarga solo contenidos que tengas derecho a descargar.
-1621|Elige una carpeta de salida válida.
-1622|[enlace {}/{n}]
-1623|{prefix}Buscando información…
-1624| ({failed} enlace(s) con error)
-1625|Listo: {total} archivo(s) descargado(s){errors}.
-1626|imagen no válida.
-1627|{}: no se pudo abrir el PDF ({e})
-1628|{} está protegido con contraseña.
-1629|agrega al menos 2 PDF.
-1630|intervalo no válido: "{part}". Usa algo como 1-3, 7, 10-
-1631|la página {a} no existe (el PDF tiene {total}).
-1632|indica las páginas, por ejemplo 1-3, 7
-1633|página inválida: "{part}" (el PDF tiene {total}).
-1634|indica al menos una página.
-1635|el PDF debe quedar con al menos una página.
-1636|el PDF no tiene árbol de páginas.
-1637|el PDF no tiene la página {n} (tiene {total}).
-1638|no se pudo leer la página {n}.
-1639|{n} páginas ({removed} eliminada(s))
-1640|{n} páginas
-1641|{} de {total} páginas
-1642|{total} PDF en la carpeta {}
-1643|{} está protegido con contraseña; quita la contraseña antes.
-1644|el PDF ya estaba optimizado (sin reducción)
-1645|{changed} imagen(es) recomprimida(s) • {}
-1646|introduce la contraseña.
-1647|{} ya está protegido con contraseña.
-1648|no se pudo proteger: {e}
-1649|protegido con contraseña (AES-128)
-1650|contraseña incorrecta.
-1651|contraseña quitada
-1652|PDF protegido: introduce la contraseña.
-1653|no se pudo abrir el PDF ({})
-1654|{} imagen(es) en la carpeta {}
-1655|{done} página(s) con texto reconocido • {words_total} palabras
-1656| • {skipped} ya tenían texto
-1657|no se encontró ninguna tabla en el PDF.
-1658|no se encontró texto en el PDF.
-1659|{rows} fila(s) en {} página(s)
-1660|texto demasiado largo para un código QR.
-1661|la grabación se detuvo.
-1662|no llegó sonido de este micrófono. Elige otra entrada de la lista (ej.: "Micrófono (…)").
-1663|el micrófono dejó de responder.
-1664|este video ya es vertical (o más estrecho que el formato elegido).
-1665|no se encontró ninguna cara: quedó el centro
-1666|siguiendo la cara
-1667|nombre repetido
-1668|ya existe un archivo con ese nombre
-1669|no se pudo extraer el modelo DDColor.
-1670|no se encontró ninguna cara
-1671|{} cara(s) restaurada(s)
-1672|no se grabó nada.
-1673|no se pudo crear la carpeta temporal: {e}
-1674|no se pudieron unir los tramos de la grabación: {e}
-1675|UVR MDX-Net (67 MB)
-1676|Solo el instrumental (karaoke)
-1677|error al guardar: {}
-1678|el audio es demasiado corto (menos de medio segundo).
-1679|{} • {dur}
-1680|solo funciona con MP4, MOV y MKV
-1681|el archivo no tiene video
-1682|solo funciona con video H.264
-1683|solo funciona con video de 8 bits
-1684|no funciona con video entrelazado
-1685|no funciona con video girado, como los de celular
-1686|perfil de H.264 no admitido
-1687|no se pudo leer la información del vídeo.
-1688|YouTube pidió una pausa; reintentando en {} s…
-1689|YouTube limitó las solicitudes de traducción automática. Inténtalo de nuevo en unos minutos, o descarga el del idioma original y usa Traducir y doblar.
-1690|YouTube limitó las solicitudes. Inténtalo de nuevo en unos minutos.
-1691|error {} al descargar el subtítulo
-1692|la descarga del subtítulo falló.
-1693|el subtítulo llegó en un formato inesperado.
-1694|el subtítulo llegó vacío.
-1695|no se pudo guardar el subtítulo: {}
-1696|Buscando subtítulos…
-1697|Descargando el subtítulo: {}
-1698|no se encontraron subtítulos.
-1699|{} → {} ({sign}{:.0}%)
-1700|Equilibrado (264 MB)
-1701|Preciso (574 MB)
-1702|Whisper base (82 MB)
-1703|Whisper small (264 MB)
-1704|Whisper large-v3 turbo (574 MB)
-1705|Detectar automáticamente
-1706|Portugués
-1707|Inglés
-1708|Español
-1709|Francés
-1710|Alemán
-1711|Italiano
-1712|Ruso
-1713|Chino
-1714|Japonés
-1715|Coreano
-1716|Árabe
-1717|Hindi
-1718|Turco
-1719|Polaco
-1720|Ucraniano
-1721|Neerlandés
-1722|Indonesio
-1723|Vietnamita
-1724|Persa
-1725|no se pudo iniciar Whisper: {e}
-1726|error en Whisper: {}
-1727|Whisper no generó ningún archivo.
-1728|{words} palabras • {}
-1729|Whisper no generó el resultado.
-1730|WAV no válido
-1731|WAV sin datos
-1732|Piper no encontrado (carpeta bin\piper).
-1733|la voz no generó el audio.
-1734|ninguna frase para traducir.
-1735|idioma desconocido: {code}
-1736|no se pudo unir el doblaje.
-1737| • {faster} frase(s) aceleradas para caber
-1738|{} frase(s) dobladas{extra}
-1739|nada que hacer: elige traducir y/o doblar.
-1740|{} frase(s) traducidas
-1741|Sin programación.
-1742|hora no válida; usa HH:MM, como 08:30.
-1743|no se pudo usar el Programador de tareas: {e}
-1744|el Programador de tareas se negó: {msg}
-1745|Programado para las {h:02}:{m:02}.
-1746|La carpeta vigilada no existe.
-1747|Vigilando la carpeta.
-1748|Ejecutando con {n} archivo(s) nuevo(s)…
-1749|{when}: {n} archivo(s), {outs} resultado(s){}
-1750|, {fails} error(es)
-1751|{when}: error — {e}
-1752|Conver — flujo terminado
-1753|Conver — flujo con errores
-1754|Final no válido. Usa el formato 00:02:45 (o solo segundos).
-1755|El final debe ser después del inicio.
-1756|Final:
-1757|hasta el final
-1758|+ Parte para mantener
-1759|+ Parte para quitar
-1760|Inicio aquí
-1761|Fin aquí
-1762|Resultado: {} archivo(s) • {} de {}
-1763|Leer archivo de cortes
-1764|Guardar archivo de cortes
-1765|Con varios archivos, los que tienen al lado un .cortes.json con su nombre usan el suyo; los demás usan las partes de arriba.
-1766|Una parte para quitar dentro de una parte para mantener abre un hueco en ella. Con un archivo por parte, una parte puede estar dentro de otra y ambas salen completas.
-1767|En modo Rápido, un corte empezará {} s antes de lo marcado, en el fotograma clave anterior. Para el punto exacto, usa Inteligente.
-1768|En modo Rápido, cada unión cae en el fotograma clave más cercano y puede quedar un poco de lo que quitaste. Para cortar en el punto exacto, usa Preciso.
-1769|Portugués (Brasil) — Faber, masculina
-1770|Portugués (Brasil) — Cadu, masculina
-1771|Portugués (Brasil) — Jeff, masculina
-1772|Inglés (EE. UU.) — Amy, femenina
-1773|Inglés (EE. UU.) — Lessac, femenina
-1774|Español (España) — Davefx, masculina
-1775|Español (México) — Claude, masculina
-1776|Alemán — Thorsten, masculina
-1777|Italiano — Paola, femenina
-1778|no se pudo crear el MP3.
-1779|no hay nada que decir en este texto.
-1780|no se pudo iniciar Piper: {e}
-1781|Piper no generó el audio.
-1782|no se pudo convertir a MP3.
-1783|Igual que Windows
-1784|Medianoche
-1785|Bosque
-1786|Amatista
-1787|Arena
-1788|Alto contraste
-1789|video
-1790|videos
-1791|audio
-1792|audios
-1793|Buscar
-1794|Cola
-1795|Ajustes
-1796|Buscar herramienta
-1797|Ctrl+K
-1798|Suelta archivos aquí para empezar
-1799|o haz clic para elegir
-1800|Ctrl+V pega una captura
-1801|Usadas recientemente
-1802|+ Agregar
-1803|Quitar de la lista
-1804|Ninguna herramienta abre este tipo de archivo.
-1805|Qué hacer con ellos
-1806|↑ ↓ para elegir, Enter para abrir con los {} archivo(s) de la pantalla de inicio, Esc para cerrar
-1807|↑ ↓ para elegir, Enter para abrir, Esc para cerrar
-1808|Las tareas siguen mientras usas otras herramientas.
-1809|Aún no hay tareas.
-1810|Tarea
-1811|Limpiar terminadas
-1812|esta copia de Conver no se instaló con el instalador ni es la portátil; descárgala desde el sitio.
-1813|la versión nueva no tiene el archivo para esta copia de Conver; descárgala desde el sitio.
-1814|la versión nueva no publicó sus sumas de verificación; descárgala desde el sitio.
-1815|el archivo de la actualización no está en la lista de verificación; descárgala desde el sitio.
-1816|no se pudo extraer la actualización: {e}
-1817|no se pudo extraer la actualización.
-1818|no se pudo iniciar el instalador: {e}
-1819|no se pudo iniciar la actualización: {e}
-1820|actualización automática no disponible en esta copia.
-1821|No se pudo terminar la actualización: {e}
-1822|no se encontró el modelo de ampliación (carpeta modelos).
-1823|la imagen tendría más de {MAX_SIDE} píxeles de lado; redúcela antes o usa 2×.
-1824|MP3 (solo audio)
-1825|{mb} MB es demasiado poco para {:.0}s de video (mínimo ≈ {:.1} MB).
-1826|Comprimir imágenes
-1827|Convertir imágenes
-1828|Comprimir videos
-1829|Convertir videos
-1830|Convertir audios
-1831|✖ no se pudo crear la carpeta {OUT_FOLDER}: {e}
-1832|Vigilando {} — {}
-1833|Los resultados van a la subcarpeta "{OUT_FOLDER}".
-1834|Vigilando la carpeta… ({count} procesados)
-1835|Procesando {name}…
-1836|{name}: {info}
-1837|{name}: {e}
-1838|Detenido. {count} archivo(s) procesado(s).
-1839|escribe el texto de la marca de agua.
-1840|elige la imagen del logo.
-1841|no se pudo leer {}: {e}
-1842|marca de agua en el vídeo
-1843|marca de agua
-1844|{label} • {}
-1845|Te damos la bienvenida a Conver
-1846|¿Para qué vas a usar Conver? Marca todas las que quieras: así Conver sugiere qué modelos de IA vale la pena descargar. Las herramientas no cambian, todas siguen en el menú.
-1847|Sin nada marcado, Conver muestra todos los modelos.
-1848|Continuar
-1849|Algunas herramientas usan modelos que no vienen en la descarga de Conver. Descarga ahora lo que vayas a usar, o déjalo para la primera vez que abras la herramienta: avisa el tamaño antes.
-1850|La descarga sigue en segundo plano mientras usas Conver.
-1851|Volver
-1852|Empezar
-1853|Descargar {} y empezar
-1854|Empezar sin descargar
-1855|Selecciona los archivos
-1856|Ningún archivo
-1857|1 archivo
-1858|{n} archivos
-1859|orden:
-1860|Arrastra archivos aquí
-1861|o haz clic para seleccionar
-1862|{w}×{h}  •  {size}
-1863|{t}  •  {size}
-1864|{}º  •  {sub}
-1865|La pista de audio aparece aquí
-1866|0 dB
-1867|{d:.1} dB
-1868|Esperando el sonido del micrófono…
-1869|⚠ Casi no hay sonido: habla más cerca o sube el volumen del micrófono en Windows.
-1870|Un poco bajo: habla más cerca del micrófono.
-1871|✔ Buen nivel.
-1872|Misma carpeta que el archivo original
-1873|Elige la carpeta de salida
-1874|Suelta para agregar
-1875|Las imágenes y los videos van a la herramienta correcta
+59|Color del fondo
+60|Recorte
+61|Normal
+62|Detallado (lento)
+63|Descarga el modelo (224 MB) la primera vez.
+64|Ajuste fino
+65|Interior del objeto
+66|En un dibujo de contorno, "Mantener" conserva las partes oscuras de dentro; "Quitar" abre huecos, como el centro de la letra O. Si el contorno tiene un hueco, pinta "Mantener" encima para cerrarlo.
+67|Borde
+68|Definido
+69|Suave (cabello, pelo)
+70|Precisión
+71|Más alta recorta más (solo lo que seguro es el sujeto); más baja mantiene más (sombras, pelos sueltos).
+72|Ajustar el borde
+73|Positivo engrosa el recorte; negativo lo afina.
+74| px
+75|Suavizar el borde
+76|Borde liso, sin "escalones"
+77|Volver al predeterminado
+78|"Rellenar (IA)" descarga el modelo LaMa (208 MB) la primera vez.
+79|"Quitar objeto" descarga el modelo SlimSAM la primera vez.
+80|nada marcado en esta imagen.
+81|no se pudo guardar: {e}
+82|fondo quitado • se mantuvo el {kept:.0}% de la imagen
+83|Agrega una imagen para empezar.
+84|Pinta lo que debe quedarse
+85|Pinta lo que debe salir
+86|Haz clic en un objeto para quitarlo
+87|Pinta lo que la IA debe borrar y rellenar
+88|Actualizando la vista previa…
+89|no se encontró el modelo para quitar el fondo (carpeta modelos).
+90|El recorte detallado usa otro modelo de IA (BiRefNet, 224 MB, se descarga la primera vez). Acierta mejor con el pelo y las manos en movimiento, pero es mucho más lento: unos 15 s por foto en un PC normal, frente a 1 o 2 s del recorte normal.
+91|respuesta inesperada del modelo.
+92|Reels
+93|Caja de color
+94|Una palabra a la vez
+95|Apareciendo
+96|Clásica
+97|Franja oscura
+98|el archivo no tiene video.
+99|no se encontró habla en el video.
+100|no se pudo guardar el subtítulo: {e}
+101|{} palabras • {}
+102|ffmpeg falló
+103|Videos
+104|Así queda el subtítulo en tu vídeo
+105|Preparando…
+106|Haz clic derecho para borrar este estilo.
+107|Animación:
+108|Resaltar palabra por palabra
+109|Efecto:
+110|Palabra en color
+111|Caja
+112|Saltito
+113|Colores:
+114|Texto
+115|Resaltado
+116|Contorno
+117|Posición:
+118|Arriba
+119|En el medio
+120|Abajo
+121|Palabras juntas:
+122|En mayúsculas
+123|Más ajustes
+124|Fuente:
+125|Negrita
+126|Cursiva
+127|Tamaño:
+128|Contorno:
+129|Sombra:
+130|Franja detrás:
+131|Horizontal:
+132|Vertical:
+133|Guardar estilo:
+134|nombre del estilo
+135|Guardar
+136|Transcribir el vídeo
+137|Transcribiendo…
+138|{} palabras
+139|Error.
+140|Abrir subtítulo…
+141|✖ no se encontraron frases en el archivo.
+142|✔ {} frases
+143|✖ no se pudo leer el subtítulo: {e}
+144|Guardar .srt…
+145|✔ Guardado: {}
+146|✖ no se pudo guardar: {e}
+147|Añade un vídeo para empezar.
+148|Transcribe el vídeo (o abre un subtítulo .srt) para ver y corregir las frases aquí.
+149|Corrige el texto y los tiempos de cada frase. Haz clic en el número para ver la frase en la vista previa.
+150|Borrar la frase
+151|Nueva frase después de esta
+152|{n} frases  •  {words} palabras
+153|Subtítulos
+154|Subtitula vídeos con Whisper, en tu PC y sin internet: grábalos directamente o revisa el texto antes, con subtítulos fijos o animados palabra por palabra.
+155|✖ no se encontró habla en el vídeo.
+156|✔ {} frases. Corrige lo que necesites y grábalas en el vídeo.
+157|Modo:
+158|Revisar el texto antes
+159|Transcribe el vídeo elegido y muestra las frases para que las corrijas antes de grabar.
+160|Transcribe y graba el subtítulo en todos los vídeos de la lista, sin parar.
+161|Idioma hablado:
+162|Modelo:
+163|Haz clic o arrastra en la vista previa para cambiar la posición.
+164|Guardar también el subtítulo (.ass)
+165|Grabar en el vídeo
+166|Subtitular
+167|vocabulario no válido: {e}
+168|la IA no devolvió el vector esperado.
+169|no se pudo leer un fotograma del vídeo.
+170|no se pudo abrir la imagen: {e}
+171|el elemento no tiene texto.
+172|Dropbox
+173|Google Drive
+174|no se encontró OneDrive, Google Drive ni Dropbox en este PC (instala la aplicación del servicio e inicia sesión).
+175|servicio desconocido.
+176|no se encontró la carpeta de {} en este PC: instala su aplicación e inicia sesión en tu cuenta.
+177|no se pudo crear {}: {e}
+178|el webhook respondió error {}: {}
+179|no se pudo llamar al webhook: {}
+180|{} elemento(s) enviados (respuesta {})
+181|{} archivo(s) enviados
+182|corte {}: "{}" no es válido (usa segundos o 1:30).
+183|corte {}: se esperaba un objeto con "start" y "end".
+184|corte {}: campo desconocido "{}".
+185|corte {}: falta "start".
+186|corte {}: el fin debe ser después del inicio.
+187|corte {}: "action" debe ser "keep" o "remove".
+188|JSON no válido: {}
+189|campo desconocido "{}".
+190|falta la lista "cuts".
+191|la lista "cuts" está vacía.
+192|"output" debe ser "together" o "separate".
+193|"precise" debe ser true o false.
+194|"mode" debe ser "fast", "precise" o "smart".
+195|no se pudo leer {}: {}
+196|el reconocimiento de voz no respondió: {e}
+197|Preparando el modelo…
+198|Descargando el modelo… {:.0}%
+199|no hay puerto libre para el reconocimiento de voz.
+200|no se pudo iniciar el reconocimiento de voz: {e}
+201|el reconocimiento de voz se cerró al cargar el modelo.
+202|el reconocimiento de voz tardó demasiado en empezar.
+203|Escuchando… habla con libertad.
+204|Se detuvo: {e}
+205|Detenido.
+206|{size} • {}
+207|hoja no encontrada (foto entera)
+208|320 kbps
+209|192 kbps
+210|128 kbps
+211|no se encontró yt-dlp (debería estar en la carpeta bin).
+212|no se encontró ffmpeg (debería estar en la carpeta bin).
+213|Mejor
+214|no se pudo iniciar yt-dlp: {e}
+215|Procesando con ffmpeg…
+216|{prefix}Descargando: {title}   {speed}
+217|este video no tiene imagen de portada.
+218|este sitio pidió iniciar sesión. En "Sesión del navegador", elige el navegador en el que tienes la sesión iniciada y vuelve a intentarlo.
+219|la descarga falló.
+220|Editar imagen
+221|Cambia una imagen con IA en tu PC: pide, pinta o varía.
+222|Pincel
+223|Cómo editar:
+224|Pedir un cambio
+225|Pintar y pedir
+226|Variar la imagen
+227|Qué cambiar
+228|ej.: hazla de noche con cielo estrellado; cambia la camisa por una azul; quita a las personas del fondo
+229|Qué poner en el área pintada
+230|ej.: un sombrero de paja; una ventana; flores rojas
+231|Cómo debe quedar
+232|ej.: la misma escena en otoño; estilo acuarela
+233|Z-Image Turbo (el mejor)
+234|SDXL Lightning
+235|Rápido
+236|Cuánto cambiar:
+237|Poco
+238|Mediano
+239|Mucho
+240|Calidad:
+241|Rápida
+242|Mejor (más lenta)
+243|Cuántas:
+244|Idioma:
+245|Traducir el pedido al inglés con la IA configurada
+246|FLUX.2 klein 4B
+247|✔ Listo en este equipo.
+248|Se descarga una vez, en la primera edición ({}).
+249|Usa el modelo de edición {what}; cambia solo lo que pidas y mantiene el resto. Unos minutos por imagen.
+250|Solo cambia el área pintada; el resto de la imagen queda igual.
+251|Crea una imagen nueva parecida a la original: "Poco" mantiene casi todo, "Mucho" cambia bastante.
+252|Resultado
+253|Haz clic para abrir
+254|Seguir editando esta
+255|Editar
+256|Traduciendo el pedido…
+257|Pedido en inglés: {t}
+258|Sin traducción ({e}); se usa el texto tal cual.
+259|Editando…
+260|✔ {} imagen(es) en {}
+261|Listo.
+262|La IA está editando…
+263|Archivos
+264|Renombrar en lote
+265|Renombra muchos archivos a la vez. Revisa los nombres nuevos antes de aplicar; se puede deshacer.
+266|Nombres nuevos
+267|Agrega archivos para ver los nombres nuevos.
+268|→ {n}   ({why})
+269|Nombre base:
+270|vacío = mantener el nombre actual
+271|Reemplazar texto:
+272|buscar
+273|por
+274|reemplazar
+275|Agregar:
+276|antes (prefijo)
+277|después (sufijo)
+278|Numeración:
+279|Numerar
+280|empezando en
+281|dígitos
+282|separador
+283|Letras:
+284|minúsculas
+285|MAYÚSCULAS
+286|La extensión (.jpg, .mp4…) siempre se mantiene. Los archivos se renombran en la misma carpeta.
+287|Se renombrarán {changed} archivo(s).
+288|Renombrar
+289|✔ {} archivo(s) renombrados.
+290|Deshacer
+291|Nombres originales restaurados.
+292|Generador de códigos QR
+293|Crea un código QR de un enlace, texto, Wi-Fi o contacto y guárdalo como imagen PNG.
+294|Contenido
+295|https://… o cualquier texto
+296|Pegar
+297|Plantilla de Wi-Fi
+298|En la plantilla de Wi-Fi, cambia NomeDaRede y SenhaDaRede por los datos de tu red.
+299|Color:
+300|Corrección de errores:
+301|Baja
+302|Media
+303|Alta
+304|La corrección alta hace el código más denso, pero se sigue leyendo aunque esté sucio o arrugado.
+305|Vista previa
+306|Escribe algo para generar
+307|Guardar PNG…
+308|Código QR
+309|✔ Guardado en {}
+310|Copiar imagen
+311|✔ Copiado; pega con Ctrl+V.
+312|Historial
+313|Las últimas conversiones y descargas hechas en Conver.
+314|Sí, borrar
+315|Cancelar
+316|Borrar historial
+317|Todavía no hay nada aquí
+318|Los archivos que conviertas o descargues aparecen en esta lista.
+319|{} → {out}
+320|el archivo ya no existe
+321|Mostrar en la carpeta
+322|Abrir
+323|Agrega un PDF para ver las páginas.
+324|Arrastra las páginas para cambiar el orden. ⟲ ⟳ giran y × borra.
+325|Deshacer todo
+326|Girar todas ⟳
+327|{}  •  pág. {page}
+328|Girar a la izquierda
+329|Girar a la derecha
+330|Borrar la página
+331|{} página(s) en el PDF nuevo{}. El original no se modifica.
+332|, {removed} borrada(s)
+333|Unir PDF
+334|Une varios PDF en uno solo, en el orden de la lista.
+335|Unir
+336|Dividir PDF
+337|Extrae páginas específicas (ej.: 1-3, 7) o guarda cada página como un PDF propio.
+338|Dividir
+339|Comprimir PDF
+340|Haz los PDF más pequeños recomprimiendo las imágenes que contienen (fotos, páginas escaneadas).
+341|Comprimir
+342|PDF a imágenes
+343|Guarda las páginas del PDF como imágenes PNG o JPG.
+344|Convertir
+345|Proteger PDF con contraseña
+346|Pon una contraseña para abrir el PDF y elige si se puede imprimir o copiar.
+347|Proteger
+348|Quitar contraseña del PDF
+349|Quita la contraseña de un PDF tuyo (necesitas saber la contraseña actual).
+350|Quitar contraseña
+351|PDF con búsqueda (OCR)
+352|Reconoce el texto de PDF escaneados con el OCR de Windows: luego puedes buscarlo, seleccionarlo y copiarlo.
+353|Reconocer texto
+354|Organizar páginas
+355|Cambia el orden, gira y borra páginas de un PDF viendo las miniaturas.
+356|Guardar PDF
+357|Tablas del PDF a Excel
+358|Saca las tablas de los PDF (también escaneados) a una hoja de Excel o un CSV, con los números listos para sumar.
+359|Extraer tablas
+360|Nombre del PDF:
+361|El PDF final tendrá {total_pages} páginas. Usa ↑ y ↓ para cambiar el orden.
+362|Extraer páginas
+363|Una página por archivo
+364|Páginas:
+365|"10-" = de la 10 hasta el final
+366|Las páginas se guardan en una carpeta <nombre del PDF>_paginas.
+367|El PDF seleccionado tiene {n} páginas.
+368|Nivel:
+369|Ligera
+370|Fuerte
+371|Leve = casi sin pérdida  •  Fuerte = imágenes de hasta 1200 px, mucho más pequeñas. El texto no pierde calidad.
+372|Formato:
+373|Resolución:
+374|96 dpi (pantalla)
+375|150 dpi
+376|300 dpi (impresión)
+377|vacío = todas  •  ej.: 1-3, 7
+378|Contraseña:
+379|solo si el PDF tiene
+380|Las imágenes se guardan en una carpeta <nombre del PDF>_imagens.
+381|Repite la contraseña:
+382|las contraseñas no coinciden
+383|Permitir:
+384|Imprimir
+385|Copiar el texto
+386|Contraseña del propietario:
+387|desbloquea todo para quien la sepa
+388|Guarda la contraseña: sin ella no hay forma de abrir el PDF.
+389|Contraseña actual:
+390|Úsalo solo en PDF tuyos o que tengas autorización para modificar.
+391|Guardar como:
+392|Excel (.xlsx)
+393|Qué extraer:
+394|Solo las tablas
+395|La página entera, en columnas
+396|Cada página se lee con el OCR de Windows, así que también funciona con PDF escaneados. En Excel, cada página es una hoja y los números (1.234,56 o 1,234.56) se vuelven números de verdad.
+397|Las tablas con celdas combinadas o texto partido en varias líneas pueden necesitar un ajuste en la hoja.
+398|Idioma del texto:
+399|Automático (idiomas de Windows)
+400|Páginas con texto:
+401|Omitir
+402|Reconocer de nuevo
+403|El PDF no cambia de aspecto: el texto reconocido queda en una capa invisible sobre las páginas.
+404|No se pudo leer el PDF seleccionado (puede estar dañado o protegido).
+405|{} PDF
+406|{n} páginas • {}
+407|Carpeta vigilada
+408|Elige una carpeta: todo lo que caiga en ella se convierte automáticamente mientras Conver esté abierto.
+409|Carpeta:
+410|ninguna elegida
+411|Elegir…
+412|Carpeta a vigilar
+413|Qué hacer:
+414|Convertir a:
+415|Procesar también los archivos que ya están en la carpeta
+416|Los resultados van a la subcarpeta "{}". Los originales no se modifican.
+417|Vigilando…
+418|Empezar a vigilar
+419|Haz clic en "Cancelar" para dejar de vigilar.
+420|todas
+421|opcional
+422|Grabadora de audio
+423|✔ Grabación guardada: {}  ({info})
+424|Graba el micrófono (u otra entrada de audio del PC) directamente en MP3, WAV o M4A.
+425|✖ La grabación se detuvo: {e}
+426|Micrófono:
+427|buscando micrófonos…
+428|no se encontró ninguna entrada de audio
+429|Actualizar lista
+430|WAV (sin pérdida)
+431|Guardar en:
+432|Carpeta de grabaciones
+433|●  Grabando
+434|Probando el micrófono (no se graba nada)
+435|Listo para grabar
+436|Pista de la última grabación.
+437|Usa "Probar micrófono" para ver el nivel antes de grabar.
+438|⚠ No llega sonido de esta entrada. Detén y elige otro micrófono de la lista.
+439|■  Detener
+440|●  Grabar
+441|Detener la prueba
+442|Probar micrófono
+443|Escuchar
+444|Consejo: si la lista está vacía, revisa en Configuración de Windows › Privacidad › Micrófono que las aplicaciones puedan usar el micrófono.
+445|el portapapeles no tiene ninguna imagen.
+446|Texto de imagen (OCR)
+447|Lee el texto de capturas, fotos de documentos y carteles con el reconocimiento del propio Windows, sin internet.
+448|Texto encontrado
+449|Guardar .txt
+450|Copiar
+451|✔ Texto copiado.
+452|Haz clic en "Leer texto" para reconocer el texto de esta imagen.
+453|No se encontró texto en esta imagen.
+454|El texto aparece aquí. Puedes corregirlo antes de copiarlo.
+455|Captura:
+456|Pegar imagen (Ctrl+V)
+457|haz una captura con Win+Shift+S y pégala aquí
+458|No hay ningún idioma de OCR instalado en Windows. Instálalo en Configuración › Hora e idioma › Idioma.
+459|Otros idiomas: Configuración de Windows › Hora e idioma › Idioma › agrega el idioma con "Reconocimiento óptico de caracteres".
+460|Leer texto
+461|[{}/{n}] Leyendo {name}…
+462|✔ {name}   {lines} línea(s)
+463|✖ {name}: {e}
+464|Listo: {ok} de {n} imagen(es).
+465|Información del archivo
+466|Mira los detalles de imágenes, videos, audios y PDF: resolución, duración, códecs, cámara, ubicación de la foto y más.
+467|Agrega o arrastra un archivo para ver su información.
+468|Copiar todo
+469|✔ Información copiada.
+470|Ver en el mapa
+471|⚠ Esta foto tiene la ubicación donde fue tomada. Usa "Quitar metadatos" antes de compartirla.
+472|Audios y videos
+473|Transcribir / subtitular
+474|Convierte el habla de audios y vídeos en texto y subtítulos (SRT/VTT) con Whisper, en tu PC y sin internet.
+475|Traducir al inglés
+476|Texto (.txt)
+477|Subtítulo (.srt)
+478|Subtítulo web (.vtt)
+479|El subtítulo .srt lleva el mismo nombre que el vídeo: Grabar subtítulos y los reproductores lo encuentran solos.
+480|Transcribir
+481|Canciones
+482|Separar voz e instrumental
+483|Quita la voz de una canción (karaoke) o aísla la voz con inteligencia artificial, en tu PC.
+484|Guardar:
+485|MP3 320 kbps
+486|Tarda unos 15 a 30 segundos por minuto de música, según el equipo.
+487|Separar
+488|Elige una ventana
+489|❚❚  EN PAUSA
+490|●  REC
+491|La ventana está minimizada o se cerró.
+492|Cargando la vista previa…
+493|Grabar la pantalla
+494|Graba la pantalla completa, un monitor, una ventana o un área en MP4, con o sin micrófono.
+495|Grabar:
+496|Pantalla completa
+497|Un monitor
+498|Una ventana
+499|Un área
+500|Con más de un monitor, "Pantalla completa" graba todos juntos. Para grabar solo uno, elige "Un monitor".
+501|Monitor:
+502|no se encontró ningún monitor
+503|Monitor
+504|Ventana:
+505|no se encontró ninguna ventana
+506|Área (px):
+507|Ancho
+508|Alto
+509|Ligera (archivo más pequeño)
+510|Resolución máxima:
+511|Original
+512|Fotogramas por segundo:
+513|Sin audio (buscando micrófonos…)
+514|Sin audio
+515|Opciones:
+516|Mostrar el cursor
+517|Minimizar Conver al empezar
+518|❚❚  En pausa
+519|▶  Continuar
+520|❚❚  Pausar
+521|Ver
+522|Para pausar o detener, vuelve a Conver (queda en la barra de tareas). Los tramos pausados se unen en un solo MP4.
+523|Ajustes guardados
+524|Tus configuraciones favoritas, listas para usar con un clic, desde la línea de comandos o con un agente de IA (MCP).
+525|Aún no hay ajustes guardados. Crea el primero abajo.
+526|Eliminar
+527|Cerrar formulario
+528|+ Nuevo ajuste
+529|Restaurar los que vienen incluidos
+530|Nombre:
+531|Descripción:
+532|Herramienta:
+533|Guardar ajuste
+534|✔ Ajuste guardado: {}
+535|Línea de comandos: conver-cli preset "{}" archivos…
+536|Usar ajuste
+537|Usando: {}
+538|Terminado: {} ok, {} con error.
+539|Guardado en: {}
+540|principal
+541|Borrar objeto
+542|Pinta sobre lo que quieres quitar y la IA rellena el fondo.
+543|✖ no se pudo abrir la imagen: {e}
+544|✔ Listo. Pinta más para seguir borrando o guarda la imagen.
+545|La IA está rellenando…
+546|Pinta lo que quieres quitar. La rueda del ratón acerca; la barra espaciadora o el botón central arrastran la imagen.
+547|Guardar imagen
+548|Volver al original
+549|Borrando…
+550|Texto a voz
+551|Convierte textos y subtítulos en narración con una voz natural, en tu PC y sin internet.
+552|Limpiar
+553|Abrir archivo…
+554|Textos y subtítulos
+555|{n} caracteres  •  ~{} de habla
+556|Escribe o pega el texto aquí (o arrastra un .txt o un subtítulo .srt a la ventana).
+557|Voz:
+558|{} (Kokoro)
+559|Velocidad:
+560|Despacio
+561|Muy rápida
+562|✔ Voz lista en este equipo.
+563|Voz Kokoro: más natural. El modelo (92 MB) se descarga una vez, la primera vez que la uses (se comprueba la firma).
+564|La voz (unos 63 MB) se descarga una vez, la primera vez que la uses (se verifica la firma).
+565|Generar narración
+566|Generar imagen
+567|Describe una imagen y la IA la crea en tu PC, usando la tarjeta gráfica. Sin internet y sin límites.
+568|Qué muestra la imagen
+569|ej.: una cabaña de madera en un bosque nevado al atardecer, luz cálida en las ventanas
+570|Se descarga una vez, al generar la primera imagen ({}).
+571|El que mejor entiende pedidos largos, manos y caras, y escribe textos en la imagen. El más lento: unos minutos por imagen (768 px en calidad rápida, 1024 px en la mejor).
+572|Imágenes de 1024 px muy detalladas; unos 2 minutos por imagen en una tarjeta gráfica común.
+573|Imágenes de 512 px en pocos segundos, para tarjetas gráficas débiles; falla más en manos, caras y textos.
+574|{}  {state}
+575|Evitar:
+576|opcional: lo que no debe aparecer
+577|Cuadrada
+578|Vertical
+579|Horizontal
+580|El modelo entiende mejor pedidos en inglés. Con una IA configurada en Configuración, Conver traduce solo.
+581|Usa la tarjeta gráfica (Vulkan). Antes de la primera imagen tarda unos segundos en cargar el modelo; los modelos de 1024 px necesitan una tarjeta de 6 GB o más.
+582|Generar
+583|Generando…
+584|Dictado en vivo
+585|Habla y el texto aparece en pantalla mientras hablas, con Whisper en tu PC. Para dictar, subtitular en vivo o tomar notas.
+586|Rápido (82 MB)
+587|Equilibrado (264 MB, más lento)
+588|El texto aparece con 1 a 2 segundos de retraso; en una pausa, la frase se confirma. Nada sale de tu equipo.
+589|●  Escuchando
+590|Detenido
+591|●  Empezar a dictar
+592|El texto dictado aparece aquí. Puedes editarlo libremente.
+593|… {partial}
+594|✔ Copiado.
+595|Cargando…
+596|no se pudo leer la primera página.
+597|Imágenes, vídeos y PDF
+598|Marca de agua
+599|Tu logo o un texto en varias imágenes, vídeos y PDF a la vez.
+600|Añade archivos para ver la vista previa.
+601|Marca:
+602|Logo (imagen)
+603|Logo:
+604|Elegir imagen…
+605|PNG, JPG, WEBP
+606|Un PNG con fondo transparente queda mejor.
+607|Texto:
+608|p. ej.: © Tu nombre 2026
+609|Diagonal, en el centro
+610|Opacidad:
+611|Margen:
+612|Las imágenes y los PDF mantienen la calidad; los vídeos se recodifican con la marca (el audio se copia).
+613|Aplicar
+614|Fotos y vídeos
+615|Difuminar rostros
+616|Encuentra y oculta los rostros de fotos y vídeos, en tu PC.
+617|Añade fotos o vídeos para ver la vista previa.
+618|Ocultar con:
+619|Difuminado
+620|Pixelado
+621|Franja negra
+622|Sensibilidad:
+623|Más sensible encuentra rostros pequeños, de lado o en la oscuridad, pero puede marcar lo que no es un rostro.
+624|{n} rostro(s) en la vista previa
+625|Los vídeos se analizan fotograma a fotograma (el sonido se copia); un vídeo de 1 minuto en 1080p tarda unos 1 a 2 minutos.
+626|Ocultar rostros
+627|Color y desenfoque
+628|Pon vídeos en blanco y negro, desenfocados o con otros colores ajustando el brillo, el contraste y la saturación.
+629|Brillo:
+630|Contraste:
+631|Saturación:
+632|Restablecer
+633|Filtro:
+634|Desenfoque:
+635|Fotograma de la vista previa:
+636|El sonido del vídeo no cambia. Para modificar solo una parte, corta ese fragmento antes.
+637|Añade vídeos para ver la vista previa.
+638|Aplicar ajustes
+639|Subtítulos, vídeos y audios
+640|Traducir y doblar
+641|Traduce subtítulos a otro idioma y, si quieres, dobla el vídeo con una voz natural, todo en tu PC y sin internet.
+642|Traducir a:
+643|No traducir (solo doblar)
+644|Doblar:
+645|Generar el habla con una voz natural
+646|Todavía no hay voz para doblar en este idioma; el subtítulo traducido se guarda normalmente.
+647|Sonido original:
+648|Cada frase entra en el momento del subtítulo; si no cabe, se acelera (como máximo 1,5×). El vídeo con el mismo nombre que el subtítulo recibe el doblaje; sin vídeo, sale un MP3.
+649|Los vídeos y audios sin subtítulos se transcriben antes (Whisper). La traducción la hace una IA local pequeña: revisa nombres y términos técnicos.
+650|Traducir
+651|Fotos de documentos
+652|Escanear documento
+653|La foto de una hoja se convierte en un documento recto y limpio, en PDF o imagen.
+654|Añade fotos de documentos para ver la vista previa.
+655|Limpieza:
+656|Documento (blanco y negro)
+657|Escala de grises
+658|Recorte:
+659|Encontrar la hoja y enderezar
+660|Foto entera
+661|PDF (todo en un archivo)
+662|Una página por foto, en el orden de la lista (usa ↑ y ↓ para cambiarlo).
+663|Funciona mejor con la hoja entera en la foto, sobre una mesa más oscura que el papel.
+664|⚠ No se encontró la hoja en esta foto: solo se limpiará, sin recorte.
+665|Escanear
+666|{n} página(s)
+667|ninguna
+668|Vertical automático
+669|Convierte videos horizontales en verticales para Reels, Shorts y TikTok, siguiendo la cara de quien habla en lugar de recortar siempre el centro.
+670|9:16 (Reels, Shorts, TikTok)
+671|4:5 (feed)
+672|Seguir:
+673|Suave
+674|La cámara se queda quieta mientras la cara está en el centro y la sigue cuando sale; en un cambio de escena, salta directo. Sin cara, queda el centro. Sale con 1080 px de ancho y el audio original.
+675|Hacer vertical
+676|Videos y audios
+677|Mejores momentos
+678|La IA escucha videos largos (podcasts, directos, clases) y elige las partes más fuertes para convertirlas en cortes, con un título para cada una.
+679|Cuántos momentos:
+680|Duración de cada uno:
+681|IA que elige:
+682|Local (sin internet)
+683|La de Ajustes
+684|Después:
+685|Solo sugerir (revisar en Cortar fragmento)
+686|Cortar ya
+687|El habla se transcribe con Whisper y se lee en partes de ~10 minutos. Los momentos van a un <video>.cortes.json junto al video: abre el video en Cortar fragmento para verlos y ajustarlos en la línea de tiempo. La IA local (1,3 GB) y Whisper se descargan en el primer uso.
+688|Encontrar los momentos
+689|Restaurar foto
+690|Recupera rostros borrosos o gastados en fotos antiguas, con IA en tu PC.
+691|Añade una foto para ver la vista previa.
+692|Intensidad:
+693|Resto de la foto:
+694|Ampliar 2× (más nítida)
+695|Mantener el tamaño
+696|Las caras pasan por GFPGAN (340 MB) y el resto de la foto puede ampliarse con Real-ESRGAN. Funciona mejor con caras de frente. Se guarda en PNG, con el sufijo _restaurada.
+697|Restaurar
+698|Colorear foto
+699|Da color a fotos en blanco y negro con IA, en tu PC y sin internet.
+700|La IA (DDColor, 206 MB) elige los colores; el brillo y los detalles siguen siendo los de la foto original, en resolución completa. También funciona con fotos en color (los colores se rehacen).
+701|Colorear
+702|Iconos y favicon
+703|Un icono .ico con todos los tamaños, o el paquete de iconos de un sitio web.
+704|Agrega una imagen para ver la vista previa.
+705|Generar:
+706|Icono .ico (Windows)
+707|Paquete para sitios web
+708|Imagen no cuadrada:
+709|Encajar entera
+710|Recortar el centro
+711|Cómo queda:
+712|Una carpeta con favicon.ico, PNG de 16 a 512 px, el icono de Apple, site.webmanifest y las líneas para pegar en el <head> del sitio.
+713|Un .ico con 16, 24, 32, 48, 64, 128 y 256 px, para accesos directos, carpetas y programas. Usa una imagen de al menos 256 px.
+714|Generar iconos
+716|{} rostro(s)
+717|no se pudo iniciar ffmpeg: {e}
+718|fotograma no válido
+719|ffmpeg dejó de recibir los fotogramas.
+720|falló ffmpeg: {}
+721|ningún fotograma
+722|{n} fotogramas • hasta {most} rostro(s) por fotograma
+723|el flujo tiene un ciclo (un nodo vuelve a uno anterior).
+724|el flujo necesita un nombre.
+725|hay dos nodos con el id {}.
+726|nodo {}: tipo desconocido "{}" (ver flow_node_types).
+727|enlace {} → {}: el nodo {} no tiene la salida "{}" (tiene: {}).
+728|enlace {} → {}: el nodo {} no recibe entradas.
+729|enlace {} → {}: nodo inexistente.
+730|IMAGEN
+731|VIDEO
+732|AUDIO
+733|DESCARGAS
+734|HERRAMIENTAS
+735|Archivos de entrada
+736|Guardar en carpeta
+737|IA: instrucción
+738|IA: evaluar
+739|Filtrar archivos
+740|IA local: clasificar
+741|Renombrar con patrón
+742|Condición
+743|Llamar webhook
+744|Enviar a la nube
+745|el flujo "{}" ya existe y usa el mismo archivo. Elige otro nombre.
+746|no se pudo guardar el flujo: {e}
+747|flujo no encontrado: {name}
+748|no se pudo crear la carpeta de trabajo: {e}
+749|el flujo está vacío.
+750|no llegó nada
+751|▶ {title}
+752|{n} elemento(s)
+753|✔ {title}: {note}
+754|✖ {title}: {e}
+755|no hay archivos de entrada (agrega archivos al nodo o pasa "files").
+756|{n} archivo(s)
+757|el texto está vacío.
+758|{} sí, {} no
+759|indica el valor para comparar.
+760|escribe al menos dos opciones.
+761|{n} guardado(s) en {}
+762|nada que enviar
+763|{} archivo(s) en {}
+764|indica la dirección del webhook.
+765|escribe la instrucción para la IA.
+766|   IA: {label}
+767|{label}: {e}
+768|{n} respuesta(s)
+769|escribe el criterio de evaluación.
+770|   {} {}: {reason}
+771|tipo desconocido: {other}
+772|herramienta desconocida: {name}
+773|ningún archivo llegó a este nodo.
+774|{} elemento(s), {failed} fallaron
+775|{} elemento(s)
+776|ENTRADA Y SALIDA
+777|Agrega un nodo "Archivos de entrada" para recibir los archivos.
+778|El flujo se cambió desde fuera (MCP u otro programa) y se recargó.
+779|Nuevo flujo
+780|Automatización
+781|Ya existe un flujo con ese nombre.
+782|+ Nuevo
+783|Duplicar
+784|copia
+785|Exportar
+786|Flujo de Conver
+787|✔ Exportado: {}
+788|Importar
+789|✔ Importado: {name}
+790|Haz clic de nuevo para eliminar
+791|Eliminar
+792|🔍  Buscar nodo…
+793|arrastra archivos aquí
+794|{k} archivo(s) o carpeta(s)
+795|(vacío)
+796|escribe la instrucción
+797|escribe el criterio
+798|escribe las opciones
+799|{n} opciones
+800|confianza mínima {min:.0}%
+801|Documentos\Conver
+802|pega la dirección
+803|{what}: {}
+804|{what} {op} {v}
+805|todo pasa
+806|ajustes predeterminados
+807|Crea un flujo con "+ Nuevo".
+808|ejecutando…
+809|Quitar
+810|Este nodo no recibe entradas.
+811|Ese enlace crearía un ciclo.
+812|+  Agregar nodo
+813|Ajustar
+814|Mostrar el flujo completo
+815|Acercar
+816|Alejar
+817|Agrega nodos con el botón "+ Agregar nodo".
+818|Arrastra desde el punto a la derecha de un nodo hasta otro nodo para conectarlos.
+819|Enlace
+820|no
+821|incierto
+822|Quitar enlace
+823|Consejo: la tecla Supr también quita.
+824|Flujo
+825|Descripción
+826|Ejecutar solo
+827|Cuando llegue un archivo nuevo a una carpeta
+828|Cambiar
+829|Funciona con Conver abierto (puede estar minimizado). Lo que ya estaba en la carpeta no cuenta.
+830|A una hora
+831|HH:MM, por ejemplo 08:30
+832|Dom
+833|Lun
+834|Mar
+835|Mié
+836|Jue
+837|Vie
+838|Sáb
+839|Usa el Programador de tareas de Windows: se ejecuta incluso con Conver cerrado. Sin días marcados, se ejecuta todos los días.
+840|Avisar al terminar (notificación de Windows)
+841|Cómo funciona
+842|1. Agrega nodos con el botón "+ Agregar nodo" (herramientas, IA, filtros).
+843|2. Arrastra desde el punto a la derecha de un nodo hasta otro para conectarlos: el resultado de uno pasa al siguiente.
+844|3. Haz clic en un nodo para ajustarlo; arrastra archivos a la ventana para ponerlos en la entrada.
+845|4. Haz clic en Ejecutar flujo.
+846|Los nodos de IA usan la API configurada en Configuración. Los agentes de IA también crean y ejecutan flujos por MCP (flow_save, flow_run).
+847|⚠ IA: {e}
+848|Configurar la IA
+849|Tipo desconocido: {}
+850|Nombre en el tablero
+851|Carpeta de destino
+852|Documentos\Conver\<flujo>
+853|En los textos, {text} se convierte en el texto que llega y {file} en el nombre del archivo.
+854|Quitar nodo
+855|Archivos y carpetas
+856|Ninguno aún: arrastra archivos a la ventana o usa los botones de abajo.
+857|Quitar de la lista
+858|+ Archivos…
+859|+ Carpeta…
+860|Desde la línea de comandos o el MCP, los archivos pasados a flow_run reemplazan a estos.
+861|▶  Ejecutar flujo
+862|Ejecutando “{}”…
+863|Terminado con {failed} nodo(s) con error.
+864|Terminado: {n} resultado(s).
+865|Resultado de la última ejecución
+866|Este nodo no se ejecutó en la última ejecución.
+867|No llegó nada a este nodo.
+868|{name} ({})
+869|y {} más
+870|No salió nada de este nodo.
+871|Mostrar archivo
+872|Últimas ejecuciones
+873|El flujo aún no se ha ejecutado.
+874|{when}  •  {secs:.0} s
+875|{outs} resultado(s)
+876|{outs} resultado(s), {bad_nodes} nodo(s) con error
+877|{outs} resultado(s), {} archivo(s) con error
+878|Carpeta
+879|Repetir fallos
+880|(predeterminado)
+881|(automático)
+882|uno por línea
+883|Imagen
+884|Audio
+885|Video
+886|Subtítulo
+887|Archivo de cortes
+888|#ffffff
+889|El primero de la lista
+890|Sin micrófono
+891|el archivo no es un flujo de Conver.
+892|Flujo importado
+893|el flujo usa un nodo que este Conver no tiene: {} (actualiza Conver).
+894|Animada (palabra por palabra)
+895|Color de la caja
+896|Opacidad de la caja (%)
+897|Cuántas
+898|Quitar también el ruido
+899|Doblar
+900|Efecto
+901|Fuente
+902|Tamaño del texto
+903|Color del resaltado
+904|Guardar el .ass
+905|Volumen final
+906|Margen (%)
+907|Máscara
+908|Evitar
+909|Opacidad (%)
+910|Orden de las páginas
+911|Sonido original (%)
+912|Color del contorno
+913|Estilo listo
+914|Áreas
+915|Semilla
+916|Sensibilidad
+917|Sombra
+918|Formato
+919|Separar en carpetas
+920|Velocidad
+921|Intensidad
+922|Ocultar con
+923|Archivo de subtítulos
+924|Color del texto
+925|Traducir a
+926|Traducir la petición al inglés
+927|Voz
+928|Palabras por línea
+929|Posición horizontal (%)
+930|Posición vertical (%)
+931|Opciones (una por línea)
+932|Qué comprobar
+933|Precisión (%)
+934|Ajustar el borde (px)
+935|Suavizar el borde (px)
+936|Antialiasing
+937|Cómo editar
+938|Orientación
+939|Limpieza
+940|Comparación
+941|Valor
+942|Nombre base
+943|Buscar
+944|Reemplazar por
+945|Antes del nombre
+946|Después del nombre
+947|Separador
+948|Letras
+949|Corrección de errores
+950|Patrón del nombre
+951|Dígitos del número
+952|Contar por separado por opción
+953|Confianza mínima (%)
+954|Qué mirar
+955|Calidad
+956|Nivel
+957|Idioma
+958|Porcentaje
+959|Mantener la proporción
+960|Inicio
+961|Fin
+962|Duración (s)
+963|Tamaño
+964|Girar (grados)
+965|Corte preciso
+966|Archivo de cortes (JSON o auto)
+967|Servicio
+968|Carpeta en la nube
+969|Dirección del webhook
+970|Enviar
+971|Mensaje
+972|Límite de volumen (dB)
+973|Pausa mínima (s)
+974|Margen (s)
+975|Seguir
+976|Duración mínima (s)
+977|Duración máxima (s)
+978|IA que elige
+979|Ampliar la foto 2×
+980|Modo de corte
+981|Partes para mantener
+982|Partes para quitar
+983|Páginas
+984|Fotogramas por segundo
+985|Voltear horizontalmente
+986|Voltear verticalmente
+987|Codificación
+988|Ventana
+989|Volumen
+990|Enlaces
+991|Tamaño final (MB)
+992|Descargar subtítulos
+993|Saltar páginas que ya tienen texto
+994|Segundos
+995|Escala
+996|Saturación
+997|Resolución
+998|Reemplazar el audio
+999|Área
+1000|Posición
+1001|Lista completa
+1002|Tamaño de página
+1003|Contraseña del propietario
+1004|Contraseña
+1005|Música
+1006|Mono
+1007|Modelo
+1008|Micrófono
+1009|Volumen objetivo (LUFS)
+1010|Repetir
+1011|Tipo
+1012|Mantener el audio
+1013|Kbps
+1014|Guardar como
+1015|Filtro
+1016|Factor
+1017|Cada (s)
+1018|Resolución (DPI)
+1019|Recortar
+1020|Descargar la portada
+1021|Contraste
+1022|Inicio de sesión del navegador
+1023|Idioma del subtítulo
+1024|Formato del subtítulo
+1025|Brillo
+1026|Fondo
+1027|Audio (kbps)
+1028|Proporción
+1029|Permitir imprimir
+1030|Permitir copiar
+1031|Archivo de salida
+1032|Nombre
+1033|Instrucción para la IA
+1034|Una respuesta por archivo
+1035|Pasar los archivos adelante
+1036|Guardar la respuesta como
+1037|Criterio
+1038|Tipos aceptados
+1039|Extensiones aceptadas
+1040|Tamaño mínimo (MB)
+1041|Tamaño máximo (MB)
+1042|Mover en lugar de copiar
+1043|Guardar los textos como .txt
+1044|Detallado (más lento)
+1045|Equilibrado
+1046|Preciso
+1047|Voz e instrumental
+1048|Solo la voz
+1049|Solo el instrumental
+1050|Ninguno
+1051|Blanco y negro
+1052|Sepia
+1053|Invertir
+1054|Pequeño
+1055|Grande
+1056|Inteligente
+1057|Unir en un archivo
+1058|Datos (JSON)
+1059|Los archivos
+1060|Icono .ico
+1061|Solo el subtítulo
+1062|Solo la portada
+1063|Un archivo por parte
+1064|Audios
+1065|PDFs
+1066|Textos
+1067|Sonido
+1068|A4 vertical
+1069|A4 horizontal
+1070|Arriba a la izquierda
+1071|Arriba a la derecha
+1072|Abajo a la izquierda
+1073|Abajo a la derecha
+1074|En el centro
+1075|A la izquierda
+1076|A la derecha
+1077|Pódcast (−16 LUFS)
+1078|Reels y YouTube (−14 LUFS)
+1079|Ancho (px)
+1080|Alto (px)
+1081|Tamaño (MB)
+1082|Páginas del PDF
+1083|Tiene sonido
+1084|Vertical
+1085|Horizontal
+1086|Mayor que
+1087|Menor que
+1088|Inicio del flujo: los archivos que pasarán por los nodos.
+1089|Un texto escrito por ti, que sigue hacia los siguientes nodos.
+1090|Guarda en una carpeta todo lo que llega (archivos y textos).
+1091|Copia los archivos a la carpeta de OneDrive, Google Drive o Dropbox del PC; la aplicación del servicio los sube a la nube.
+1092|Avisa a otro servicio (n8n, Zapier, Make, Discord) por la URL del webhook, con los datos o los propios archivos.
+1093|Pide a la IA configurada en Configuración que haga algo con lo que llega: describir, resumir, traducir, escribir subtítulos… La respuesta sigue como texto.
+1094|La IA configurada revisa cada elemento según el criterio que escribas y lo envía a la salida "sí" o "no".
+1095|Deja pasar solo los archivos del tipo, extensión o tamaño elegidos.
+1096|Una foto de papel hecha con el móvil se convierte en un documento recto y limpio: Conver encuentra la hoja, la endereza y quita las sombras. Para PDF u OCR.
+1097|Cambia una imagen con IA en tu PC: escribe qué cambiar, pinta un área y di qué poner, o crea una versión parecida.
+1098|Separa los archivos por una propiedad: orientación, duración, ancho, alto, tamaño, páginas del PDF o si tiene sonido.
+1099|Copia los archivos con nombres nuevos: nombre base, buscar y reemplazar, antes y después del nombre, letras y numeración.
+1100|Copia cada archivo con un nombre nuevo, formado con la opción que eligió la IA, la fecha, un contador o el nombre original.
+1101|Una IA en tu propio PC mira cada imagen, escucha cada sonido o lee cada texto y lo envía a la salida de la opción que mejor encaja.
+1102|Convierte entre PNG, JPG, WEBP, BMP, GIF, TIFF e ICO.
+1103|Cambia las dimensiones de una o varias imágenes, por porcentaje o en píxeles.
+1104|Reduce el tamaño del archivo manteniendo el formato (JPG, PNG, WEBP…).
+1105|Elige de 1 a 100. JPG y WEBP mantienen el formato; los demás pasan a JPG (o WEBP si tienen transparencia).
+1106|Gira, refleja o recorta las imágenes a una proporción predefinida (el recorte es centrado).
+1107|Cambia el brillo, el contraste y la saturación o aplica un filtro. Revisa la vista previa antes de guardar.
+1108|Borra la información oculta de la foto (EXIF, ubicación GPS, cámara, fecha) sin perder calidad.
+1109|Quita el fondo de fotos de personas, productos y animales con inteligencia artificial, en tu PC y sin internet.
+1110|Agranda imágenes 2× o 4× sin desenfocar: la inteligencia artificial recrea los detalles. Funciona en tu PC, sin internet.
+1111|Une varias imágenes en un único PDF, una por página, en el orden de la lista.
+1112|Convierte entre MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF o extrae el audio en MP3.
+1113|Haz los videos más pequeños eligiendo un nivel de compresión o el tamaño final en MB.
+1114|Quita las pausas de videos y audios, dejando el habla corrida.
+1115|Pone el video en vertical (9:16) siguiendo la cara de quien habla.
+1116|La IA elige las mejores partes de videos largos y guarda los cortes sugeridos.
+1117|Recupera caras borrosas de fotos antiguas con IA.
+1118|Da color a fotos en blanco y negro con IA.
+1119|Genera un icono .ico o el paquete de iconos para sitios web a partir de una imagen.
+1120|Elige el inicio y el fin, o varias partes para mantener y quitar (0:10-1:00; 2:00-3:30).
+1121|Une varios videos en uno solo, en el orden de la lista.
+1122|Acelera o pon en cámara lenta (0,25× a 4×). El audio acompaña sin sonar agudo ni grave.
+1123|Deja el video en silencio o guarda imágenes del video cada cierto tiempo.
+1124|Convierte solo una parte del video en un GIF animado.
+1125|Gira videos grabados de lado o recórtalos a 9:16 (Reels/TikTok), 1:1, 4:5 o 16:9.
+1126|Incrusta subtítulos (.srt, .ass o .vtt) en el video para que se vean en cualquier reproductor o red social.
+1127|Pon música en el video, mezclada con el sonido original o en su lugar.
+1128|Convierte entre MP3, WAV, FLAC, OGG, M4A y OPUS. También saca el audio de videos.
+1129|Une varias canciones o grabaciones en un solo archivo, en el orden de la lista.
+1130|Deja el volumen de varios audios (o videos) al mismo nivel, sin saturar.
+1131|Quita siseo, ventilador, ruido de calle y de fondo de grabaciones de voz, en audios y videos.
+1132|Deja la voz con sonido de pódcast en un clic: menos ruido, más clara y presente, sin picos y al volumen correcto.
+1133|Reduce el tamaño de archivos de audio eligiendo la tasa de bits.
+1134|Pon tu logo o un texto en muchas imágenes, vídeos y PDF a la vez, con posición y transparencia.
+1135|Encuentra y oculta los rostros de fotos y vídeos para proteger la privacidad, en tu PC y sin internet.
+1136|Pinta encima de un objeto, persona, texto o marca de agua y la IA rellena el fondo. En tu PC, sin internet.
+1137|Descarga videos y música de cientos de sitios por el enlace.
+1138|Usa un ajuste guardado: la herramienta con los ajustes que guardaste.
+1139|casi no hay habla en este archivo: los mejores momentos se eligen por lo que se dice.
+1140|la IA no devolvió ningún momento válido; inténtalo de nuevo o usa otra IA.
+1141|{} momento(s): {}
+1142|{} momento(s) cortados: {}
+1143|subtítulos
+1144|7 tamaños (16 a 256 px)
+1145|la imagen tiene menos de 256 px: los tamaños grandes quedan borrosos
+1146|no se pudo crear la carpeta: {e}
+1147|10 archivos para sitios web
+1148|la imagen tiene menos de 512 px: los PNG grandes quedan borrosos
+1149|describe la imagen.
+1150|escribe qué cambiar en la imagen.
+1151|no se pudo iniciar el generador: {e}
+1152|el generador se detuvo sin guardar la imagen.
+1153|faltó memoria en la tarjeta gráfica; prueba el formato cuadrado. ({why})
+1154|Sin recorte
+1155|Invertir colores
+1156|Indica el ancho y/o el alto.
+1157|Sin mantener la proporción, indica el ancho Y el alto.
+1158|{w}x{h} → {nw}x{nh}
+1159| • guardado como PNG
+1160|calidad {q} • {}
+1161|girada {rotate}°
+1162|reflejada ↔
+1163|reflejada ↕
+1164|recorte {}
+1165|sin cambios
+1166|{what} • {}×{}
+1167|metadatos eliminados (se aplicó la rotación de la cámara a la imagen)
+1168|metadatos eliminados ({})
+1169|no se encontraron metadatos
+1170|saturación
+1171|{name} {v:+}
+1172|{w}x{h} → {}x{} (IA {scale}×)
+1173|Tamaño de la imagen
+1174|A4 vertical
+1175|A4 horizontal
+1176|hace {d} días
+1177|hace {} meses
+1178|hace {} años
+1179|Fecha de la foto
+1180|Exposición
+1181|Apertura
+1182|Distancia focal
+1183|Programa
+1184|Autor
+1185|Derechos de autor
+1186|Ubicación (GPS)
+1187|{lat:.6}, {lon:.6}
+1188|Total de campos EXIF
+1189|Foto (EXIF)
+1190|Duración
+1191|Tasa de bits total
+1192|Portada
+1193|Multimedia
+1194|Pistas
+1195|Etiquetas
+1196|{} ({} bytes)
+1197|Modificado
+1198|Creado
+1199|Archivo
+1200|Dimensiones
+1201|{w} × {h} px ({mp:.1} megapíxeles)
+1202|Colores
+1203| (con transparencia)
+1204|no se pudo leer (dañado o protegido)
+1205|la máscara debe tener el tamaño de la imagen.
+1206|pinta lo que se debe borrar.
+1207|no se pudo consultar GitHub: {e}
+1208|no se pudo acceder a GitHub: {e}
+1209|falló la descarga: {e}
+1210|el archivo descargado no coincide con la firma publicada; no se cambió nada.
+1211|no se pudo reemplazar yt-dlp (¿está en uso?): {e}
+1212|la versión descargada no funcionó; se mantuvo la anterior.
+1213|Cancelando…
+1214|Iniciando…
+1215|Error inesperado.
+1216|Portugués (Brasil) — Dora, femenina
+1217|Portugués (Brasil) — Alex, masculina
+1218|Portugués (Brasil) — Santa, masculina
+1219|Inglés (EE. UU.) — Heart, femenina
+1220|Inglés (EE. UU.) — Michael, masculina
+1221|Español (España) — Dora, femenina
+1222|Español (España) — Alex, masculina
+1223|Francés — Siwis, femenina
+1224|Italiano — Sara, femenina
+1225|Italiano — Nicola, masculina
+1226|Hindi — Alpha, femenina
+1227|Hindi — Omega, masculina
+1228|esta voz no está disponible.
+1229|archivo de voz no válido.
+1230|Qwen 3.5 2B (1,3 GB)
+1231|no se pudo extraer llama.cpp.
+1232|el proceso se cerró
+1233|la IA local tardó demasiado en arrancar.
+1234|no se pudo iniciar la IA local: {last}
+1235|la IA local no respondió: {e}
+1236|la IA local no devolvió texto.
+1237|la IA local no eligió una opción.
+1238|la IA local no devolvió la traducción en el formato esperado.
+1239|la traducción volvió con un número distinto de frases.
+1240|Descargas
+1241|AUTOMATIZACIÓN
+1242|Flujos de automatización
+1243|Editor de imágenes
+1244|Redimensionar
+1245|Bajar calidad
+1246|Convertir formato
+1247|Ampliar con IA
+1248|Girar / recortar
+1249|Ajustes de color
+1250|Quitar metadatos
+1251|Imágenes → PDF
+1252|Editor de vídeo
+1253|Cortar fragmento
+1254|Cortar silencios
+1255|Unir videos
+1256|Cambiar velocidad
+1257|Video → GIF
+1258|Incrustar subtítulos
+1259|Música de fondo
+1260|Quitar audio / fotogramas
+1261|Cortar audio
+1262|Unir audios
+1263|Normalizar volumen
+1264|Quitar ruido
+1265|Mejorar voz
+1266|PDF → imágenes
+1267|Tablas a Excel
+1268|Proteger con contraseña
+1269|Videos y música
+1270|Inteligencia artificial (flujos de automatización)
+1271|La usan los nodos "IA: instrucción" e "IA: evaluar". Los archivos que pasan por esos nodos se envían al servicio elegido; el resto de Conver sigue sin internet.
+1272|Servicio:
+1273|Anthropic (Claude)
+1274|Compatible con OpenAI
+1275|ej.: gpt-4o-mini, llama3.1 (Ollama)
+1276|Atajos:
+1277|Dirección de la API:
+1278|Clave de la API:
+1279|guardada (protegida por Windows)
+1280|pega la clave aquí
+1281|Guardar clave
+1282|Probar conexión
+1283|Probando…
+1284|✔ La IA respondió.
+1285|Modelos de esta cuenta ({}): haz clic para usar
+1286|Modelos de IA
+1287|Cada herramienta descarga el modelo que le falta la primera vez que la usas. Aquí puedes descargarlo antes o borrarlo para liberar espacio.
+1288|¿Borrar {}?
+1289|✔ Descargado • {}
+1290|Descargando… {:.0}%
+1291|En cola
+1292|Descargar
+1293|Espacio usado: {}
+1294|Abrir carpeta
+1295|Cancelar descargas
+1296|convertidor universal
+1297|🔍  Buscar herramienta…
+1298|Ctrl+F
+1299|Carpeta vigilada  ●
+1300|Grabadora de audio  ●
+1301|Grabar la pantalla  ●
+1302|Dictado en vivo  ●
+1303|No se encontró ninguna herramienta.
+1304|⚙  Configuración
+1305|🕘  Historial
+1306|Descargando modelos de IA… {:.0}%
+1307|Configuración
+1308|Personaliza Conver.
+1309|({here})  {native}
+1310|{native}  ({here})
+1311|Los 20 idiomas más hablados del mundo. Los nombres de archivo y los mensajes de FFmpeg y yt-dlp no se traducen.
+1312|Apariencia
+1313|Claro
+1314|Oscuro
+1315|Interfaz
+1316|Nueva (Windows 11)
+1317|La nueva empieza por el archivo: suéltalo o pégalo y ve solo las herramientas que sirven. Ctrl+K busca cualquier herramienta, y la Cola muestra todas las tareas.
+1318|Avisos
+1319|Notificación de Windows cuando termine una tarea larga (con Conver en segundo plano)
+1320|Reproducir un sonido al terminar
+1321|Reproducir un sonido al soltar archivos en la ventana
+1322|Probar aviso
+1323|Así aparecerá el aviso cuando termine una tarea.
+1324|la notificación aparece con el nombre "Windows PowerShell"; es la forma de Windows para apps sin instalador.
+1325|Carpeta predeterminada:
+1326|Cambiar…
+1327|Carpeta predeterminada de descargas
+1328|Acerca de
+1329|Versión:
+1330|no encontrado
+1331|comprobando…
+1332|Proyecto:
+1333|Automatización (agentes de IA y línea de comandos)
+1334|Los agentes de IA (Claude, Cursor, VS Code…) pueden usar todas las herramientas de Conver mediante MCP. Pega la configuración de abajo en el archivo MCP de tu agente.
+1335|Programa:
+1336|Copiar configuración MCP
+1337|Copiar ejemplo de línea de comandos
+1338|"{}" image_convert foto.png --format webp
+1339|En la línea de comandos: conver-cli help  •  conver-cli <herramienta> archivos… --opción valor
+1340|Integración con Windows
+1341|Mostrar "Abrir con Conver" en el menú del botón derecho (imágenes, videos, audios y PDF)
+1342|No se pudo cambiar el menú: {e}
+1343|En Windows 11, la opción está en "Mostrar más opciones". Si mueves la carpeta de Conver, desmarca y vuelve a marcar esto.
+1344|Actualizaciones
+1345|Comprobar si hay una versión nueva de Conver al abrir (consulta GitHub)
+1346|✔ tienes la versión más reciente ({})
+1347|versión {} disponible
+1348|Comprobar ahora
+1349|"Actualizar ahora" descarga el instalador nuevo, verifica la firma e instala sin preguntas: Conver se cierra y se vuelve a abrir solo, con la misma configuración.
+1350|"Actualizar ahora" descarga la versión portátil nueva, verifica la firma y reemplaza los archivos de esta carpeta (la carpeta dados se conserva): Conver se cierra y se vuelve a abrir solo.
+1351|Esta copia no se instaló con el instalador ni es la versión portátil: descarga la versión nueva desde el sitio.
+1352|yt-dlp (motor de las descargas)
+1353|Los sitios cambian a menudo. Si las descargas dejan de funcionar, actualiza yt-dlp (descarga la versión oficial de GitHub y comprueba la firma).
+1354|Actualizar yt-dlp
+1355|Descargando la versión más reciente de yt-dlp…
+1356|Ya tenías la versión más reciente ({after}).
+1357|Actualizado: {before} → {after}.
+1358|✔ {text}
+1359|Error al actualizar.
+1360|Descargando Conver {}…
+1361|Instalando… Conver se cerrará y se volverá a abrir solo.
+1362|La actualización está lista y cerrará Conver.
+1363|Hay trabajos en curso (exportación, conversión…) que se interrumpirán.
+1364|El proyecto del editor de vídeo tiene cambios sin guardar.
+1365|La imagen del editor de imágenes tiene cambios sin guardar.
+1366|¿Cerrar de todos modos?
+1367|Actualizar ahora
+1368|Nueva versión de Conver disponible: {}
+1369|Novedades
+1370|Ahora no
+1371|el inicio ({}) pasa del final del archivo ({}).
+1372|el final debe ser después del inicio.
+1373| ({} de vídeo, desde el fotograma clave)
+1374|{range} • {}
+1375|no queda ninguna parte.
+1376|no se pudo leer la duración del archivo.
+1377|las partes repetirían fragmentos (pocos fotogramas clave en el video)
+1378|{} archivo(s) • {} • {}
+1379|hecho en modo Preciso: {}
+1380|no se encontró ninguna pausa con estos ajustes (prueba un límite de volumen más alto o una pausa mínima menor).
+1381|solo quedaría silencio: el archivo parece mudo con estos ajustes.
+1382|{} pausa(s) quitadas • {} → {} • {}
+1383|agrega al menos 2 videos.
+1384|{} no tiene video.
+1385|{} videos • {}{extra} • {}
+1386|{e} — si los videos son distintos entre sí, usa "Recodificar"
+1387|{label}×{d}
+1388|audio quitado • {}
+1389|{n} imágenes en la carpeta {}
+1390|volumen ajustado a {lufs} LUFS
+1391|ruido eliminado (IA)
+1392|ruido eliminado (fuerte)
+1393|siseo eliminado
+1394|voz mejorada • {lufs} LUFS
+1395|el inicio pasa del final del video.
+1396|{} → {} • {} fps • {}
+1397|9:16 (Reels/TikTok)
+1398|1:1 (feed)
+1399|4:5 (Instagram)
+1400|16:9 (YouTube)
+1401|elige un giro, reflejo o recorte.
+1402|no se pudieron leer los subtítulos: {e}
+1403|subtítulos: {}
+1404|{} no tiene audio.
+1405|no se pudo leer la duración del video.
+1406|mezclada con el sonido original
+1407|en lugar del sonido original
+1408|{} {how} • volumen {volume}%
+1409|agrega al menos 2 archivos.
+1410|{} archivos • {} • {}
+1411|desenfoque {}
+1412|elige al menos un ajuste.
+1413|Convertir formato de video
+1414|Comprimir video
+1415|Cortar fragmento de video
+1416|Marca una o varias partes para mantener o quitar, incluso una dentro de otra.
+1417|Cortar
+1418|Quitar audio / extraer fotogramas
+1419|Convertir formato de audio
+1420|Marca una o varias partes de una canción o grabación para mantener o quitar.
+1421|Normalizar
+1422|Comprimir audio
+1423|Video a GIF
+1424|Crear GIF
+1425|Girar y recortar video
+1426|Quita las pausas de videos y audios automáticamente, dejando el habla corrida (jump cut).
+1427|Mejorar
+1428|Formato de salida:
+1429|Comprimir por:
+1430|Tamaño final
+1431|Tamaño deseado:
+1432|cada video tendrá aproximadamente este tamaño (2 pasadas, más lento)
+1433|Codificación:
+1434|H.264 (compatible)
+1435|H.265 (más pequeño, más lento)
+1436|Audio:
+1437|64 kbps
+1438|96 kbps
+1439|El resultado se guarda en MP4 con el sufijo _comprimido.
+1440|Rápido (sin pérdida)
+1441|Preciso (recodifica)
+1442|Corta exactamente en los tiempos indicados; tarda más porque recodifica el archivo.
+1443|En el punto exacto, regrabando solo el inicio y el fin de cada parte; el resto del video se copia sin pérdida. El audio se regraba. Para H.264 en MP4, MOV y MKV; en otros casos usa Preciso.
+1444|Instantáneo y sin pérdida; en videos, el corte puede caer unos segundos antes del inicio.
+1445|Recodificar (recomendado)
+1446|Rápido (solo empalmar)
+1447|Funciona con videos distintos: todos quedan con la resolución del primero, con bordes si hace falta. Guarda en MP4.
+1448|Instantáneo, pero solo funciona si todos los videos tienen el mismo formato, resolución y codificación.
+1449|Usa ↑ y ↓ en la lista para cambiar el orden.
+1450|Personalizada:
+1451|Mantener el audio (acelerado/ralentizado junto)
+1452|Quitar audio
+1453|Extraer fotogramas
+1454|Una imagen cada:
+1455|PNG (sin pérdida)
+1456|Las imágenes se guardan en una carpeta <nombre del video>_frames.
+1457|El video se copia sin recodificar: rápido y sin pérdida de calidad.
+1458|WAV y FLAC no tienen pérdida: no hay calidad que elegir.
+1459|Volumen objetivo:
+1460|Alto (−14, streaming)
+1461|Estándar (−16)
+1462|Suave (−23, TV)
+1463|En los videos, la imagen se copia sin pérdida; solo se recodifica el audio.
+1464|Intensidad:
+1465|Ligera (solo siseo)
+1466|Media (IA)
+1467|La opción con IA (RNNoise) fue entrenada para voz: limpia bien habla, podcasts y clases, pero puede apagar la música.
+1468|Pausa mínima:
+1469|Límite de volumen:
+1470|Margen:
+1471|Se quitan las pausas más largas que la mínima y más bajas que el límite. El margen deja un respiro antes y después del habla. Con ruido de fondo, sube el límite (ej.: −30 dB).
+1472|Volumen final:
+1473|Ruido:
+1474|Quitar también el ruido de fondo (IA)
+1475|Corta graves que embarran la voz, realza el habla, suaviza las "s", contiene los picos y ajusta el volumen. En vídeos, la imagen se copia sin pérdida.
+1476|MP3 (compatible)
+1477|OPUS (más pequeño)
+1478|Tasa de bits:
+1479|160 kbps
+1480|Canales:
+1481|Convertir a mono (la mitad del tamaño; bueno para voz)
+1482|64–96 kbps es ideal para voz y podcasts; 128–160 kbps para música.
+1483|Inicio:
+1484|video seleccionado: {}
+1485|Duración:
+1486|Ancho:
+1487|320 px
+1488|480 px
+1489|640 px
+1490|800 px
+1491|Los GIF crecen rápido: fragmentos cortos, 480 px y 12 fps suelen quedar por debajo de 5 MB.
+1492|Inicio no válido. Usa el formato 00:01:30 (o solo segundos).
+1493|Girar:
+1494|No girar
+1495|Reflejar:
+1496|En horizontal ↔
+1497|Recortar:
+1498|El recorte es centrado. El audio se copia sin pérdida.
+1499|Subtítulos:
+1500|automático (mismo nombre que el video)
+1501|Elige los subtítulos
+1502|Automático
+1503|Encontrados para el video seleccionado: {}
+1504|No hay subtítulos con el mismo nombre que el video seleccionado. Elige el archivo.
+1505|Cada video usa los subtítulos con su mismo nombre (video.srt), o elige unos para todos.
+1506|Tamaño del texto:
+1507|Música:
+1508|Todos los archivos
+1509|Elige la música
+1510|Mezclar con la música
+1511|Reemplazar por la música
+1512|Volumen de la música:
+1513|Repetir:
+1514|Repetir la música si es más corta que el video
+1515|Para música de fondo con voz, un 20–40% suele quedar bien. La imagen se copia sin pérdida.
+1516|Usa ↑ y ↓ en la lista para cambiar el orden. También acepta videos (usa su sonido).
+1517|{} archivos
+1518|{} videos
+1519|no hay subtítulos con el mismo nombre que el video; elige el archivo de subtítulos.
+1520|elige la música.
+1521|⚠ ffmpeg no encontrado — pon ffmpeg.exe en la carpeta bin.
+1522|Transcripción (Whisper)
+1523|Separar voz e instrumental (UVR)
+1524|Borrar objeto (LaMa)
+1525|Quitar objeto con un clic (SlimSAM)
+1526|Generar imagen — rápido (DreamShaper 8)
+1527|Generar imagen — SDXL Lightning
+1528|Generar imagen — Z-Image Turbo (el mejor)
+1529|Editar imagen (FLUX.2 klein)
+1530|Clasificar imágenes (SigLIP 2)
+1531|Clasificar sonidos (CLAP)
+1532|IA de lenguaje (Qwen 3.5 2B)
+1533|Voz (Piper)
+1534|Voz natural (Kokoro)
+1535|Restaurar foto (GFPGAN)
+1536|Colorear foto (DDColor)
+1537|Recorte detallado (BiRefNet)
+1538|Subtítulos, Transcribir, Dictado en vivo y Traducir y doblar
+1539|Quitar fondo: haz clic en una parte de la imagen y desaparece, dejando transparencia
+1540|Generar imagen a 512 px: el más ligero, para tarjetas gráficas débiles
+1541|Generar imagen a 1024 px (tarjeta gráfica de 6 GB o más)
+1542|Generar imagen a 1024 px: el mejor resultado, entiende pedidos largos y escribe textos en la imagen
+1543|Editar una imagen escribiendo qué cambiar ("hazla de noche", "cambia la ropa")
+1544|Nodo "IA local: clasificar" de los flujos, con imágenes y videos
+1545|Nodo "IA local: clasificar" de los flujos, con audios
+1546|Traducir subtítulos y clasificar textos en los flujos
+1547|Texto a voz y doblaje, con la voz del idioma de Conver
+1548|Las voces más naturales para doblar y narrar: portugués, inglés, español, francés, italiano e hindi
+1549|Restaurar foto: recupera caras borrosas de fotos antiguas
+1550|Colorear foto: da color a fotos en blanco y negro
+1551|Quitar fondo y editor de imágenes, opción "Detallado": acierta mejor con el pelo y las manos en movimiento, pero es mucho más lento (unos 15 s por foto, frente a 1 o 2 s del recorte normal)
+1552|no se pudo borrar {} (¿está en uso?).
+1553|Convertir y comprimir
+1554|Videos para redes sociales
+1555|Pódcast y audio
+1556|Documentos y PDF
+1557|Automatización con flujos
+1558|Crear con IA
+1559|Imágenes, videos y audios en otro formato o más pequeños
+1560|Subtítulos, recortes, video vertical, traducción
+1561|Mejorar voz, transcribir, separar voz y música
+1562|Unir y dividir PDF, OCR, tablas a Excel
+1563|Ordenar fotos, sonidos y textos por tema automáticamente
+1564|Generar imágenes, borrar objetos, narrar un texto
+1565|Ya vienen con Conver, sin descargar nada: quitar fondo, ampliar con IA, quitar ruido, difuminar rostros y OCR.
+1566|{} {name}…
+1567|Descargando
+1568|✔ {name}
+1569|✖ {name}: {}
+1570|{ok} paquete(s) descargado(s).
+1571|✔ {} listo en este equipo.
+1572|{} ({}) se descarga una vez, la primera vez que lo uses, o ahora en Configuración → Modelos de IA.
+1573|Conver — listo
+1574|Conver — error
+1575|el idioma {lang} no está instalado para OCR en Windows.
+1576|Convertir imagen
+1577|Comprimir imagen
+1578|Girar y recortar
+1579|Ajustar colores
+1580|Imágenes a PDF
+1581|Convertir vídeo
+1582|Subtítulos en el vídeo
+1583|Convertir audio
+1584|Traducir subtítulos y doblar
+1585|Clasificar con IA local
+1586|Descarga
+1587|Idiomas del subtítulo
+1588|Micrófonos y ventanas
+1589|Listar ajustes
+1590|Listar flujos
+1591|Ver flujo
+1592|Tipos de nodo
+1593|Guardar flujo
+1594|Borrar flujo
+1595|Historial del flujo
+1596|Ejecutar flujo
+1597|Montar imagen (editor)
+1598|Montar vídeo (editor)
+1599|Ver proyecto de vídeo
+1600|Ver proyecto del editor
+1601|Cancelado por el usuario.
+1602|[{}/{n}] {name}
+1603|✔ {name}   {info}
+1604|Listo: {ok} de {n} archivo(s).
+1605|Procesando…
+1606|✔ {}   {info}
+1607|Listo.
+1608|Redimensionar imagen
+1609|Cambia el tamaño de varias imágenes, en porcentaje o píxeles.
+1610|Elige de 1 a 100; JPG y WEBP mantienen el formato.
+1611|Convertir formato de imagen
+1612|Girar, reflejar y recortar
+1613|Gira, refleja o recorta con una proporción predefinida.
+1614|Borra EXIF, GPS, cámara y fecha, sin perder calidad.
+1615|Amplía imágenes 2× o 4× sin que se vean borrosas, con IA en tu PC.
+1616|Ampliar
+1617|Brillo, contraste, saturación y filtros listos.
+1618|Une imágenes en un PDF, una por página, en el orden de la lista.
+1619|Crear PDF
+1620|El ancho y el alto deben ser números enteros positivos.
+1621|Indica el ancho y/o el alto en píxeles.
+1622|sin vista previa
+1623|Píxeles
+1624|Mantener proporción
+1625|Con la proporción mantenida, la imagen cabe dentro del ancho/alto indicado.
+1626|Ligera = casi sin pérdida visible  •  Fuerte = archivo mucho más pequeño
+1627|Los iconos tienen como máximo 256×256; las imágenes más grandes se reducen.
+1628|En vertical ↕
+1629|JPG, PNG y WEBP: solo se borran los metadatos, la imagen no se recomprime.
+1630|Si la foto tiene rotación de la cámara, se aplica antes para que la imagen no quede de lado.
+1631|Fondo nuevo:
+1632|Borde:
+1633|Transparente se guarda en PNG. La primera imagen tarda unos segundos mientras carga el modelo.
+1634|⚠ No se encontró el modelo de IA: pon silueta.onnx en la carpeta modelos.
+1635|Ampliar:
+1636|Ideal para fotos pequeñas, capturas de pantalla e imágenes antiguas. Las imágenes grandes tardan más (la vista previa también).
+1637|⚠ Modelo de IA no encontrado: pon realesr-general-x4v3.onnx en la carpeta modelos.
+1638|Tamaño de página:
+1639|Usa ↑ y ↓ en la lista para cambiar el orden de las páginas.
+1640|Página {}  •
+1641|Agrega una imagen para ver la vista previa
+1642|Generando vista previa…
+1643|No se pudo abrir esta imagen.
+1644|{} imágenes
+1645|{pages} página(s) • {}
+1646|No usar
+1647|del vídeo
+1648|automático
+1649|traducción automática
+1650|Original (el idioma hablado en el vídeo)
+1651|Buscando idiomas…
+1652|este vídeo no tiene subtítulos.
+1653|{} idioma(s)
+1654|Ver idiomas
+1655|Archivo:
+1656|SRT (con tiempos)
+1657|TXT (solo el texto)
+1658|Descarga un solo subtítulo, sin el vídeo: el del idioma hablado, o el que elijas en Ver idiomas (los del vídeo y las traducciones automáticas de YouTube). Los automáticos salen sin las líneas repetidas.
+1659|Descargar videos y música
+1660|{n} enlaces — se descargarán en cola
+1661|Pega aquí el enlace del video, canción o lista (uno o varios, uno por línea)
+1662|MP4 (video)
+1663|MP3 (audio)
+1664|Descarga solo la imagen de portada (.jpg), sin el video.
+1665|Sesión del navegador:
+1666|para sitios que piden cuenta (Instagram, Facebook). Cierra el navegador antes de descargar.
+1667|Descargar también:
+1668|Subtítulo (.srt, en el idioma original)
+1669|Imagen de portada (.jpg)
+1670|Descargar la lista completa (si el enlace es de una lista)
+1671|Descarga solo contenidos que tengas derecho a descargar.
+1672|Elige una carpeta de salida válida.
+1673|[enlace {}/{n}]
+1674|{prefix}Buscando información…
+1675| ({failed} enlace(s) con error)
+1676|Listo: {total} archivo(s) descargado(s){errors}.
+1678|imagen no válida.
+1679|{}: no se pudo abrir el PDF ({e})
+1680|{} está protegido con contraseña.
+1681|agrega al menos 2 PDF.
+1682|intervalo no válido: "{part}". Usa algo como 1-3, 7, 10-
+1683|la página {a} no existe (el PDF tiene {total}).
+1684|indica las páginas, por ejemplo 1-3, 7
+1685|página inválida: "{part}" (el PDF tiene {total}).
+1686|indica al menos una página.
+1687|el PDF debe quedar con al menos una página.
+1688|el PDF no tiene árbol de páginas.
+1689|el PDF no tiene la página {n} (tiene {total}).
+1690|no se pudo leer la página {n}.
+1691|{n} páginas ({removed} eliminada(s))
+1692|{n} páginas
+1693|{} de {total} páginas
+1694|{total} PDF en la carpeta {}
+1695|{} está protegido con contraseña; quita la contraseña antes.
+1696|el PDF ya estaba optimizado (sin reducción)
+1697|{changed} imagen(es) recomprimida(s) • {}
+1698|introduce la contraseña.
+1699|{} ya está protegido con contraseña.
+1700|no se pudo proteger: {e}
+1701|protegido con contraseña (AES-128)
+1702|contraseña incorrecta.
+1703|contraseña quitada
+1704|PDF protegido: introduce la contraseña.
+1705|no se pudo abrir el PDF ({})
+1706|{} imagen(es) en la carpeta {}
+1707|{done} página(s) con texto reconocido • {words_total} palabras
+1708| • {skipped} ya tenían texto
+1709|no se encontró ninguna tabla en el PDF.
+1710|no se encontró texto en el PDF.
+1711|{rows} fila(s) en {} página(s)
+1712|Multiplicar
+1713|Trama
+1714|Superponer
+1715|Oscurecer
+1716|Aclarar
+1717|tamaño del lienzo
+1718|cursiva
+1719|no se encontró la imagen de la capa.
+1720|no se pudo guardar el proyecto: {}
+1721|este archivo no es un proyecto de Conver.
+1722|no se pudo guardar: {}
+1723|calidad {q}
+1724|reducida a {w} × {h}
+1725|no se pudo ajustar al tamaño pedido.
+1726|Mover y transformar
+1727|Selección
+1728|Cuadro de texto
+1729|Formas
+1730|Goma de borrar
+1731|Retoque (desenfocar, enfocar, aclarar, oscurecer)
+1732|Bote de pintura
+1733|Degradado
+1734|Cuentagotas
+1735|Recortar y tamaño del lienzo
+1736|Libre
+1737|Cuadrado (Instagram)
+1738|Vertical (Stories, Reels, TikTok)
+1739|Miniatura de YouTube
+1740|Hoja A4 (300 dpi)
+1741|¿Descartar los cambios de esta imagen?
+1742|Flecha
+1743|Elipse
+1744|Destacados
+1745|Sin título
+1746|Exportar…
+1747|Varios tamaños…
+1748|Guardar proyecto
+1749|Guardar como plantilla…
+1750|Rehacer
+1751|Abrir…
+1752|Nuevo
+1753|Más acciones
+1754|Imágenes y proyectos
+1755|Abriendo…
+1756|Un trabajo del editor no se guardó
+1757|Copia guardada en {}
+1758|Recuperar
+1759|Descartar
+1760|Abrir imagen
+1761|La edición empieza con la propia imagen, a su tamaño. La original no se modifica.
+1762|o suéltala aquí
+1763|Ctrl+V pega una captura
+1764|Abrir proyecto (.conver)…
+1765|Proyecto de Conver
+1766|El proyecto guarda las capas para seguir editando después.
+1767|Usar un fotograma de vídeo…
+1768|Elige el momento del vídeo: el fotograma será la imagen a editar.
+1769|Crear desde cero
+1770|Un lienzo en blanco del tamaño que quieras.
+1771|Intercambiar ancho y alto
+1772|Transparente (PNG)
+1773|Crear
+1774|Empezar con una plantilla
+1775|Con una imagen abierta, "Guardar como plantilla…" guarda el diseño (capas, textos, efectos) para empezar la siguiente a partir de él, cambiando solo las fotos y los textos.
+1776|Empezar con esta plantilla (clic derecho: borrar)
+1777|Borrar plantilla
+1778|Borrar la plantilla
+1779|Guardar como plantilla
+1780|La plantilla guarda el diseño completo. Aparece en "Empezar con una plantilla" cuando no hay nada abierto; el trabajo actual sigue como está.
+1781|Nombre de la plantilla
+1783|Ya existe una plantilla con ese nombre. Reemplazar
+1784|✔ Plantilla guardada: {name}
+1785|Fotograma del vídeo
+1786|Fotograma anterior
+1787|Fotograma siguiente
+1788|Arrastra la barra para encontrar el momento; las flechas avanzan un fotograma.
+1789|Usar este fotograma
+1790|Insertar imagen como capa
+1791|Insertar un fotograma de vídeo como capa
+1792|Intercambiar los colores
+1793|Color principal
+1794|Color secundario
+1795|Recientes
+1796|Código
+1797|Alejar (Ctrl+-)
+1798|Haz clic para escribir el zoom. Ctrl+1: tamaño real
+1799|Acercar (Ctrl+=)
+1800|Mostrar la imagen completa (Ctrl+0)
+1801|Reglas
+1802|Cuadrícula
+1803|Rectángulo
+1804|Línea
+1805|En Capas, elige una capa de imagen o de pintura.
+1806|Pintura
+1807|Haz clic sobre una foto o imagen.
+1808|capa nueva
+1809|Propiedades
+1810|Haz clic para elegir (Ctrl o Shift para varias), arrastra para mover; los tiradores cambian el tamaño y el de arriba gira. Shift bloquea la proporción y el ángulo; Alt cambia desde el centro y, al arrastrar la capa, lleva una copia. Mantén Ctrl para soltarla de las guías.
+1811|Haz clic para escribir directamente en la imagen (el cuadro crece con el texto), o arrastra para hacer un cuadro del ancho justo, donde el texto salta de línea. Haz clic en un texto para cambiar lo que dice; arrastra o haz doble clic para elegir palabras y destacarlas con un color. Esc o un clic fuera termina.
+1812|Rellenar con el color principal
+1813|Esquinas redondeadas
+1814|Grosor del borde
+1815|Arrastra en la imagen para dibujar. Shift: cuadrado, círculo o línea recta.
+1816|Lazo
+1817|Varita
+1818|Objeto (IA)
+1819|Tolerancia
+1820|Solo el área conectada al punto
+1821|Haz clic en un color: elige el área de color parecido, mirando toda la imagen.
+1822|Haz clic en una persona u objeto de la foto: la IA elige el contorno. Haz clic otra vez para sumar partes y Alt-clic para quitar. Enter termina; Shift-clic empieza a sumar otro objeto.
+1823|{} punto(s) para sumar, {} para quitar
+1824|Terminar
+1825|Poligonal
+1826|Magnético
+1827|Arrastra alrededor de lo que quieres elegir; suelta para cerrar.
+1828|Haz clic punto por punto. Cierra con un clic en el primer punto, doble clic o Enter; Backspace deshace el último punto, Esc cancela.
+1829|Haz clic en el borde del objeto y pasa el ratón alrededor: la línea se pega sola al borde. Haz clic para fijar un punto donde falle; cierra en el primer punto, con doble clic o Enter.
+1830|Arrastra para elegir el área.
+1831|Shift suma a la selección y Ctrl quita de ella. Ctrl+A todo, Ctrl+D nada, Ctrl+Shift+I invierte.
+1832|Todo
+1833|Deseleccionar
+1834|Borde de la selección
+1835|Suavizar
+1836|Expandir / contraer
+1837|Un número positivo agranda la selección; uno negativo la reduce.
+1838|Oscurecer lo que está fuera de la selección
+1839|Copiar a una capa nueva (Ctrl+J)
+1840|Borrar el área (Delete)
+1841|Convertir en máscara de la capa
+1842|Desenfocar
+1843|Nitidez
+1844|Pasa el pincel por la capa de imagen elegida: el efecto entra solo por donde pasa (y dentro de la selección, si la hay).
+1845|Opacidad
+1846|Pinta en la capa elegida si es de imagen o de pintura; si no, crea una capa de pintura.
+1847|Borra solo en la capa elegida (imagen o pintura), dejándola transparente.
+1848|[ y ] cambian el tamaño; Shift+[ y Shift+] la dureza; 1 a 0 la opacidad. Shift-clic hace una línea recta desde el final de la última pincelada; Alt-clic toma el color.
+1849|En la imagen, pinta el área de color parecido; en textos y formas, cambia el color; fuera de todo, pinta el fondo.
+1850|Arrastra en la capa: va del color principal al secundario. En textos y formas se vuelve el relleno; sin capa elegida, crea una.
+1851|Haz clic en la imagen para tomar el color como color principal.
+1852|Aplicar recorte
+1853|Enter o doble clic aplican. Las capas no se cortan: puedes moverlas después.
+1854|Tamaño del lienzo
+1855|Cambiar el tamaño del lienzo
+1856|Agranda o reduce el lienzo alrededor del centro, sin estirar las capas.
+1857|Estilo de los textos nuevos
+1858|Alinear entre las capas elegidas
+1859|Alinear en el lienzo
+1860|Alinear a la izquierda
+1861|Centrar en horizontal
+1862|Alinear a la derecha
+1863|Alinear arriba
+1864|Centrar en vertical
+1865|Alinear abajo
+1866|Distribuir en horizontal
+1867|En vertical
+1868|Elige una capa para ver y cambiar sus propiedades.
+1869|{} capas elegidas
+1870|Giro
+1871|Reflejar
+1872|Voltear
+1873|Fusión
+1874|Bloquear la transparencia (pintar solo donde ya hay píxeles)
+1875|Ajustar al ancho
+1876|La línea más larga pasa a ocupar el ancho del cuadro (los saltos de línea siguen donde están)
+1877|Alineación
+1878|Izquierda
+1879|Centro
+1880|Derecha
+1881|Interlineado
+1882|Quitar los colores de las palabras
+1883|Para colorear solo algunas palabras, elígelas en el propio texto de la imagen (arrastra o haz doble clic) y haz clic en un color de la barrita que aparece encima.
+1884|Estilos de texto
+1885|Guarda el aspecto de este texto (fuente, colores, contorno, sombra y brillo) para usarlo de nuevo con un clic.
+1886|Aplicar a este texto (clic derecho: borrar)
+1887|Borrar estilo
+1888|Nombre del estilo
+1889|Guardar estilo
+1890|Forma
+1891|Relleno
+1892|Color de la línea
+1893|Grosor
+1894|Luz y color
+1895|Inteligencia artificial
+1896|Quita el fondo de esta capa, dejándola transparente
+1897|Quitar fondo (detallado)
+1898|Como "Quitar fondo", con otro modelo de IA (BiRefNet) que acierta mejor con el pelo y las manos en movimiento, pero es mucho más lento y se descarga la primera vez (224 MB)
+1899|Ampliar 2×
+1900|Más píxeles y más nitidez (Real-ESRGAN); la capa mantiene el mismo tamaño en el lienzo
+1901|Restaurar rostro
+1902|Recupera rostros borrosos o gastados (GFPGAN)
+1903|Da color a una foto en blanco y negro (DDColor)
+1904|Máscara de la selección
+1905|Añadir máscara
+1906|Pintar en la máscara
+1907|Quitar máscara
+1908|Con "Pintar en la máscara" activado, el pincel oculta con un color oscuro y vuelve a mostrar con uno claro (o con la goma).
+1909|Máscara de recorte: solo se ve encima de la capa de abajo
+1910|Efectos
+1911|Distancia
+1912|Ancho del contorno
+1913|Brillo exterior
+1914|Tamaño del brillo
+1915|Desenfocar la capa
+1916|Capas
+1917|Más acciones de la capa
+1918|Borrar capa (Delete)
+1919|Duplicar capa (Ctrl+J)
+1920|Desagrupar (Ctrl+Shift+G)
+1921|Agrupar (Ctrl+G)
+1922|Bajar
+1923|Subir
+1924|Nueva capa de pintura
+1925|Ocultar
+1926|Mostrar
+1927|Bloquear
+1928|Abrir o cerrar el grupo
+1929|Transparencia bloqueada
+1930|Máscara de recorte
+1931|Ctrl+clic: seleccionar el contorno de la capa
+1932|Fondo transparente
+1933|No hay margen transparente que recortar.
+1934|No hay una capa visible debajo de esta para unir.
+1935|No hay una capa visible encima de esta para unir.
+1936|Desbloquea las capas antes de unirlas.
+1937|Elige dos o más capas visibles para unir.
+1938|En Capas, elige la capa de imagen de la que copiar.
+1939|✔ {} capa(s) copiada(s)
+1940|Pintar las letras elegidas con el color principal
+1941|Pintar todo el texto con el color principal
+1942|Pintar las letras elegidas con este color
+1943|Pintar todo el texto con este color (para pintar solo algunas letras, elígelas antes)
+1944|Las letras elegidas vuelven al color del texto
+1945|Todas las letras vuelven al color del texto
+1946|✔ Proyecto guardado: {}
+1947|Exportando…
+1948|✔ Exportada: {}   {}{}
+1949|Exportar con un máximo de
+1950|JPG y WEBP bajan la calidad y, si no basta, la imagen se reduce; PNG solo se reduce. La miniatura de YouTube acepta hasta 2 MB.
+1951|Dureza
+1952|Renombrar (F2)
+1953|Duplicar (Ctrl+J)
+1954|Combinar con la de abajo (Ctrl+E)
+1955|Combinar con la de arriba
+1956|Combinar las elegidas (Ctrl+E)
+1957|Desbloquear
+1958|Desbloquear la transparencia
+1959|Bloquear la transparencia
+1960|Seleccionar el contorno
+1961|Recortar el margen transparente
+1962|Buscar fuente…
+1963|{} fuentes
+1964|Luces
+1965|Sombras
+1966|Intensidad
+1967|Temperatura
+1968|Tono
+1969|Viñeta
+1970|Curva de tonos
+1971|Restablecer luz y color
+1972|En Capas, elige la capa de imagen donde borrar.
+1973|En Capas, elige la capa que recibirá la máscara.
+1974|Grupo
+1975|Quitando el fondo…
+1976|Quitando el fondo (detallado, tarda más)…
+1977|Ampliando…
+1978|Restaurando los rostros…
+1979|Coloreando…
+1980|✔ Listo.
+1981|Exportar en varios tamaños
+1982|Un archivo por cada tamaño marcado, en la misma carpeta, con el tamaño en el nombre.
+1983|Retrato (feed)
+1984|+ Otro tamaño
+1985|Encaje
+1986|Rellenar (recorta)
+1987|Completa (con bordes)
+1988|Elegir la carpeta y exportar
+1989|Cerrar
+1990|✔ {} imágenes exportadas
+1991|Reconociendo el objeto…
+1992|Copia el área a una capa nueva (Ctrl+J)
+1993|Saca el área de la capa y la pone en una capa nueva
+1994|Borra el área en la capa elegida (Delete)
+1995|Rellenar
+1996|Pinta el área con el color principal
+1997|El área se vuelve la máscara de la capa elegida
+1998|Recortar aquí
+1999|Recorta toda la imagen al cuadro de la selección
+2000|Elige lo contrario (Ctrl+Shift+I)
+2001|Deseleccionar (Ctrl+D)
+2002|En Capas, elige la capa de imagen de la que recortar.
+2005|iMAGEN
+2006|texto demasiado largo para un código QR.
+2007|la grabación se detuvo.
+2008|no llegó sonido de este micrófono. Elige otra entrada de la lista (ej.: "Micrófono (…)").
+2009|el micrófono dejó de responder.
+2010|este video ya es vertical (o más estrecho que el formato elegido).
+2011|no se encontró ninguna cara: quedó el centro
+2012|siguiendo la cara
+2013|nombre vacío
+2014|nombre demasiado largo
+2015|nombre reservado de Windows
+2016|nombre repetido
+2017|ya existe un archivo con ese nombre
+2018|no se pudo extraer el modelo DDColor.
+2019|no se encontró ninguna cara
+2020|{} cara(s) restaurada(s)
+2021|la ventana está minimizada o se cerró.
+2022|no se grabó nada.
+2023|no se pudo crear la carpeta temporal: {e}
+2024|{e} — las partes grabadas se guardaron en {}
+2025|{e} — las partes grabadas siguen en {}
+2026|no se pudieron unir los tramos de la grabación: {e}
+2027|UVR MDX-Net (67 MB)
+2028|Solo el instrumental (karaoke)
+2029|error al guardar: {}
+2030|el audio es demasiado corto (menos de medio segundo).
+2031|{} • {dur}
+2032|solo funciona con MP4, MOV y MKV
+2033|el archivo no tiene video
+2034|solo funciona con video H.264
+2035|solo funciona con video de 8 bits
+2036|no funciona con video entrelazado
+2037|no funciona con video girado, como los de celular
+2038|perfil de H.264 no admitido
+2039|no se pudo leer la información del vídeo.
+2040|YouTube pidió una pausa; reintentando en {} s…
+2041|YouTube limitó las solicitudes de traducción automática. Inténtalo de nuevo en unos minutos, o descarga el del idioma original y usa Traducir y doblar.
+2042|YouTube limitó las solicitudes. Inténtalo de nuevo en unos minutos.
+2043|error {} al descargar el subtítulo
+2044|la descarga del subtítulo falló.
+2045|el subtítulo llegó en un formato inesperado.
+2046|el subtítulo llegó vacío.
+2047|no se pudo guardar el subtítulo: {}
+2048|Buscando subtítulos…
+2049|Descargando el subtítulo: {}
+2050|no se encontraron subtítulos.
+2051|{} → {} ({sign}{:.0}%)
+2052|Equilibrado (264 MB)
+2053|Preciso (574 MB)
+2054|Whisper base (82 MB)
+2055|Whisper small (264 MB)
+2056|Whisper large-v3 turbo (574 MB)
+2057|Detectar automáticamente
+2058|Portugués
+2059|Inglés
+2060|Español
+2061|Francés
+2062|Alemán
+2063|Italiano
+2064|Ruso
+2065|Chino
+2066|Japonés
+2067|Coreano
+2068|Árabe
+2069|Hindi
+2070|Turco
+2071|Polaco
+2072|Ucraniano
+2073|Neerlandés
+2074|Indonesio
+2075|Vietnamita
+2076|Persa
+2077|no se pudo iniciar Whisper: {e}
+2078|error en Whisper: {}
+2079|Whisper no generó ningún archivo.
+2080|{words} palabras • {}
+2081|Whisper no generó el resultado.
+2082|WAV no válido
+2083|WAV sin datos
+2084|Piper no encontrado (carpeta bin\piper).
+2085|la voz no generó el audio.
+2086|ninguna frase para traducir.
+2087|idioma desconocido: {code}
+2088|no se pudo unir el doblaje.
+2089| • {faster} frase(s) aceleradas para caber
+2090|{} frase(s) dobladas{extra}
+2091|nada que hacer: elige traducir y/o doblar.
+2092|{} frase(s) traducidas
+2093|Sin programación.
+2094|hora no válida; usa HH:MM, como 08:30.
+2095|no se pudo usar el Programador de tareas: {e}
+2096|el Programador de tareas se negó: {msg}
+2097|Programado para las {h:02}:{m:02}.
+2098|La carpeta vigilada no existe.
+2099|Vigilando la carpeta.
+2100|Ejecutando con {n} archivo(s) nuevo(s)…
+2101|{when}: {n} archivo(s), {outs} resultado(s){}
+2102|, {fails} error(es)
+2103|{when}: error — {e}
+2104|Conver — flujo terminado
+2105|Conver — flujo con errores
+2106|Final no válido. Usa el formato 00:02:45 (o solo segundos).
+2107|El final debe ser después del inicio.
+2108|Final:
+2109|hasta el final
+2110|Quitar este tramo
+2111|+ Parte para mantener
+2112|+ Parte para quitar
+2113|Inicio aquí
+2114|Fin aquí
+2115|Resultado: {} archivo(s) • {} de {}
+2116|Leer archivo de cortes
+2117|Guardar archivo de cortes
+2118|Con varios archivos, los que tienen al lado un .cortes.json con su nombre usan el suyo; los demás usan las partes de arriba.
+2119|Una parte para quitar dentro de una parte para mantener abre un hueco en ella. Con un archivo por parte, una parte puede estar dentro de otra y ambas salen completas.
+2120|En modo Rápido, un corte empezará {} s antes de lo marcado, en el fotograma clave anterior. Para el punto exacto, usa Inteligente.
+2121|En modo Rápido, cada unión cae en el fotograma clave más cercano y puede quedar un poco de lo que quitaste. Para cortar en el punto exacto, usa Preciso.
+2122|Portugués (Brasil) — Faber, masculina
+2123|Portugués (Brasil) — Cadu, masculina
+2124|Portugués (Brasil) — Jeff, masculina
+2125|Inglés (EE. UU.) — Amy, femenina
+2126|Inglés (EE. UU.) — Lessac, femenina
+2127|Español (España) — Davefx, masculina
+2128|Español (México) — Claude, masculina
+2129|Alemán — Thorsten, masculina
+2130|Italiano — Paola, femenina
+2131|no se pudo crear el MP3.
+2132|no hay nada que decir en este texto.
+2133|no se pudo iniciar Piper: {e}
+2134|Piper no generó el audio.
+2135|no se pudo convertir a MP3.
+2136|Igual que Windows
+2137|Medianoche
+2138|Bosque
+2139|Amatista
+2140|Arena
+2141|Alto contraste
+2142|video
+2143|videos
+2144|audio
+2145|audios
+2146|Quitar de la barra lateral
+2147|Fijar en la barra lateral
+2148|Buscar
+2149|Editor
+2150|Cola
+2151|Grabando
+2152|Dictando
+2153|Ajustes
+2154|Buscar herramienta
+2155|Ctrl+K
+2156|Suelta archivos aquí para empezar
+2157|o haz clic para elegir
+2158|Usadas recientemente
+2159|+ Agregar
+2160|Quitar de la lista
+2161|Ninguna herramienta abre este tipo de archivo.
+2162|Qué hacer con ellos
+2163|↑ ↓ para elegir, Enter para abrir con los {} archivo(s) de la pantalla de inicio, Esc para cerrar
+2164|↑ ↓ para elegir, Enter para abrir, Esc para cerrar
+2165|Las tareas siguen mientras usas otras herramientas.
+2166|Aún no hay tareas.
+2167|Tarea
+2168|Limpiar terminadas
+2169|esta copia de Conver no se instaló con el instalador ni es la portátil; descárgala desde el sitio.
+2170|la versión nueva no tiene el archivo para esta copia de Conver; descárgala desde el sitio.
+2171|la versión nueva no publicó sus sumas de verificación; descárgala desde el sitio.
+2172|el archivo de la actualización no está en la lista de verificación; descárgala desde el sitio.
+2173|no se pudo extraer la actualización: {e}
+2174|no se pudo extraer la actualización.
+2175|no se pudo iniciar el instalador: {e}
+2176|no se pudo iniciar la actualización: {e}
+2177|actualización automática no disponible en esta copia.
+2178|No se pudo terminar la actualización: {e}
+2179|no se encontró el modelo de ampliación (carpeta modelos).
+2180|la imagen tendría más de {MAX_SIDE} píxeles de lado; redúcela antes o usa 2×.
+2181|Cálido
+2182|Frío
+2183|Vivo
+2184|Desvaído
+2185|Simples
+2186|Movimiento
+2187|Luz y glitch
+2188|Disolver
+2189|Pasar por negro
+2190|Flash blanco
+2191|Deslizar a la izquierda
+2192|Deslizar a la derecha
+2193|Empujar
+2194|Zoom
+2195|Barrido
+2196|Zoom con desenfoque
+2197|Destello de luz
+2198|Glitch
+2199|Ninguna
+2200|Aparecer
+2201|Deslizar
+2202|Crecer
+2203|proyecto no válido: {e}
+2204|Título
+2205|Destacado amarillo
+2206|Oscuro
+2207|no se encontró el archivo del clip.
+2208|no se pudo crear la reverberación.
+2209|la línea de tiempo está vacía.
+2210|no se encontró la imagen de la capa.
+2211|no se encontró el vídeo de la capa.
+2212|ffmpeg falló.
+2213|el archivo de destino es uno de los archivos usados en el proyecto: elige otro nombre.
+2214|formato de salida no admitido: .{ext} (vídeo: .mp4, .mov o .mkv; sonido: .mp3, .m4a o .wav).
+2215|no se pudo guardar {}: {e}
+2216|copiado sin recodificar
+2217|capas aplicadas
+2218|unido sin recodificar
+2219|Clima y luz
+2220|Glitch y retro
+2221|Ambiente
+2222|Aparato
+2223|Zoom rápido
+2224|Zoom lento
+2225|Sacudida
+2226|Pulso
+2227|Cámara en mano
+2228|Lupa
+2229|Oscurecer el resto
+2230|Desenfocar un área
+2231|Círculo
+2232|Resaltador
+2233|Grano
+2234|Fuga de luz
+2235|Barras de cine
+2236|Fallo digital
+2237|Separación de colores
+2238|TV antigua
+2239|Eco
+2240|Salón
+2241|Cueva
+2242|Apagado
+2243|Bajo el agua
+2244|Voz grave
+2245|Voz aguda
+2246|Robot
+2247|Teléfono
+2248|Radio antigua
+2249|Megáfono
+2250|Grosor
+2251|Tono
+2252|Redonda
+2253|Rectangular
+2254|Voz del vídeo
+2255|Todo el sonido
+2256|Lineal
+2257|Elástica
+2258|Graves
+2259|Agudos
+2260|Zoom máximo
+2261|Inclinar
+2262|Estela
+2263|Ritmo
+2264|Constante
+2265|Acelera
+2266|Desacelera
+2267|De lado
+2268|Hacia arriba
+2269|Retraso
+2270|Rapidez
+2271|Destello
+2272|Respiración
+2273|Oscurecer fuera
+2274|Suavidad
+2275|Esquinas
+2276|Desenfocar fuera
+2277|Quitar el color
+2278|Mosaico
+2279|Barra sólida
+2280|Dónde
+2281|Dentro
+2282|Fuera
+2283|Trazo
+2284|Continuo
+2285|Discontinuo
+2286|Punta
+2287|Curvar
+2288|Pulsar
+2289|Óvalo
+2290|Vueltas
+2291|A mano alzada
+2292|Resaltar
+2293|Subrayar
+2294|Tachar
+2295|Líneas
+2296|Irregular
+2297|Redondear
+2298| fps
+2299|De colores
+2300|A partir de
+2301|Extender
+2302|Rosa
+2303|Azul
+2304|Mezcla
+2305|Lado
+2306|Ambos
+2307|Dirección
+2308|Arriba y abajo
+2309|A los lados
+2310|Desplazar
+2311|Separar colores
+2312|Bloques
+2313|Rojo y azul
+2314|Verde y rosa
+2315|Solo en los bordes
+2316|Temblor
+2317|Color corrido
+2318|Nieve
+2319|Franja de ruido
+2320|Gris
+2321|Verde
+2322|Azulado
+2323|Curvatura
+2324|Parpadeo
+2325|Timbre
+2326|Cambia a la vez
+2327|Natural
+2328|Zumbido
+2329|Agudo
+2330|Grave
+2331|Metálico
+2332|Intervalo
+2333|Repeticiones
+2334|Lados
+2335|Alternos
+2336|Voz original
+2337|Amortiguar
+2338|Sala de al lado
+2339|Ondulación
+2340|Profundidad
+2341|Distorsión
+2342|Siseo
+2343|Cortes
+2344|Oscilación
+2345|Eco de la calle
+2346|MP3 (solo audio)
+2347|no se pudo sacar el fotograma del vídeo.
+2348|{mb} MB es demasiado poco para {:.0}s de video (mínimo ≈ {:.1} MB).
+2349|Subtítulos y transcripción
+2350|Transiciones
+2351|no se pudo leer el archivo.
+2352|✔ Añadido al final de la línea de tiempo.
+2353|Tu texto aquí
+2354|Guardar proyecto de vídeo
+2355|Proyecto de vídeo de Conver
+2356|proyecto
+2357|✔ Proyecto guardado.
+2358|{} fps
+2359|Proyecto nuevo
+2360|Abrir proyecto…
+2361|Guardar como…
+2362|Hay un proyecto de vídeo que no se guardó.
+2363|Formato del vídeo
+2364|Shorts, Reels, TikTok (9:16)
+2365|Cuadrado (1:1)
+2366|Feed vertical (4:5)
+2367|Cine (21:9)
+2368|+ Importar vídeo…
+2369|Todavía no hay vídeos. Suelta archivos en la ventana.
+2370|+ Importar imagen…
+2371|Todavía no hay imágenes. Suelta archivos en la ventana.
+2372|+ Importar sonido…
+2373|Todavía no hay sonidos. Suelta música y grabaciones en la ventana.
+2374|Poner en el cursor
+2375|Poner al final del vídeo
+2376|Poner encima del vídeo, en el cursor
+2377|Quitar del proyecto (el archivo sigue en el ordenador)
+2378|Quitar del proyecto
+2379|✔ {name} salió del proyecto y de la línea de tiempo. Ctrl+Z lo deshace.
+2380|+ Añadir texto
+2381|Entra en el cursor, durante 3 segundos. Arrástralo en la vista previa para moverlo.
+2382|Estilos listos
+2383|Añadir con este estilo
+2384|Con un texto elegido, haz clic derecho en un estilo para aplicárselo.
+2385|Haz clic para ponerlo en el cursor, o arrástralo a la línea de tiempo.
+2386|Los efectos cambian el vídeo: pon primero un clip en la línea de tiempo.
+2387|Haz clic para ponerlo en el cursor y oírlo, o arrástralo a la línea de tiempo.
+2388|Los efectos cambian el sonido del proyecto: pon primero un vídeo o un audio.
+2389|Haz clic en una transición: entra en el corte antes de cada clip elegido.
+2390|Haz clic en una transición: entra en el corte elegido y se reproduce en la vista previa.
+2391|Haz clic en una transición: entra en el corte antes del clip elegido y se reproduce en la vista previa.
+2392|Las transiciones van entre dos clips. Divide el vídeo (S) o pon otro clip después.
+2393|El primer clip no tiene un corte antes. Haz clic en el botón entre dos clips en la línea de tiempo.
+2394|Haz clic en el botón entre dos clips en la línea de tiempo y elige la transición.
+2395|Sin transición
+2396|Ver la transición
+2397|Aplicar en todos los cortes
+2398|Quitar todas
+2399|Región
+2400|Marcador
+2401|Transcripción
+2402|Transcribir de nuevo
+2403|No se encontró voz. Elige el idioma, un modelo más preciso o marca la voz baja e inténtalo de nuevo.
+2404|Transcribe el habla para cortar por el texto y generar subtítulos. Se guarda para la próxima vez.
+2405|Voz baja: subir el sonido antes
+2406|Intentar de nuevo
+2407|Borrar la selección
+2408|Generar subtítulos
+2409|Haz clic en una palabra para ir a ella; Shift+clic elige un tramo.
+2410|Transcribiendo
+2411|+ Subtítulo
+2412|Cargar…
+2413|Guardar…
+2414|¿De qué vídeo son sus tiempos?
+2415|Del original, antes de los cortes
+2416|De este proyecto
+2417|Escribe en el cursor, carga un archivo .srt, .vtt o .ass, o genéralos desde la transcripción.
+2418|No encontré subtítulos en ese archivo.
+2419|Ningún subtítulo cae en los tramos que quedaron en el proyecto.
+2420|subtítulos en el proyecto.
+2421|Los anteriores salieron (Ctrl+Z los recupera).
+2422|subtítulos • haz clic en el tiempo para ir a él
+2423|Estilo
+2424|Aplicar a todos…
+2425|Medio
+2426|Escribe el subtítulo
+2427|Borrar este subtítulo
+2428|Borrar todos los subtítulos
+2429|Inicio
+2430|Empezar en el cursor
+2431|Terminar en el cursor
+2432|Quita las pausas de la pista principal; el resto se junta.
+2433|Silencio por debajo de
+2434|Pausas de más de
+2435|Buscando pausas…
+2436|La IA lee lo que se dice y marca los tramos que funcionan solos, como regiones.
+2437|Encontrar los mejores momentos
+2438|Buscando los mejores momentos…
+2439|Momento
+2440|Seguir el rostro
+2441|Encuadra el clip elegido en el rostro principal, con puntos cada segundo. Ideal en proyectos 9:16.
+2442|Seguir el rostro en el clip elegido
+2443|Buscando el rostro…
+2444|Pulsos
+2445|Ajustar los pulsos
+2446|Pon una canción en la pista de audio para marcar su ritmo.
+2447|el ritmo no está claro en este sonido. Revisa las marcas antes de usarlas.
+2448|✔ {name}: {n} {}, {bpm:.0} BPM.
+2449|pulsos
+2450|La transcripción no encontró voz en {}.
+2451|No se encontraron pausas con estos ajustes.
+2452|✔ {} pausas cortadas ({} menos).
+2453|✔ {n} momentos marcados como regiones.
+2454|✔ El encuadre sigue el rostro.
+2455|Suelta vídeos, fotos y música aquí
+2456|Volver al inicio (Home)
+2457|Fotograma anterior (←)
+2458|Reproducir / pausar (espacio)
+2459|Fotograma siguiente (→)
+2460|Quitar los bordes del cuadro del clip en el cursor
+2461|Ajustar
+2462|Zoom de la vista previa (rueda del ratón); no cambia el vídeo
+2463|Abrir este fotograma en el editor de imágenes
+2464|Restablecer
+2465|Fotogramas
+2466|{} elegidos
+2467|Eliminar (Delete)
+2468|Duplicar (Ctrl+D)
+2469|Mueve, duplica o borra todos juntos. Para cambiar los ajustes, elige solo los del mismo tipo.
+2470|Lo que cambies aquí vale para todos.
+2471|Corte
+2472|Elegir la transición
+2473|Proyecto
+2474|Haz clic en un clip, texto o audio para ver sus ajustes.
+2475|Espacio
+2476|reproducir / pausar
+2477|atrás, pausar, reproducir
+2478|S  o  Ctrl+B
+2479|dividir en el cursor
+2480|quitar antes, quitar después
+2481|activar y desactivar el imán
+2482|borrar (el resto se junta)
+2483|fotograma a fotograma (Shift: 1 s)
+2484|marcar inicio y fin
+2485|deshacer, rehacer
+2486|copiar, pegar en el cursor
+2487|Ctrl+clic
+2488|elegir uno más
+2489|Shift+clic
+2490|elegir hasta ahí
+2491|elegir todo
+2492|Rueda
+2493|Shift+rueda
+2494|moverse por la línea de tiempo
+2495|Arrastrar el vacío
+2496|mover la vista previa con zoom
+2497|Clip
+2498|Sin sonido
+2499|Aparecer
+2500|Desaparecer
+2501|Aparecer y desaparecer valen para el sonido y la imagen.
+2502|Separar el audio
+2503|Restablecer el color
+2504|Filtros
+2505|Distancia desde el centro de la pantalla, en píxeles. Arrastra o haz clic para escribir.
+2506|Animar
+2507|Ir al punto anterior
+2508|Quitar el punto del cursor
+2509|Crear un punto aquí: después mueve el cursor y cambia el tamaño o la posición
+2510|Ir al punto siguiente
+2511|Salto
+2512|Pon el cursor sobre el clip para cambiar el tamaño y la posición.
+2513|Ver completo
+2514|Fondo desenfocado
+2515|Quitar los bordes del cuadro, en la vista previa
+2516|Girar
+2517|Girar 90° en el sentido del reloj
+2518|Poner boca abajo
+2519|Restablecer todo
+2520|Vídeo encima
+2521|Las palabras entre *asteriscos* salen en el color destacado.
+2522|Tiempo y animación
+2523|Entrada
+2524|Salida
+2525|Pantalla completa
+2526|Marca el ritmo de la música en la línea de tiempo. El imán se pega a las marcas.
+2527|Encontrar los pulsos
+2528|Buscando los pulsos…
+2529|Quitar los pulsos
+2530|Pulsos y medios
+2531|Todos los pulsos
+2532|Uno sí, uno no
+2533|Solo el tiempo fuerte
+2534|Cada 2 compases
+2535|Cada 4 compases
+2536|Tiempo fuerte
+2537|Un pulso antes
+2538|Un pulso después
+2539|Llevar los cortes a los pulsos
+2540|cortes llevados a los pulsos.
+2541|Dividir el vídeo en los pulsos
+2542|cortes en los pulsos.
+2543|Los cortes ya están en los pulsos.
+2544|Bajar cuando hablan
+2545|Bajar solo cuando alguien habla
+2546|Cuánto
+2547|Ver el efecto
+2548|Volver a los ajustes predeterminados
+2549|En la vista previa, haz clic en el punto que se va a acercar.
+2550|En la vista previa, arrastra el área o dibuja otra.
+2551|En la vista previa, arrastra la punta y la cola, o dibuja otra flecha.
+2552|Pulsos/min
+2553|Seguir la música
+2554|Otro color
+2555|Entrada y salida
+2556|Volumen y tono
+2557|Textos, imágenes y vídeos encima: arrastra aquí
+2558|Música y sonidos: arrastra aquí
+2559|Efectos de sonido: arrastra aquí
+2560|Efectos: arrastra aquí
+2561|preparando miniaturas…
+2562|Poner una transición en este corte
+2563|Reproducir la región
+2564|Exportar la región…
+2565|Quitar la transición
+2566|Dividir en el cursor (S)
+2567|Quitar lo que viene antes del cursor (Q)
+2568|Quitar lo que viene después del cursor (W)
+2569|Marcador en el cursor (M)
+2570|Región del tramo marcado (I y O)
+2571|Ver el proyecto completo
+2572|Deshacer (Ctrl+Z)
+2573|Rehacer (Ctrl+Y)
+2574|Borrar lo elegido (Delete)
+2575|Acercar (+)
+2576|Zoom de la línea de tiempo (rueda del ratón)
+2577|Alejar (-)
+2578|Imán activado: el cursor y los clips se pegan a cortes y marcadores (N)
+2579|Imán desactivado (N)
+2580|Separa el audio con la velocidad en 1×.
+2581|✔ Audio separado en una pista de audio.
+2582|Vídeo (MP4)
+2583|Solo el audio (MP3)
+2584|Archivo ligero
+2585|Usar la tarjeta gráfica
+2586|No hay tarjeta gráfica compatible: la exportación usa el procesador.
+2587|La del proyecto
+2588|Tramo
+2589|Tramo marcado (I/O)
+2590|Cambiar…
+2591|Puedes seguir editando: la exportación aparece en la Cola. Los tramos sin efectos se copian sin recodificar.
+2592|Cancelar exportación
+2593|Guarda el proyecto como está (intro, logo, textos, estilo) para empezar otros a partir de él.
+2594|Guardar plantilla
+2596|Elige otro nombre para la plantilla.
+2597|✔ Plantilla guardada.
+2598|El proyecto tiene cambios sin guardar. ¿Continuar de todos modos?
+2599|no se pudo leer el vídeo.
+2600|video
+2601|{}: no tiene vídeo ni audio.
+2602|{}: no se pudo leer la duración.
+2603|sin audio
+2604|Comprimir imágenes
+2605|Convertir imágenes
+2606|Comprimir videos
+2607|Convertir videos
+2608|Convertir audios
+2609|✖ no se pudo crear la carpeta {OUT_FOLDER}: {e}
+2610|Vigilando {} — {}
+2611|Los resultados van a la subcarpeta "{OUT_FOLDER}".
+2612|Vigilando la carpeta… ({count} procesados)
+2613|Procesando {name}…
+2614|{name}: {info}
+2615|{name}: {e}
+2616|Detenido. {count} archivo(s) procesado(s).
+2617|escribe el texto de la marca de agua.
+2618|elige la imagen del logo.
+2619|no se pudo leer {}: {e}
+2620|marca de agua en el vídeo
+2621|marca de agua
+2622|{label} • {}
+2623|no se pudo dibujar el texto de la marca.
+2624|Te damos la bienvenida a Conver
+2625|¿Para qué vas a usar Conver? Marca todas las que quieras: así Conver sugiere qué modelos de IA vale la pena descargar. Las herramientas no cambian, todas siguen en el menú.
+2626|Sin nada marcado, Conver muestra todos los modelos.
+2627|Continuar
+2628|Algunas herramientas usan modelos que no vienen en la descarga de Conver. Descarga ahora lo que vayas a usar, o déjalo para la primera vez que abras la herramienta: avisa el tamaño antes.
+2629|La descarga sigue en segundo plano mientras usas Conver.
+2630|Volver
+2631|Empezar
+2632|Descargar {} y empezar
+2633|Empezar sin descargar
+2634|Vaciar la lista
+2635|Quitar este archivo de la lista
+2636|Mover hacia abajo
+2637|Mover hacia arriba
+2638|Pegar (Ctrl+V)
+2639|Añadir archivos
+2640|Suelta archivos aquí o haz clic en +
+2641|Selecciona los archivos
+2642|Ningún archivo
+2643|1 archivo
+2644|{n} archivos
+2645|orden:
+2646|Arrastra archivos aquí
+2647|o haz clic para seleccionar
+2648|{w}×{h}  •  {size}
+2649|{t}  •  {size}
+2650|{}º  •  {sub}
+2651|La pista de audio aparece aquí
+2652|0 dB
+2653|{d:.1} dB
+2654|Esperando el sonido del micrófono…
+2655|⚠ Casi no hay sonido: habla más cerca o sube el volumen del micrófono en Windows.
+2656|Un poco bajo: habla más cerca del micrófono.
+2657|✔ Buen nivel.
+2658|Misma carpeta que el archivo original
+2659|Elige la carpeta de salida
+2660|Volver a la carpeta del archivo original
+2661|Elegir la carpeta
+2662|carpeta del archivo original
+2663|Abrir en el editor de vídeo
+2664|Suelta para agregar
+2665|Las imágenes y los videos van a la herramienta correcta

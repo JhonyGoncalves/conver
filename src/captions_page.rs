@@ -265,7 +265,7 @@ impl CaptionsPage {
             ui.label(RichText::new(format!("{:.0}% × {:.0}%", st.x, st.y)).color(p.muted).small());
         });
         row(ui, p, "Palavras juntas:", |ui| {
-            ui.add(egui::Slider::new(&mut st.words_per_line, 1..=10));
+            ui.add(crate::widgets::Slider::new(&mut st.words_per_line, 1..=10));
             ui.add_space(8.0);
             crate::widgets::check(ui, &mut st.uppercase, tr("Em maiúsculas"));
         });
@@ -280,26 +280,26 @@ impl CaptionsPage {
                 crate::widgets::check(ui, &mut st.italic, tr("Itálico"));
             });
             row(ui, p, "Tamanho:", |ui| {
-                ui.add(egui::Slider::new(&mut st.size, 2.0..=14.0).step_by(0.1).suffix(" %"));
+                ui.add(crate::widgets::Slider::new(&mut st.size, 2.0..=14.0).step_by(0.1).suffix(" %"));
             });
             row(ui, p, "Contorno:", |ui| {
-                ui.add_enabled(!st.background, egui::Slider::new(&mut st.outline, 0.0..=30.0).step_by(1.0).suffix(" %"));
+                ui.add_enabled(!st.background, crate::widgets::Slider::new(&mut st.outline, 0.0..=30.0).step_by(1.0).suffix(" %"));
             });
             row(ui, p, "Sombra:", |ui| {
-                ui.add_enabled(!st.background, egui::Slider::new(&mut st.shadow, 0.0..=30.0).step_by(1.0).suffix(" %"));
+                ui.add_enabled(!st.background, crate::widgets::Slider::new(&mut st.shadow, 0.0..=30.0).step_by(1.0).suffix(" %"));
             });
             row(ui, p, "Faixa atrás:", |ui| {
                 crate::widgets::check(ui, &mut st.background, "");
                 if st.background {
                     color(ui, p, "Cor", &mut st.back_color);
-                    ui.add(egui::Slider::new(&mut st.back_opacity, 0..=100).suffix(" %"));
+                    ui.add(crate::widgets::Slider::new(&mut st.back_opacity, 0..=100).suffix(" %"));
                 }
             });
             row(ui, p, "Horizontal:", |ui| {
-                ui.add(egui::Slider::new(&mut st.x, 0.0..=100.0).step_by(1.0).suffix(" %"));
+                ui.add(crate::widgets::Slider::new(&mut st.x, 0.0..=100.0).step_by(1.0).suffix(" %"));
             });
             row(ui, p, "Vertical:", |ui| {
-                ui.add(egui::Slider::new(&mut st.y, 0.0..=100.0).step_by(1.0).suffix(" %"));
+                ui.add(crate::widgets::Slider::new(&mut st.y, 0.0..=100.0).step_by(1.0).suffix(" %"));
             });
             row(ui, p, "Salvar estilo:", |ui| {
                 ui.add(egui::TextEdit::singleline(&mut self.new_name).hint_text(tr("nome do estilo")).desired_width(170.0));
@@ -399,10 +399,10 @@ impl CaptionsPage {
                     }
                     // botões à direita; o texto ocupa o que sobra
                     ui.with_layout(crate::widgets::back(egui::Align::Center), |ui| {
-                        if ui.small_button("×").on_hover_text(tr("Apagar a frase")).clicked() {
+                        if crate::ico::button(ui, "fechar", "Apagar a frase", true) {
                             action = Some((i, false));
                         }
-                        if ui.small_button("＋").on_hover_text(tr("Nova frase depois desta")).clicked() {
+                        if crate::ico::button(ui, "mais", "Nova frase depois desta", true) {
                             action = Some((i, true));
                         }
                         let r = ui.add(egui::TextEdit::singleline(&mut c.text).desired_width(ui.available_width()));

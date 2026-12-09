@@ -5,7 +5,8 @@
 <h1 align="center">Conver</h1>
 
 <p align="center">
-  <b>Conversor universal para Windows</b> — imagem, vídeo, áudio, PDF e downloads, com IA rodando no próprio PC.
+  <b>Conversor e editor para Windows</b> — editor de vídeo e de imagens, conversão de imagem, vídeo, áudio e PDF,
+  downloads e IA rodando no próprio PC.
   Gratuito, sem anúncios e sem telemetria.
 </p>
 
@@ -15,7 +16,41 @@
   <a href="#apoie-o-projeto">💚 Apoiar com Pix</a>
 </p>
 
-![Tela inicial do Conver com dois arquivos soltos e as ferramentas que servem para eles](docs/inicio.png)
+## Novo na 2.5: editor de vídeo
+
+![Editor de vídeo com quatro clipes, transições, música com as batidas marcadas e um texto animado](docs/editor-video.jpg)
+
+Monte o vídeo inteiro sem sair do Conver:
+
+- **Linha do tempo magnética:** clipes, imagens, textos e músicas. Divida, apare e mude velocidade, volume e cor de cada clipe, e
+  escolha vários de uma vez (Ctrl, Shift ou arrastando uma caixa) para mexer em todos juntos.
+- **Zoom e enquadramento animados**, com quadros-chave, para dar ritmo a vídeos de uma câmera só.
+- **Efeitos e transições** com ajustes próprios: zoom rápido, tremida, lupa, escurecer o resto, seta, círculo, barras de cinema,
+  VHS, falha digital e mais. Efeitos de som: eco, caverna, voz de robô, telefone, rádio antigo, megafone.
+- **Música no ritmo:** o Conver acha as batidas, encaixa os cortes nelas ou divide o vídeo em cada uma, e abaixa a música
+  sozinho quando alguém fala.
+- **Legendas:** transcreve a fala e gera legendas com estilos prontos, editáveis frase por frase.
+- **Automático:** cortar silêncios e achar os melhores momentos dentro do projeto.
+- **Feito para vídeos longos:** podcasts de horas com centenas de cortes continuam leves. A prévia toca com som em tempo real,
+  a exportação usa a placa de vídeo, e o projeto é salvo sozinho e recuperado se o PC desligar.
+
+| | |
+|---|---|
+| ![Efeitos Escurecer o resto e Barras de cinema na prévia, com os ajustes do efeito ao lado](docs/editor-video-efeitos.jpg) | ![Legendas geradas pela transcrição, com a lista de frases e os estilos prontos](docs/editor-video-legendas.jpg) |
+| **Efeitos** com área ajustável na própria prévia | **Legendas** da transcrição, editáveis |
+
+## Novo na 2.5: editor de imagens
+
+![Editor de imagens com texto, seta e círculo em camadas sobre uma foto](docs/editor-imagens.jpg)
+
+Para miniaturas, posts e prints explicados:
+
+- **Camadas** com grupos, mesclagem, opacidade, máscaras e máscara de recorte.
+- **Texto** com palavras na cor de destaque, sombra, contorno e brilho; **formas e setas**; pincel, borracha, retoque, balde,
+  degradê e conta-gotas.
+- **Seleção** por retângulo, laço que gruda na borda ou **objeto com IA** (um clique na pessoa); **remover fundo** de uma camada.
+- **Curva de tons** e ajustes de cor; cortar e mudar o tamanho da tela; trazer um **quadro de vídeo** como camada.
+- **Modelos** prontos ou salvos por você e **exportação em vários tamanhos** de uma vez (YouTube, Instagram, Stories…).
 
 ## Como funciona
 
@@ -25,10 +60,13 @@ de todas as ferramentas, e dá para começar várias ao mesmo tempo.
 
 ## Ferramentas
 
+![Tela inicial do Conver com uma foto e um vídeo soltos e as ferramentas que servem para eles](docs/inicio.png)
+
 **Imagem**
 
 | Ferramenta | O que faz |
 |---|---|
+| Editor de imagens | Camadas, texto, formas, seleção com IA, ajustes, modelos e vários tamanhos (veja acima) |
 | Remover fundo | Recorte com IA em fotos; em logos e desenhos, pela cor do fundo, mantendo o interior. Precisão, borda, pincel para manter ou tirar e remover um objeto com um clique |
 | Apagar objeto | Pinte uma pessoa, texto ou marca d'água e a IA preenche com o fundo |
 | Gerar imagem | Imagem a partir de uma descrição, na placa de vídeo, sem limite (DreamShaper, SDXL Lightning ou Z-Image Turbo) |
@@ -46,6 +84,7 @@ de todas as ferramentas, e dá para começar várias ao mesmo tempo.
 
 | Ferramenta | O que faz |
 |---|---|
+| Editor de vídeo | Linha do tempo com clipes, textos, músicas, efeitos, transições, batidas e legendas (veja acima) |
 | Cortar trecho | Vários trechos para manter ou tirar, um dentro do outro, numa linha do tempo. Modo Inteligente: corte exato sem regravar o vídeo inteiro. Os cortes podem vir de um arquivo JSON |
 | Cortar silêncios | Tira as pausas da fala sozinho (jump cut) |
 | Melhores momentos | A IA ouve vídeos longos e escolhe os trechos para virar cortes, com título |
@@ -152,8 +191,9 @@ conver-cli media_trim podcast.mp4 --cuts_file auto --cut_mode smart
 conver-cli flow_run --name "Meu fluxo" fotos\*
 ```
 
-Agentes compatíveis com MCP (Claude Desktop, Claude Code, Cursor, VS Code…) usam as mais de 50 ferramentas e criam e
-rodam fluxos. O caminho certo e um botão para copiar ficam em Configurações → Automação:
+Agentes compatíveis com MCP (Claude Desktop, Claude Code, Cursor, VS Code…) usam as mais de 50 ferramentas, criam e
+rodam fluxos e montam vídeos com o editor (`video_compose`: clipes, textos, músicas, efeitos e transições num JSON, com
+projeto `.cvid` que abre no editor). O caminho certo e um botão para copiar ficam em Configurações → Automação:
 
 ```json
 { "mcpServers": { "conver": { "command": "C:\\Users\\voce\\AppData\\Local\\Programs\\Conver\\conver-cli.exe", "args": ["mcp"] } } }

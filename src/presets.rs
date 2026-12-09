@@ -39,9 +39,26 @@ pub fn defaults() -> Vec<Preset> {
 }
 
 pub fn load() -> Vec<Preset> {
-    match std::fs::read_to_string(path()) {
-        Ok(text) => serde_json::from_str(&text).unwrap_or_else(|_| defaults()),
-        Err(_) => defaults(),
+    let Ok(text) = std::fs::read_to_string(path()) else { return defaults() };
+    // uma por uma: uma predefinição estragada não leva as outras junto
+    match serde_json::from_str::<Vec<serde_json::Value>>(&text) {
+        Ok(items) => items
+            .into_iter()
+            .filter_map(|mut v| {
+                if v.get("description").is_some_and(serde_json::Value::is_null) {
+                    v["description"] = serde_json::Value::String(String::new());
+                }
+                serde_json::from_value::<Preset>(v).ok()
+            })
+            .collect(),
+        Err(_) => {
+            // arquivo ilegível: guarda uma cópia antes de a próxima gravação substituí-lo
+            let bak = path().with_extension("json.bak");
+            if !bak.exists() {
+                let _ = std::fs::copy(path(), &bak);
+            }
+            defaults()
+        }
     }
 }
 
@@ -51,7 +68,11 @@ pub fn store(list: &[Preset]) -> Result<(), String> {
     if let Some(d) = p.parent() {
         std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
     }
-    std::fs::write(&p, text).map_err(|e| format!("não foi possível salvar as predefinições: {e}"))
+    let tmp = p.with_extension("json.tmp");
+    std::fs::write(&tmp, text).and_then(|_| std::fs::rename(&tmp, &p)).map_err(|e| {
+        let _ = std::fs::remove_file(&tmp);
+        format!("não foi possível salvar as predefinições: {e}")
+    })
 }
 
 pub fn find(name: &str) -> Option<Preset> {

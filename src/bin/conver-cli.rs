@@ -15,7 +15,26 @@ fn conver_exe() -> Option<PathBuf> {
     ["Conver.exe", "conver.exe"].iter().map(|n| dir.join(n)).find(|p| p.is_file())
 }
 
+/// Os programas abertos pelo Conver (ffmpeg, whisper, yt-dlp…) terminam junto com ele, mesmo se ele for fechado à força:
+/// o processo entra num "job" que encerra todos os filhos quando o último identificador dele se fecha.
+fn kill_children_on_exit() {
+    #[cfg(windows)]
+    // SAFETY: só cria um job, ajusta os limites dele e põe o próprio processo dentro; o identificador fica aberto
+    // de propósito até o processo terminar.
+    unsafe {
+        use windows::Win32::System::JobObjects::*;
+        let Ok(job) = CreateJobObjectW(None, windows::core::PCWSTR::null()) else { return };
+        let mut info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+        info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE | JOB_OBJECT_LIMIT_BREAKAWAY_OK;
+        let size = std::mem::size_of::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>() as u32;
+        if SetInformationJobObject(job, JobObjectExtendedLimitInformation, &info as *const _ as *const std::ffi::c_void, size).is_ok() {
+            let _ = AssignProcessToJobObject(job, windows::Win32::System::Threading::GetCurrentProcess());
+        }
+    }
+}
+
 fn main() {
+    kill_children_on_exit();
     let Some(exe) = conver_exe() else {
         eprintln!("Conver.exe não encontrado ao lado do conver-cli.exe.");
         std::process::exit(2);

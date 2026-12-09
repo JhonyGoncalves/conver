@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use eframe::egui::{self, Align2, Color32, FontId, RichText, Sense, Stroke, StrokeKind, Ui, vec2};
+use eframe::egui::{self, Align2, Color32, FontId, Rect, RichText, Sense, Stroke, StrokeKind, Ui, vec2};
 use image::{GrayImage, RgbImage, RgbaImage};
 
 use crate::bgremove::{Detect, Dot, Interior, Refine, Strokes};
@@ -16,7 +16,7 @@ use crate::imaging::Background;
 use crate::job::{Job, LogKind};
 use crate::pages::run_batch;
 use crate::theme::{Palette, bold};
-use crate::widgets::{self, Act, FileQueue, OutDir, card, hint, row, segmented};
+use crate::widgets::{self, Act, FileQueue, OutDir, hint, segmented};
 
 /// O que o pincel faz.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -33,8 +33,8 @@ pub enum Brush {
     Objeto,
 }
 
-/// Lado maior da imagem usada na prévia.
-const PREVIEW_SIDE: u32 = 900;
+/// Lado maior da imagem usada na prévia (com zoom, os detalhes precisam de pixels).
+const PREVIEW_SIDE: u32 = 1600;
 
 /// Etapa pesada pronta: imagem, máscara crua, cor do fundo (se foi por cor) e os objetos reconhecidos.
 struct Heavy {
@@ -73,6 +73,9 @@ pub struct BgPage {
     tex: Option<egui::TextureHandle>,
     tex_key: String,
     err: Option<String>,
+    zoom: widgets::ZoomView,
+    /// Tamanho de verdade da imagem aberta (para o 100% do zoom).
+    orig_size: Option<(f32, f32)>,
 }
 
 impl BgPage {
@@ -99,6 +102,8 @@ impl BgPage {
             tex: None,
             tex_key: String::new(),
             err: None,
+            zoom: widgets::ZoomView::default(),
+            orig_size: None,
         }
     }
 
@@ -134,9 +139,12 @@ impl BgPage {
         self.tex_key.clear();
         self.stage = None;
         self.err = None;
+        self.zoom.reset();
+        self.orig_size = None;
         if let Some(f) = sel {
             match crate::imaging::load(&f) {
                 Ok(img) => {
+                    self.orig_size = Some((img.width() as f32, img.height() as f32));
                     let rgb = img.thumbnail(PREVIEW_SIDE, PREVIEW_SIDE).to_rgb8();
                     let rgba = image::DynamicImage::ImageRgb8(rgb.clone()).to_rgba8();
                     self.tex_orig = Some(texture(ctx, "fundo_original", &rgba));
@@ -153,7 +161,7 @@ impl BgPage {
         let (Some(f), Some(base)) = (self.cur.clone(), self.base.clone()) else { return };
         let s = self.strokes_of(&f);
         let refine = self.current();
-        let key1 = format!("{f:?}|{:?}|{:?}|{:?}", s.erase, s.cut, refine.detect);
+        let key1 = format!("{f:?}|{:?}|{:?}|{:?}|{}", s.erase, s.cut, refine.detect, refine.detailed);
         if let Some((k, r)) = self.pending.lock().unwrap().take() {
             match r {
                 Ok(h) => {
@@ -171,7 +179,7 @@ impl BgPage {
                 let (pending, busy, ctx) = (self.pending.clone(), self.busy.clone(), ctx.clone());
                 std::thread::spawn(move || {
                     let r = crate::bgremove::erase_objects(&base, &s, &|| false).and_then(|img| {
-                        let (raw, flat) = crate::bgremove::raw_mask(&img, refine.detect)?;
+                        let (raw, flat) = crate::bgremove::raw_mask(&img, refine.detect, refine.detailed)?;
                         let objects = if s.cut.is_empty() { None } else { Some(crate::segment::objects(&img, &s.cut)?) };
                         Ok(Heavy { img, raw, flat, objects })
                     });
@@ -205,46 +213,76 @@ impl BgPage {
 
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
         let title = "Remover fundo";
-        widgets::header(ui, p, title, "Tire o fundo de fotos de pessoas, produtos e animais com inteligência artificial, no seu PC e sem internet.");
-        widgets::file_list(ui, p, &mut self.queue, None, None, 96.0);
+        widgets::header(ui, p, title, "Tire o fundo de fotos com IA, no seu PC e sem internet.");
         self.open(ui.ctx());
         self.update_preview(ui.ctx());
         let running = self.job.state().running;
-        ui.add_space(4.0);
-        card(ui, p, |ui| {
-            // pincel
+        let area = ui.available_rect_before_wrap();
+        ui.allocate_rect(area, Sense::hover());
+        let (files_r, preview_r, panel_r) = widgets::workspace(area, 360.0);
+        // arquivos
+        widgets::files_in(ui, p, files_r, &mut self.queue, None, None);
+        // prévia: pincel em cima, a imagem com zoom embaixo
+        ui.allocate_new_ui(egui::UiBuilder::new().max_rect(preview_r).layout(widgets::down()), |ui| {
             ui.horizontal_wrapped(|ui| {
-                ui.label(RichText::new(tr("Pincel:")).color(p.text));
-                segmented(ui, p, &mut self.brush, &[(Brush::Ver, "Só ver"), (Brush::Manter, "Manter"), (Brush::Tirar, "Tirar"), (Brush::Recortar, "Remover objeto"), (Brush::Objeto, "Apagar e preencher (IA)")]);
+                segmented(ui, p, &mut self.brush, &[(Brush::Ver, "Só ver"), (Brush::Manter, "Manter"), (Brush::Tirar, "Tirar"), (Brush::Recortar, "Remover objeto"), (Brush::Objeto, "Preencher (IA)")]);
+                ui.add_space(6.0);
                 if !matches!(self.brush, Brush::Ver | Brush::Recortar) {
-                    ui.add(egui::Slider::new(&mut self.brush_size, 4.0..=120.0).show_value(false));
+                    ui.add(crate::widgets::Slider::new(&mut self.brush_size, 4.0..=120.0).show_value(false)).on_hover_text(tr("Tamanho do pincel"));
                 }
                 let has = self.cur.as_ref().is_some_and(|f| self.strokes.get(f).is_some_and(|v| !v.is_empty()));
-                if widgets::secondary(ui, p, "Desfazer", has && !running) {
+                let icon = |ui: &mut Ui, g: char, tip: &str, on: bool| {
+                    ui.add_enabled(on, egui::Button::image(crate::ico::img(g, 15.0)).min_size(vec2(32.0, 30.0))).on_hover_text(tr(tip)).clicked()
+                };
+                if icon(ui, '\u{E7A7}', "Desfazer a última pincelada", has && !running) {
                     if let Some(v) = self.cur.as_ref().and_then(|f| self.strokes.get_mut(f)) {
                         v.pop();
                     }
                 }
-                if widgets::secondary(ui, p, "Limpar", has && !running) {
+                if icon(ui, '\u{E74D}', "Apagar todas as pinceladas", has && !running) {
                     if let Some(f) = &self.cur {
                         self.strokes.remove(f);
                     }
                 }
-                widgets::check(ui, &mut self.show_original, tr("Ver o original"));
+                if ui.add(egui::Button::image(crate::ico::img('\u{E7B3}', 15.0)).min_size(vec2(32.0, 30.0)).selected(self.show_original)).on_hover_text(tr("Ver o original")).clicked() {
+                    self.show_original = !self.show_original;
+                }
             });
-            self.canvas(ui, p, running);
-            let tip = match self.brush {
-                Brush::Ver => "Escolha \"Manter\" ou \"Tirar\" e pinte para corrigir o recorte; \"Remover objeto\" tira uma parte com um clique e deixa transparente.",
-                Brush::Manter => "Pinte o que deve ficar na imagem (verde).",
-                Brush::Tirar => "Pinte o que deve sair junto com o fundo (vermelho).",
-                Brush::Recortar => "Clique em um objeto: a IA reconhece o contorno e ele sai, deixando transparente, sem nada novo no lugar. Pegou pouco ou demais? Use Desfazer e clique em outro ponto, ou arraste por cima dele.",
-                Brush::Objeto => "Pinte um objeto, pessoa ou texto: a IA apaga e preenche com o que estaria atrás.",
-            };
-            hint(ui, p, tip);
+            ui.add_space(4.0);
+            let canvas = ui.available_rect_before_wrap();
+            ui.allocate_rect(canvas, Sense::hover());
+            self.canvas(ui, p, running, canvas);
         });
-        ui.add_space(4.0);
-        card(ui, p, |ui| {
-            row(ui, p, "Fundo novo:", |ui| {
+        // ajustes: rolam sozinhos; salvar e o botão ficam sempre à vista, embaixo
+        let footer_h = 96.0;
+        let body = Rect::from_min_max(panel_r.min, egui::pos2(panel_r.max.x, panel_r.max.y - footer_h));
+        let foot = Rect::from_min_max(egui::pos2(panel_r.min.x, panel_r.max.y - footer_h + 8.0), panel_r.max);
+        ui.painter().rect_filled(panel_r, 8, p.card);
+        ui.painter().rect_stroke(panel_r, 8, Stroke::new(1.0f32, p.border), StrokeKind::Inside);
+        ui.allocate_new_ui(egui::UiBuilder::new().max_rect(body.shrink(12.0)).layout(widgets::down()), |ui| {
+            egui::ScrollArea::vertical().id_salt("fundo_ajustes").auto_shrink([false, false]).show(ui, |ui| {
+                ui.set_width(ui.available_width() - 8.0);
+                self.settings(ui, p);
+            });
+        });
+        ui.painter().line_segment([egui::pos2(foot.min.x + 12.0, foot.min.y - 4.0), egui::pos2(foot.max.x - 12.0, foot.min.y - 4.0)], Stroke::new(1.0f32, p.border));
+        ui.allocate_new_ui(egui::UiBuilder::new().max_rect(foot.shrink2(vec2(12.0, 4.0))).layout(widgets::down()), |ui| {
+            self.out.ui_compact(ui, p);
+            ui.add_space(4.0);
+            let marked = self.strokes.values().flatten().any(|(k, d)| *k != Brush::Manter && !d.is_empty());
+            let ready = !self.queue.files.is_empty() && (!self.only_erase || marked);
+            match widgets::action_footer(ui, p, &self.job, if self.only_erase { "Remover o que marquei" } else { "Remover fundo" }, ready) {
+                Act::Start => self.start(ui.ctx(), title),
+                Act::Cancel => self.job.cancel(),
+                Act::None => {}
+            }
+        });
+    }
+
+    /// O painel de ajustes: o básico à vista, o ajuste fino recolhido; explicações no ⓘ.
+    fn settings(&mut self, ui: &mut Ui, p: &Palette) {
+        widgets::field(ui, p, "Fundo novo", None, |ui| {
+            ui.horizontal(|ui| {
                 let [r, g, b] = self.bg_color;
                 let mut kind = match self.bg {
                     Background::Transparente => 0,
@@ -265,92 +303,92 @@ impl BgPage {
                     self.bg = Background::Cor(r, g, b);
                 }
             });
-            row(ui, p, "O que fazer:", |ui| {
-                segmented(ui, p, &mut self.only_erase, &[(false, "Tirar o fundo"), (true, "Só tirar o que eu marcar")]);
+        });
+        widgets::field(ui, p, "O que fazer", Some("\"Só o que eu marcar\" não tira o fundo: só sai o que você pintar com \"Tirar\", \"Remover objeto\" ou \"Preencher (IA)\"."), |ui| {
+            segmented(ui, p, &mut self.only_erase, &[(false, "Tirar o fundo"), (true, "Só o que eu marcar")]);
+        });
+        if !self.only_erase {
+            widgets::field(ui, p, "Achar o objeto", Some("Automático: fundo de uma cor só (logos, ícones, desenhos) vai pela cor; fotos, pela IA."), |ui| {
+                segmented(ui, p, &mut self.refine.detect, &[(Detect::Auto, "Automático"), (Detect::Ia, "IA (fotos)"), (Detect::Cor, "Cor do fundo")]);
             });
-            if !self.only_erase {
-                row(ui, p, "Achar o objeto:", |ui| {
-                    segmented(ui, p, &mut self.refine.detect, &[(Detect::Auto, "Automático"), (Detect::Ia, "IA (fotos)"), (Detect::Cor, "Cor do fundo (logos, desenhos)")]);
-                });
-                row(ui, p, "Interior do objeto:", |ui| {
+            widgets::field(ui, p, "Recorte", Some(crate::bgremove::DETAILED_NOTE), |ui| {
+                segmented(ui, p, &mut self.refine.detailed, &[(false, "Normal"), (true, "Detalhado (lento)")]);
+            });
+            if self.refine.detailed && !crate::ai::is_installed(&crate::bgremove::BIREFNET) {
+                hint(ui, p, "Baixa o modelo (224 MB) na primeira vez.");
+            }
+            ui.add_space(6.0);
+            egui::CollapsingHeader::new(RichText::new(tr("Ajuste fino")).family(bold()).size(13.5).color(p.text)).id_salt("fundo_ajuste_fino").default_open(false).show(ui, |ui| {
+                widgets::field(ui, p, "Interior do objeto", Some("Num desenho de contorno, \"Manter\" guarda as partes escuras de dentro; \"Tirar\" vaza buracos, como o miolo da letra O. Se o contorno tiver um vão, pinte \"Manter\" sobre ele para fechar."), |ui| {
                     segmented(ui, p, &mut self.refine.interior, &[(Interior::Auto, "Automático"), (Interior::Manter, "Manter"), (Interior::Tirar, "Tirar")]);
                 });
-                hint(ui, p, "Num desenho de contorno, \"Manter\" guarda as partes escuras de dentro; \"Tirar\" vaza buracos, como o miolo da letra O. Se o contorno tiver um vão, pinte \"Manter\" sobre ele para fechar.");
-                row(ui, p, "Borda:", |ui| {
+                widgets::field(ui, p, "Borda", None, |ui| {
                     segmented(ui, p, &mut self.refine.hard, &[(true, "Definida"), (false, "Suave (cabelo, pelos)")]);
                 });
-                row(ui, p, "Precisão:", |ui| {
-                    ui.add(egui::Slider::new(&mut self.refine.precision, 0.0..=100.0).step_by(1.0).max_decimals(0).suffix(" %"));
+                widgets::field(ui, p, "Precisão", Some("Mais alta corta mais (só o que é com certeza o assunto); mais baixa mantém mais (sombras, fios soltos)."), |ui| {
+                    ui.add(crate::widgets::Slider::new(&mut self.refine.precision, 0.0..=100.0).step_by(1.0).max_decimals(0).suffix(" %"));
                 });
-                hint(ui, p, "Mais alta corta mais (só o que é com certeza o assunto); mais baixa mantém mais (sombras, fios soltos).");
-                row(ui, p, "Ajustar a borda:", |ui| {
-                    ui.add(egui::Slider::new(&mut self.refine.grow, -20..=20).suffix(" px"));
+                widgets::field(ui, p, "Ajustar a borda", Some("Positivo engrossa o recorte; negativo afina."), |ui| {
+                    ui.add(crate::widgets::Slider::new(&mut self.refine.grow, -20..=20).suffix(" px"));
                 });
-                row(ui, p, "Suavizar a borda:", |ui| {
-                    ui.add(egui::Slider::new(&mut self.refine.feather, 0.0..=20.0).step_by(0.5).max_decimals(1).suffix(" px"));
+                widgets::field(ui, p, "Suavizar a borda", None, |ui| {
+                    ui.add(crate::widgets::Slider::new(&mut self.refine.feather, 0.0..=20.0).step_by(0.5).max_decimals(1).suffix(" px"));
                 });
-                row(ui, p, "Anticerrilhado:", |ui| {
-                    widgets::check(ui, &mut self.refine.antialias, tr("Borda lisa, sem \"escadinha\""));
-                });
+                ui.add_space(4.0);
+                widgets::check(ui, &mut self.refine.antialias, tr("Borda lisa, sem \"escadinha\""));
+                ui.add_space(4.0);
                 if widgets::secondary(ui, p, "Voltar ao padrão", self.refine != Refine::default()) {
                     self.refine = Refine::default();
                 }
-            }
-            hint(ui, p, "Os ajustes valem para todas as imagens da lista; as pinceladas, só para a imagem em que você pintou.");
-            if self.strokes.values().flatten().any(|(k, _)| *k == Brush::Objeto) {
-                crate::ai::model_hint(ui, p, &crate::inpaint::MODEL);
-            }
-            if self.brush == Brush::Recortar || self.strokes.values().flatten().any(|(k, _)| *k == Brush::Recortar) {
-                crate::ai::model_hint(ui, p, &crate::segment::ENCODER);
-            }
-        });
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
-        let marked = self.strokes.values().flatten().any(|(k, d)| *k != Brush::Manter && !d.is_empty());
-        let ready = !self.queue.files.is_empty() && (!self.only_erase || marked);
-        match widgets::action_bar(ui, p, &self.job, if self.only_erase { "Remover o que marquei" } else { "Remover fundo" }, ready) {
-            Act::Start => {
-                let files = self.queue.files.clone();
-                let strokes: HashMap<PathBuf, Strokes> = files.iter().map(|f| (f.clone(), self.strokes_of(f))).collect();
-                let (out, bg, refine, only) = (self.out.path.clone(), self.bg, self.current(), self.only_erase);
-                self.job.start(ui.ctx(), move |ctl| {
-                    run_batch(ctl, title, &files, |src, progress| {
-                        let s = strokes.get(src).cloned().unwrap_or_default();
-                        // saiu algo sem nada no lugar: a imagem fica com transparência
-                        let holes = !s.remove.is_empty() || !s.cut.is_empty();
-                        if only && !holes && s.erase.is_empty() {
-                            return Err(tr("nada marcado nesta imagem."));
-                        }
-                        let img = crate::imaging::load(src)?;
-                        progress(0.1);
-                        let rgb = crate::bgremove::erase_objects(&img.to_rgb8(), &s, &|| ctl.cancelled())?;
-                        progress(0.5);
-                        let (w, h) = rgb.dimensions();
-                        let (clean, mask) = crate::bgremove::cut(&rgb, &refine, &s)?;
-                        progress(0.8);
-                        let transparent = if only { holes } else { bg == Background::Transparente };
-                        let rgba = compose(&clean, &mask, if transparent { Background::Transparente } else if only { Background::Cor(0, 0, 0) } else { bg });
-                        let ext = if transparent { "png" } else if matches!(crate::tools::ext_lower(src).as_str(), "jpg" | "jpeg") { "jpg" } else { "png" };
-                        let dst = crate::tools::unique_path(crate::tools::out_path(src, out.as_deref(), if only { "_apagado" } else { "_sem_fundo" }, ext));
-                        let saved = if ext == "jpg" { image::DynamicImage::ImageRgba8(rgba).to_rgb8().save(&dst) } else { rgba.save(&dst) };
-                        saved.map_err(|e| format!("não foi possível salvar: {e}"))?;
-                        let kept = mask.pixels().filter(|a| a[0] > 127).count() as f64 / mask.len().max(1) as f64 * 100.0;
-                        let info = if only { format!("{w}×{h}") } else { format!("fundo removido • {kept:.0}% da imagem mantida") };
-                        Ok((info, dst))
-                    });
-                    if ctl.cancelled() {
-                        ctl.log(LogKind::Info, "Cancelado.");
-                    }
-                });
-            }
-            Act::Cancel => self.job.cancel(),
-            Act::None => {}
+            });
+        }
+        // modelos que ainda vão ser baixados (só quando a ferramenta que usa está em jogo)
+        if self.strokes.values().flatten().any(|(k, _)| *k == Brush::Objeto) && !crate::ai::is_installed(&crate::inpaint::MODEL) {
+            hint(ui, p, "\"Preencher (IA)\" baixa o modelo LaMa (208 MB) na primeira vez.");
+        }
+        if (self.brush == Brush::Recortar || self.strokes.values().flatten().any(|(k, _)| *k == Brush::Recortar)) && !crate::ai::is_installed(&crate::segment::ENCODER) {
+            hint(ui, p, "\"Remover objeto\" baixa o modelo SlimSAM na primeira vez.");
         }
     }
 
-    /// Prévia grande, onde se pinta.
-    fn canvas(&mut self, ui: &mut Ui, p: &Palette, running: bool) {
-        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 420.0), Sense::click_and_drag());
+    fn start(&mut self, ctx: &egui::Context, title: &'static str) {
+        let files = self.queue.files.clone();
+        let strokes: HashMap<PathBuf, Strokes> = files.iter().map(|f| (f.clone(), self.strokes_of(f))).collect();
+        let (out, bg, refine, only) = (self.out.path.clone(), self.bg, self.current(), self.only_erase);
+        self.job.start(ctx, move |ctl| {
+            run_batch(ctl, title, &files, |src, progress| {
+                let s = strokes.get(src).cloned().unwrap_or_default();
+                // saiu algo sem nada no lugar: a imagem fica com transparência
+                let holes = !s.remove.is_empty() || !s.cut.is_empty();
+                if only && !holes && s.erase.is_empty() {
+                    return Err(tr("nada marcado nesta imagem."));
+                }
+                let img = crate::imaging::load(src)?;
+                progress(0.1);
+                let rgb = crate::bgremove::erase_objects(&img.to_rgb8(), &s, &|| ctl.cancelled())?;
+                progress(0.5);
+                let (w, h) = rgb.dimensions();
+                let (clean, mask) = crate::bgremove::cut(&rgb, &refine, &s)?;
+                progress(0.8);
+                let transparent = if only { holes } else { bg == Background::Transparente };
+                let rgba = compose(&clean, &mask, if transparent { Background::Transparente } else if only { Background::Cor(0, 0, 0) } else { bg });
+                let ext = if transparent { "png" } else if matches!(crate::tools::ext_lower(src).as_str(), "jpg" | "jpeg") { "jpg" } else { "png" };
+                let dst = crate::tools::unique_path(crate::tools::out_path(src, out.as_deref(), if only { "_apagado" } else { "_sem_fundo" }, ext));
+                let saved = if ext == "jpg" { image::DynamicImage::ImageRgba8(rgba).to_rgb8().save(&dst) } else { rgba.save(&dst) };
+                saved.map_err(|e| format!("não foi possível salvar: {e}"))?;
+                let kept = mask.pixels().filter(|a| a[0] > 127).count() as f64 / mask.len().max(1) as f64 * 100.0;
+                let info = if only { format!("{w}×{h}") } else { format!("fundo removido • {kept:.0}% da imagem mantida") };
+                Ok((info, dst))
+            });
+            if ctl.cancelled() {
+                ctl.log(LogKind::Info, "Cancelado.");
+            }
+        });
+    }
+
+    /// Prévia grande, com zoom, onde se pinta.
+    fn canvas(&mut self, ui: &mut Ui, p: &Palette, running: bool, rect: Rect) {
+        let resp = ui.interact(rect, egui::Id::new("fundo_previa"), Sense::click_and_drag());
         let painter = ui.painter_at(rect);
         painter.rect_filled(rect, 8, p.input);
         let Some(base) = &self.base else {
@@ -358,38 +396,41 @@ impl BgPage {
             painter.text(rect.center(), Align2::CENTER_CENTER, t, FontId::proportional(14.0), if self.err.is_some() { p.accent } else { p.muted });
             return;
         };
-        let (iw, ih) = (base.width() as f32, base.height() as f32);
-        let shown = widgets::fit((iw, ih), rect.size() - vec2(12.0, 12.0));
-        let r = egui::Rect::from_center_size(rect.center(), shown);
+        let (bw, bh) = (base.width() as f32, base.height() as f32);
+        let (iw, ih) = self.orig_size.unwrap_or((bw, bh));
+        let looking = self.brush == Brush::Ver;
+        let r = self.zoom.update(ui, rect, (iw, ih), &resp, looking, looking);
         let uv = egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0));
         let tex = if self.show_original { self.tex_orig.clone() } else { self.tex.clone().or_else(|| self.tex_orig.clone()) };
         if !self.show_original && self.tex.is_some() && (self.only_erase || self.bg == Background::Transparente) {
-            widgets::checkerboard(&painter, r);
+            widgets::checkerboard(&painter, r.intersect(rect));
         }
         if let Some(t) = tex {
             painter.image(t.id(), r, uv, Color32::WHITE);
         }
         let waiting = !self.show_original && (self.tex.is_none() || self.busy.load(Ordering::Relaxed));
-        // pintar (em proporções da imagem)
-        if !running && self.brush != Brush::Ver {
-            if let (Some(f), Some(pos)) = (self.cur.clone(), resp.interact_pointer_pos().filter(|q| r.contains(*q))) {
-                let list = self.strokes.entry(f).or_default();
-                if resp.drag_started() || resp.clicked() || list.last().is_none_or(|(k, _)| *k != self.brush) {
-                    list.push((self.brush, Vec::new()));
-                }
-                if resp.dragged() || resp.clicked() || resp.drag_started() {
-                    let d = Dot { x: (pos.x - r.left()) / r.width(), y: (pos.y - r.top()) / r.height(), r: self.brush_size / 2.0 / r.width() };
-                    let last = &mut list.last_mut().unwrap().1;
-                    // pontos no meio, para o traço não ficar com buracos ao arrastar rápido
-                    if let Some(prev) = last.last().copied() {
-                        let (dx, dy) = (d.x - prev.x, (d.y - prev.y) * r.height() / r.width());
-                        let steps = ((dx * dx + dy * dy).sqrt() / (d.r * 0.5).max(1e-4)).ceil() as usize;
-                        for k in 1..steps.min(200) {
-                            let t = k as f32 / steps as f32;
-                            last.push(Dot { x: prev.x + (d.x - prev.x) * t, y: prev.y + (d.y - prev.y) * t, r: d.r });
-                        }
+        // pintar (em proporções da imagem); com espaço ou o botão do meio, a vista anda em vez de pintar
+        if !running && !looking && !self.zoom.panning {
+            if let (Some(f), Some(pos)) = (self.cur.clone(), resp.interact_pointer_pos().filter(|q| r.contains(*q) && rect.contains(*q))) {
+                if ui.input(|i| i.pointer.primary_down() || i.pointer.primary_released()) {
+                    let list = self.strokes.entry(f).or_default();
+                    if resp.drag_started() || resp.clicked() || list.last().is_none_or(|(k, _)| *k != self.brush) {
+                        list.push((self.brush, Vec::new()));
                     }
-                    last.push(d);
+                    if resp.dragged() || resp.clicked() || resp.drag_started() {
+                        let d = Dot { x: (pos.x - r.left()) / r.width(), y: (pos.y - r.top()) / r.height(), r: self.brush_size / 2.0 / r.width() };
+                        let last = &mut list.last_mut().unwrap().1;
+                        // pontos no meio, para o traço não ficar com buracos ao arrastar rápido
+                        if let Some(prev) = last.last().copied() {
+                            let (dx, dy) = (d.x - prev.x, (d.y - prev.y) * r.height() / r.width());
+                            let steps = ((dx * dx + dy * dy).sqrt() / (d.r * 0.5).max(1e-4)).ceil() as usize;
+                            for k in 1..steps.min(200) {
+                                let t = k as f32 / steps as f32;
+                                last.push(Dot { x: prev.x + (d.x - prev.x) * t, y: prev.y + (d.y - prev.y) * t, r: d.r });
+                            }
+                        }
+                        last.push(d);
+                    }
                 }
             }
             if let Some(h) = resp.hover_pos().filter(|h| r.contains(*h)) {
@@ -421,12 +462,28 @@ impl BgPage {
                 }
             }
         }
+        painter.rect_stroke(r, 0, Stroke::new(1.0f32, p.border), StrokeKind::Outside);
+        // o que o pincel faz, numa linha só, no canto
+        let tip = match self.brush {
+            Brush::Ver => None,
+            Brush::Manter => Some("Pinte o que deve ficar"),
+            Brush::Tirar => Some("Pinte o que deve sair"),
+            Brush::Recortar => Some("Clique num objeto para tirá-lo"),
+            Brush::Objeto => Some("Pinte o que a IA deve apagar e preencher"),
+        };
+        let mut y = rect.min.y + 10.0;
+        for t in tip.into_iter().map(tr).chain(waiting.then(|| tr("Atualizando a prévia…"))) {
+            let g = painter.layout_no_wrap(t, FontId::new(12.0, bold()), Color32::WHITE);
+            let b = egui::Rect::from_min_size(egui::pos2(rect.min.x + 10.0, y), g.size() + vec2(16.0, 8.0));
+            let b = if widgets::rtl() { widgets::mirror(b, rect) } else { b };
+            painter.rect_filled(b, 6, Color32::from_black_alpha(160));
+            painter.galley(b.min + vec2(8.0, 4.0), g, Color32::WHITE);
+            y += b.height() + 6.0;
+        }
         if waiting {
-            painter.rect_filled(egui::Rect::from_min_size(r.left_top() + vec2(8.0, 8.0), vec2(150.0, 24.0)), 6, Color32::from_black_alpha(150));
-            painter.text(r.left_top() + vec2(16.0, 20.0), Align2::LEFT_CENTER, tr("Atualizando a prévia…"), FontId::new(12.0, bold()), Color32::WHITE);
             ui.ctx().request_repaint_after(std::time::Duration::from_millis(200));
         }
-        painter.rect_stroke(r, 0, Stroke::new(1.0f32, p.border), StrokeKind::Outside);
+        self.zoom.bar(ui, p, rect);
     }
 }
 

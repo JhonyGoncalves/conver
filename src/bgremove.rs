@@ -27,6 +27,75 @@ fn model() -> Result<&'static Mutex<Session>, String> {
     MODEL.get_or_init(load).as_ref().map_err(Clone::clone)
 }
 
+/// Recorte detalhado: BiRefNet lite (MIT), em 1024×1024. Pega fios de cabelo e mãos borradas que o normal perde,
+/// mas é bem mais lento (veja `DETAILED_NOTE`) e o modelo (224 MB) é baixado na primeira vez.
+pub const BIREFNET: crate::ai::ModelSpec = crate::ai::ModelSpec {
+    file: "birefnet-general-lite.onnx",
+    url: "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx",
+    sha256: "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
+    size: 224_005_088,
+    label: "BiRefNet lite (224 MB)",
+};
+const DETAILED_SIZE: usize = 1024;
+
+/// Aviso mostrado com a opção (o tempo vem de uma medição numa foto 1280×720).
+pub const DETAILED_NOTE: &str = "O recorte detalhado usa outro modelo de IA (BiRefNet, 224 MB, baixado na primeira vez). Ele acerta melhor cabelo e mãos em movimento, mas é bem mais lento: cerca de 15 s por foto num PC comum, contra 1 a 2 s do recorte normal.";
+
+/// Um de cada vez (o modelo usa alguns GB de memória).
+static DETAILED: Mutex<()> = Mutex::new(());
+
+/// Máscara do primeiro plano (255 = manter), no tamanho da imagem. `detailed` usa o BiRefNet (lento).
+pub fn mask_with(img: &DynamicImage, detailed: bool) -> Result<GrayImage, String> {
+    if !detailed {
+        return mask(img);
+    }
+    // o ambiente do ONNX Runtime antes de qualquer tensor (ver `mask`)
+    crate::ai::env()?;
+    let _one = DETAILED.lock().unwrap_or_else(|e| e.into_inner());
+    let path = crate::ai::ensure_model(&BIREFNET, &|_| {}, &|| false)?;
+    // sessão nova a cada foto: no ONNX Runtime da CPU, a 2ª rodada do BiRefNet na mesma sessão chega a demorar
+    // centenas de vezes mais que a 1ª (medido: 9,6 s e mais de 290 s); carregar de novo custa só ~1 s
+    let mut session = crate::ai::session(&path)?;
+    run_mask(&mut session, img, DETAILED_SIZE, true)
+}
+
+/// Roda um modelo de recorte do rembg: entrada `size`×`size` normalizada como no ImageNet; `sigmoid` para os que
+/// devolvem a nota crua (BiRefNet). A saída é esticada de 0 a 255 e volta ao tamanho da imagem.
+fn run_mask(session: &mut Session, img: &DynamicImage, size: usize, sigmoid: bool) -> Result<GrayImage, String> {
+    let rgb = img.to_rgb8();
+    let small = image::imageops::resize(&rgb, size as u32, size as u32, FilterType::Triangle);
+    let max = small.as_raw().iter().copied().max().unwrap_or(255).max(1) as f32;
+    let mean = [0.485f32, 0.456, 0.406];
+    let std = [0.229f32, 0.224, 0.225];
+    let mut data = vec![0f32; 3 * size * size];
+    for (x, y, p) in small.enumerate_pixels() {
+        for c in 0..3 {
+            data[c * size * size + y as usize * size + x as usize] = (p[c] as f32 / max - mean[c]) / std[c];
+        }
+    }
+    let input = Tensor::from_array(([1usize, 3, size, size], data)).map_err(|e| e.to_string())?;
+    let mut values: Vec<f32> = {
+        let out = session.run(ort::inputs![input]).map_err(|e| e.to_string())?;
+        let (_, v) = out[0].try_extract_tensor::<f32>().map_err(|e| e.to_string())?;
+        v[..(size * size).min(v.len())].to_vec()
+    };
+    if values.len() != size * size {
+        return Err("resposta inesperada do modelo.".into());
+    }
+    if sigmoid {
+        for v in &mut values {
+            *v = 1.0 / (1.0 + (-*v).exp());
+        }
+    }
+    let (lo, hi) = values.iter().fold((f32::MAX, f32::MIN), |(a, b), v| (a.min(*v), b.max(*v)));
+    let range = (hi - lo).max(1e-6);
+    let small_mask = GrayImage::from_fn(size as u32, size as u32, |x, y| {
+        let v = (values[y as usize * size + x as usize] - lo) / range;
+        image::Luma([(v * 255.0).round().clamp(0.0, 255.0) as u8])
+    });
+    Ok(image::imageops::resize(&small_mask, img.width(), img.height(), FilterType::CatmullRom))
+}
+
 /// Máscara do primeiro plano (255 = manter), no tamanho da imagem.
 pub fn mask(img: &DynamicImage) -> Result<GrayImage, String> {
     // carrega primeiro: o ONNX Runtime precisa saber o caminho da nossa DLL antes de qualquer outra chamada
@@ -101,11 +170,13 @@ pub struct Refine {
     pub feather: f32,
     /// Borda sem "escadinha" (um desfoque mínimo, só na transição).
     pub antialias: bool,
+    /// Recorte detalhado (BiRefNet): melhor em cabelo e mãos em movimento, bem mais lento.
+    pub detailed: bool,
 }
 
 impl Default for Refine {
     fn default() -> Self {
-        Self { detect: Detect::Auto, interior: Interior::Auto, hard: true, precision: 50.0, grow: 0, feather: 0.0, antialias: true }
+        Self { detect: Detect::Auto, interior: Interior::Auto, hard: true, precision: 50.0, grow: 0, feather: 0.0, antialias: true, detailed: false }
     }
 }
 
@@ -235,7 +306,7 @@ pub fn clean_edge(rgb: &mut image::RgbImage, mask: &mut GrayImage, bg: &[u8; 3])
 }
 
 /// Máscara crua de uma imagem conforme o `detect`, com a cor do fundo se a detecção foi por cor.
-pub fn raw_mask(rgb: &image::RgbImage, detect: Detect) -> Result<(GrayImage, Option<[u8; 3]>), String> {
+pub fn raw_mask(rgb: &image::RgbImage, detect: Detect, detailed: bool) -> Result<(GrayImage, Option<[u8; 3]>), String> {
     let flat = match detect {
         Detect::Nada => return Ok((GrayImage::from_pixel(rgb.width(), rgb.height(), image::Luma([255])), None)),
         Detect::Ia => None,
@@ -244,7 +315,7 @@ pub fn raw_mask(rgb: &image::RgbImage, detect: Detect) -> Result<(GrayImage, Opt
     };
     match flat {
         Some(bg) => Ok((color_mask(rgb, &bg), Some(bg))),
-        None => Ok((mask(&DynamicImage::ImageRgb8(rgb.clone()))?, None)),
+        None => Ok((mask_with(&DynamicImage::ImageRgb8(rgb.clone()), detailed)?, None)),
     }
 }
 
@@ -336,7 +407,7 @@ pub fn erase_objects(img: &image::RgbImage, s: &Strokes, cancelled: &dyn Fn() ->
 /// Recorte pronto de uma imagem (já sem os objetos apagados): a imagem, limpa da cor do fundo na borda, e a máscara.
 pub fn cut(rgb: &image::RgbImage, r: &Refine, s: &Strokes) -> Result<(image::RgbImage, GrayImage), String> {
     let (w, h) = rgb.dimensions();
-    let (raw, flat) = raw_mask(rgb, r.detect)?;
+    let (raw, flat) = raw_mask(rgb, r.detect, r.detailed)?;
     let keep = (!s.keep.is_empty()).then(|| paint_mask(w, h, &s.keep));
     let mut remove = (!s.remove.is_empty()).then(|| paint_mask(w, h, &s.remove));
     if !s.cut.is_empty() {

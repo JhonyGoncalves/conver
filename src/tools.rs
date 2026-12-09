@@ -66,6 +66,51 @@ pub fn command(program: &Path) -> Command {
     c
 }
 
+/// Os programas abertos pelo Conver (ffmpeg, whisper, yt-dlp…) terminam junto com ele, mesmo se ele for fechado à força:
+/// o processo entra num "job" que encerra todos os filhos quando o último identificador dele se fecha.
+pub fn kill_children_on_exit() {
+    #[cfg(windows)]
+    // SAFETY: só cria um job, ajusta os limites dele e põe o próprio processo dentro; o identificador fica aberto
+    // de propósito até o processo terminar.
+    unsafe {
+        use windows::Win32::System::JobObjects::*;
+        let Ok(job) = CreateJobObjectW(None, windows::core::PCWSTR::null()) else { return };
+        let mut info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+        info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE | JOB_OBJECT_LIMIT_BREAKAWAY_OK;
+        let size = std::mem::size_of::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>() as u32;
+        if SetInformationJobObject(job, JobObjectExtendedLimitInformation, &info as *const _ as *const std::ffi::c_void, size).is_ok() {
+            let _ = AssignProcessToJobObject(job, windows::Win32::System::Threading::GetCurrentProcess());
+        }
+    }
+}
+
+/// Inicia um programa que deve continuar aberto depois do Conver (Explorer, instalador da atualização): fora do job.
+pub fn spawn_free(c: &mut Command) -> std::io::Result<std::process::Child> {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        c.creation_flags(0x0100_0000); // CREATE_BREAKAWAY_FROM_JOB
+        if let Ok(child) = c.spawn() {
+            return Ok(child);
+        }
+        // num job de outro programa que não deixa sair: abre mesmo assim
+        c.creation_flags(0);
+    }
+    c.spawn()
+}
+
+/// Comando para trabalho de fundo (miniaturas, cópias leves): prioridade baixa no Windows, para não roubar a CPU da
+/// gravação de tela, da prévia ou do que o usuário estiver fazendo.
+pub fn background_command(program: &Path) -> Command {
+    let mut c = Command::new(program);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        c.creation_flags(0x0800_0000 | 0x0000_0040); // CREATE_NO_WINDOW | IDLE_PRIORITY_CLASS
+    }
+    c
+}
+
 pub fn human_size(n: u64) -> String {
     let mut v = n as f64;
     for unit in ["B", "KB", "MB", "GB"] {
@@ -90,6 +135,15 @@ pub fn ext_lower(p: &Path) -> String {
 }
 
 /// Evita sobrescrever: foto.png -> foto (1).png.
+/// Marca única para nomes temporários: o número do processo não basta, pois dois trabalhos rodam ao mesmo tempo no
+/// mesmo processo e um apagaria ou leria os arquivos do outro.
+pub fn temp_tag() -> String {
+    static N: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let t = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.subsec_nanos()).unwrap_or(0);
+    format!("{}_{n}_{t:08x}", std::process::id())
+}
+
 pub fn unique_path(p: PathBuf) -> PathBuf {
     if !p.exists() {
         return p;
@@ -114,7 +168,7 @@ pub fn out_path(src: &Path, out_dir: Option<&Path>, suffix: &str, ext: &str) -> 
 }
 
 pub fn open_folder(p: &Path) {
-    let _ = Command::new("explorer").arg(explorer_path(p)).spawn();
+    let _ = spawn_free(Command::new("explorer").arg(explorer_path(p)));
 }
 
 /// Pasta de dados do Conver (%APPDATA%\Conver).
@@ -218,7 +272,7 @@ pub fn local_parts(t: std::time::SystemTime) -> (i64, u32, u32, u32, u32, u32) {
 
 /// Abre o arquivo com o programa padrão.
 pub fn open_file(p: &Path) {
-    let _ = Command::new("explorer").arg(p).spawn();
+    let _ = spawn_free(Command::new("explorer").arg(p));
 }
 
 /// Caminho como o Explorer aceita: completo, com `\\` e sem o prefixo `\\?\`. Com `/` ou esse prefixo, ele ignora o
@@ -244,7 +298,7 @@ pub fn select_arg(p: &Path) -> String {
 /// Abre o Explorer com o arquivo selecionado.
 pub fn show_in_folder(p: &Path) {
     use std::os::windows::process::CommandExt;
-    let _ = Command::new("explorer").raw_arg(select_arg(p)).spawn();
+    let _ = spawn_free(Command::new("explorer").raw_arg(select_arg(p)));
 }
 
 pub fn savings(before: u64, after: u64) -> String {

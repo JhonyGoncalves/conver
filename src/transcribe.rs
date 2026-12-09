@@ -108,7 +108,7 @@ pub fn transcribe(
     let model_path = ai::ensure_model(&spec, &|p| on_progress(p * 0.15), cancelled)?;
     let work = model_path.parent().map(Path::to_path_buf).unwrap_or_else(std::env::temp_dir);
     // nomes só com letras simples na pasta do modelo: o whisper.cpp não lida bem com acentos nos caminhos
-    let tag = format!("conver_tmp_{}_{}", std::process::id(), tools::file_size(src));
+    let tag = format!("conver_tmp_{}_{}", crate::tools::temp_tag(), tools::file_size(src));
     let wav = work.join(format!("{tag}.wav"));
     let ff = tools::find_tool("ffmpeg").ok_or("ffmpeg não encontrado.")?;
     let conv = tools::command(&ff)
@@ -263,16 +263,22 @@ pub struct Word {
 
 /// Palavra por palavra, com o tempo de cada uma (para as legendas animadas).
 pub fn word_timestamps(src: &Path, model: WModel, lang: &str, on_progress: &dyn Fn(f32), cancelled: &dyn Fn() -> bool) -> Result<Vec<Word>, String> {
+    word_timestamps_with(src, model, lang, false, on_progress, cancelled)
+}
+
+/// `quiet`: a voz está baixa ou longe. O som é nivelado antes, e o Whisper não descarta os trechos que acha que são silêncio.
+pub fn word_timestamps_with(src: &Path, model: WModel, lang: &str, quiet: bool, on_progress: &dyn Fn(f32), cancelled: &dyn Fn() -> bool) -> Result<Vec<Word>, String> {
     let cli = whisper_cli()?;
     let spec = model.spec();
     let model_path = ai::ensure_model(&spec, &|p| on_progress(p * 0.15), cancelled)?;
     let work = model_path.parent().map(Path::to_path_buf).unwrap_or_else(std::env::temp_dir);
-    let tag = format!("conver_tmp_w{}_{}", std::process::id(), tools::file_size(src));
+    let tag = format!("conver_tmp_w{}_{}", crate::tools::temp_tag(), tools::file_size(src));
     let wav = work.join(format!("{tag}.wav"));
     let ff = tools::find_tool("ffmpeg").ok_or("ffmpeg não encontrado.")?;
     let conv = tools::command(&ff)
         .args(["-hide_banner", "-loglevel", "error", "-y", "-i"])
         .arg(src)
+        .args(if quiet { &["-af", "highpass=f=90,dynaudnorm=f=250:g=9:m=30:p=0.9"][..] } else { &[][..] })
         .args(["-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le"])
         .arg(&wav)
         .output()
@@ -288,6 +294,7 @@ pub fn word_timestamps(src: &Path, model: WModel, lang: &str, on_progress: &dyn 
         .current_dir(&work)
         .args(["-m", spec.file, "-f", &format!("{tag}.wav"), "-of", &tag, "-l", lang, "-pp", "-ml", "1", "-sow", "-oj"])
         .args(["-t", &ai::threads().to_string()])
+        .args(if quiet { &["-nth", "0.95"][..] } else { &[][..] })
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::piped())

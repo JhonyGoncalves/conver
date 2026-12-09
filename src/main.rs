@@ -36,6 +36,7 @@ mod flow;
 mod flows_page;
 mod history;
 mod i18n;
+mod ico;
 mod imagegen;
 mod imaging;
 mod inpaint;
@@ -64,6 +65,16 @@ mod paste;
 mod segment;
 mod sfx;
 mod subdl;
+mod photo;
+mod photo_page;
+mod vedit;
+mod vexport;
+mod vfx;
+mod beats;
+mod vmedia;
+mod vplay;
+mod vcompose;
+mod video_page;
 mod smartcut;
 mod separate;
 mod theme;
@@ -122,6 +133,8 @@ pub(crate) struct Config {
     follow_system: bool,
     /// Ferramentas usadas por último (ids de `page_id`), para a tela inicial.
     recent: Vec<String>,
+    /// Ferramentas fixadas na barra lateral da interface 2.0 (ids de `page_id`), na ordem em que foram fixadas.
+    pub(crate) favorites: Vec<String>,
     /// Tema da interface 2.0 (id de `ui2::THEMES`); vazio = deduzir de `follow_system` e `dark` (configurações da 2.0.0).
     theme: String,
     /// Som curto ao soltar arquivos na janela.
@@ -145,6 +158,7 @@ impl Default for Config {
             interface: 2,
             follow_system: true,
             recent: Vec::new(),
+            favorites: Vec::new(),
             theme: "system".into(),
             drop_sound: true,
         }
@@ -221,6 +235,8 @@ enum Page {
     Highlights,
     Restore,
     Colorize,
+    Photo,
+    Video,
 }
 
 const IMG_TOOLS: [ImgTool; 10] = [
@@ -262,6 +278,7 @@ const NAV: &[(&str, &[(Page, &str)])] = &[
     (
         "IMAGEM",
         &[
+            (Page::Photo, "Editor de imagens"),
             (Page::Img(ImgTool::Resize), "Redimensionar"),
             (Page::Img(ImgTool::Compress), "Comprimir"),
             (Page::Img(ImgTool::Quality), "Diminuir qualidade"),
@@ -286,6 +303,7 @@ const NAV: &[(&str, &[(Page, &str)])] = &[
     (
         "VÍDEO",
         &[
+            (Page::Video, "Editor de vídeo"),
             (Page::Media(MTool::VConvert), "Converter formato"),
             (Page::Media(MTool::VCompress), "Comprimir"),
             (Page::Media(MTool::VTrim), "Cortar trecho"),
@@ -386,6 +404,10 @@ struct ConverApp {
     screen: ScreenPage,
     presets: PresetsPage,
     flows: flows_page::FlowsPage,
+    photo: photo_page::PhotoPage,
+    video: video_page::VideoPage,
+    /// A pessoa já confirmou que quer fechar mesmo com trabalho rodando ou sem salvar.
+    closing_ok: bool,
     captions: captions_page::CaptionsPage,
     eraser: extras5::EraserPage,
     watermark: extras6::WatermarkPage,
@@ -484,6 +506,9 @@ impl ConverApp {
             screen: ScreenPage::new(),
             presets: PresetsPage::new(),
             flows: flows_page::FlowsPage::new(),
+            photo: photo_page::PhotoPage::default(),
+            video: video_page::VideoPage::default(),
+            closing_ok: false,
             captions: captions_page::CaptionsPage::new(),
             eraser: extras5::EraserPage::new(),
             watermark: extras6::WatermarkPage::new(),
@@ -579,6 +604,10 @@ impl ConverApp {
         if cap.quadros == 0 {
             let cena = &cap.cenas[cap.atual];
             self.cfg.dark = cena.dark; // sem salvar
+            // CONVER_FIXADAS=img_resize,v_compress: ferramentas na barra lateral
+            if let Ok(f) = std::env::var("CONVER_FIXADAS") {
+                self.cfg.favorites = f.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
+            }
             // CONVER_TEMA=<id>: captura com um dos temas da 2.0
             self.pal = match (self.v2.is_some(), std::env::var("CONVER_TEMA")) {
                 (true, Ok(t)) => ui2::theme_palette(&t),
@@ -612,6 +641,12 @@ impl ConverApp {
             if self.page == Page::Flows {
                 self.flows.demo();
             }
+            if self.page == Page::Photo {
+                self.photo.capture(captura::arquivos());
+            }
+            if self.page == Page::Video {
+                self.video.capture(captura::arquivos());
+            }
             if std::env::var_os("CONVER_DEMO_DOWNLOAD").is_some() {
                 self.downloads.demo();
             }
@@ -637,7 +672,7 @@ impl ConverApp {
     fn ai_card(&mut self, ui: &mut Ui) {
         let p = self.pal;
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Inteligência artificial (fluxos de automação)")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Inteligência artificial (fluxos de automação)")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
             widgets::hint(ui, &p, "Usada pelos nodes \"IA: instrução\" e \"IA: avaliar\". Os arquivos que passam por esses nodes são enviados ao serviço escolhido; o resto do Conver continua sem internet.");
             let mut s = self.ai.clone();
@@ -649,7 +684,7 @@ impl ConverApp {
                     ai_api::Provider::Anthropic => s.provider.default_model().to_string(),
                     ai_api::Provider::OpenAi => crate::i18n::tr("ex.: gpt-4o-mini, llama3.1 (Ollama)"),
                 };
-                ui.add(egui::TextEdit::singleline(&mut s.model).margin(widgets::FIELD_MARGIN).hint_text(hint).desired_width(320.0));
+                ui.add(egui::TextEdit::singleline(&mut s.model).margin(widgets::field_margin()).hint_text(hint).desired_width(320.0));
             });
             if s.provider == ai_api::Provider::OpenAi {
                 // serviços conhecidos: preenchem o endereço (e um modelo, se houver um bom para começar)
@@ -669,14 +704,14 @@ impl ConverApp {
                 });
             }
             row(ui, &p, "Endereço da API:", |ui| {
-                ui.add(egui::TextEdit::singleline(&mut s.base_url).margin(widgets::FIELD_MARGIN).hint_text(s.provider.default_url()).desired_width(320.0));
+                ui.add(egui::TextEdit::singleline(&mut s.base_url).margin(widgets::field_margin()).hint_text(s.provider.default_url()).desired_width(320.0));
             });
             if let Some(problem) = ai_api::url_problem(&s.base_url) {
                 ui.label(RichText::new(crate::i18n::tr(problem)).size(12.5).color(p.accent));
             }
             row(ui, &p, "Chave da API:", |ui| {
                 let hint = crate::i18n::tr(if s.has_key() { "salva (protegida pelo Windows)" } else { "cole a chave aqui" });
-                ui.add(egui::TextEdit::singleline(&mut self.ai_key).password(true).margin(widgets::FIELD_MARGIN).hint_text(hint).desired_width(320.0));
+                ui.add(egui::TextEdit::singleline(&mut self.ai_key).password(true).margin(widgets::field_margin()).hint_text(hint).desired_width(320.0));
                 if widgets::secondary(ui, &p, "Salvar chave", !self.ai_key.trim().is_empty()) {
                     match s.set_key(&self.ai_key) {
                         Ok(()) => self.ai_key.clear(),
@@ -749,7 +784,7 @@ impl ConverApp {
     fn models_card(&mut self, ui: &mut Ui) {
         let p = self.pal;
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Modelos de IA")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Modelos de IA")).family(bold()).size(15.0).color(p.text));
             ui.add_space(2.0);
             widgets::hint(ui, &p, "Cada ferramenta baixa o modelo que falta na primeira vez que você usa. Aqui dá para baixar antes ou apagar para liberar espaço.");
             ui.add_space(4.0);
@@ -854,7 +889,16 @@ impl ConverApp {
         let held = ctx.input(|i| i.focused && i.modifiers.command) && paste::v_key_down();
         let pressed = held && !self.paste_held;
         self.paste_held = held;
+        // no editor, Ctrl+0, Ctrl+= e Ctrl+- são o zoom da imagem, não o da interface
+        ctx.options_mut(|o| o.zoom_with_keyboard = !matches!(self.page, Page::Photo | Page::Video));
         if pressed && !ctx.wants_keyboard_input() {
+            // camadas copiadas no editor (se nada mais foi copiado depois)
+            if self.page == Page::Video && self.video.paste_copied() {
+                return;
+            }
+            if self.page == Page::Photo && self.photo.paste_layers() {
+                return;
+            }
             if let Ok(files) = paste::from_clipboard() {
                 self.add_paths(files);
             }
@@ -944,6 +988,14 @@ impl ConverApp {
             self.flows.add_files(paths);
             return;
         }
+        if page == Page::Photo && paths.iter().any(|p| photo_page::PhotoPage::accepts(p)) {
+            self.photo.open(paths);
+            return;
+        }
+        if page == Page::Video && paths.iter().any(|p| video_page::VideoPage::accepts(p) || video_page::VideoPage::is_subtitle(p)) {
+            self.video.open(paths);
+            return;
+        }
         // um texto ou legenda solto em "Texto para voz" vira o texto a narrar
         if page == Page::Tts {
             if let Some(f) = paths.iter().find(|p| extras5::TtsPage::accepts(p)) {
@@ -993,7 +1045,7 @@ impl ConverApp {
             ui.memory_mut(|m| m.request_focus(search_id));
         }
         let resp = ui.add(
-            egui::TextEdit::singleline(&mut self.nav_query).margin(crate::widgets::FIELD_MARGIN)
+            egui::TextEdit::singleline(&mut self.nav_query).margin(crate::widgets::field_margin())
                 .id(search_id)
                 .hint_text(crate::i18n::tr("🔍  Buscar ferramenta…"))
                 .desired_width(f32::INFINITY),
@@ -1095,7 +1147,7 @@ impl ConverApp {
         widgets::header(ui, &p, "Configurações", "Personalize o Conver.");
 
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Idioma")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Idioma")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
             let current = i18n::current();
             // o nome na própria escrita e, entre parênteses, no idioma da interface (já prontos para a tela: sem tr())
@@ -1126,7 +1178,7 @@ impl ConverApp {
         ui.add_space(4.0);
 
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Aparência")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Aparência")).family(bold()).size(15.0).color(p.text));
             ui.add_space(6.0);
             if self.v2.is_some() {
                 // 2.0: igual ao Windows, clara, escura e temas de cores próprias
@@ -1171,7 +1223,7 @@ impl ConverApp {
 
         let p = self.pal;
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Avisos")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Avisos")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
             let (mut n, mut snd) = (self.cfg.notify, self.cfg.sound);
             crate::widgets::check(ui, &mut n, crate::i18n::tr("Notificação do Windows quando uma tarefa demorada terminar (com o Conver em segundo plano)"));
@@ -1199,11 +1251,11 @@ impl ConverApp {
         ui.add_space(4.0);
 
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Downloads")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Downloads")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
             row(ui, &p, "Pasta padrão:", |ui| {
                 let dir = self.cfg.download_dir().display().to_string();
-                ui.add(egui::TextEdit::singleline(&mut dir.as_str()).margin(widgets::FIELD_MARGIN).desired_width((ui.available_width() - 110.0).clamp(160.0, 460.0)));
+                ui.add(egui::TextEdit::singleline(&mut dir.as_str()).margin(widgets::field_margin()).desired_width((ui.available_width() - 110.0).clamp(160.0, 460.0)));
                 if widgets::secondary(ui, &p, "Alterar…", true) {
                     if let Some(d) = rfd::FileDialog::new().set_title(crate::i18n::tr("Pasta padrão dos downloads")).pick_folder() {
                         self.cfg.download_dir = Some(d.clone());
@@ -1216,7 +1268,7 @@ impl ConverApp {
         ui.add_space(4.0);
 
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Sobre")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Sobre")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
             row(ui, &p, "Versão:", |ui| ui.label(crate::i18n::tr(format!("Conver {}", env!("CARGO_PKG_VERSION")))));
             let about = self.about.lock().unwrap();
@@ -1244,7 +1296,7 @@ impl ConverApp {
         ui.add_space(4.0);
 
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Automação (agentes de IA e linha de comando)")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Automação (agentes de IA e linha de comando)")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
             widgets::hint(ui, &p, "Agentes de IA (Claude, Cursor, VS Code…) podem usar todas as ferramentas do Conver pelo MCP. Cole a configuração abaixo no arquivo de MCP do seu agente.");
             let cli = tools::exe_dir().join("conver-cli.exe");
@@ -1268,7 +1320,7 @@ impl ConverApp {
         ui.add_space(4.0);
 
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Integração com o Windows")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Integração com o Windows")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
             let mut on = self.menu_on;
             crate::widgets::check(ui, &mut on, crate::i18n::tr("Mostrar \"Abrir com Conver\" no menu do botão direito (imagens, vídeos, áudios e PDFs)"));
@@ -1286,7 +1338,7 @@ impl ConverApp {
         ui.add_space(4.0);
 
         card(ui, &p, |ui| {
-            ui.label(RichText::new(crate::i18n::tr("Atualizações")).family(bold()).size(16.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Atualizações")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
             let mut check = self.cfg.check_updates;
             crate::widgets::check(ui, &mut check, crate::i18n::tr("Verificar se há uma versão nova do Conver ao abrir (consulta o GitHub)"));
@@ -1383,12 +1435,40 @@ impl ConverApp {
     /// Atualização pronta: inicia a instalação e fecha o app (ele é reaberto no fim).
     fn poll_update(&mut self, ctx: &egui::Context) {
         let Some(prep) = self.update_ready.lock().unwrap().take() else { return };
+        // a instalação fecha o app: com trabalho rodando ou algo sem salvar, só com a confirmação da pessoa
+        if let Some(why) = self.close_warning() {
+            if !ask_yes_no(&format!("{why}
+
+{}", crate::i18n::tr("A atualização está pronta e vai fechar o Conver."))) {
+                return;
+            }
+        }
+        self.closing_ok = true;
         match updater::apply(&prep) {
             Ok(()) => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             Err(e) => {
                 rfd::MessageDialog::new().set_title(crate::i18n::tr("Conver")).set_description(crate::i18n::tr(e)).show();
             }
         }
+    }
+
+    /// O motivo para confirmar antes de fechar, se houver.
+    fn close_warning(&self) -> Option<String> {
+        let running = job::all().iter().filter(|(_, j)| j.state().running).count();
+        let mut v = Vec::new();
+        if running > 0 {
+            v.push(crate::i18n::tr("Há trabalhos em andamento (exportação, conversão…) que serão interrompidos."));
+        }
+        if self.video.dirty() {
+            v.push(crate::i18n::tr("O projeto do editor de vídeo tem mudanças que não foram salvas."));
+        }
+        if self.photo.dirty() {
+            v.push(crate::i18n::tr("A imagem do editor de imagens tem mudanças que não foram salvas."));
+        }
+        (!v.is_empty()).then(|| format!("{}
+
+{}", v.join("
+"), crate::i18n::tr("Fechar mesmo assim?")))
     }
 
     /// "Atualizar agora" (ou "Baixar", quando esta cópia não se atualiza sozinha) e o andamento.
@@ -1406,7 +1486,7 @@ impl ConverApp {
             ui.add(egui::ProgressBar::new(progress).desired_width(160.0).show_percentage());
         } else if updater::mode() == updater::Mode::Manual {
             if widgets::primary(ui, &p, "Baixar", true) {
-                let _ = std::process::Command::new("explorer").arg(&rel.url).spawn();
+                let _ = tools::spawn_free(std::process::Command::new("explorer").arg(&rel.url));
             }
         } else if widgets::primary(ui, &p, "Atualizar agora", true) {
             self.start_update(ui.ctx(), rel.clone());
@@ -1524,6 +1604,8 @@ fn page_id(page: Page) -> &'static str {
         Page::Highlights => "v_highlights",
         Page::Restore => "img_restore",
         Page::Colorize => "img_colorize",
+        Page::Photo => "photo",
+        Page::Video => "video",
         Page::History | Page::Settings => "",
     }
 }
@@ -1608,6 +1690,17 @@ fn theme_card(ui: &mut Ui, current: &Palette, t: Palette, name: &str, selected: 
 
 impl eframe::App for ConverApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        crate::ico::set_frame(ctx, self.pal.text);
+        // fechar com exportação rodando ou editor sem salvar: pergunta antes
+        if ctx.input(|i| i.viewport().close_requested()) && !self.closing_ok && !captura::active() {
+            if let Some(why) = self.close_warning() {
+                ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+                if ask_yes_no(&why) {
+                    self.closing_ok = true;
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+            }
+        }
         self.captura_frame(ctx);
         self.handle_drop(ctx);
         self.handle_paste(ctx);
@@ -1652,6 +1745,11 @@ impl eframe::App for ConverApp {
         if self.v2.is_some() && widgets::take_go_home() {
             self.open_tool(Page::Home);
         }
+        // estrela do cabeçalho: fixa a ferramenta aberta na barra lateral
+        if self.v2.is_some() && widgets::take_star_click() {
+            self.toggle_favorite(self.page);
+        }
+        widgets::set_star((self.v2.is_some() && ui2::can_pin(self.page)).then(|| self.is_favorite(self.page)));
         if self.v2.is_some() {
             egui::SidePanel::new(side, "nav2")
                 .exact_width(76.0)
@@ -1682,6 +1780,62 @@ impl eframe::App for ConverApp {
         egui::CentralPanel::default()
             .frame(Frame::default().fill(p.bg).inner_margin(Margin::symmetric(26, 20)))
             .show(ctx, |ui| ui.with_layout(widgets::down(), |ui| {
+                if self.page == Page::Photo {
+                    self.update_banner(ui);
+                    self.photo.ui(ui, &p);
+                    return;
+                }
+                // gravando a tela ou tocando a prévia: miniaturas e cópias leves esperam (não disputam a CPU)
+                crate::vmedia::hold(self.screen.recording() || self.recorder.recording() || self.video.playing());
+                // "Abrir no editor de vídeo" no resultado de outra ferramenta
+                if let Some(f) = widgets::OPEN_IN_VIDEO.lock().unwrap().take() {
+                    let name = f.to_string_lossy().to_string();
+                    // o .cortes.json fica ao lado do vídeo: abre o vídeo, que já entra cortado
+                    let file = match name.strip_suffix(".cortes.json") {
+                        Some(base) => std::fs::read_dir(f.parent().unwrap_or(std::path::Path::new(".")))
+                            .into_iter()
+                            .flatten()
+                            .flatten()
+                            .map(|e| e.path())
+                            .find(|p| p.file_stem().is_some_and(|s| p.with_file_name(s).to_string_lossy() == base) && crate::vmedia::accepts(p) && tools::ext_lower(p) != "json")
+                            .unwrap_or(f),
+                        None => f,
+                    };
+                    self.video.open_external(file);
+                    self.page = Page::Video;
+                }
+                if self.page == Page::Video {
+                    self.update_banner(ui);
+                    self.video.ui(ui, &p);
+                    // "Abrir este quadro no editor de imagens"
+                    if let Some(f) = self.video.to_photo.take() {
+                        self.photo.open(vec![f]);
+                        self.page = Page::Photo;
+                    }
+                    return;
+                }
+                // ferramentas de imagem no layout de prévia fixa: a página não rola, só o painel de ajustes
+                if matches!(self.page, Page::BgRemove | Page::Eraser | Page::ImageEdit | Page::Scan | Page::Restore | Page::Colorize | Page::Icons | Page::Faces | Page::Watermark | Page::Img(_)) {
+                    self.update_banner(ui);
+                    match self.page {
+                        Page::BgRemove => self.bgremove.ui(ui, &p),
+                        Page::Eraser => self.eraser.ui(ui, &p),
+                        Page::ImageEdit => self.imageedit.ui(ui, &p),
+                        Page::Scan => self.scan.ui(ui, &p),
+                        Page::Restore => self.restore.ui(ui, &p, &self.thumbs),
+                        Page::Colorize => self.colorize.ui(ui, &p, &self.thumbs),
+                        Page::Icons => self.icons.ui(ui, &p),
+                        Page::Faces => self.faces.ui(ui, &p),
+                        Page::Watermark => self.watermark.ui(ui, &p),
+                        Page::Img(t) => {
+                            if let Some(page) = self.images.get_mut(&t) {
+                                page.ui(ui, &p, &self.thumbs);
+                            }
+                        }
+                        _ => {}
+                    }
+                    return;
+                }
                 if self.page == Page::Flows {
                     self.update_banner(ui);
                     self.flows.ui(ui, &p);
@@ -1756,6 +1910,7 @@ impl eframe::App for ConverApp {
                         Page::Highlights => self.highlights.ui(ui, &p, &self.durs),
                         Page::Restore => self.restore.ui(ui, &p, &self.thumbs),
                         Page::Colorize => self.colorize.ui(ui, &p, &self.thumbs),
+                        Page::Photo | Page::Video => {}
                         Page::Settings => self.settings_ui(ui),
                     }
                     });
@@ -1768,6 +1923,17 @@ impl eframe::App for ConverApp {
     }
 }
 
+/// Pergunta com Sim e Não (janela do Windows).
+fn ask_yes_no(text: &str) -> bool {
+    rfd::MessageDialog::new()
+        .set_title("Conver")
+        .set_level(rfd::MessageLevel::Warning)
+        .set_description(text)
+        .set_buttons(rfd::MessageButtons::YesNo)
+        .show()
+        == rfd::MessageDialogResult::Yes
+}
+
 fn main() -> eframe::Result {
     let args: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
     // linha de comando e MCP (chamados pelo conver-cli.exe, que repassa o terminal)
@@ -1778,6 +1944,7 @@ fn main() -> eframe::Result {
             }
         }
         let rest: Vec<String> = args[1..].iter().map(|a| a.to_string_lossy().into_owned()).collect();
+        tools::kill_children_on_exit();
         tools::exit_now(cli::main(rest));
     }
     // atualização da versão portátil: este é o Conver.exe novo, rodando da pasta temporária
@@ -1798,6 +1965,8 @@ fn main() -> eframe::Result {
         _ => {}
     }
     let inbox: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
+    // fechar a janela (ou o app cair) encerra os ffmpeg, o microfone do ditado e os servidores de IA
+    tools::kill_children_on_exit();
     if !captura::active() && integration::single_instance(&args, inbox.clone()) {
         return Ok(()); // o Conver já estava aberto e recebeu os arquivos
     }
@@ -1813,6 +1982,7 @@ fn main() -> eframe::Result {
     };
     let r = eframe::run_native("Conver", options, Box::new(move |cc| Ok(Box::new(ConverApp::new(cc, inbox)))));
     // a janela já fechou e o app (com as gravações e o ffmpeg) já foi descartado: veja `tools::exit_now`
+    crate::vmedia::shutdown();
     if r.is_ok() {
         tools::exit_now(0);
     }
@@ -1843,3 +2013,7 @@ mod tests_v16;
 mod tests_v17;
 #[cfg(test)]
 mod tests_v18;
+#[cfg(test)]
+mod tests_v22;
+#[cfg(test)]
+mod tests_v23;

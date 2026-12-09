@@ -428,7 +428,7 @@ pub fn render_preview(src: Option<&Path>, at: f64, size: (u32, u32), text: &str,
     let k = if st.animated { highlight.map(|k| k.min(tokens.len().saturating_sub(1))) } else { None };
     let ass = preview_ass(&tokens, k, w, h, st);
     let tmp = std::env::temp_dir();
-    let name = format!("conver_previa_{}.ass", std::process::id());
+    let name = format!("conver_previa_{}.ass", crate::tools::temp_tag());
     std::fs::write(tmp.join(&name), ass).map_err(|e| e.to_string())?;
     let mut cmd = tools::command(&ff);
     cmd.current_dir(&tmp).args(["-v", "error", "-nostdin"]);

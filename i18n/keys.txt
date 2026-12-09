@@ -28,56 +28,66 @@ ffmpeg não encontrado.
 o arquivo não tem áudio.
 falha na IA: {e}
 informe pelo menos duas opções.
+o som é curto demais para ter um ritmo.
+não achei um ritmo neste som.
 Imagens
 Remover fundo
-Tire o fundo de fotos de pessoas, produtos e animais com inteligência artificial, no seu PC e sem internet.
-Pincel:
+Tire o fundo de fotos com IA, no seu PC e sem internet.
 Só ver
 Manter
 Tirar
 Remover objeto
-Apagar e preencher (IA)
-Desfazer
-Limpar
+Preencher (IA)
+Tamanho do pincel
+Desfazer a última pincelada
+Apagar todas as pinceladas
 Ver o original
-Escolha "Manter" ou "Tirar" e pinte para corrigir o recorte; "Remover objeto" tira uma parte com um clique e deixa transparente.
-Pinte o que deve ficar na imagem (verde).
-Pinte o que deve sair junto com o fundo (vermelho).
-Clique em um objeto: a IA reconhece o contorno e ele sai, deixando transparente, sem nada novo no lugar. Pegou pouco ou demais? Use Desfazer e clique em outro ponto, ou arraste por cima dele.
-Pinte um objeto, pessoa ou texto: a IA apaga e preenche com o que estaria atrás.
-Fundo novo:
+Remover o que marquei
+Fundo novo
 Transparente
 Branco
 Preto
 Cor
-O que fazer:
+O que fazer
+"Só o que eu marcar" não tira o fundo: só sai o que você pintar com "Tirar", "Remover objeto" ou "Preencher (IA)".
 Tirar o fundo
-Só tirar o que eu marcar
-Achar o objeto:
+Só o que eu marcar
+Achar o objeto
+Automático: fundo de uma cor só (logos, ícones, desenhos) vai pela cor; fotos, pela IA.
 Automático
 IA (fotos)
-Cor do fundo (logos, desenhos)
-Interior do objeto:
+Cor do fundo
+Recorte
+Normal
+Detalhado (lento)
+Baixa o modelo (224 MB) na primeira vez.
+Ajuste fino
+Interior do objeto
 Num desenho de contorno, "Manter" guarda as partes escuras de dentro; "Tirar" vaza buracos, como o miolo da letra O. Se o contorno tiver um vão, pinte "Manter" sobre ele para fechar.
-Borda:
+Borda
 Definida
 Suave (cabelo, pelos)
-Precisão:
+Precisão
 Mais alta corta mais (só o que é com certeza o assunto); mais baixa mantém mais (sombras, fios soltos).
-Ajustar a borda:
+Ajustar a borda
+Positivo engrossa o recorte; negativo afina.
  px
-Suavizar a borda:
-Anticerrilhado:
+Suavizar a borda
 Borda lisa, sem "escadinha"
 Voltar ao padrão
-Os ajustes valem para todas as imagens da lista; as pinceladas, só para a imagem em que você pintou.
-Remover o que marquei
+"Preencher (IA)" baixa o modelo LaMa (208 MB) na primeira vez.
+"Remover objeto" baixa o modelo SlimSAM na primeira vez.
 nada marcado nesta imagem.
 não foi possível salvar: {e}
 fundo removido • {kept:.0}% da imagem mantida
 Adicione uma imagem para começar.
+Pinte o que deve ficar
+Pinte o que deve sair
+Clique num objeto para tirá-lo
+Pinte o que a IA deve apagar e preencher
 Atualizando a prévia…
 o modelo de remoção de fundo não foi encontrado (pasta modelos).
+O recorte detalhado usa outro modelo de IA (BiRefNet, 224 MB, baixado na primeira vez). Ele acerta melhor cabelo e mãos em movimento, mas é bem mais lento: cerca de 15 s por foto num PC comum, contra 1 a 2 s do recorte normal.
 resposta inesperada do modelo.
 Reels
 Caixa colorida
@@ -208,7 +218,8 @@ este vídeo não tem imagem de capa.
 este site pediu login. Em "Login do navegador", escolha o navegador em que você está logado no site e tente de novo.
 o download falhou.
 Editar imagem
-Mude uma imagem com IA no seu PC: escreva o que mudar, pinte uma área e diga o que colocar, ou crie uma versão parecida.
+Mude uma imagem com IA no seu PC: peça, pinte ou varie.
+Pincel
 Como editar:
 Pedir uma mudança
 Pintar e pedir
@@ -238,6 +249,7 @@ Baixado uma vez, na primeira edição ({}).
 Usa o modelo de edição {what}; muda só o que você pedir e mantém o resto. Alguns minutos por imagem.
 Só a área pintada muda; o resto da imagem fica igual.
 Cria uma imagem nova parecida com a original: "Pouco" mantém quase tudo, "Muito" muda bastante.
+Resultado
 Clique para abrir
 Continuar editando esta
 Editar
@@ -275,6 +287,7 @@ A extensão (.jpg, .mp4…) é sempre mantida. Os arquivos são renomeados na me
 {changed} arquivo(s) serão renomeados.
 Renomear
 ✔ {} arquivo(s) renomeados.
+Desfazer
 Nomes originais restaurados.
 Gerador de QR Code
 Crie um QR Code de um link, texto, Wi-Fi ou contato e salve como imagem PNG.
@@ -397,12 +410,15 @@ Pasta:
 nenhuma escolhida
 Escolher…
 Pasta para vigiar
+O que fazer:
 Converter para:
 Processar também os arquivos que já estão na pasta
 Os resultados vão para a subpasta "{}". Os originais não são alterados.
 Vigiando…
 Começar a vigiar
 Clique em "Cancelar" para parar de vigiar.
+todas
+opcional
 Gravador de áudio
 ✔ Gravação salva: {}  ({info})
 Grave o microfone (ou outra entrada de áudio do PC) direto em MP3, WAV ou M4A.
@@ -521,16 +537,19 @@ Usar predefinição
 Usando: {}
 Concluído: {} ok, {} com erro.
 Salvo em: {}
+principal
 Apagar objeto
-Pinte por cima de um objeto, pessoa, texto ou marca d'água e a IA preenche o fundo. No seu PC, sem internet.
+Pinte por cima do que quer tirar e a IA preenche o fundo.
 ✖ não foi possível abrir a imagem: {e}
 ✔ Pronto. Pinte mais para continuar apagando ou salve a imagem.
 A IA está preenchendo…
+Pinte o que quer tirar. Roda do mouse aproxima; espaço ou o botão do meio arrastam a imagem.
 Salvar imagem
 Voltar ao original
 Apagando…
 Texto para voz
 Transforme textos e legendas em narração com uma voz natural, no seu PC e sem internet.
+Limpar
 Abrir arquivo…
 Texto e legendas
 {n} caracteres  •  ~{} de fala
@@ -539,7 +558,6 @@ Voz:
 {} (Kokoro)
 Velocidade:
 Devagar
-Normal
 Bem rápida
 ✔ Voz pronta neste computador.
 Voz Kokoro: mais natural. O modelo (92 MB) é baixado uma vez, na primeira vez que você usar (a assinatura é conferida).
@@ -574,10 +592,12 @@ Parado
 O texto ditado aparece aqui. Você pode editar à vontade.
 … {partial}
 ✔ Copiado.
+Carregando…
 não foi possível ler a primeira página.
 Imagens, vídeos e PDFs
 Marca d'água
-Coloque seu logo ou um texto em várias imagens, vídeos e PDFs de uma vez, com posição e transparência.
+Seu logo ou um texto em várias imagens, vídeos e PDFs de uma vez.
+Adicione arquivos para ver a prévia.
 Marca:
 Logo (imagem)
 Logo:
@@ -589,12 +609,12 @@ ex.: © Seu nome 2026
 Diagonal, no meio
 Opacidade:
 Margem:
-Adicione arquivos para ver a prévia.
 Imagens e PDFs ficam com a mesma qualidade; vídeos são regravados com a marca (o áudio é copiado).
 Aplicar
 Fotos e vídeos
 Desfocar rostos
-Ache e esconda os rostos de fotos e vídeos para preservar a privacidade, no seu PC e sem internet.
+Ache e esconda os rostos de fotos e vídeos, no seu PC.
+Adicione fotos ou vídeos para ver a prévia.
 Esconder com:
 Desfoque
 Pixelado
@@ -603,7 +623,6 @@ Sensibilidade:
 Mais sensível acha rostos pequenos, de lado ou no escuro, mas pode marcar o que não é rosto.
 {n} rosto(s) na prévia
 Vídeos são analisados quadro a quadro (o som é copiado); um vídeo de 1 minuto em 1080p leva cerca de 1 a 2 minutos.
-Adicione fotos ou vídeos para ver a prévia.
 Esconder rostos
 Cor e desfoque
 Deixe vídeos em preto e branco, desfocados ou com outras cores, ajustando brilho, contraste e saturação.
@@ -631,7 +650,8 @@ Vídeos e áudios sem legenda são transcritos antes (Whisper). A tradução é 
 Traduzir
 Fotos de documentos
 Escanear documento
-Foto de papel tirada com o celular vira documento reto e limpo: o Conver acha a folha, endireita e tira as sombras. Para PDF ou OCR.
+Foto de uma folha vira documento reto e limpo, em PDF ou imagem.
+Adicione fotos de documentos para ver a prévia.
 Limpeza:
 Documento (preto e branco)
 Tons de cinza
@@ -642,9 +662,9 @@ PDF (tudo num arquivo)
 Uma página por foto, na ordem da lista (use ↑ e ↓ para mudar).
 Funciona melhor com a folha inteira na foto, sobre uma mesa mais escura que o papel.
 ⚠ A folha não foi encontrada nesta foto: ela será só limpa, sem recorte.
-Adicione fotos de documentos para ver a prévia.
 Escanear
 {n} página(s)
+nenhuma
 Vertical automático
 Transforme vídeos horizontais em verticais para Reels, Shorts e TikTok, seguindo o rosto de quem fala em vez de cortar sempre o meio.
 9:16 (Reels, Shorts, TikTok)
@@ -667,7 +687,8 @@ Já cortar
 A fala é transcrita com o Whisper e lida em partes de ~10 minutos. Os momentos vão para um <vídeo>.cortes.json ao lado do vídeo: abra o vídeo em Cortar trecho para ver e ajustar cada um na linha do tempo. A IA local (1,3 GB) e o Whisper são baixados no primeiro uso.
 Achar os momentos
 Restaurar foto
-Recupere rostos borrados, desgastados ou com pouca resolução em fotos antigas e escaneadas, com IA no próprio PC.
+Recupere rostos borrados ou gastos em fotos antigas, com IA no seu PC.
+Adicione uma foto para ver a prévia.
 Intensidade:
 Resto da foto:
 Ampliar 2× (mais nítida)
@@ -679,17 +700,19 @@ Dê cor a fotos em preto e branco com IA, no seu PC e sem internet.
 A IA (DDColor, 206 MB) escolhe as cores; o brilho e os detalhes continuam os da foto original, na resolução cheia. Funciona com fotos coloridas também (as cores são refeitas).
 Colorir
 Ícones e favicon
-De uma imagem, um ícone .ico com todos os tamanhos do Windows, ou o pacote completo de ícones para um site.
+Um ícone .ico com todos os tamanhos, ou o pacote de ícones de um site.
+Adicione uma imagem para ver a prévia.
 Gerar:
 Ícone .ico (Windows)
 Pacote para sites
 Imagem não quadrada:
-Caber inteira (bordas transparentes)
+Caber inteira
 Cortar o centro
 Como fica:
 Uma pasta com favicon.ico, PNGs de 16 a 512 px, o ícone da Apple, o site.webmanifest e as linhas para colar no <head> do site.
 Um .ico com 16, 24, 32, 48, 64, 128 e 256 px, para atalhos, pastas e programas. Use uma imagem de pelo menos 256 px.
 Gerar ícones
+a
 {} rosto(s)
 não foi possível iniciar o ffmpeg: {e}
 quadro inválido
@@ -719,6 +742,7 @@ Renomear com padrão
 Condição
 Chamar webhook
 Enviar para a nuvem
+já existe o fluxo "{}", que fica no mesmo arquivo. Escolha outro nome.
 não foi possível salvar o fluxo: {e}
 fluxo não encontrado: {name}
 não foi possível criar a pasta de trabalho: {e}
@@ -788,6 +812,8 @@ Essa ligação criaria um ciclo.
 +  Adicionar node
 Ajustar
 Mostrar o fluxo inteiro
+Aproximar
+Afastar
 Adicione nodes pelo botão "+ Adicionar node".
 Puxe da bolinha à direita de um node até outro node para ligar os dois.
 Ligação
@@ -908,8 +934,6 @@ Precisão (%)
 Ajustar a borda (px)
 Suavizar a borda (px)
 Anticerrilhado
-Achar o objeto
-Interior do objeto
 Como editar
 Orientação
 Limpeza
@@ -991,7 +1015,6 @@ Salvar como
 Filtro
 Fator
 A cada (s)
-Borda
 Resolução (DPI)
 Recortar
 Baixar a capa
@@ -1018,6 +1041,7 @@ Tamanho mínimo (MB)
 Tamanho máximo (MB)
 Mover em vez de copiar
 Salvar os textos como .txt
+Detalhado (mais lento)
 Equilibrado
 Preciso
 Voz e instrumental
@@ -1034,7 +1058,6 @@ Juntar em um arquivo
 Dados (JSON)
 Os arquivos
 Ícone .ico
-Caber inteira
 Só a legenda
 Só a capa
 Um arquivo para cada trecho
@@ -1070,6 +1093,8 @@ Avisa outro serviço (n8n, Zapier, Make, Discord) pela URL do webhook, com os da
 Pede à IA configurada em Configurações para fazer algo com o que chega: descrever, resumir, traduzir, escrever legendas… A resposta segue como texto.
 A IA configurada confere cada item pelo critério que você escrever e manda para a saída "sim" ou "não".
 Deixa passar só os arquivos do tipo, extensão ou tamanho escolhidos.
+Foto de papel tirada com o celular vira documento reto e limpo: o Conver acha a folha, endireita e tira as sombras. Para PDF ou OCR.
+Mude uma imagem com IA no seu PC: escreva o que mudar, pinte uma área e diga o que colocar, ou crie uma versão parecida.
 Separa os arquivos por uma propriedade: orientação, duração, largura, altura, tamanho, páginas do PDF ou se tem som.
 Copia os arquivos com nomes novos: nome base, procurar e substituir, antes e depois do nome, letras e numeração.
 Copia cada arquivo com um nome novo, montado com a opção escolhida pela IA, a data, um contador ou o nome original.
@@ -1081,6 +1106,7 @@ Escolha de 1 a 100. JPG e WEBP mantêm o formato; os demais viram JPG (ou WEBP, 
 Gire, espelhe ou recorte as imagens numa proporção pronta (o recorte é centralizado).
 Mude brilho, contraste e saturação ou aplique um filtro pronto. Confira na prévia antes de salvar.
 Apaga informações escondidas da foto (EXIF, localização GPS, câmera, data) sem perder qualidade.
+Tire o fundo de fotos de pessoas, produtos e animais com inteligência artificial, no seu PC e sem internet.
 Aumente imagens 2× ou 4× sem borrar: a inteligência artificial recria os detalhes. Roda no seu PC, sem internet.
 Junte várias imagens num único PDF, uma por página, na ordem da lista.
 Converta entre MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF ou extraia o áudio em MP3.
@@ -1105,12 +1131,16 @@ Deixe o volume de vários áudios (ou vídeos) no mesmo nível, sem estourar.
 Tire chiado, ventilador, barulho de rua e de fundo de gravações de voz, em áudios e vídeos.
 Deixe a voz com som de podcast num clique: menos ruído, mais clara e presente, sem picos e no volume certo.
 Reduza o tamanho de arquivos de áudio escolhendo a taxa de bits.
+Coloque seu logo ou um texto em várias imagens, vídeos e PDFs de uma vez, com posição e transparência.
+Ache e esconda os rostos de fotos e vídeos para preservar a privacidade, no seu PC e sem internet.
+Pinte por cima de um objeto, pessoa, texto ou marca d'água e a IA preenche o fundo. No seu PC, sem internet.
 Baixe vídeos e músicas de centenas de sites pelo link.
 Usa uma predefinição salva: a ferramenta com os ajustes que você guardou.
 quase não há fala neste arquivo: os melhores momentos são escolhidos pelo que é dito.
 a IA não devolveu nenhum momento válido; tente de novo ou use outra IA.
 {} momento(s): {}
 {} momento(s) cortados: {}
+legendas
 7 tamanhos (16 a 256 px)
 a imagem tem menos de 256 px: os tamanhos grandes ficam borrados
 não foi possível criar a pasta: {e}
@@ -1210,6 +1240,7 @@ a tradução veio com um número diferente de frases.
 Downloads
 AUTOMAÇÃO
 Fluxos de automação
+Editor de imagens
 Redimensionar
 Diminuir qualidade
 Converter formato
@@ -1218,6 +1249,7 @@ Girar / recortar
 Ajustes de cor
 Remover metadados
 Imagens → PDF
+Editor de vídeo
 Cortar trecho
 Cortar silêncios
 Juntar vídeos
@@ -1327,15 +1359,22 @@ Atualizado: {before} → {after}.
 Erro ao atualizar.
 Baixando o Conver {}…
 Instalando… o Conver vai fechar e abrir de novo sozinho.
+A atualização está pronta e vai fechar o Conver.
+Há trabalhos em andamento (exportação, conversão…) que serão interrompidos.
+O projeto do editor de vídeo tem mudanças que não foram salvas.
+A imagem do editor de imagens tem mudanças que não foram salvas.
+Fechar mesmo assim?
 Atualizar agora
 Nova versão do Conver disponível: {}
 O que mudou
 Agora não
 o início ({}) passa do fim do arquivo ({}).
 o fim precisa ser depois do início.
+ ({} de vídeo, desde o quadro-chave)
 {range} • {}
 não sobrou nenhum trecho.
 não foi possível ler a duração do arquivo.
+as partes repetiriam trechos (poucos quadros-chave no vídeo)
 {} arquivo(s) • {} • {}
 feito no modo Preciso: {}
 nenhuma pausa encontrada com esses ajustes (tente um limite de volume mais alto ou uma pausa mínima menor).
@@ -1479,6 +1518,7 @@ Use ↑ e ↓ na lista para mudar a ordem. Também aceita vídeos (usa o som del
 {} vídeos
 nenhuma legenda com o mesmo nome do vídeo; escolha o arquivo de legenda.
 escolha a música.
+⚠ ffmpeg não encontrado — coloque o ffmpeg.exe na pasta bin.
 Transcrição (Whisper)
 Separar voz e instrumental (UVR)
 Apagar objeto (LaMa)
@@ -1494,6 +1534,7 @@ Voz (Piper)
 Voz natural (Kokoro)
 Restaurar foto (GFPGAN)
 Colorir foto (DDColor)
+Recorte detalhado (BiRefNet)
 Legendas, Transcrever, Ditado ao vivo e Traduzir e dublar
 Remover fundo: clique em uma parte da imagem e ela sai, deixando transparente
 Gerar imagem, em 512 px: o mais leve, para placas de vídeo fracas
@@ -1507,6 +1548,7 @@ Texto para voz e dublagem, na voz do idioma do Conver
 As vozes mais naturais para dublar e narrar: português, inglês, espanhol, francês, italiano e hindi
 Restaurar foto: recupera rostos borrados de fotos antigas
 Colorir foto: dá cor a fotos em preto e branco
+Remover fundo e editor de imagens, opção "Detalhado": acerta melhor cabelo e mãos em movimento, mas é bem mais lento (cerca de 15 s por foto, contra 1 a 2 s do recorte normal)
 não foi possível apagar {} (está em uso?).
 Converter e comprimir
 Vídeos para redes sociais
@@ -1552,6 +1594,10 @@ Salvar fluxo
 Apagar fluxo
 Histórico do fluxo
 Executar fluxo
+Montar imagem (editor)
+Montar vídeo (editor)
+Ver projeto de vídeo
+Ver projeto do editor
 Cancelado pelo usuário.
 [{}/{n}] {name}
 ✔ {name}   {info}
@@ -1560,9 +1606,16 @@ Processando…
 ✔ {}   {info}
 Concluído.
 Redimensionar imagem
+Mude o tamanho de várias imagens, em porcentagem ou pixels.
+Escolha de 1 a 100; JPG e WEBP mantêm o formato.
 Converter formato de imagem
 Girar, espelhar e recortar
+Gire, espelhe ou recorte numa proporção pronta.
+Apaga EXIF, GPS, câmera e data, sem perder qualidade.
+Aumente imagens 2× ou 4× sem borrar, com IA no seu PC.
 Ampliar
+Brilho, contraste, saturação e filtros prontos.
+Junte imagens num PDF, uma por página, na ordem da lista.
 Criar PDF
 Largura e altura devem ser números inteiros positivos.
 Informe a largura e/ou a altura em pixels.
@@ -1575,6 +1628,8 @@ Leve = quase sem perda visível  •  Forte = arquivo bem menor
 Na vertical ↕
 JPG, PNG e WEBP: só os metadados são apagados, a imagem não é recomprimida.
 Se a foto tiver rotação da câmera, ela é aplicada antes, para a imagem não ficar de lado.
+Fundo novo:
+Borda:
 Transparente salva em PNG. A primeira imagem demora alguns segundos enquanto o modelo carrega.
 ⚠ Modelo de IA não encontrado: coloque o silueta.onnx na pasta modelos.
 Ampliar:
@@ -1582,13 +1637,9 @@ Ampliar:
 ⚠ Modelo de IA não encontrado: coloque o realesr-general-x4v3.onnx na pasta modelos.
 Tamanho da página:
 Use ↑ e ↓ na lista para mudar a ordem das páginas.
-Resultado
-Adicione uma imagem para ver a prévia
-Resultado: {}×{}  •  {}   ({})
-Gerando prévia…
 Página {}  •  
-{page}Original: {}×{}  •  {orig_size}
-Carregando…
+Adicione uma imagem para ver a prévia
+Gerando prévia…
 Não foi possível abrir esta imagem.
 {} imagens
 {pages} página(s) • {}
@@ -1623,6 +1674,7 @@ Escolha uma pasta de saída válida.
 {prefix}Buscando informações…
  ({failed} link(s) com erro)
 Concluído: {total} arquivo(s) baixado(s){errors}.
+px
 imagem inválida.
 {}: não foi possível abrir o PDF ({e})
 {} está protegido por senha.
@@ -1657,6 +1709,300 @@ não foi possível abrir o PDF ({})
 nenhuma tabela encontrada no PDF.
 nenhum texto encontrado no PDF.
 {rows} linha(s) em {} página(s)
+Multiplicar
+Tela
+Sobrepor
+Escurecer
+Clarear
+tamanho da tela
+itálico
+imagem de camada não encontrada.
+não foi possível gravar o projeto: {}
+este arquivo não é um projeto do Conver.
+não foi possível gravar: {}
+qualidade {q}
+diminuída para {w} × {h}
+não deu para caber no tamanho pedido.
+Mover e transformar
+Seleção
+Caixa de texto
+Formas
+Borracha
+Retoque (desfocar, nitidez, clarear, escurecer)
+Balde de tinta
+Degradê
+Conta-gotas
+Cortar e tamanho da tela
+Livre
+Quadrado (Instagram)
+Vertical (Stories, Reels, TikTok)
+Thumbnail do YouTube
+Folha A4 (300 dpi)
+Descartar as alterações desta imagem?
+Seta
+Elipse
+Destaques
+Sem título
+Exportar…
+Vários tamanhos…
+Salvar projeto
+Salvar como modelo…
+Refazer
+Abrir…
+Novo
+Mais ações
+Imagens e projetos
+Abrindo…
+Um trabalho do editor não foi salvo
+Cópia guardada em {}
+Recuperar
+Descartar
+Abrir imagem
+A edição começa pela própria imagem, do tamanho dela. A original não é alterada.
+ou solte aqui
+Ctrl+V cola um print
+Abrir projeto (.conver)…
+Projeto do Conver
+O projeto guarda as camadas para continuar editando depois.
+Usar um quadro de vídeo…
+Escolha o momento do vídeo: o quadro vira a imagem para editar.
+Criar do zero
+Uma tela em branco do tamanho que você quiser.
+Trocar largura e altura
+Transparente (PNG)
+Criar
+Começar de um modelo
+Com uma imagem aberta, "Salvar como modelo…" guarda o layout (camadas, textos, efeitos) para começar a próxima a partir dele, trocando só as fotos e os textos.
+Começar a partir deste modelo (clique direito: apagar)
+Apagar modelo
+Apagar o modelo
+Salvar como modelo
+O modelo guarda o layout inteiro. Ele aparece em "Começar de um modelo" quando nada está aberto; o trabalho atual continua como está.
+Nome do modelo
+{} "{name}"?
+Já existe um modelo com esse nome. Substituir
+✔ Modelo salvo: {name}
+Quadro do vídeo
+Quadro anterior
+Próximo quadro
+Arraste a barra para achar o momento; as setas andam um quadro.
+Usar este quadro
+Inserir imagem como camada
+Inserir um quadro de vídeo como camada
+Trocar as cores
+Cor principal
+Cor secundária
+Recentes
+Código
+Afastar (Ctrl+-)
+Clique para digitar o zoom. Ctrl+1: tamanho real
+Aproximar (Ctrl+=)
+Mostrar a imagem inteira (Ctrl+0)
+Réguas
+Grade
+Retângulo
+Linha
+Escolha em Camadas uma camada de imagem ou de pintura.
+Pintura
+Clique em cima de uma foto ou imagem.
+camada nova
+Propriedades
+Clique para escolher (Ctrl ou Shift para várias), arraste para mover; as alças mudam o tamanho e a de cima gira. Shift trava a proporção e o ângulo; Alt muda a partir do centro e, arrastando a camada, leva uma cópia. Segure Ctrl para soltar das guias.
+Clique para escrever direto na imagem (a caixa cresce com o texto), ou arraste para fazer uma caixa da largura certa, onde o texto quebra. Clique num texto para mudar o que está escrito; arraste ou dê dois cliques para escolher palavras e destacar com uma cor. Esc ou clicar fora termina.
+Preencher com a cor principal
+Cantos arredondados
+Espessura da borda
+Arraste na imagem para desenhar. Shift: quadrado, círculo ou linha reta.
+Laço
+Varinha
+Objeto (IA)
+Tolerância
+Só a área ligada ao ponto
+Clique numa cor: escolhe a área de cor parecida, olhando a imagem inteira.
+Clique numa pessoa ou objeto da foto: a IA escolhe o contorno. Clique de novo para somar partes e Alt-clique para tirar. Enter conclui; Shift-clique começa outro objeto somando.
+{} ponto(s) de somar, {} de tirar
+Concluir
+Poligonal
+Magnético
+Arraste em volta do que quer escolher; solte para fechar.
+Clique ponto a ponto. Feche clicando no primeiro ponto, com dois cliques ou Enter; Backspace desfaz o último ponto, Esc cancela.
+Clique na borda do objeto e vá passando o mouse em volta: a linha gruda na borda sozinha. Clique para fixar um ponto onde ela errar; feche no primeiro ponto, com dois cliques ou Enter.
+Arraste para escolher a área.
+Shift soma à seleção e Ctrl tira dela. Ctrl+A tudo, Ctrl+D nada, Ctrl+Shift+I inverte.
+Tudo
+Desmarcar
+Borda da seleção
+Suavizar
+Expandir / contrair
+Número positivo aumenta a seleção; negativo diminui.
+Escurecer o que está fora da seleção
+Copiar para nova camada (Ctrl+J)
+Apagar a área (Delete)
+Virar máscara da camada
+Desfocar
+Nitidez
+Passe o pincel na camada de imagem escolhida: o efeito entra só onde ele passa (e dentro da seleção, se houver).
+Opacidade
+Pinta na camada escolhida se ela for de imagem ou de pintura; se não, cria uma camada de pintura.
+Apaga só na camada escolhida (imagem ou pintura), deixando transparente.
+[ e ] mudam o tamanho; Shift+[ e Shift+] a dureza; 1 a 0 a opacidade. Shift-clique faz uma linha reta desde o fim da última pincelada; Alt-clique pega a cor.
+Na imagem, pinta a área de cor parecida; em texto e formas, troca a cor; fora de tudo, pinta o fundo.
+Arraste na camada: vai da cor principal à secundária. Em texto e formas vira o preenchimento; sem camada escolhida, cria uma camada.
+Clique na imagem para pegar a cor como cor principal.
+Aplicar recorte
+Enter ou dois cliques aplicam. As camadas não são cortadas: dá para mover depois.
+Tamanho da tela
+Mudar o tamanho da tela
+Aumenta ou diminui a tela em volta do centro, sem esticar as camadas.
+Estilo dos textos novos
+Alinhar entre as camadas escolhidas
+Alinhar na tela
+Alinhar à esquerda
+Centralizar na horizontal
+Alinhar à direita
+Alinhar no topo
+Centralizar na vertical
+Alinhar na base
+Distribuir na horizontal
+Na vertical
+Escolha uma camada para ver e mudar as propriedades dela.
+{} camadas escolhidas
+Giro
+Espelhar
+Virar
+Mesclagem
+Travar a transparência (pintar só onde já tem pixel)
+Encaixar na largura
+A linha mais comprida passa a ocupar a largura da caixa (as quebras de linha continuam onde estão)
+Alinhamento
+Esquerda
+Centro
+Direita
+Entrelinhas
+Tirar as cores das palavras
+Para colorir só algumas palavras, escolha-as no próprio texto da imagem (arraste ou dois cliques) e clique numa cor da barrinha que aparece em cima dele.
+Estilos de texto
+Salve o visual deste texto (fonte, cores, contorno, sombra e brilho) para usar de novo com um clique.
+Aplicar neste texto (clique direito: apagar)
+Apagar estilo
+Nome do estilo
+Salvar estilo
+Forma
+Preenchimento
+Cor da linha
+Espessura
+Luz e cor
+Inteligência artificial
+Tira o fundo desta camada, deixando transparente
+Remover fundo (detalhado)
+Como "Remover fundo", com outro modelo de IA (BiRefNet), que acerta melhor cabelo e mãos em movimento, mas é bem mais lento e é baixado na primeira vez (224 MB)
+Ampliar 2×
+Mais pixels e mais nitidez (Real-ESRGAN); a camada fica do mesmo tamanho na tela
+Restaurar rosto
+Recupera rostos borrados ou gastos (GFPGAN)
+Dá cor a uma foto em preto e branco (DDColor)
+Máscara da seleção
+Adicionar máscara
+Pintar na máscara
+Tirar máscara
+Com "Pintar na máscara" ligado, o pincel com cor escura esconde e com cor clara (ou a borracha) mostra de volta.
+Máscara de recorte: só aparece em cima da camada de baixo
+Efeitos
+Distância
+Largura do contorno
+Brilho externo
+Tamanho do brilho
+Desfocar a camada
+Camadas
+Mais ações da camada
+Apagar camada (Delete)
+Duplicar camada (Ctrl+J)
+Desagrupar (Ctrl+Shift+G)
+Agrupar (Ctrl+G)
+Descer
+Subir
+Nova camada de pintura
+Esconder
+Mostrar
+Travar
+Abrir ou fechar o grupo
+Transparência travada
+Máscara de recorte
+Ctrl+clique: selecionar o contorno da camada
+Fundo transparente
+Não há sobra transparente para aparar.
+Não há camada visível embaixo desta para juntar.
+Não há camada visível em cima desta para juntar.
+Destrave as camadas antes de juntar.
+Escolha duas ou mais camadas visíveis para juntar.
+Escolha em Camadas a camada de imagem de onde copiar.
+✔ {} camada(s) copiada(s)
+Pintar as letras escolhidas com a cor principal
+Pintar o texto todo com a cor principal
+Pintar as letras escolhidas com esta cor
+Pintar o texto todo com esta cor (para pintar só algumas letras, escolha-as antes)
+As letras escolhidas voltam para a cor do texto
+Todas as letras voltam para a cor do texto
+✔ Projeto salvo: {}
+Exportando…
+✔ Exportada: {}   {}{}
+Exportar com no máximo
+JPG e WEBP baixam a qualidade e, se não bastar, a imagem diminui; PNG só diminui. A thumbnail do YouTube aceita até 2 MB.
+Dureza
+Renomear (F2)
+Duplicar (Ctrl+J)
+Mesclar com a de baixo (Ctrl+E)
+Mesclar com a de cima
+Mesclar as escolhidas (Ctrl+E)
+Destravar
+Destravar a transparência
+Travar a transparência
+Selecionar o contorno
+Aparar a sobra transparente
+Buscar fonte…
+{} fontes
+Realces
+Sombras
+Vibração
+Temperatura
+Matiz
+Vinheta
+Curva de tons
+Restaurar luz e cor
+Escolha em Camadas a camada de imagem onde apagar.
+Escolha em Camadas a camada que vai ganhar a máscara.
+Grupo
+Tirando o fundo…
+Tirando o fundo (detalhado, demora mais)…
+Ampliando…
+Restaurando os rostos…
+Colorindo…
+✔ Pronto.
+Exportar em vários tamanhos
+Um arquivo por tamanho marcado, na mesma pasta, com o tamanho no nome.
+Retrato (feed)
++ Outro tamanho
+Encaixe
+Preencher (corta)
+Inteira (com bordas)
+Escolher a pasta e exportar
+Fechar
+✔ {} imagens exportadas
+Reconhecendo o objeto…
+Copia a área para uma camada nova (Ctrl+J)
+Tira a área da camada e põe numa camada nova
+Apaga a área na camada escolhida (Delete)
+Preencher
+Pinta a área com a cor principal
+A área vira a máscara da camada escolhida
+Cortar aqui
+Corta a imagem inteira na caixa da seleção
+Escolhe o contrário (Ctrl+Shift+I)
+Desmarcar (Ctrl+D)
+Escolha em Camadas a camada de imagem de onde recortar.
+L
+A
+imagem
 texto grande demais para um QR Code.
 a gravação parou.
 nenhum som chegou deste microfone. Escolha outra entrada na lista (ex.: "Microfone (…)").
@@ -1664,13 +2010,19 @@ o microfone parou de responder.
 este vídeo já é vertical (ou mais estreito que o formato pedido).
 nenhum rosto encontrado: ficou o centro
 seguindo o rosto
+nome vazio
+nome longo demais
+nome reservado do Windows
 nome repetido
 já existe um arquivo com esse nome
 não foi possível extrair o modelo DDColor.
 nenhum rosto encontrado
 {} rosto(s) restaurado(s)
+a janela está minimizada ou foi fechada.
 nada foi gravado.
 não foi possível criar a pasta temporária: {e}
+{e} — os trechos gravados foram guardados em {}
+{e} — os trechos gravados continuam em {}
 não foi possível juntar os trechos da gravação: {e}
 UVR MDX-Net (67 MB)
 Só o instrumental (karaokê)
@@ -1755,6 +2107,7 @@ Fim inválido. Use o formato 00:02:45 (ou só segundos).
 O fim precisa ser depois do início.
 Fim:
 até o fim
+Tirar este trecho
 + Trecho para manter
 + Trecho para tirar
 Início aqui
@@ -1790,14 +2143,18 @@ vídeo
 vídeos
 áudio
 áudios
+Tirar da barra lateral
+Fixar na barra lateral
 Buscar
+Editor
 Fila
+Gravando
+Ditando
 Ajustes
 Buscar ferramenta
 Ctrl+K
 Solte arquivos aqui para começar
 ou clique para escolher
-Ctrl+V cola um print
 Usadas por último
 + Adicionar
 Tirar da lista
@@ -1821,8 +2178,429 @@ atualização automática indisponível nesta cópia.
 Não foi possível terminar a atualização: {e}
 o modelo de ampliação não foi encontrado (pasta modelos).
 a imagem ficaria com mais de {MAX_SIDE} pixels de lado; diminua-a antes ou use 2×.
+Quente
+Frio
+Vivo
+Desbotado
+Simples
+Movimento
+Luz e glitch
+Dissolver
+Passar pelo preto
+Flash branco
+Deslizar à esquerda
+Deslizar à direita
+Empurrar
+Zoom
+Chicote
+Zoom com desfoque
+Flash de luz
+Glitch
+Nenhuma
+Aparecer
+Deslizar
+Crescer
+projeto inválido: {e}
+Título
+Destaque amarelo
+Escuro
+mídia do clipe não encontrada.
+não foi possível criar a reverberação.
+a linha do tempo está vazia.
+imagem da camada não encontrada.
+vídeo da camada não encontrado.
+o ffmpeg falhou.
+o arquivo de destino é um dos arquivos usados no projeto: escolha outro nome.
+formato de saída não suportado: .{ext} (vídeo: .mp4, .mov ou .mkv; som: .mp3, .m4a ou .wav).
+não foi possível gravar {}: {e}
+copiado sem recodificar
+camadas aplicadas
+emendado sem recodificar
+Clima e luz
+Glitch e retrô
+Ambiente
+Aparelho
+Zoom rápido
+Zoom lento
+Tremida
+Batida
+Câmera na mão
+Lupa
+Escurecer o resto
+Desfocar uma área
+Círculo
+Marca-texto
+Granulado
+Vazamento de luz
+Barras de cinema
+Falha digital
+Separação de cores
+TV antiga
+Eco
+Salão
+Caverna
+Abafado
+Debaixo d'água
+Voz grave
+Voz fina
+Robô
+Telefone
+Rádio antigo
+Megafone
+Grossura
+Tom
+Redonda
+Retangular
+Voz do vídeo
+Todo o som
+Linear
+Elástica
+Graves
+Agudos
+Zoom máximo
+Inclinar
+Borrão
+Ritmo
+Constante
+Acelera
+Desacelera
+De lado
+Para cima
+Atraso
+Rapidez
+Clarão
+Respiração
+Escurecer fora
+Suavidade
+Cantos
+Desfocar fora
+Tirar a cor
+Mosaico
+Tarja
+Onde
+Dentro
+Fora
+Traço
+Contínuo
+Tracejado
+Ponta
+Curvar
+Pulsar
+Oval
+Voltas
+À mão livre
+Marcar
+Sublinhar
+Riscar
+Linhas
+Irregular
+Arredondar
+ qps
+Colorido
+A partir de
+Espalhar
+Rosa
+Azul
+Mistura
+Lado
+Os dois
+Direção
+Em cima e embaixo
+Dos lados
+Deslocar
+Separar cores
+Blocos
+Vermelho e azul
+Verde e rosa
+Só nas bordas
+Tremor
+Cor borrada
+Chuvisco
+Faixa de ruído
+Cinza
+Verde
+Azulado
+Curvatura
+Piscar
+Timbre
+Muda junto
+Natural
+Zumbido
+Agudo
+Grave
+Metálico
+Intervalo
+Repetições
+Lados
+Alternados
+Voz original
+Abafar
+Sala ao lado
+Ondulação
+Profundidade
+Distorção
+Chiado
+Falhas
+Oscilação
+Eco da rua
 MP3 (só áudio)
+não foi possível tirar o quadro do vídeo.
 {mb} MB é pequeno demais para {:.0}s de vídeo (mínimo ≈ {:.1} MB).
+Legendas e transcrição
+Transições
+não foi possível ler o arquivo.
+✔ Adicionado no fim da linha do tempo.
+Seu texto aqui
+Salvar projeto de vídeo
+Projeto de vídeo do Conver
+projeto
+✔ Projeto salvo.
+{} qps
+Novo projeto
+Abrir projeto…
+Salvar como…
+Há um projeto de vídeo que não foi salvo.
+Formato do vídeo
+Shorts, Reels, TikTok (9:16)
+Quadrado (1:1)
+Feed vertical (4:5)
+Cinema (21:9)
++ Importar vídeo…
+Nenhum vídeo ainda. Solte arquivos na janela.
++ Importar imagem…
+Nenhuma imagem ainda. Solte arquivos na janela.
++ Importar som…
+Nenhum som ainda. Solte músicas e gravações na janela.
+Pôr na agulha
+Pôr no fim do vídeo
+Pôr por cima do vídeo, na agulha
+Tirar do projeto (o arquivo continua no computador)
+Tirar do projeto
+✔ {name} saiu do projeto e da linha do tempo. Ctrl+Z desfaz.
++ Adicionar texto
+Entra na agulha, por 3 segundos. Arraste na prévia para mudar de lugar.
+Estilos prontos
+Adicionar com este estilo
+Com um texto escolhido, clique com o botão direito num estilo para aplicar nele.
+Clique para pôr na agulha, ou arraste para a linha do tempo.
+Os efeitos mudam o vídeo: ponha um clipe na linha do tempo primeiro.
+Clique para pôr na agulha e ouvir, ou arraste para a linha do tempo.
+Os efeitos mudam o som do projeto: ponha um vídeo ou um áudio primeiro.
+Clique numa transição: ela entra no corte antes de cada clipe escolhido.
+Clique numa transição: ela entra no corte escolhido e toca na prévia.
+Clique numa transição: ela entra no corte antes do clipe escolhido e toca na prévia.
+As transições ficam entre dois clipes. Divida o vídeo (S) ou ponha outro clipe depois dele.
+O primeiro clipe não tem corte antes dele. Clique no botão entre dois clipes na linha do tempo.
+Clique no botão entre dois clipes na linha do tempo e escolha a transição.
+Sem transição
+Ver a transição
+Aplicar em todos os cortes
+Tirar todas
+Região
+Marcador
+Transcrição
+Transcrever de novo
+Nenhuma fala encontrada. Escolha o idioma, um modelo mais preciso ou marque a voz baixa e tente de novo.
+Transcreva a fala para cortar pelo texto e gerar legendas. Fica guardado para a próxima vez.
+Voz baixa: aumentar o som antes
+Tentar de novo
+Apagar a seleção
+Gerar legendas
+Clique numa palavra para ir até ela; Shift+clique escolhe um trecho.
+Transcrevendo
++ Legenda
+Carregar…
+Salvar…
+Os tempos dela são de qual vídeo?
+Do original, antes dos cortes
+Deste projeto
+Escreva na agulha, carregue um arquivo .srt, .vtt ou .ass, ou gere pela transcrição.
+Não achei legendas nesse arquivo.
+Nenhuma legenda cai nos trechos que ficaram no projeto.
+legendas no projeto.
+As antigas saíram (Ctrl+Z traz de volta).
+legendas • clique no tempo para ir até ela
+Estilo
+Aplicar em todas…
+Meio
+Escreva a legenda
+Apagar esta legenda
+Apagar todas as legendas
+Começo
+Começar na agulha
+Terminar na agulha
+Tira as pausas da faixa principal; o resto encosta.
+Silêncio abaixo de
+Pausas maiores que
+Procurando pausas…
+A IA lê a fala e marca os trechos que funcionam sozinhos, como regiões.
+Achar os melhores momentos
+Procurando os melhores momentos…
+Momento
+Seguir o rosto
+Enquadra o clipe escolhido no rosto principal, com pontos a cada segundo. Ótimo em projetos 9:16.
+Seguir o rosto no clipe escolhido
+Procurando o rosto…
+Batidas
+Ajustar as batidas
+Ponha uma música na faixa de áudio para marcar o ritmo dela.
+o ritmo não é claro neste som. Confira as marcas antes de usar.
+✔ {name}: {n} {}, {bpm:.0} BPM.
+batidas
+A transcrição não achou fala em {}.
+Nenhuma pausa encontrada com esses ajustes.
+✔ {} pausas cortadas ({} a menos).
+✔ {n} momentos marcados como regiões.
+✔ Enquadramento seguindo o rosto.
+Solte vídeos, fotos e músicas aqui
+Voltar ao começo (Home)
+Quadro anterior (←)
+Tocar / pausar (espaço)
+Próximo quadro (→)
+Tirar as bordas do quadro do clipe na agulha
+Caber
+Zoom da prévia (roda do mouse); não muda o vídeo
+Abrir este quadro no editor de imagens
+Redefinir
+Quadros
+{} escolhidos
+Apagar (Delete)
+Duplicar (Ctrl+D)
+Mova, duplique ou apague todos juntos. Para mudar os ajustes, escolha só os do mesmo tipo.
+O que mudar aqui vale para todos.
+Corte
+Escolher a transição
+Projeto
+Clique num clipe, texto ou áudio para ver os ajustes dele.
+Espaço
+tocar / pausar
+voltar, pausar, tocar
+S  ou  Ctrl+B
+dividir na agulha
+tirar antes, tirar depois
+ligar e desligar o ímã
+apagar (o resto encosta)
+quadro a quadro (Shift: 1 s)
+marcar começo e fim
+desfazer, refazer
+copiar, colar na agulha
+Ctrl+clique
+escolher mais um
+Shift+clique
+escolher até ali
+escolher tudo
+Roda
+Shift+roda
+andar na linha do tempo
+Arrastar o vazio
+mover a prévia com zoom
+Clipe
+Sem som
+Surgir
+Sumir
+Surgir e sumir valem para o som e a imagem.
+Separar o áudio
+Redefinir a cor
+Filtros
+Distância do meio da tela, em pixels. Arraste ou clique para digitar.
+Animar
+Ir ao ponto anterior
+Tirar o ponto da agulha
+Criar um ponto aqui: depois mova a agulha e mude o tamanho ou a posição
+Ir ao próximo ponto
+Salto
+Ponha a agulha sobre o clipe para mudar o tamanho e a posição.
+Caber inteiro
+Fundo desfocado
+Tirar as bordas do quadro, na prévia
+Girar
+Girar 90° no sentido do relógio
+Virar de cabeça para baixo
+Redefinir tudo
+Vídeo por cima
+Palavras entre *asteriscos* saem na cor de destaque.
+Tempo e animação
+Entrada
+Saída
+Tela cheia
+Marca o ritmo da música na linha do tempo. O ímã gruda nas marcas.
+Achar as batidas
+Procurando as batidas…
+Tirar as batidas
+Batidas e meios
+Todas as batidas
+Uma sim, uma não
+Só o tempo forte
+A cada 2 compassos
+A cada 4 compassos
+Tempo forte
+Uma batida antes
+Uma batida depois
+Levar os cortes até as batidas
+cortes levados até as batidas.
+Dividir o vídeo nas batidas
+cortes nas batidas.
+Os cortes já estão nas batidas.
+Abaixar na fala
+Abaixar sozinho quando alguém fala
+Quanto
+Ver o efeito
+Voltar os ajustes ao padrão
+Clique na prévia no ponto que vai aproximar.
+Na prévia, arraste a área ou desenhe outra.
+Na prévia, arraste a ponta e a cauda, ou desenhe outra seta.
+Batidas/min
+Seguir a música
+Outra cor
+Entrada e saída
+Volume e tom
+Textos, imagens e vídeos por cima: arraste aqui
+Músicas e sons: arraste aqui
+Efeitos de som: arraste aqui
+Efeitos: arraste aqui
+preparando miniaturas…
+Pôr uma transição neste corte
+Tocar a região
+Exportar a região…
+Tirar a transição
+Dividir na agulha (S)
+Tirar o que vem antes da agulha (Q)
+Tirar o que vem depois da agulha (W)
+Marcador na agulha (M)
+Região do trecho marcado (I e O)
+Ver o projeto inteiro
+Desfazer (Ctrl+Z)
+Refazer (Ctrl+Y)
+Apagar o escolhido (Delete)
+Aproximar (+)
+Zoom da linha do tempo (roda do mouse)
+Afastar (-)
+Ímã ligado: a agulha e os clipes grudam em cortes e marcadores (N)
+Ímã desligado (N)
+Separe o áudio com a velocidade em 1×.
+✔ Áudio separado numa faixa de áudio.
+Vídeo (MP4)
+Só o áudio (MP3)
+Arquivo leve
+Usar a placa de vídeo
+Sem placa de vídeo compatível: a exportação usa o processador.
+Do projeto
+Trecho
+Trecho marcado (I/O)
+Mudar…
+Pode continuar editando: a exportação aparece na Fila. Trechos sem efeito são copiados sem recodificar.
+Cancelar exportação
+Guarda o projeto como está (abertura, logo, textos, estilo) para começar outros a partir dele.
+Salvar modelo
+{} "{clean}"?
+Escolha outro nome para o modelo.
+✔ Modelo salvo.
+O projeto tem mudanças que não foram salvas. Continuar mesmo assim?
+não foi possível ler o vídeo.
+video
+{}: não tem vídeo nem áudio.
+{}: não foi possível ler a duração.
+sem áudio
 Comprimir imagens
 Converter imagens
 Comprimir vídeos
@@ -1842,6 +2620,7 @@ não foi possível ler {}: {e}
 marca d'água no vídeo
 marca d'água
 {label} • {}
+não foi possível desenhar o texto da marca.
 Boas-vindas ao Conver
 Para que você vai usar o Conver? Marque quantas quiser: com isso o Conver sugere os modelos de IA que valem a pena baixar. Nada muda nas ferramentas, todas continuam no menu.
 Sem nada marcado, o Conver mostra todos os modelos.
@@ -1852,6 +2631,13 @@ Voltar
 Começar
 Baixar {} e começar
 Começar sem baixar
+Limpar a lista
+Tirar este arquivo da lista
+Mover para baixo
+Mover para cima
+Colar (Ctrl+V)
+Adicionar arquivos
+Solte arquivos aqui ou clique em +
 Selecione os arquivos
 Nenhum arquivo
 1 arquivo
@@ -1871,5 +2657,9 @@ Um pouco baixo: fale mais perto do microfone.
 ✔ Nível bom.
 Mesma pasta do arquivo original
 Escolha a pasta de saída
+Voltar para a pasta do arquivo original
+Escolher a pasta
+pasta do arquivo original
+Abrir no editor de vídeo
 Solte para adicionar
 Imagens e vídeos vão para a ferramenta certa

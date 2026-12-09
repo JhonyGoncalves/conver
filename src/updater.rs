@@ -107,18 +107,11 @@ pub fn apply(p: &Prepared) -> Result<(), String> {
     match p.mode {
         Mode::Instalado => {
             // /RELANCAR=1: o instalador abre o Conver de novo no fim (veja installer\conver.iss)
-            std::process::Command::new(&p.path)
-                .args(["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS", "/RELANCAR=1"])
-                .spawn()
+            tools::spawn_free(std::process::Command::new(&p.path).args(["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS", "/RELANCAR=1"]))
                 .map_err(|e| format!("não foi possível iniciar o instalador: {e}"))?;
         }
         Mode::Portatil => {
-            std::process::Command::new(p.path.join("Conver.exe"))
-                .arg("--aplicar-atualizacao")
-                .arg(&p.path)
-                .arg(tools::exe_dir())
-                .arg(pid)
-                .spawn()
+            tools::spawn_free(std::process::Command::new(p.path.join("Conver.exe")).arg("--aplicar-atualizacao").arg(&p.path).arg(tools::exe_dir()).arg(pid))
                 .map_err(|e| format!("não foi possível iniciar a atualização: {e}"))?;
         }
         Mode::Manual => return Err("atualização automática indisponível nesta cópia.".into()),

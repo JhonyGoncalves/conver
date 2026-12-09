@@ -146,6 +146,11 @@ pub struct Grab {
 /// Captura a área (tela inteira, a parte de dentro de uma janela ou uma região), reduzida para no máximo `max_w`
 /// de largura. A janela é capturada mesmo se estiver coberta por outras (PrintWindow); minimizada ou fechada, `None`.
 pub fn grab(area: &Area, max_w: u32) -> Option<Grab> {
+    grab_with(area, max_w, false)
+}
+
+/// Como `grab`; com `cursor`, a seta do mouse entra na cópia da janela (o PrintWindow não desenha o cursor).
+pub fn grab_with(area: &Area, max_w: u32, cursor: bool) -> Option<Grab> {
     use windows::Win32::Foundation::RECT;
     use windows::Win32::Graphics::Gdi::{
         BI_RGB, BITMAPINFO, BITMAPINFOHEADER, CreateCompatibleBitmap, CreateCompatibleDC, CreateDIBSection, DIB_RGB_COLORS,
@@ -187,6 +192,9 @@ pub fn grab(area: &Area, max_w: u32) -> Option<Grab> {
                         let old = SelectObject(mem, bmp.into());
                         // 1 = só a parte de dentro (como o gdigrab grava), 2 = também o conteúdo desenhado pela GPU
                         let _ = PrintWindow(hwnd, mem, PRINT_WINDOW_FLAGS(3));
+                        if cursor {
+                            draw_cursor(hwnd, mem);
+                        }
                         window_copy = Some((mem, bmp, old));
                         (mem, 0, 0, rc.right, rc.bottom)
                     }
@@ -235,6 +243,38 @@ pub fn grab(area: &Area, max_w: u32) -> Option<Grab> {
         }
         ReleaseDC(None, screen);
         result
+    }
+}
+
+/// Desenha o cursor do mouse, se ele estiver visível, na cópia da parte de dentro da janela.
+unsafe fn draw_cursor(hwnd: windows::Win32::Foundation::HWND, dc: windows::Win32::Graphics::Gdi::HDC) {
+    use windows::Win32::Foundation::POINT;
+    use windows::Win32::Graphics::Gdi::{DeleteObject, ScreenToClient};
+    use windows::Win32::UI::WindowsAndMessaging::{CURSOR_SHOWING, CURSORINFO, DI_NORMAL, DrawIconEx, GetCursorInfo, GetIconInfo, HICON, ICONINFO};
+    // SAFETY: estruturas preenchidas pelo Windows; os bitmaps do GetIconInfo são liberados aqui
+    unsafe {
+        let mut ci = CURSORINFO { cbSize: std::mem::size_of::<CURSORINFO>() as u32, ..Default::default() };
+        if GetCursorInfo(&mut ci).is_err() || ci.flags.0 & CURSOR_SHOWING.0 == 0 || ci.hCursor.is_invalid() {
+            return;
+        }
+        let icon = HICON(ci.hCursor.0);
+        let mut info = ICONINFO::default();
+        let (hx, hy) = if GetIconInfo(icon, &mut info).is_ok() {
+            if !info.hbmMask.is_invalid() {
+                let _ = DeleteObject(info.hbmMask.into());
+            }
+            if !info.hbmColor.is_invalid() {
+                let _ = DeleteObject(info.hbmColor.into());
+            }
+            (info.xHotspot as i32, info.yHotspot as i32)
+        } else {
+            (0, 0)
+        };
+        let mut pt = POINT { x: ci.ptScreenPos.x, y: ci.ptScreenPos.y };
+        if !ScreenToClient(hwnd, &mut pt).as_bool() {
+            return;
+        }
+        let _ = DrawIconEx(dc, pt.x - hx, pt.y - hy, icon, 0, 0, 0, None, DI_NORMAL);
     }
 }
 
@@ -338,14 +378,49 @@ pub struct ScreenRecording {
     pub dst: PathBuf,
     elapsed: Arc<AtomicU64>,
     errors: Arc<Mutex<String>>,
+    /// Janela: a thread que copia os quadros (PrintWindow) para o ffmpeg, e o pedido de parar.
+    feeder: Option<(std::thread::JoinHandle<()>, Arc<std::sync::atomic::AtomicBool>)>,
+    /// Tamanho dos quadros de uma janela (os trechos de uma gravação pausada precisam ter o mesmo).
+    pub size: Option<(u32, u32)>,
 }
 
 impl ScreenRecording {
     pub fn start(o: &Options, dst: &Path, on_tick: impl Fn() + Send + 'static) -> Result<Self, String> {
+        Self::start_sized(o, dst, None, on_tick)
+    }
+
+    /// `size`: para uma janela, o tamanho dos quadros (senão, o da janela agora).
+    pub fn start_sized(o: &Options, dst: &Path, size: Option<(u32, u32)>, on_tick: impl Fn() + Send + 'static) -> Result<Self, String> {
         let ff = tools::find_tool("ffmpeg").ok_or("ffmpeg não encontrado.")?;
         let mut args = vec!["-hide_banner".to_string(), "-y".into(), "-nostats".into(), "-loglevel".into(), "error".into(),
                             "-progress".into(), "pipe:1".into(), "-thread_queue_size".into(), "1024".into()];
-        args.extend(input_args(o));
+        // uma janela é copiada pelo PrintWindow, como na prévia: o gdigrab copia a janela pelo BitBlt, que fica
+        // congelado em janelas desenhadas pela GPU (o próprio Conver, navegadores…)
+        let window = match &o.area {
+            Area::Janela(_) => {
+                let (w, h) = match size {
+                    Some(s) => s,
+                    None => {
+                        let g = grab_with(&o.area, u32::MAX, false).ok_or("a janela está minimizada ou foi fechada.")?;
+                        (g.width, g.height)
+                    }
+                };
+                let fps = o.fps.clamp(5, 60).to_string();
+                args.extend(["-f", "rawvideo", "-pix_fmt", "rgba", "-video_size"].map(String::from));
+                args.push(format!("{w}x{h}"));
+                args.extend(["-framerate".into(), fps.clone(), "-use_wallclock_as_timestamps".into(), "1".into(), "-i".into(), "pipe:0".into()]);
+                if let Some(m) = &o.mic {
+                    args.extend(crate::recorder::dshow_input(m));
+                }
+                // quadros na hora em que foram copiados; a saída repete ou pula para manter o ritmo
+                args.extend(["-fps_mode".into(), "cfr".into(), "-r".into(), fps, "-shortest".into()]);
+                Some((w, h))
+            }
+            _ => {
+                args.extend(input_args(o));
+                None
+            }
+        };
         let (crf, preset, akbps) = o.quality.params();
         // largura e altura pares (H.264); com altura máxima, reduz mantendo a proporção
         let scale = match o.max_height {
@@ -383,7 +458,25 @@ impl ScreenRecording {
             let _ = err.read_to_string(&mut s);
             *errs.lock().unwrap() = s;
         });
-        Ok(Self { child, dst: dst.to_path_buf(), elapsed, errors })
+        let feeder = match window {
+            Some((w, h)) => {
+                let stdin = child.stdin.take().ok_or("sem entrada para o ffmpeg")?;
+                let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
+                let (area, fps, cursor, flag) = (o.area.clone(), o.fps.clamp(5, 60), o.cursor, stop.clone());
+                let handle = std::thread::spawn(move || feed_window(stdin, &area, w, h, fps, cursor, &flag));
+                Some((handle, stop))
+            }
+            None => None,
+        };
+        Ok(Self { child, dst: dst.to_path_buf(), elapsed, errors, feeder, size: window })
+    }
+
+    /// Janela: para de mandar quadros; o fim da entrada fecha o vídeo.
+    fn end_feed(&mut self) {
+        if let Some((handle, stop)) = self.feeder.take() {
+            stop.store(true, Ordering::Relaxed);
+            let _ = handle.join();
+        }
     }
 
     pub fn seconds(&self) -> f64 {
@@ -405,6 +498,7 @@ impl ScreenRecording {
 
     /// Para com calma ("q") para o MP4 ficar completo.
     pub fn stop(mut self) -> Result<PathBuf, String> {
+        self.end_feed();
         if let Some(stdin) = self.child.stdin.as_mut() {
             let _ = stdin.write_all(b"q\n");
             let _ = stdin.flush();
@@ -431,12 +525,60 @@ impl ScreenRecording {
 
 impl Drop for ScreenRecording {
     fn drop(&mut self) {
+        self.end_feed();
         if let Ok(None) = self.child.try_wait() {
             if let Some(stdin) = self.child.stdin.as_mut() {
                 let _ = stdin.write_all(b"q\n");
             }
             std::thread::sleep(std::time::Duration::from_millis(500));
             let _ = self.child.kill();
+        }
+    }
+}
+
+/// Copia a janela `fps` vezes por segundo e manda para o ffmpeg em `w`×`h` (se a janela mudar de tamanho, ela é
+/// encaixada com bordas pretas; minimizada, repete o último quadro).
+fn feed_window(mut stdin: std::process::ChildStdin, area: &Area, w: u32, h: u32, fps: u32, cursor: bool, stop: &std::sync::atomic::AtomicBool) {
+    let frame_time = std::time::Duration::from_secs_f64(1.0 / fps as f64);
+    let mut frame = vec![0u8; (w * h * 4) as usize];
+    let mut next = std::time::Instant::now();
+    while !stop.load(Ordering::Relaxed) {
+        if let Some(g) = grab_with(area, u32::MAX, cursor) {
+            if g.width == w && g.height == h {
+                frame = g.rgba;
+            } else {
+                fit_frame(&g, w, h, &mut frame);
+            }
+        }
+        if stdin.write_all(&frame).is_err() {
+            break;
+        }
+        next += frame_time;
+        let now = std::time::Instant::now();
+        if next > now {
+            std::thread::sleep(next - now);
+        } else {
+            // atrasou (cópia lenta): segue do agora, a saída repete quadros
+            next = now;
+        }
+    }
+}
+
+/// Encaixa `g` em `w`×`h` (vizinho mais próximo), centralizado, com o resto preto.
+fn fit_frame(g: &Grab, w: u32, h: u32, out: &mut [u8]) {
+    let k = (w as f32 / g.width.max(1) as f32).min(h as f32 / g.height.max(1) as f32);
+    let (nw, nh) = (((g.width as f32 * k) as u32).clamp(1, w), ((g.height as f32 * k) as u32).clamp(1, h));
+    let (ox, oy) = ((w - nw) / 2, (h - nh) / 2);
+    for px in out.chunks_exact_mut(4) {
+        px.copy_from_slice(&[0, 0, 0, 255]);
+    }
+    for y in 0..nh {
+        let sy = ((y as f32 / k) as u32).min(g.height - 1);
+        for x in 0..nw {
+            let sx = ((x as f32 / k) as u32).min(g.width - 1);
+            let si = ((sy * g.width + sx) * 4) as usize;
+            let di = (((oy + y) * w + ox + x) * 4) as usize;
+            out[di..di + 4].copy_from_slice(&g.rgba[si..si + 4]);
         }
     }
 }
@@ -453,6 +595,8 @@ pub struct Session {
     /// Segundos dos trechos já fechados.
     done: f64,
     on_tick: std::sync::Arc<dyn Fn() + Send + Sync>,
+    /// Tamanho dos quadros da janela, igual em todos os trechos.
+    size: Option<(u32, u32)>,
 }
 
 impl Session {
@@ -460,7 +604,7 @@ impl Session {
         let stamp: String = tools::now_string().chars().filter(|c| c.is_ascii_digit()).collect();
         let parts_dir = std::env::temp_dir().join(format!("conver_gravacao_{stamp}_{}", std::process::id()));
         std::fs::create_dir_all(&parts_dir).map_err(|e| format!("não foi possível criar a pasta temporária: {e}"))?;
-        let mut s = Session { opts: o.clone(), dst: dst.to_path_buf(), parts_dir, parts: Vec::new(), current: None, done: 0.0, on_tick: std::sync::Arc::new(on_tick) };
+        let mut s = Session { opts: o.clone(), dst: dst.to_path_buf(), parts_dir, parts: Vec::new(), current: None, done: 0.0, on_tick: std::sync::Arc::new(on_tick), size: None };
         s.resume()?;
         Ok(s)
     }
@@ -498,7 +642,9 @@ impl Session {
         }
         let part = self.parts_dir.join(format!("parte_{:03}.mp4", self.parts.len() + 1));
         let tick = self.on_tick.clone();
-        self.current = Some(ScreenRecording::start(&self.opts, &part, move || tick())?);
+        let rec = ScreenRecording::start_sized(&self.opts, &part, self.size, move || tick())?;
+        self.size = self.size.or(rec.size);
+        self.current = Some(rec);
         Ok(())
     }
 
@@ -519,8 +665,21 @@ impl Session {
             1 => std::fs::rename(&parts[0], &self.dst).or_else(|_| std::fs::copy(&parts[0], &self.dst).map(|_| ())).map_err(|e| e.to_string()).map(|_| self.dst.clone()),
             _ => concat(&parts, &self.dst),
         };
-        let _ = std::fs::remove_dir_all(&self.parts_dir);
-        result
+        match result {
+            Ok(f) => {
+                let _ = std::fs::remove_dir_all(&self.parts_dir);
+                Ok(f)
+            }
+            // a pasta escolhida não aceitou o arquivo (pendrive tirado, disco cheio, pasta protegida): a gravação não se perde
+            Err(e) if !parts.is_empty() => Err(match keep_parts(&self.parts_dir) {
+                Some(dir) => format!("{e} — os trechos gravados foram guardados em {}", dir.display()),
+                None => format!("{e} — os trechos gravados continuam em {}", self.parts_dir.display()),
+            }),
+            Err(e) => {
+                let _ = std::fs::remove_dir_all(&self.parts_dir);
+                Err(e)
+            }
+        }
     }
 }
 
@@ -530,12 +689,34 @@ impl Drop for Session {
         if self.current.is_some() || !self.parts.is_empty() {
             let _ = self.pause();
             let parts: Vec<PathBuf> = self.parts.iter().filter(|p| tools::file_size(p) > 0).cloned().collect();
-            if !parts.is_empty() && !self.dst.exists() {
-                let _ = if parts.len() == 1 { std::fs::copy(&parts[0], &self.dst).map(|_| self.dst.clone()).map_err(|e| e.to_string()) } else { concat(&parts, &self.dst) };
+            let saved = parts.is_empty()
+                || self.dst.exists()
+                || (if parts.len() == 1 { std::fs::copy(&parts[0], &self.dst).map(|_| self.dst.clone()).map_err(|e| e.to_string()) } else { concat(&parts, &self.dst) }).is_ok();
+            if saved {
+                let _ = std::fs::remove_dir_all(&self.parts_dir);
+            } else {
+                keep_parts(&self.parts_dir);
             }
-            let _ = std::fs::remove_dir_all(&self.parts_dir);
         }
     }
+}
+
+/// Leva os trechos de uma gravação que não pôde ser gravada no destino para `Vídeos\Conver\gravacao_recuperada_<data>`.
+fn keep_parts(parts_dir: &Path) -> Option<PathBuf> {
+    let videos = std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Videos").join("Conver"))?;
+    let name = parts_dir.file_name()?.to_string_lossy().replace("conver_gravacao_", "gravacao_recuperada_");
+    let dst = tools::unique_path(videos.join(name));
+    std::fs::create_dir_all(&videos).ok()?;
+    if std::fs::rename(parts_dir, &dst).is_ok() {
+        return Some(dst);
+    }
+    // outro disco: copia e só depois apaga
+    std::fs::create_dir_all(&dst).ok()?;
+    for e in std::fs::read_dir(parts_dir).ok()?.flatten() {
+        std::fs::copy(e.path(), dst.join(e.file_name())).ok()?;
+    }
+    let _ = std::fs::remove_dir_all(parts_dir);
+    Some(dst)
 }
 
 /// Junta MP4 com os mesmos codecs, sem recomprimir (concat demuxer do ffmpeg).

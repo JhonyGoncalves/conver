@@ -298,7 +298,7 @@ pub fn edit(src: &Path, req: &EditRequest, dir: &Path, on_progress: &dyn Fn(f32)
     let side = if instruction { if req.quality == Quality::Rapida { 768 } else { 1024 } } else { req.engine.base(req.quality) };
     let (w, h) = edit_size(img.width(), img.height(), side);
     // a imagem (e a máscara) já no tamanho de trabalho, em arquivos temporários
-    let tmp = std::env::temp_dir().join(format!("conver_editar_{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("conver_editar_{}", crate::tools::temp_tag()));
     std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
     let input = tmp.join("entrada.png");
     img.resize_exact(w, h, image::imageops::FilterType::Lanczos3).to_rgb8().save(&input).map_err(|e| e.to_string())?;

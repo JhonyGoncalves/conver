@@ -12,7 +12,8 @@ SRC = os.path.join(ROOT, "src")
 LIT = re.compile(r'(?<![A-Za-z0-9_#])"((?:[^"\\]|\\.|\\\n)*)"', re.S)
 TECH = re.compile(
     r"lib(x26|vpx|mp3|opus|vorbis)|scale=|fps=|palettegen|atempo|loudnorm|anullsrc|aresample|crop=|subtitles=|concat=|"
-    r"amix|transpose|force_style|setpts|PROG\||DONE\||%\(|application/|Software\\\\|SystemFileAssociations|CONVER/|"
+    r"amix|transpose|lutrgb|colorchannelmixer|setsar|overlay=|aformat|dynaudnorm|format=|setparams|:eval|:formant|color=c|volume=0|"
+    r"rotation of|rotate  |pts_time|from_le|to_le_bytes|^ tbr|force_style|setpts|PROG\||DONE\||%\(|application/|Software\\\\|SystemFileAssociations|CONVER/|"
     r"^[A-Z][a-z]+[A-Z]|User Account|kernel32|user32|\.ttc|\.ttf|serde|MultiSelectModel"
 )
 
@@ -45,6 +46,12 @@ INTERNAL = {
     "Program Manager", "Helvetica", "WinAnsiEncoding", "Font", "Type1", "FConverOcr", "Image", "Subtype", "DeviceRGB",
     "DeviceGray", "ICCBased", "StdCF", "Videos", "Filter", "Width", "Height", "Encoding", "Resources", "Contents",
     "pipe:0", "mcpServers", "ET\\nQ\\n", "UVR-MDX-NET-Inst_HQ_3.onnx", "Authorization", "Bearer {}", "image/jpeg",
+    "PNG", ".pdf", "Arial", "Impact", "Segoe UI", "#RRGGBB", "Intel", " (TrueType)", " (OpenType)", "Ctrl+R", "Ctrl+'", "Ctrl+A", "Ctrl+D", "Delete",
+    "Ctrl+Z  Ctrl+Y", "Ctrl+C  Ctrl+V", "Full HD", " tbr", "preto e branco", "sem entrada para o ffmpeg", " st", " ms", " Hz", " dB", "Neon",
+    "O que *ninguém* te contou", "Gancho", "isso", "sem miniaturas", "cópia leve falhou", "{} ({key})", "{name} {n}", "{section} {name}",
+    "{name} {section}", "{name}: {}", "{} ({name})", "✔ {msg}", "{w} × {h}   {name}", "{} × {} px", "{page}{}×{}  •  {orig_size}",
+    "{name}{mark}   {} × {} px", "{name}{mark}   {}×{} • {} • {}", "{} • {} • {} em {:.0} s", "{name}: {} {}", "{:.0} BPM", "{name}: {bpm:.0} BPM",
+    "o que ninguém te contou sobre a dívida pública é que ela não funciona como a dívida de uma família e isso muda tudo no debate",
     "tool:", "nothing arrived", "{base} {i}", "{}{port}  →  {}", "Documents", "{} {}{main}  •  {}×{}",
     "Rotate", "Pictures", "Content-Type", "generating image: ", "thank you.", "legendas pela comunidade amara.org",
     "{}, {BASE_NEGATIVE}", "&H0000E1FF&", "&H00FFB238&", "highpass=f=70,afftdn=nr=18:nf=-30:tn=1", "incrível",
@@ -52,13 +59,14 @@ INTERNAL = {
     "Translate the user's image description to English for an image generator. Reply with only the translation.",
 }
 # arquivos que não têm texto de tela: linha de comando/MCP (respondem em JSON e no terminal) e dados
-SKIP_FILES = {"cli.rs", "presets.rs", "search.rs", "captura.rs"}
+SKIP_FILES = {"cli.rs", "presets.rs", "search.rs", "captura.rs", "vcompose.rs"}
 CODE = re.compile(
     r"\bfn |\blet |=>|&\[|\|c\||format!\(|\.push\(|\)\?|<<|/Type|endstream|xref|startxref|%%EOF|\bcm /Im0|starts_with|"
     r"to_string|\{page_id\}|%1|\.\./|^file '|:charenc|log-level|^pt\.\*|^res,|^WIFI:|^\{v:\.|^\{stem\}|"
     r"T[fjzm]|^q\n|^Q\n|BT\n|progress =|conver_tmp|ggml-|huggingface|^audio=|^title=|^/FConverOcr"
 )
 # em ops.rs só os nomes das ferramentas aparecem na tela (o resto é para agentes, em inglês, e mensagens da linha de comando)
+TR_CALL = re.compile(r'\btr\(\s*"((?:[^"\\]|\\.)*)"\s*\)')
 TOOL_TITLE = re.compile(r'tool!\(\s*"[a-z_]+",\s*"((?:[^"\\]|\\.)*)"')
 
 
@@ -67,7 +75,7 @@ SECTIONS = {"IMAGEM", "VÍDEO", "ÁUDIO", "DOWNLOAD", "FERRAMENTAS", "AUTOMAÇÃ
 
 
 # palavras de tela curtas, minúsculas e sem acento (pareceriam chaves de código)
-WORDS = {"sim", "incerto", "procurar", "substituir", "por", "separador", "https://… ou qualquer texto"}
+WORDS = {"projeto", "legendas", "batidas", "sim", "incerto", "procurar", "substituir", "por", "separador", "https://… ou qualquer texto"}
 
 
 def is_ui(s):
@@ -106,11 +114,19 @@ def keys_from_source():
             continue
         # trechos marcados como sem texto de tela (descrições para agentes, textos enviados à IA, dados de exemplo)
         text = re.sub(r"(?s)//\s*i18n: fora.*?//\s*i18n: dentro", "", text)
+        # sem os testes que ficam no fim do próprio arquivo
+        text = re.sub(r"(?s)\n#\[cfg\(test\)\]\nmod .*", "", text)
         # sem comentários de linha (// …), que podem ter aspas
         text = re.sub(r"(?m)^\s*//.*$", "", text)
         for m in LIT.finditer(text):
             s = unescape(m.group(1))
             if is_ui(s) and s not in seen:
+                seen.add(s)
+                keys.append(s)
+        # o que passa por tr() aparece na tela, mesmo que pareça chave de código ("todas", "a", "ffmpeg.exe")
+        for m in TR_CALL.finditer(text):
+            s = unescape(m.group(1))
+            if s not in seen and s not in INTERNAL and re.search(r"[A-Za-zÀ-ú]", s):
                 seen.add(s)
                 keys.append(s)
     return keys

@@ -338,7 +338,7 @@ impl MediaPage {
                     );
                 });
                 row(ui, p, "Personalizada:", |ui| {
-                    ui.add(egui::Slider::new(&mut self.factor, 0.25..=4.0).step_by(0.05).suffix("×"));
+                    ui.add(crate::widgets::Slider::new(&mut self.factor, 0.25..=4.0).step_by(0.05).suffix("×"));
                 });
                 row(ui, p, "Áudio:", |ui| {
                     crate::widgets::check(ui, &mut self.keep_audio, crate::i18n::tr("Manter o áudio (acelerado/desacelerado junto)"));
@@ -399,15 +399,15 @@ impl MediaPage {
             }
             MTool::Silence => {
                 row(ui, p, "Pausa mínima:", |ui| {
-                    ui.add(egui::Slider::new(&mut self.sil_min, 0.2..=3.0).step_by(0.1).max_decimals(1).suffix(" s"));
+                    ui.add(crate::widgets::Slider::new(&mut self.sil_min, 0.2..=3.0).step_by(0.1).max_decimals(1).suffix(" s"));
                 });
                 row(ui, p, "Limite de volume:", |ui| {
                     // i18n: fora
-                    ui.add(egui::Slider::new(&mut self.sil_db, -60.0..=-20.0).step_by(1.0).max_decimals(0).suffix(" dB"));
+                    ui.add(crate::widgets::Slider::new(&mut self.sil_db, -60.0..=-20.0).step_by(1.0).max_decimals(0).suffix(" dB"));
                     // i18n: dentro
                 });
                 row(ui, p, "Folga:", |ui| {
-                    ui.add(egui::Slider::new(&mut self.sil_pad, 0.0..=0.5).step_by(0.05).max_decimals(2).suffix(" s"));
+                    ui.add(crate::widgets::Slider::new(&mut self.sil_pad, 0.0..=0.5).step_by(0.05).max_decimals(2).suffix(" s"));
                 });
                 hint(ui, p, "Pausas mais longas que a mínima e mais baixas que o limite saem. A folga deixa um respiro antes e depois da fala. Com ruído de fundo, suba o limite (ex.: −30 dB).");
             }
@@ -444,7 +444,7 @@ impl MediaPage {
             }
             MTool::Gif => {
                 row(ui, p, "Início:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.gif_start).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("00:00:00")).desired_width(110.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.gif_start).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("00:00:00")).desired_width(110.0));
                     if let Some(d) = self.queue.selected_path().and_then(|f| durs.get(f)) {
                         hint(ui, p, &format!("vídeo selecionado: {}", video::fmt_time(d)));
                     }
@@ -534,7 +534,7 @@ impl MediaPage {
                     segmented(ui, p, &mut self.replace, &[(false, "Misturar com a música"), (true, "Substituir pela música")]);
                 });
                 row(ui, p, "Volume da música:", |ui| {
-                    ui.add(egui::Slider::new(&mut self.music_vol, 0..=200).suffix("%"));
+                    ui.add(crate::widgets::Slider::new(&mut self.music_vol, 0..=200).suffix("%"));
                 });
                 row(ui, p, "Repetir:", |ui| {
                     crate::widgets::check(ui, &mut self.music_loop, crate::i18n::tr("Repetir a música se ela for mais curta que o vídeo"));

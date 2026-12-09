@@ -28,1848 +28,2632 @@
 28|die Datei hat keinen Ton.
 29|KI-Fehler: {e}
 30|gib mindestens zwei Optionen an.
-31|Bilder
-32|Hintergrund entfernen
-33|Entferne den Hintergrund von Fotos mit Personen, Produkten und Tieren per künstlicher Intelligenz, auf deinem PC und ohne Internet.
-34|Pinsel:
-35|Nur ansehen
-36|Beibehalten
-37|Entfernen
-38|Objekt entfernen
-39|Löschen und füllen (KI)
-40|Rückgängig
-41|Leeren
-42|Original anzeigen
-43|Wählen Sie „Behalten“ oder „Entfernen“ und malen Sie, um den Ausschnitt zu korrigieren; „Objekt entfernen“ nimmt einen Teil mit einem Klick heraus und lässt ihn transparent.
-44|Male, was im Bild bleiben soll (grün).
-45|Male, was mit dem Hintergrund verschwinden soll (rot).
-46|Klicken Sie auf ein Objekt: Die KI erkennt die Kontur und es verschwindet; Transparenz bleibt, nichts Neues kommt hinzu. Zu wenig oder zu viel? Rückgängig wählen und an anderer Stelle klicken oder darüberziehen.
-47|Male ein Objekt, eine Person oder Text: Die KI entfernt es und füllt mit dem, was dahinter wäre.
-48|Neuer Hintergrund:
-49|Transparent
-50|Weiß
-51|Schwarz
-52|Farbe
-53|Aktion:
-54|Hintergrund entfernen
-55|Nur Markiertes entfernen
-56|Objekt finden:
+31|der Ton ist zu kurz für einen Rhythmus.
+32|kein Rhythmus in diesem Ton gefunden.
+33|Bilder
+34|Hintergrund entfernen
+35|Entfernt den Hintergrund von Fotos mit KI, auf deinem PC und ohne Internet.
+36|Nur ansehen
+37|Beibehalten
+38|Entfernen
+39|Objekt entfernen
+40|Füllen (KI)
+41|Pinselgröße
+42|Letzten Pinselstrich rückgängig machen
+43|Alle Pinselstriche löschen
+44|Original anzeigen
+45|Markiertes entfernen
+46|Neuer Hintergrund
+47|Transparent
+48|Weiß
+49|Schwarz
+50|Farbe
+51|Was tun
+52|"Nur was ich markiere" entfernt den Hintergrund nicht: Es verschwindet nur, was du mit "Entfernen", "Objekt entfernen" oder "Füllen (KI)" übermalst.
+53|Hintergrund entfernen
+54|Nur was ich markiere
+55|Objekt finden
+56|Automatisch: Einfarbige Hintergründe (Logos, Symbole, Zeichnungen) werden über die Farbe entfernt, Fotos mit der KI.
 57|Automatisch
 58|KI (Fotos)
-59|Hintergrundfarbe (Logos, Zeichnungen)
-60|Inneres des Objekts:
-61|Bei einer Umrisszeichnung bewahrt „Behalten“ die dunklen Teile im Inneren; „Entfernen“ stanzt Löcher aus, wie die Mitte des Buchstabens O. Hat der Umriss eine Lücke, malen Sie „Behalten“ darüber, um sie zu schließen.
-62|Kante:
-63|Scharf
-64|Weich (Haare, Fell)
-65|Präzision:
-66|Höher schneidet mehr (nur was sicher das Motiv ist); niedriger behält mehr (Schatten, lose Haare).
-67|Rand anpassen:
-68| px
-69|Rand weichzeichnen:
-70|Kantenglättung:
-71|Glatter Rand ohne „Treppen“
-72|Auf Standard zurücksetzen
-73|Die Einstellungen gelten für alle Bilder der Liste; die Pinselstriche nur für das Bild, auf dem du gemalt hast.
-74|Markiertes entfernen
-75|auf diesem Bild ist nichts markiert.
-76|konnte nicht gespeichert werden: {e}
-77|Hintergrund entfernt • {kept:.0}% des Bildes behalten
-78|Füge ein Bild hinzu, um zu beginnen.
-79|Vorschau wird aktualisiert…
-80|das Modell zum Entfernen des Hintergrunds wurde nicht gefunden (Ordner modelos).
-81|unerwartete Antwort des Modells.
-82|Reels
-83|Farbige Box
-84|Ein Wort nach dem anderen
-85|Erscheinen
-86|Klassisch
-87|Dunkler Balken
-88|die Datei hat kein Video.
-89|kein Gesprochenes im Video gefunden.
-90|der Untertitel konnte nicht gespeichert werden: {e}
-91|{} Wörter • {}
-92|ffmpeg fehlgeschlagen
-93|Videos
-94|So sieht der Untertitel in deinem Video aus
-95|Wird vorbereitet…
-96|Rechtsklick, um diesen Stil zu löschen.
-97|Animation:
-98|Wort für Wort hervorheben
-99|Effekt:
-100|Farbiges Wort
-101|Kasten
-102|Hüpfer
-103|Farben:
-104|Text
-105|Hervorhebung
-106|Kontur
-107|Position:
-108|Oben
-109|In der Mitte
-110|Unten
-111|Wörter zusammen:
-112|In Großbuchstaben
-113|Weitere Einstellungen
-114|Schriftart:
-115|Fett
-116|Kursiv
-117|Größe:
-118|Kontur:
-119|Schatten:
-120|Balken dahinter:
-121|Horizontal:
-122|Vertikal:
-123|Stil speichern:
-124|Name des Stils
-125|Speichern
-126|Video transkribieren
-127|Wird transkribiert…
-128|{} Wörter
-129|Fehler.
-130|Untertitel öffnen…
-131|✖ keine Sätze in der Datei gefunden.
-132|✔ {} Sätze
-133|✖ Untertitel konnte nicht gelesen werden: {e}
-134|.srt speichern…
-135|✔ Gespeichert: {}
-136|✖ konnte nicht gespeichert werden: {e}
-137|Füge ein Video hinzu, um zu beginnen.
-138|Transkribiere das Video (oder öffne einen .srt-Untertitel), um die Sätze hier zu sehen und zu korrigieren.
-139|Korrigiere Text und Zeiten jedes Satzes. Klicke auf die Nummer, um den Satz in der Vorschau zu sehen.
-140|Satz löschen
-141|Neuer Satz danach
-142|{n} Sätze  •  {words} Wörter
-143|Untertitel
-144|Untertitle Videos mit Whisper, auf deinem PC und offline: direkt einbrennen oder den Text vorher prüfen, als feste Zeilen oder Wort für Wort animiert.
-145|✖ keine Sprache im Video gefunden.
-146|✔ {} Sätze. Korrigiere, was nötig ist, und brenne sie ins Video ein.
-147|Modus:
-148|Text vorher prüfen
-149|Transkribiert das gewählte Video und zeigt die Sätze, damit du sie vor dem Einbrennen korrigierst.
-150|Transkribiert alle Videos der Liste und brennt die Untertitel ohne Pause ein.
-151|Gesprochene Sprache:
-152|Modell:
-153|Klicke oder ziehe in der Vorschau, um die Position zu ändern.
-154|Auch den Untertitel speichern (.ass)
-155|Ins Video einbrennen
-156|Untertiteln
-157|ungültiges Vokabular: {e}
-158|die KI hat den erwarteten Vektor nicht geliefert.
-159|konnte kein Bild aus dem Video lesen.
-160|das Bild konnte nicht geöffnet werden: {e}
-161|das Element hat keinen Text.
-162|Dropbox
-163|Google Drive
-164|kein OneDrive, Google Drive oder Dropbox auf diesem PC gefunden (App des Dienstes installieren und anmelden).
-165|unbekannter Dienst.
-166|der Ordner von {} wurde auf diesem PC nicht gefunden: installieren Sie die App und melden Sie sich an.
-167|{} konnte nicht erstellt werden: {e}
-168|der Webhook antwortete mit Fehler {}: {}
-169|der Webhook konnte nicht aufgerufen werden: {}
-170|{} Element(e) gesendet (Antwort {})
-171|{} Datei(en) gesendet
-172|Schnitt {}: „{}“ ist ungültig (Sekunden oder 1:30 verwenden).
-173|Schnitt {}: Objekt mit "start" und "end" erwartet.
-174|Schnitt {}: unbekanntes Feld „{}“.
-175|Schnitt {}: "start" fehlt.
-176|Schnitt {}: Das Ende muss nach dem Anfang liegen.
-177|Schnitt {}: "action" muss "keep" oder "remove" sein.
-178|ungültiges JSON: {}
-179|unbekanntes Feld „{}“.
-180|die Liste "cuts" fehlt.
-181|die Liste "cuts" ist leer.
-182|"output" muss "together" oder "separate" sein.
-183|"precise" muss true oder false sein.
-184|"mode" muss "fast", "precise" oder "smart" sein.
-185|{} konnte nicht gelesen werden: {}
-186|die Spracherkennung hat nicht geantwortet: {e}
-187|Modell wird vorbereitet…
-188|Modell wird heruntergeladen… {:.0}%
-189|kein freier Port für die Spracherkennung.
-190|die Spracherkennung konnte nicht gestartet werden: {e}
-191|die Spracherkennung wurde beim Laden des Modells beendet.
-192|die Spracherkennung hat zu lange zum Starten gebraucht.
-193|Hört zu… sprich einfach.
-194|Gestoppt: {e}
-195|Gestoppt.
-196|{size} • {}
-197|Blatt nicht gefunden (ganzes Foto)
-198|320 kbps
-199|192 kbps
-200|128 kbps
-201|yt-dlp nicht gefunden (sollte im Ordner bin sein).
-202|ffmpeg nicht gefunden (sollte im Ordner bin sein).
-203|Beste
-204|yt-dlp konnte nicht gestartet werden: {e}
-205|Verarbeitung mit ffmpeg…
-206|{prefix}Wird heruntergeladen: {title}   {speed}
-207|dieses Video hat kein Titelbild.
-208|diese Website verlangt eine Anmeldung. Wähle unter „Browser-Anmeldung“ den Browser, in dem du auf der Website angemeldet bist, und versuche es erneut.
-209|der Download ist fehlgeschlagen.
-210|Bild bearbeiten
-211|Ändere ein Bild mit KI auf deinem PC: Schreibe, was sich ändern soll, male einen Bereich und sage, was dorthin soll, oder erstelle eine ähnliche Version.
-212|Wie bearbeiten:
-213|Änderung anfragen
-214|Malen und anfragen
-215|Bild variieren
-216|Was ändern
-217|z. B.: mach es zur Nacht mit Sternenhimmel; tausche das Hemd gegen ein blaues; entferne die Leute im Hintergrund
-218|Was in den gemalten Bereich soll
-219|z. B.: ein Strohhut; ein Fenster; rote Blumen
-220|Wie es aussehen soll
-221|z. B.: dieselbe Szene im Herbst; Aquarellstil
-222|Z-Image Turbo (am besten)
-223|SDXL Lightning
-224|Schnell
-225|Wie stark ändern:
-226|Wenig
-227|Mittel
-228|Viel
-229|Qualität:
-230|Schnell
-231|Besser (langsamer)
-232|Wie viele:
-233|Sprache:
-234|Die Anfrage mit der eingerichteten KI ins Englische übersetzen
-235|FLUX.2 klein 4B
-236|✔ Auf diesem Computer bereit.
-237|Wird einmal heruntergeladen, bei der ersten Bearbeitung ({}).
-238|Nutzt das Bearbeitungsmodell {what}; es ändert nur, was du verlangst, und behält den Rest. Ein paar Minuten pro Bild.
-239|Nur der gemalte Bereich ändert sich; der Rest des Bildes bleibt gleich.
-240|Erstellt ein neues, dem Original ähnliches Bild: „Wenig“ behält fast alles, „Viel“ ändert deutlich.
-241|Zum Öffnen klicken
-242|Dieses weiter bearbeiten
-243|Bearbeiten
-244|Anfrage wird übersetzt…
-245|Anfrage auf Englisch: {t}
-246|Ohne Übersetzung ({e}); der Text wird unverändert verwendet.
-247|Wird bearbeitet…
-248|✔ {} Bild(er) in {}
-249|Bereit.
-250|Die KI bearbeitet…
-251|Dateien
-252|Stapel-Umbenennung
-253|Benenne viele Dateien auf einmal um. Prüfe die neuen Namen vor dem Anwenden; Rückgängig ist möglich.
-254|Neue Namen
-255|Füge Dateien hinzu, um die neuen Namen zu sehen.
-256|→ {n}   ({why})
-257|Basisname:
-258|leer = aktuellen Namen behalten
-259|Text ersetzen:
-260|suchen
-261|durch
-262|ersetzen
-263|Hinzufügen:
-264|davor (Präfix)
-265|danach (Suffix)
-266|Nummerierung:
-267|Nummerieren
-268|beginnend bei
-269|Stellen
-270|Trennzeichen
-271|Schreibweise:
-272|kleinbuchstaben
-273|GROSSBUCHSTABEN
-274|Die Erweiterung (.jpg, .mp4…) bleibt immer erhalten. Die Dateien werden im selben Ordner umbenannt.
-275|{changed} Datei(en) werden umbenannt.
-276|Umbenennen
-277|✔ {} Datei(en) umbenannt.
-278|Ursprüngliche Namen wiederhergestellt.
-279|QR-Code-Generator
-280|Erstelle einen QR-Code aus einem Link, Text, WLAN oder Kontakt und speichere ihn als PNG-Bild.
-281|Inhalt
-282|https://… oder beliebiger Text
-283|Einfügen
-284|WLAN-Vorlage
-285|Ersetze in der WLAN-Vorlage NomeDaRede und SenhaDaRede durch die Daten deines Netzwerks.
-286|Farbe:
-287|Fehlerkorrektur:
-288|Niedrig
-289|Mittel
-290|Hoch
-291|Hohe Korrektur macht den Code dichter, aber er bleibt lesbar, auch wenn er schmutzig oder zerknittert ist.
-292|Vorschau
-293|Gib etwas ein, um ihn zu erzeugen
-294|PNG speichern…
-295|QR-Code
-296|✔ Gespeichert unter {}
-297|Bild kopieren
-298|✔ Kopiert; mit Strg+V einfügen.
-299|Verlauf
-300|Die letzten Umwandlungen und Downloads in Conver.
-301|Ja, löschen
-302|Abbrechen
-303|Verlauf löschen
-304|Hier ist noch nichts
-305|Dateien, die du umwandelst oder herunterlädst, erscheinen in dieser Liste.
-306|{} → {out}
-307|Datei existiert nicht mehr
-308|Im Ordner anzeigen
-309|Öffnen
-310|Füge ein PDF hinzu, um die Seiten zu sehen.
-311|Zieh die Seiten, um die Reihenfolge zu ändern. ⟲ ⟳ drehen und × löscht.
-312|Alles rückgängig
-313|Alle drehen ⟳
-314|{}  •  S. {page}
-315|Nach links drehen
-316|Nach rechts drehen
-317|Seite löschen
-318|{} Seite(n) im neuen PDF{}. Das Original bleibt unverändert.
-319|, {removed} gelöscht
-320|PDFs zusammenführen
-321|Füge mehrere PDFs in der Reihenfolge der Liste zu einem zusammen.
-322|Zusammenführen
-323|PDF teilen
-324|Bestimmte Seiten extrahieren (z. B. 1-3, 7) oder jede Seite als eigene PDF speichern.
-325|Teilen
-326|PDF komprimieren
-327|PDFs verkleinern, indem die enthaltenen Bilder neu komprimiert werden (Fotos, gescannte Seiten).
-328|Komprimieren
-329|PDF in Bilder
-330|Speichern Sie die PDF-Seiten als PNG- oder JPG-Bilder.
-331|Umwandeln
-332|PDF mit Passwort schützen
-333|Legen Sie ein Passwort zum Öffnen fest und wählen Sie, ob das PDF gedruckt oder kopiert werden darf.
-334|Schützen
-335|PDF-Passwort entfernen
-336|Entfernen Sie das Passwort eines eigenen PDFs (das aktuelle Passwort muss bekannt sein).
-337|Passwort entfernen
-338|Durchsuchbares PDF (OCR)
-339|Erkennt den Text gescannter PDFs mit der Windows-OCR: danach kann er durchsucht, markiert und kopiert werden.
-340|Text erkennen
-341|Seiten ordnen
-342|Ändere die Reihenfolge, drehe und lösche PDF-Seiten mit Vorschaubildern.
-343|PDF speichern
-344|PDF-Tabellen nach Excel
-345|Hol die Tabellen aus PDFs (auch gescannten) in eine Excel-Tabelle oder eine CSV, mit Zahlen, die sich gleich addieren lassen.
-346|Tabellen extrahieren
-347|PDF-Name:
-348|Die fertige PDF hat {total_pages} Seiten. Mit ↑ und ↓ änderst du die Reihenfolge.
-349|Seiten extrahieren
-350|Eine Seite pro Datei
-351|Seiten:
-352|„10-“ = ab Seite 10 bis zum Ende
-353|Die Seiten werden in einem Ordner <PDF-Name>_paginas gespeichert.
-354|Die ausgewählte PDF hat {n} Seiten.
-355|Stufe:
-356|Leicht
-357|Stark
-358|Leicht = fast verlustfrei  •  Stark = Bilder bis 1200 px, viel kleiner. Der Text verliert keine Qualität.
-359|Format:
-360|Auflösung:
-361|96 dpi (Bildschirm)
-362|150 dpi
-363|300 dpi (Druck)
-364|leer = alle  •  z. B.: 1-3, 7
-365|Passwort:
-366|nur falls das PDF eines hat
-367|Die Bilder werden in einem Ordner <PDF-Name>_imagens gespeichert.
-368|Passwort wiederholen:
-369|die Passwörter stimmen nicht überein
-370|Erlauben:
-371|Drucken
-372|Text kopieren
-373|Besitzerpasswort:
-374|gibt alles frei für alle, die es kennen
-375|Bewahren Sie das Passwort auf: ohne es lässt sich das PDF nicht öffnen.
-376|Aktuelles Passwort:
-377|Nur für eigene PDFs oder solche, die Sie ändern dürfen.
-378|Speichern als:
-379|Excel (.xlsx)
-380|Was extrahieren:
-381|Nur die Tabellen
-382|Die ganze Seite, in Spalten
-383|Jede Seite wird von der Windows-Texterkennung gelesen, daher klappt es auch mit gescannten PDFs. In Excel wird jede Seite ein Blatt und Zahlen (1.234,56 oder 1,234.56) werden echte Zahlen.
-384|Tabellen mit verbundenen Zellen oder umbrochenem Text brauchen in der Tabelle eventuell etwas Nacharbeit.
-385|Sprache des Textes:
-386|Automatisch (Windows-Sprachen)
-387|Seiten mit Text:
-388|Überspringen
-389|Neu erkennen
-390|Das Aussehen des PDFs ändert sich nicht: der erkannte Text liegt in einer unsichtbaren Ebene über den Seiten.
-391|Die ausgewählte PDF konnte nicht gelesen werden (möglicherweise beschädigt oder geschützt).
-392|{} PDFs
-393|{n} Seiten • {}
-394|Überwachter Ordner
-395|Wähle einen Ordner: alles, was dort landet, wird automatisch umgewandelt, solange Conver geöffnet ist.
-396|Ordner:
-397|keiner gewählt
-398|Auswählen…
-399|Zu überwachender Ordner
-400|Umwandeln in:
-401|Auch die Dateien verarbeiten, die schon im Ordner liegen
-402|Die Ergebnisse landen im Unterordner „{}“. Die Originale werden nicht verändert.
-403|Überwacht…
-404|Überwachung starten
-405|Klicke auf „Abbrechen“, um die Überwachung zu beenden.
-406|Audiorekorder
-407|✔ Aufnahme gespeichert: {}  ({info})
-408|Nimm das Mikrofon (oder einen anderen Audioeingang des PCs) direkt als MP3, WAV oder M4A auf.
-409|✖ Die Aufnahme wurde beendet: {e}
-410|Mikrofon:
-411|Mikrofone werden gesucht…
-412|kein Audioeingang gefunden
-413|Liste aktualisieren
-414|WAV (verlustfrei)
-415|Speichern in:
-416|Ordner für Aufnahmen
-417|●  Aufnahme läuft
-418|Mikrofon wird getestet (nichts wird aufgenommen)
-419|Bereit zur Aufnahme
-420|Spur der letzten Aufnahme.
-421|Mit „Mikrofon testen“ siehst du den Pegel vor der Aufnahme.
-422|⚠ Von diesem Eingang kommt kein Ton. Stoppe und wähle ein anderes Mikrofon aus der Liste.
-423|■  Stopp
-424|●  Aufnehmen
-425|Test beenden
-426|Mikrofon testen
-427|Anhören
-428|Tipp: Ist die Liste leer, prüfe unter Windows-Einstellungen › Datenschutz › Mikrofon, ob Apps das Mikrofon verwenden dürfen.
-429|die Zwischenablage enthält kein Bild.
-430|Text aus Bild (OCR)
-431|Lies Text aus Screenshots, Dokumentfotos und Schildern mit der Texterkennung von Windows, ohne Internet.
-432|Gefundener Text
-433|.txt speichern
-434|Kopieren
-435|✔ Text kopiert.
-436|Klicke auf „Text lesen“, um den Text dieses Bildes zu erkennen.
-437|In diesem Bild wurde kein Text gefunden.
-438|Der Text erscheint hier. Du kannst ihn vor dem Kopieren korrigieren.
-439|Screenshot:
-440|Bild einfügen (Strg+V)
-441|mach einen Screenshot mit Win+Umschalt+S und füge ihn hier ein
-442|In Windows ist keine OCR-Sprache installiert. Installiere sie unter Einstellungen › Zeit und Sprache › Sprache.
-443|Weitere Sprachen: Windows-Einstellungen › Zeit und Sprache › Sprache › Sprache mit „Optische Zeichenerkennung“ hinzufügen.
-444|Text lesen
-445|[{}/{n}] Lese {name}…
-446|✔ {name}   {lines} Zeile(n)
-447|✖ {name}: {e}
-448|Fertig: {ok} von {n} Bild(ern).
-449|Dateiinformationen
-450|Sieh dir Details von Bildern, Videos, Audios und PDFs an: Auflösung, Dauer, Codecs, Kamera, Aufnahmeort und mehr.
-451|Füge eine Datei hinzu oder ziehe sie hierher, um ihre Informationen zu sehen.
-452|Alles kopieren
-453|✔ Informationen kopiert.
-454|Auf der Karte ansehen
-455|⚠ Dieses Foto enthält den Aufnahmeort. Nutze „Metadaten entfernen“, bevor du es teilst.
-456|Audios und Videos
-457|Transkribieren / untertiteln
-458|Wandeln Sie Sprache in Audios und Videos in Text und Untertitel (SRT/VTT) um, mit Whisper, auf Ihrem PC und offline.
-459|Ins Englische übersetzen
-460|Text (.txt)
-461|Untertitel (.srt)
-462|Web-Untertitel (.vtt)
-463|Der .srt-Untertitel bekommt denselben Namen wie das Video: Untertitel einbrennen und Player finden ihn selbst.
-464|Transkribieren
-465|Lieder
-466|Gesang und Instrumental trennen
-467|Entfernen Sie den Gesang aus einem Lied (Karaoke) oder isolieren Sie ihn mit künstlicher Intelligenz, auf Ihrem PC.
-468|Speichern:
-469|MP3 320 kbps
-470|Dauert etwa 15 bis 30 Sekunden pro Minute Musik, je nach Computer.
-471|Trennen
-472|Wähle ein Fenster
-473|❚❚  PAUSIERT
-474|●  REC
-475|Das Fenster ist minimiert oder wurde geschlossen.
-476|Vorschau wird geladen…
-477|Bildschirm aufnehmen
-478|Nimm den ganzen Bildschirm, einen Monitor, ein Fenster oder einen Bereich als MP4 auf, mit oder ohne Mikrofon.
-479|Aufnehmen:
-480|Ganzer Bildschirm
-481|Ein Monitor
-482|Ein Fenster
-483|Ein Bereich
-484|Bei mehreren Monitoren nimmt „Ganzer Bildschirm“ alle zusammen auf. Um nur einen aufzunehmen, wähle „Ein Monitor“.
-485|Monitor:
-486|kein Monitor gefunden
-487|Monitor
-488|Fenster:
-489|kein Fenster gefunden
-490|Bereich (px):
-491|Breite
-492|Höhe
-493|Leicht (kleinere Datei)
-494|Maximale Auflösung:
-495|Original
-496|Bilder pro Sekunde:
-497|Ohne Ton (Mikrofone werden gesucht…)
-498|Ohne Ton
-499|Optionen:
-500|Mauszeiger anzeigen
-501|Conver beim Start minimieren
-502|❚❚  Pausiert
-503|▶  Fortsetzen
-504|❚❚  Pause
-505|Ansehen
-506|Zum Pausieren oder Beenden zurück zu Conver wechseln (es bleibt in der Taskleiste). Pausierte Teile werden zu einer MP4 zusammengefügt.
-507|Voreinstellungen
-508|Ihre Lieblingseinstellungen, mit einem Klick nutzbar, per Befehlszeile oder durch einen KI-Agenten (MCP).
-509|Noch keine Voreinstellungen. Erstellen Sie unten die erste.
-510|Löschen
-511|Formular schließen
-512|+ Neue Voreinstellung
-513|Mitgelieferte wiederherstellen
-514|Name:
-515|Beschreibung:
-516|Werkzeug:
-517|Voreinstellung speichern
-518|✔ Voreinstellung gespeichert: {}
-519|Befehlszeile: conver-cli preset "{}" Dateien…
-520|Voreinstellung verwenden
-521|Verwende: {}
-522|Fertig: {} ok, {} mit Fehler.
-523|Gespeichert unter: {}
-524|Objekt entfernen
-525|Male über ein Objekt, eine Person, einen Text oder ein Wasserzeichen und die KI füllt den Hintergrund. Auf deinem PC, offline.
-526|✖ das Bild konnte nicht geöffnet werden: {e}
-527|✔ Fertig. Male weiter, um mehr zu entfernen, oder speichere das Bild.
-528|Die KI füllt auf…
-529|Bild speichern
-530|Zurück zum Original
-531|Wird entfernt…
-532|Text zu Sprache
-533|Mach aus Texten und Untertiteln eine Sprachaufnahme mit natürlicher Stimme, auf deinem PC und offline.
-534|Datei öffnen…
-535|Texte und Untertitel
-536|{n} Zeichen  •  ~{} Sprache
-537|Schreib oder füge den Text hier ein (oder zieh eine .txt- oder .srt-Datei ins Fenster).
-538|Stimme:
-539|{} (Kokoro)
-540|Geschwindigkeit:
-541|Langsam
-542|Normal
-543|Sehr schnell
-544|✔ Stimme auf diesem Computer bereit.
-545|Kokoro-Stimme: natürlicher. Das Modell (92 MB) wird einmal heruntergeladen, beim ersten Gebrauch (die Signatur wird geprüft).
-546|Die Stimme (etwa 63 MB) wird einmal heruntergeladen, beim ersten Gebrauch (die Signatur wird geprüft).
-547|Sprachaufnahme erstellen
-548|Bild erzeugen
-549|Beschreibe ein Bild und die KI erstellt es auf deinem PC mit der Grafikkarte. Offline und ohne Limit.
-550|Was das Bild zeigt
-551|z. B.: eine Holzhütte in einem verschneiten Wald bei Sonnenuntergang, warmes Licht in den Fenstern
-552|Wird einmal heruntergeladen, beim ersten Bild ({}).
-553|Versteht lange Anfragen, Hände und Gesichter am besten und schreibt Text ins Bild. Am langsamsten: ein paar Minuten pro Bild (768 px bei schneller Qualität, 1024 px bei besserer).
-554|Detailreiche 1024-px-Bilder; etwa 2 Minuten pro Bild auf einer üblichen Grafikkarte.
-555|512-px-Bilder in wenigen Sekunden, für schwache Grafikkarten; macht öfter Fehler bei Händen, Gesichtern und Text.
-556|{}  {state}
-557|Vermeiden:
-558|optional: was nicht erscheinen soll
-559|Quadratisch
-560|Hochformat
-561|Querformat
-562|Das Modell versteht Anfragen auf Englisch besser. Mit einer in den Einstellungen eingerichteten KI übersetzt Conver selbst.
-563|Nutzt die Grafikkarte (Vulkan). Vor dem ersten Bild dauert das Laden des Modells ein paar Sekunden; die 1024-px-Modelle brauchen eine Karte mit 6 GB oder mehr.
-564|Erzeugen
-565|Wird erzeugt…
-566|Live-Diktat
-567|Sprich, und der Text erscheint auf dem Bildschirm, während du sprichst, mit Whisper auf deinem PC. Zum Diktieren, für Live-Untertitel oder Notizen.
-568|Schnell (82 MB)
-569|Ausgewogen (264 MB, langsamer)
-570|Der Text erscheint mit 1 bis 2 Sekunden Verzögerung; bei einer Pause wird der Satz bestätigt. Nichts verlässt deinen Computer.
-571|●  Hört zu
-572|Gestoppt
-573|●  Diktat starten
-574|Der diktierte Text erscheint hier. Du kannst ihn frei bearbeiten.
-575|… {partial}
-576|✔ Kopiert.
-577|die erste Seite konnte nicht gelesen werden.
-578|Bilder, Videos und PDFs
-579|Wasserzeichen
-580|Setz dein Logo oder einen Text auf viele Bilder, Videos und PDFs auf einmal, mit Position und Transparenz.
-581|Marke:
-582|Logo (Bild)
-583|Logo:
-584|Bild auswählen…
-585|PNG, JPG, WEBP
-586|Ein PNG mit transparentem Hintergrund sieht am besten aus.
-587|Text:
-588|z. B.: © Dein Name 2026
-589|Diagonal, in der Mitte
-590|Deckkraft:
-591|Rand:
-592|Füge Dateien hinzu, um die Vorschau zu sehen.
-593|Bilder und PDFs behalten ihre Qualität; Videos werden mit dem Zeichen neu kodiert (der Ton wird kopiert).
-594|Anwenden
-595|Fotos und Videos
-596|Gesichter unkenntlich machen
-597|Finde und verdecke Gesichter in Fotos und Videos, um die Privatsphäre zu schützen, auf deinem PC und offline.
-598|Verdecken mit:
-599|Unschärfe
-600|Verpixelt
-601|Schwarzer Balken
-602|Empfindlichkeit:
-603|Empfindlicher findet kleine, seitliche oder dunkle Gesichter, kann aber auch anderes markieren.
-604|{n} Gesicht(er) in der Vorschau
-605|Videos werden Bild für Bild analysiert (der Ton wird kopiert); ein 1-Minuten-Video in 1080p dauert etwa 1 bis 2 Minuten.
-606|Füge Fotos oder Videos hinzu, um die Vorschau zu sehen.
-607|Gesichter verdecken
-608|Farbe und Unschärfe
-609|Machen Sie Videos schwarz-weiß, unscharf oder ändern Sie die Farben über Helligkeit, Kontrast und Sättigung.
-610|Helligkeit:
-611|Kontrast:
-612|Sättigung:
-613|Zurücksetzen
-614|Filter:
-615|Unschärfe:
-616|Vorschaubild:
-617|Der Ton des Videos bleibt gleich. Um nur einen Teil zu ändern, schneiden Sie ihn zuerst aus.
-618|Fügen Sie Videos hinzu, um die Vorschau zu sehen.
-619|Anpassungen anwenden
-620|Untertitel, Videos und Audios
-621|Übersetzen und synchronisieren
-622|Übersetze Untertitel in eine andere Sprache und synchronisiere das Video auf Wunsch mit einer natürlichen Stimme, alles auf deinem PC und offline.
-623|Übersetzen nach:
-624|Nicht übersetzen (nur synchronisieren)
-625|Synchronisieren:
-626|Die Sprache mit einer natürlichen Stimme erzeugen
-627|Für diese Sprache gibt es noch keine Stimme; der übersetzte Untertitel wird normal gespeichert.
-628|Originalton:
-629|Jeder Satz kommt zur Zeit des Untertitels; passt er nicht, wird er beschleunigt (höchstens 1,5×). Das Video mit demselben Namen wie der Untertitel bekommt die Synchronisation; ohne Video entsteht eine MP3.
-630|Videos und Audios ohne Untertitel werden zuerst transkribiert (Whisper). Die Übersetzung macht eine kleine lokale KI: prüfe Namen und Fachbegriffe.
-631|Übersetzen
-632|Fotos von Dokumenten
-633|Dokument scannen
-634|Ein Handyfoto von Papier wird zum geraden, sauberen Dokument: Conver findet das Blatt, richtet es gerade und entfernt Schatten. Für PDF oder OCR.
-635|Bereinigung:
-636|Dokument (schwarz-weiß)
-637|Graustufen
-638|Zuschnitt:
-639|Blatt finden und gerade richten
-640|Ganzes Foto
-641|PDF (alles in einer Datei)
-642|Eine Seite pro Foto, in der Reihenfolge der Liste (mit ↑ und ↓ änderst du sie).
-643|Klappt am besten mit dem ganzen Blatt im Foto, auf einem Tisch, der dunkler als das Papier ist.
-644|⚠ Das Blatt wurde auf diesem Foto nicht gefunden: es wird nur bereinigt, nicht zugeschnitten.
-645|Füge Fotos von Dokumenten hinzu, um die Vorschau zu sehen.
-646|Scannen
-647|{n} Seite(n)
-648|Automatisch vertikal
-649|Machen Sie horizontale Videos vertikal für Reels, Shorts und TikTok und folgen Sie dabei dem Gesicht der sprechenden Person, statt immer die Mitte zu schneiden.
-650|9:16 (Reels, Shorts, TikTok)
-651|4:5 (Feed)
-652|Folgen:
-653|Weich
-654|Die Kamera bleibt stehen, solange das Gesicht in der Mitte ist, und folgt, wenn es sie verlässt; bei einem Szenenwechsel springt sie direkt. Ohne Gesicht bleibt die Mitte. Ausgabe 1080 px breit, mit dem Originalton.
-655|Vertikal machen
-656|Videos und Audios
-657|Beste Momente
-658|Die KI hört lange Videos (Podcasts, Lives, Kurse) und wählt die stärksten Stellen als Clips aus, jeweils mit einem Titel.
-659|Wie viele Momente:
-660|Länge je Moment:
-661|KI, die auswählt:
-662|Lokal (offline)
-663|Die aus den Einstellungen
-664|Danach:
-665|Nur vorschlagen (in Ausschnitt schneiden prüfen)
-666|Gleich schneiden
-667|Die Sprache wird mit Whisper transkribiert und in Abschnitten von ~10 Minuten gelesen. Die Momente kommen in eine <Video>.cortes.json neben dem Video: öffnen Sie das Video in Ausschnitt schneiden, um jeden auf der Zeitleiste zu sehen und anzupassen. Die lokale KI (1,3 GB) und Whisper werden beim ersten Gebrauch heruntergeladen.
-668|Momente finden
-669|Foto restaurieren
-670|Stellen Sie unscharfe, abgenutzte oder niedrig aufgelöste Gesichter in alten und gescannten Fotos wieder her, mit KI auf Ihrem PC.
-671|Stärke:
-672|Rest des Fotos:
-673|2× vergrößern (schärfer)
-674|Größe behalten
-675|Die Gesichter gehen durch GFPGAN (340 MB), der Rest des Fotos kann mit Real-ESRGAN vergrößert werden. Funktioniert am besten mit Gesichtern von vorn. Gespeichert als PNG mit dem Suffix _restaurada.
-676|Restaurieren
-677|Foto einfärben
-678|Färben Sie Schwarzweißfotos mit KI ein, auf Ihrem PC und offline.
-679|Die KI (DDColor, 206 MB) wählt die Farben; Helligkeit und Details bleiben die des Originals, in voller Auflösung. Funktioniert auch mit Farbfotos (die Farben werden neu berechnet).
-680|Einfärben
-681|Symbole und Favicon
-682|Aus einem Bild ein .ico-Symbol mit allen Windows-Größen oder das komplette Symbolpaket für eine Website.
-683|Erzeugen:
-684|.ico-Symbol (Windows)
-685|Paket für Websites
-686|Nicht quadratisches Bild:
-687|Ganz einpassen (transparente Ränder)
-688|Mitte zuschneiden
-689|So sieht es aus:
-690|Ein Ordner mit favicon.ico, PNGs von 16 bis 512 px, dem Apple-Symbol, site.webmanifest und den Zeilen für den <head> der Website.
-691|Eine .ico mit 16, 24, 32, 48, 64, 128 und 256 px für Verknüpfungen, Ordner und Programme. Verwenden Sie ein Bild mit mindestens 256 px.
-692|Symbole erzeugen
-693|{} Gesicht(er)
-694|ffmpeg konnte nicht gestartet werden: {e}
-695|ungültiges Bild
-696|ffmpeg hat aufgehört, Bilder anzunehmen.
-697|ffmpeg fehlgeschlagen: {}
-698|keine Bilder
-699|{n} Bilder • bis zu {most} Gesicht(er) pro Bild
-700|der Ablauf hat eine Schleife (ein Knoten führt zu einem früheren zurück).
-701|der Ablauf braucht einen Namen.
-702|es gibt zwei Knoten mit der ID {}.
-703|Knoten {}: unbekannter Typ "{}" (siehe flow_node_types).
-704|Verbindung {} → {}: Knoten {} hat keinen Ausgang "{}" (er hat: {}).
-705|Verbindung {} → {}: Knoten {} nimmt keine Eingaben an.
-706|Verbindung {} → {}: Knoten existiert nicht.
-707|BILD
-708|VIDEO
-709|AUDIO
-710|DOWNLOADS
-711|WERKZEUGE
-712|Eingabedateien
-713|In Ordner speichern
-714|KI: Anweisung
-715|KI: bewerten
-716|Dateien filtern
-717|Lokale KI: klassifizieren
-718|Mit Muster umbenennen
-719|Bedingung
-720|Webhook aufrufen
-721|In die Cloud senden
-722|der Ablauf konnte nicht gespeichert werden: {e}
-723|Ablauf nicht gefunden: {name}
-724|der Arbeitsordner konnte nicht erstellt werden: {e}
-725|der Ablauf ist leer.
-726|nichts angekommen
-727|▶ {title}
-728|{n} Element(e)
-729|✔ {title}: {note}
-730|✖ {title}: {e}
-731|keine Eingabedateien (füge dem Knoten Dateien hinzu oder übergib "files").
-732|{n} Datei(en)
-733|der Text ist leer.
-734|{} ja, {} nein
-735|gib den Vergleichswert ein.
-736|schreib mindestens zwei Optionen.
-737|{n} gespeichert in {}
-738|nichts zu senden
-739|{} Datei(en) in {}
-740|geben Sie die Webhook-Adresse ein.
-741|schreib die Anweisung für die KI.
-742|   KI: {label}
-743|{label}: {e}
-744|{n} Antwort(en)
-745|schreib das Bewertungskriterium.
-746|   {} {}: {reason}
-747|unbekannter Typ: {other}
-748|unbekanntes Werkzeug: {name}
-749|keine Datei hat diesen Knoten erreicht.
-750|{} Element(e), {failed} fehlgeschlagen
-751|{} Element(e)
-752|EINGABE UND AUSGABE
-753|Füge einen Knoten "Eingabedateien" hinzu, um die Dateien zu empfangen.
-754|Der Ablauf wurde von außen geändert (MCP oder ein anderes Programm) und neu geladen.
-755|Neuer Ablauf
-756|Automatisierung
-757|Ein Ablauf mit diesem Namen existiert bereits.
-758|+ Neu
-759|Duplizieren
-760|Kopie
-761|Exportieren
-762|Conver-Ablauf
-763|✔ Exportiert: {}
-764|Importieren
-765|✔ Importiert: {name}
-766|Zum Löschen erneut klicken
-767|Löschen
-768|🔍  Knoten suchen…
-769|Dateien hierher ziehen
-770|{k} Datei(en) oder Ordner
-771|(leer)
-772|schreib die Anweisung
-773|schreib das Kriterium
-774|schreib die Optionen
-775|{n} Optionen
-776|Mindestsicherheit {min:.0} %
-777|Dokumente\Conver
-778|Adresse einfügen
-779|{what}: {}
-780|{what} {op} {v}
-781|alles kommt durch
-782|Standardeinstellungen
-783|Erstelle einen Ablauf mit "+ Neu".
-784|läuft…
-785|Entfernen
-786|Dieser Knoten nimmt keine Eingaben an.
-787|Diese Verbindung würde eine Schleife erzeugen.
-788|+  Knoten hinzufügen
-789|Einpassen
-790|Den ganzen Ablauf zeigen
-791|Füge Knoten mit der Schaltfläche "+ Knoten hinzufügen" hinzu.
-792|Zieh vom Punkt rechts an einem Knoten zu einem anderen Knoten, um sie zu verbinden.
-793|Verbindung
-794|nein
-795|unsicher
-796|Verbindung entfernen
-797|Tipp: Die Entf-Taste entfernt auch.
-798|Ablauf
-799|Beschreibung
-800|Von selbst ausführen
-801|Wenn eine neue Datei in einem Ordner ankommt
-802|Ändern
-803|Funktioniert, solange Conver geöffnet ist (auch minimiert). Was schon im Ordner war, zählt nicht.
-804|Zu einer Uhrzeit
-805|HH:MM, zum Beispiel 08:30
-806|So
-807|Mo
-808|Di
-809|Mi
-810|Do
-811|Fr
-812|Sa
-813|Nutzt die Windows-Aufgabenplanung: läuft auch bei geschlossenem Conver. Ohne markierte Tage läuft es täglich.
-814|Benachrichtigen, wenn fertig (Windows-Benachrichtigung)
-815|So funktioniert es
-816|1. Füge Knoten mit der Schaltfläche "+ Knoten hinzufügen" hinzu (Werkzeuge, KI, Filter).
-817|2. Zieh vom Punkt rechts an einem Knoten zu einem anderen, um sie zu verbinden: das Ergebnis des einen geht an den nächsten.
-818|3. Klick auf einen Knoten, um ihn einzustellen; zieh Dateien ins Fenster, um sie in die Eingabe zu legen.
-819|4. Klick auf Ablauf ausführen.
-820|KI-Knoten nutzen die in den Einstellungen festgelegte API. KI-Agenten können Abläufe auch über MCP erstellen und ausführen (flow_save, flow_run).
-821|⚠ KI: {e}
-822|KI einrichten
-823|Unbekannter Typ: {}
-824|Name auf der Arbeitsfläche
-825|Zielordner
-826|Dokumente\Conver\<Ablauf>
-827|In Texten wird {text} zum ankommenden Text und {file} zum Dateinamen.
-828|Knoten entfernen
-829|Dateien und Ordner
-830|Noch keine: zieh Dateien ins Fenster oder nutze die Schaltflächen unten.
-831|Aus der Liste entfernen
-832|+ Dateien…
-833|+ Ordner…
-834|Über die Befehlszeile oder MCP ersetzen die an flow_run übergebenen Dateien diese hier.
-835|▶  Ablauf ausführen
-836|„{}“ wird ausgeführt…
-837|Fertig, {failed} Knoten mit Fehler.
-838|Fertig: {n} Ergebnis(se).
-839|Ergebnis der letzten Ausführung
-840|Dieser Knoten lief bei der letzten Ausführung nicht.
-841|Bei diesem Knoten kam nichts an.
-842|{name} ({})
-843|und {} weitere
-844|Aus diesem Knoten kam nichts.
-845|Datei zeigen
-846|Letzte Ausführungen
-847|Der Ablauf wurde noch nicht ausgeführt.
-848|{when}  •  {secs:.0} s
-849|{outs} Ergebnis(se)
-850|{outs} Ergebnis(se), {bad_nodes} Node(s) mit Fehler
-851|{outs} Ergebnis(se), {} Datei(en) mit Fehler
-852|Ordner
-853|Fehler wiederholen
-854|(Standard)
-855|(automatisch)
-856|eins pro Zeile
-857|Bild
-858|Audio
-859|Video
-860|Untertitel
-861|Schnittdatei
-862|#ffffff
-863|Der erste in der Liste
-864|Kein Mikrofon
-865|die Datei ist kein Conver-Ablauf.
-866|Importierter Ablauf
-867|der Ablauf nutzt einen Knoten, den dieses Conver nicht hat: {} (aktualisiere Conver).
-868|Animiert (Wort für Wort)
-869|Kastenfarbe
-870|Kastendeckkraft (%)
-871|Wie viele
-872|Auch Rauschen entfernen
-873|Vertonen
-874|Effekt
-875|Schriftart
-876|Textgröße
-877|Hervorhebungsfarbe
-878|Die .ass behalten
-879|Endlautstärke
-880|Rand (%)
-881|Maske
-882|Vermeiden
-883|Deckkraft (%)
-884|Seitenreihenfolge
-885|Originalton (%)
-886|Konturfarbe
-887|Fertiger Stil
-888|Bereiche
-889|Seed
-890|Empfindlichkeit
-891|Schatten
-892|Format
-893|In Ordner sortieren
-894|Geschwindigkeit
-895|Stärke
-896|Verdecken mit
-897|Untertiteldatei
-898|Textfarbe
-899|Übersetzen nach
-900|Die Anfrage ins Englische übersetzen
-901|Stimme
-902|Wörter pro Zeile
-903|Horizontale Position (%)
-904|Vertikale Position (%)
-905|Optionen (eine pro Zeile)
-906|Was prüfen
-907|Präzision (%)
-908|Rand anpassen (px)
-909|Rand weichzeichnen (px)
-910|Kantenglättung
-911|Objekt finden
-912|Inneres des Objekts
-913|Wie bearbeiten
-914|Ausrichtung
-915|Bereinigung
-916|Vergleich
-917|Wert
-918|Basisname
-919|Suchen
-920|Ersetzen durch
-921|Vor dem Namen
-922|Nach dem Namen
-923|Trennzeichen
-924|Schreibweise
-925|Fehlerkorrektur
-926|Namensmuster
-927|Stellen der Nummer
-928|Pro Option getrennt zählen
-929|Mindestsicherheit (%)
-930|Worauf achten
-931|Qualität
-932|Stufe
-933|Sprache
-934|Prozent
-935|Seitenverhältnis beibehalten
-936|Anfang
-937|Ende
-938|Dauer (s)
-939|Größe
-940|Drehen (Grad)
-941|Genauer Schnitt
-942|Schnittdatei (JSON oder auto)
-943|Dienst
-944|Ordner in der Cloud
-945|Webhook-Adresse
-946|Senden
-947|Nachricht
-948|Lautstärkegrenze (dB)
-949|Kürzeste Pause (s)
-950|Puffer (s)
-951|Folgen
-952|Kürzeste Länge (s)
-953|Längste Länge (s)
-954|KI, die auswählt
-955|Foto 2× vergrößern
-956|Schnittmodus
-957|Abschnitte behalten
-958|Abschnitte entfernen
-959|Seiten
-960|Bilder pro Sekunde
-961|Horizontal spiegeln
-962|Vertikal spiegeln
-963|Kodierung
-964|Fenster
-965|Lautstärke
-966|Links
-967|Endgröße (MB)
-968|Untertitel herunterladen
-969|Seiten mit Text überspringen
-970|Sekunden
-971|Skalierung
-972|Sättigung
-973|Auflösung
-974|Ton ersetzen
-975|Bereich
-976|Position
-977|Ganze Playlist
-978|Seitengröße
-979|Besitzerpasswort
-980|Passwort
-981|Musik
-982|Mono
-983|Modell
-984|Mikrofon
-985|Ziellautheit (LUFS)
-986|Wiederholen
-987|Typ
-988|Ton behalten
-989|Kbps
-990|Speichern als
-991|Filter
-992|Faktor
-993|Alle (s)
-994|Kante
-995|Auflösung (DPI)
-996|Zuschneiden
-997|Cover herunterladen
-998|Kontrast
-999|Browser-Anmeldung
-1000|Untertitelsprache
-1001|Untertitelformat
-1002|Helligkeit
-1003|Hintergrund
-1004|Ton (kbps)
-1005|Seitenverhältnis
-1006|Drucken erlauben
-1007|Kopieren erlauben
-1008|Ausgabedatei
-1009|Name
-1010|Anweisung für die KI
-1011|Eine Antwort pro Datei
-1012|Dateien weitergeben
-1013|Antwort speichern als
-1014|Kriterium
-1015|Erlaubte Arten
-1016|Erlaubte Endungen
-1017|Mindestgröße (MB)
-1018|Höchstgröße (MB)
-1019|Verschieben statt kopieren
-1020|Texte als .txt speichern
-1021|Ausgewogen
-1022|Genau
-1023|Gesang und Instrumental
-1024|Nur Gesang
-1025|Nur das Instrumental
-1026|Keiner
-1027|Schwarzweiß
-1028|Sepia
-1029|Invertieren
-1030|Klein
-1031|Groß
-1032|Intelligent
-1033|In einer Datei zusammenfügen
-1034|Daten (JSON)
-1035|Die Dateien
-1036|.ico-Symbol
-1037|Ganz einpassen
-1038|Nur die Untertitel
-1039|Nur das Titelbild
-1040|Eine Datei pro Abschnitt
-1041|Audios
-1042|PDFs
-1043|Texte
-1044|Ton
-1045|A4 hoch
-1046|A4 quer
-1047|Oben links
-1048|Oben rechts
-1049|Unten links
-1050|Unten rechts
-1051|Mittig
-1052|Links
-1053|Rechts
-1054|Podcast (−16 LUFS)
-1055|Reels und YouTube (−14 LUFS)
-1056|Breite (px)
-1057|Höhe (px)
-1058|Größe (MB)
-1059|PDF-Seiten
-1060|Hat Ton
-1061|Hochformat
-1062|Querformat
-1063|Größer als
-1064|Kleiner als
-1065|Anfang des Ablaufs: die Dateien, die durch die Knoten laufen.
-1066|Ein Text von dir, der an die nächsten Knoten geht.
-1067|Speichert alles, was ankommt (Dateien und Texte), in einem Ordner.
-1068|Kopiert die Dateien in den OneDrive-, Google-Drive- oder Dropbox-Ordner des PCs; die App des Dienstes lädt sie hoch.
-1069|Benachrichtigt einen anderen Dienst (n8n, Zapier, Make, Discord) über die Webhook-URL, mit den Daten oder den Dateien selbst.
-1070|Bittet die in den Einstellungen eingerichtete KI, etwas mit dem Ankommenden zu tun: beschreiben, zusammenfassen, übersetzen, Untertitel schreiben… Die Antwort geht als Text weiter.
-1071|Die eingerichtete KI prüft jedes Element nach deinem Kriterium und schickt es an den Ausgang „ja“ oder „nein“.
-1072|Lässt nur Dateien des gewählten Typs, der Endung oder Größe durch.
-1073|Sortiert Dateien nach einer Eigenschaft: Ausrichtung, Dauer, Breite, Höhe, Größe, PDF-Seiten oder ob Ton vorhanden ist.
-1074|Kopiert die Dateien mit neuen Namen: Basisname, Suchen und Ersetzen, vor und nach dem Namen, Schreibweise und Nummerierung.
-1075|Kopiert jede Datei mit neuem Namen, gebildet aus der von der KI gewählten Option, dem Datum, einem Zähler oder dem Originalnamen.
-1076|Eine KI auf deinem PC sieht jedes Bild an, hört jedes Geräusch oder liest jeden Text und schickt es an den Ausgang der passendsten Option.
-1077|Wandle zwischen PNG, JPG, WEBP, BMP, GIF, TIFF und ICO um.
-1078|Ändere die Abmessungen eines oder mehrerer Bilder, in Prozent oder in Pixeln.
-1079|Verkleinere die Datei und behalte das Format (JPG, PNG, WEBP…).
-1080|Wähle 1 bis 100. JPG und WEBP behalten ihr Format; die anderen werden zu JPG (oder WEBP bei Transparenz).
-1081|Drehe, spiegle oder schneide Bilder auf ein festes Seitenverhältnis zu (der Zuschnitt ist zentriert).
-1082|Ändere Helligkeit, Kontrast und Sättigung oder wende einen Filter an. Prüfe die Vorschau vor dem Speichern.
-1083|Löscht versteckte Informationen im Foto (EXIF, GPS-Ort, Kamera, Datum) ohne Qualitätsverlust.
-1084|Vergrößern Sie Bilder 2× oder 4× ohne Unschärfe: die künstliche Intelligenz erzeugt die Details neu. Läuft auf Ihrem PC, offline.
-1085|Füge mehrere Bilder in einer PDF zusammen, eins pro Seite, in der Reihenfolge der Liste.
-1086|Wandle zwischen MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF um oder extrahiere den Ton als MP3.
-1087|Mach Videos kleiner, indem du eine Komprimierungsstufe oder die Endgröße in MB wählst.
-1088|Entfernt die Pausen aus Videos und Audios, für durchgehende Sprache.
-1089|Macht das Video vertikal (9:16) und folgt dem Gesicht der sprechenden Person.
-1090|Die KI wählt die besten Stellen langer Videos und speichert die vorgeschlagenen Schnitte.
-1091|Stellt unscharfe Gesichter in alten Fotos mit KI wieder her.
-1092|Färbt Schwarzweißfotos mit KI ein.
-1093|Erzeugt aus einem Bild ein .ico-Symbol oder das Symbolpaket für Websites.
-1094|Wählen Sie Anfang und Ende oder mehrere Abschnitte zum Behalten und Entfernen (0:10-1:00; 2:00-3:30).
-1095|Füge mehrere Videos in der Reihenfolge der Liste zu einem zusammen.
-1096|Beschleunigen oder verlangsamen (0,25× bis 4×). Der Ton folgt, ohne höher oder tiefer zu klingen.
-1097|Schalte das Video stumm oder speichere in festen Abständen Bilder daraus.
-1098|Mach aus einem Teil des Videos ein animiertes GIF.
-1099|Drehe seitlich aufgenommene Videos oder schneide sie auf 9:16 (Reels/TikTok), 1:1, 4:5 oder 16:9 zu.
-1100|Brenne Untertitel (.srt, .ass oder .vtt) ins Video ein, damit sie in jedem Player und sozialen Netzwerk erscheinen.
-1101|Füge dem Video Musik hinzu, gemischt mit dem Originalton oder an dessen Stelle.
-1102|Wandle zwischen MP3, WAV, FLAC, OGG, M4A und OPUS um. Holt auch den Ton aus Videos.
-1103|Füge mehrere Songs oder Aufnahmen in der Reihenfolge der Liste zu einer Datei zusammen.
-1104|Bring mehrere Audios (oder Videos) auf dieselbe Lautstärke, ohne Übersteuerung.
-1105|Entferne Rauschen, Lüfter, Straßen- und Hintergrundgeräusche aus Sprachaufnahmen, in Audios und Videos.
-1106|Gib der Stimme mit einem Klick Podcast-Klang: weniger Rauschen, klarer und präsenter, ohne Spitzen und in der richtigen Lautstärke.
-1107|Verkleinere Audiodateien, indem du die Bitrate wählst.
-1108|Lade Videos und Musik von Hunderten Websites per Link herunter.
-1109|Nutzt eine gespeicherte Voreinstellung: das Werkzeug mit deinen gespeicherten Einstellungen.
-1110|in dieser Datei wird fast nicht gesprochen: die besten Momente werden nach dem Gesagten gewählt.
-1111|die KI lieferte keinen gültigen Moment; versuchen Sie es erneut oder nutzen Sie eine andere KI.
-1112|{} Moment(e): {}
-1113|{} Moment(e) geschnitten: {}
-1114|7 Größen (16 bis 256 px)
-1115|das Bild ist kleiner als 256 px: die großen Größen werden unscharf
-1116|der Ordner konnte nicht erstellt werden: {e}
-1117|10 Dateien für Websites
-1118|das Bild ist kleiner als 512 px: die großen PNGs werden unscharf
-1119|beschreibe das Bild.
-1120|schreibe, was im Bild geändert werden soll.
-1121|der Generator konnte nicht gestartet werden: {e}
-1122|der Generator hat ohne Speichern des Bildes gestoppt.
-1123|der Grafikkarte fehlte Speicher; versuche das quadratische Format. ({why})
-1124|Kein Zuschnitt
-1125|Farben umkehren
-1126|Gib die Breite und/oder die Höhe an.
-1127|Ohne Seitenverhältnis gib Breite UND Höhe an.
-1128|{w}x{h} → {nw}x{nh}
-1129| • als PNG gespeichert
-1130|Qualität {q} • {}
-1131|um {rotate}° gedreht
-1132|gespiegelt ↔
-1133|gespiegelt ↕
-1134|Zuschnitt {}
-1135|keine Änderungen
-1136|{what} • {}×{}
-1137|Metadaten entfernt (Kameradrehung auf das Bild angewendet)
-1138|Metadaten entfernt ({})
-1139|keine Metadaten gefunden
-1140|Sättigung
-1141|{name} {v:+}
-1142|{w}x{h} → {}x{} (KI {scale}×)
-1143|Bildgröße
-1144|A4 Hochformat
-1145|A4 Querformat
-1146|vor {d} Tagen
-1147|vor {} Monaten
-1148|vor {} Jahren
-1149|Aufnahmedatum
-1150|Belichtung
-1151|Blende
-1152|Brennweite
-1153|Software
-1154|Autor
-1155|Urheberrecht
-1156|Ort (GPS)
-1157|{lat:.6}, {lon:.6}
-1158|EXIF-Felder insgesamt
-1159|Foto (EXIF)
-1160|Dauer
-1161|Gesamtbitrate
-1162|Cover
-1163|Medien
-1164|Spuren
-1165|Tags
-1166|{} ({} Bytes)
-1167|Geändert
-1168|Erstellt
-1169|Datei
-1170|Abmessungen
-1171|{w} × {h} px ({mp:.1} Megapixel)
-1172|Farben
-1173| (mit Transparenz)
-1174|nicht lesbar (beschädigt oder geschützt)
-1175|die Maske muss die Größe des Bildes haben.
-1176|male, was entfernt werden soll.
-1177|GitHub konnte nicht abgefragt werden: {e}
-1178|GitHub ist nicht erreichbar: {e}
-1179|Download fehlgeschlagen: {e}
-1180|die heruntergeladene Datei passt nicht zur veröffentlichten Signatur; nichts wurde geändert.
-1181|yt-dlp konnte nicht ersetzt werden (wird es verwendet?): {e}
-1182|die heruntergeladene Version funktionierte nicht; die vorherige wurde behalten.
-1183|Wird abgebrochen…
-1184|Wird gestartet…
-1185|Unerwarteter Fehler.
-1186|Portugiesisch (Brasilien) — Dora, weiblich
-1187|Portugiesisch (Brasilien) — Alex, männlich
-1188|Portugiesisch (Brasilien) — Santa, männlich
-1189|Englisch (USA) — Heart, weiblich
-1190|Englisch (USA) — Michael, männlich
-1191|Spanisch (Spanien) — Dora, weiblich
-1192|Spanisch (Spanien) — Alex, männlich
-1193|Französisch — Siwis, weiblich
-1194|Italienisch — Sara, weiblich
-1195|Italienisch — Nicola, männlich
-1196|Hindi — Alpha, weiblich
-1197|Hindi — Omega, männlich
-1198|diese Stimme ist nicht verfügbar.
-1199|ungültige Stimmdatei.
-1200|Qwen 3.5 2B (1,3 GB)
-1201|llama.cpp konnte nicht entpackt werden.
-1202|der Prozess wurde beendet
-1203|die lokale KI brauchte zu lange zum Starten.
-1204|die lokale KI konnte nicht gestartet werden: {last}
-1205|die lokale KI hat nicht geantwortet: {e}
-1206|die lokale KI hat keinen Text zurückgegeben.
-1207|die lokale KI hat keine Option gewählt.
-1208|die lokale KI hat die Übersetzung nicht im erwarteten Format geliefert.
-1209|die Übersetzung kam mit einer anderen Anzahl von Sätzen zurück.
-1210|Downloads
-1211|AUTOMATISIERUNG
-1212|Automatisierungsabläufe
-1213|Größe ändern
-1214|Qualität senken
-1215|Format umwandeln
-1216|Mit KI vergrößern
-1217|Drehen / zuschneiden
-1218|Farbanpassungen
-1219|Metadaten entfernen
-1220|Bilder → PDF
-1221|Ausschnitt schneiden
-1222|Stille schneiden
-1223|Videos zusammenfügen
-1224|Geschwindigkeit ändern
-1225|Video → GIF
-1226|Untertitel einbrennen
-1227|Hintergrundmusik
-1228|Ton entfernen / Einzelbilder
-1229|Audio schneiden
-1230|Audios zusammenfügen
-1231|Lautstärke normalisieren
-1232|Rauschen entfernen
-1233|Stimme verbessern
-1234|PDF → Bilder
-1235|Tabellen nach Excel
-1236|Mit Passwort schützen
-1237|Videos und Musik
-1238|Künstliche Intelligenz (Automatisierungsabläufe)
-1239|Wird von den Knoten "KI: Anweisung" und "KI: bewerten" genutzt. Dateien, die durch diese Knoten gehen, werden an den gewählten Dienst gesendet; der Rest von Conver bleibt offline.
-1240|Dienst:
-1241|Anthropic (Claude)
-1242|OpenAI-kompatibel
-1243|z. B. gpt-4o-mini, llama3.1 (Ollama)
-1244|Kurzwahl:
-1245|API-Adresse:
-1246|API-Schlüssel:
-1247|gespeichert (von Windows geschützt)
-1248|Schlüssel hier einfügen
-1249|Schlüssel speichern
-1250|Verbindung testen
-1251|Wird getestet…
-1252|✔ Die KI hat geantwortet.
-1253|Modelle dieses Kontos ({}): zum Verwenden klicken
-1254|KI-Modelle
-1255|Jedes Werkzeug lädt das fehlende Modell beim ersten Gebrauch herunter. Hier kannst du es vorab laden oder löschen, um Platz freizugeben.
-1256|{} löschen?
-1257|✔ Heruntergeladen • {}
-1258|Wird geladen… {:.0} %
-1259|In der Warteschlange
-1260|Herunterladen
-1261|Belegter Speicher: {}
-1262|Ordner öffnen
-1263|Downloads abbrechen
-1264|Universal-Konverter
-1265|🔍  Werkzeug suchen…
-1266|Ctrl+F
-1267|Überwachter Ordner  ●
-1268|Audiorekorder  ●
-1269|Bildschirm aufnehmen  ●
-1270|Live-Diktat  ●
-1271|Kein Werkzeug gefunden.
-1272|⚙  Einstellungen
-1273|🕘  Verlauf
-1274|KI-Modelle werden geladen… {:.0} %
-1275|Einstellungen
-1276|Passe Conver an.
-1277|({here})  {native}
-1278|{native}  ({here})
-1279|Die 20 meistgesprochenen Sprachen der Welt. Dateinamen und Meldungen von FFmpeg und yt-dlp werden nicht übersetzt.
-1280|Darstellung
-1281|Hell
-1282|Dunkel
-1283|Oberfläche
-1284|Neu (Windows 11)
-1285|Die neue beginnt mit der Datei: ablegen oder einfügen und nur passende Werkzeuge sehen. Strg+K findet jedes Werkzeug, die Warteschlange zeigt alle Aufgaben.
-1286|Hinweise
-1287|Windows-Benachrichtigung, wenn eine lange Aufgabe fertig ist (mit Conver im Hintergrund)
-1288|Beim Abschluss einen Ton abspielen
-1289|Einen Ton abspielen, wenn Dateien auf das Fenster gezogen werden
-1290|Hinweis testen
-1291|So erscheint der Hinweis, wenn eine Aufgabe fertig ist.
-1292|die Benachrichtigung erscheint unter dem Namen „Windows PowerShell“; so handhabt Windows Apps ohne Installationsprogramm.
-1293|Standardordner:
-1294|Ändern…
-1295|Standardordner für Downloads
-1296|Über
-1297|Version:
-1298|nicht gefunden
-1299|wird geprüft…
-1300|Projekt:
-1301|Automatisierung (KI-Agenten und Befehlszeile)
-1302|KI-Agenten (Claude, Cursor, VS Code…) können alle Werkzeuge von Conver über MCP nutzen. Fügen Sie die Konfiguration unten in die MCP-Datei Ihres Agenten ein.
-1303|Programm:
-1304|MCP-Konfiguration kopieren
-1305|Befehlszeilen-Beispiel kopieren
-1306|"{}" image_convert foto.png --format webp
-1307|In der Befehlszeile: conver-cli help  •  conver-cli <Werkzeug> Dateien… --Option Wert
-1308|Windows-Integration
-1309|„Mit Conver öffnen“ im Rechtsklickmenü anzeigen (Bilder, Videos, Audios und PDFs)
-1310|Das Menü konnte nicht geändert werden: {e}
-1311|Unter Windows 11 findest du die Option unter „Weitere Optionen anzeigen“. Wenn du den Conver-Ordner verschiebst, deaktiviere und aktiviere dies erneut.
-1312|Updates
-1313|Beim Start nach einer neuen Conver-Version suchen (fragt GitHub ab)
-1314|✔ du hast die neueste Version ({})
-1315|Version {} verfügbar
-1316|Jetzt prüfen
-1317|„Jetzt aktualisieren" lädt das neue Installationsprogramm, prüft die Signatur und installiert ohne Rückfragen: Conver schließt sich und öffnet sich von selbst wieder, mit denselben Einstellungen.
-1318|„Jetzt aktualisieren" lädt die neue portable Version, prüft die Signatur und ersetzt die Dateien in diesem Ordner (der Ordner dados bleibt erhalten): Conver schließt sich und öffnet sich von selbst wieder.
-1319|Diese Kopie wurde nicht mit dem Installationsprogramm installiert und ist nicht die portable Version: Laden Sie die neue Version von der Website.
-1320|yt-dlp (Download-Engine)
-1321|Websites ändern sich oft. Wenn Downloads nicht mehr funktionieren, aktualisiere yt-dlp (lädt die offizielle Version von GitHub und prüft die Signatur).
-1322|yt-dlp aktualisieren
-1323|Neueste Version von yt-dlp wird heruntergeladen…
-1324|Du hattest bereits die neueste Version ({after}).
-1325|Aktualisiert: {before} → {after}.
-1326|✔ {text}
-1327|Aktualisierung fehlgeschlagen.
-1328|Conver {} wird heruntergeladen…
-1329|Wird installiert… Conver schließt sich und öffnet sich von selbst wieder.
-1330|Jetzt aktualisieren
-1331|Neue Conver-Version verfügbar: {}
-1332|Neuigkeiten
-1333|Nicht jetzt
-1334|der Anfang ({}) liegt nach dem Ende der Datei ({}).
-1335|das Ende muss nach dem Anfang liegen.
-1336|{range} • {}
-1337|es bleibt kein Abschnitt übrig.
-1338|die Dauer der Datei konnte nicht gelesen werden.
-1339|{} Datei(en) • {} • {}
-1340|im Präzise-Modus erledigt: {}
-1341|mit diesen Einstellungen wurde keine Pause gefunden (versuchen Sie eine höhere Lautstärkegrenze oder eine kürzere Pause).
-1342|es bliebe nur Stille übrig: die Datei scheint mit diesen Einstellungen stumm zu sein.
-1343|{} Pause(n) entfernt • {} → {} • {}
-1344|füge mindestens 2 Videos hinzu.
-1345|{} hat kein Video.
-1346|{} Videos • {}{extra} • {}
-1347|{e} — wenn sich die Videos unterscheiden, nutze „Neu kodieren“
-1348|{label}×{d}
-1349|Ton entfernt • {}
-1350|{n} Bilder im Ordner {}
-1351|Lautstärke auf {lufs} LUFS eingestellt
-1352|Rauschen entfernt (KI)
-1353|Rauschen entfernt (stark)
-1354|Rauschen entfernt
-1355|Stimme verbessert • {lufs} LUFS
-1356|der Anfang liegt nach dem Ende des Videos.
-1357|{} → {} • {} fps • {}
-1358|9:16 (Reels/TikTok)
-1359|1:1 (Feed)
-1360|4:5 (Instagram)
-1361|16:9 (YouTube)
-1362|wähle eine Drehung, Spiegelung oder einen Zuschnitt.
-1363|Untertitel konnten nicht gelesen werden: {e}
-1364|Untertitel: {}
-1365|{} hat keinen Ton.
-1366|die Videodauer konnte nicht gelesen werden.
-1367|mit dem Originalton gemischt
-1368|anstelle des Originaltons
-1369|{} {how} • Lautstärke {volume}%
-1370|füge mindestens 2 Dateien hinzu.
-1371|{} Dateien • {} • {}
-1372|Unschärfe {}
-1373|Wählen Sie mindestens eine Anpassung.
-1374|Videoformat umwandeln
-1375|Video komprimieren
-1376|Videoausschnitt schneiden
-1377|Markieren Sie einen oder mehrere Abschnitte zum Behalten oder Entfernen, auch ineinander.
-1378|Schneiden
-1379|Ton entfernen / Einzelbilder extrahieren
-1380|Audioformat umwandeln
-1381|Markieren Sie einen oder mehrere Abschnitte eines Songs oder einer Aufnahme zum Behalten oder Entfernen.
-1382|Normalisieren
-1383|Audio komprimieren
-1384|Video zu GIF
-1385|GIF erstellen
-1386|Video drehen und zuschneiden
-1387|Entfernen Sie automatisch die Pausen aus Videos und Audios, für durchgehende Sprache (Jump Cut).
-1388|Verbessern
-1389|Ausgabeformat:
-1390|Komprimieren nach:
-1391|Endgröße
-1392|Gewünschte Größe:
-1393|jedes Video hat ungefähr diese Größe (2 Durchgänge, langsamer)
-1394|Kodierung:
-1395|H.264 (kompatibel)
-1396|H.265 (kleiner, langsamer)
-1397|Audio:
-1398|64 kbps
-1399|96 kbps
-1400|Das Ergebnis wird als MP4 mit dem Suffix _comprimido gespeichert.
-1401|Schnell (verlustfrei)
-1402|Genau (neu kodieren)
-1403|Schneidet genau an den angegebenen Zeiten; dauert länger, weil die Datei neu kodiert wird.
-1404|Genau am Punkt: Nur Anfang und Ende jedes Abschnitts werden neu geschrieben, der Rest des Videos wird verlustfrei kopiert. Der Ton wird neu geschrieben. Für H.264 in MP4, MOV und MKV; sonst wird Präzise verwendet.
-1405|Sofort und verlustfrei; bei Videos kann der Schnitt einige Sekunden vor dem Anfang liegen.
-1406|Neu kodieren (empfohlen)
-1407|Schnell (nur aneinanderhängen)
-1408|Funktioniert mit unterschiedlichen Videos: alle erhalten die Auflösung des ersten, bei Bedarf mit Rändern. Speichert als MP4.
-1409|Sofort, funktioniert aber nur, wenn alle Videos dasselbe Format, dieselbe Auflösung und Kodierung haben.
-1410|Mit ↑ und ↓ in der Liste änderst du die Reihenfolge.
-1411|Benutzerdefiniert:
-1412|Ton behalten (mit beschleunigt/verlangsamt)
-1413|Ton entfernen
-1414|Einzelbilder extrahieren
-1415|Ein Bild alle:
-1416|PNG (verlustfrei)
-1417|Die Bilder werden in einem Ordner <Videoname>_frames gespeichert.
-1418|Das Video wird ohne Neukodierung kopiert: schnell und ohne Qualitätsverlust.
-1419|WAV und FLAC sind verlustfrei: es gibt keine Qualität zu wählen.
-1420|Ziel-Lautstärke:
-1421|Laut (−14, Streaming)
-1422|Standard (−16)
-1423|Leise (−23, TV)
-1424|Bei Videos wird das Bild verlustfrei kopiert; nur der Ton wird neu kodiert.
-1425|Stärke:
-1426|Leicht (nur Rauschen)
-1427|Mittel (KI)
-1428|Die KI-Option (RNNoise) wurde für Stimmen trainiert: sie säubert Sprache, Podcasts und Kurse gut, kann aber Musik dämpfen.
-1429|Kürzeste Pause:
-1430|Lautstärkegrenze:
-1431|Puffer:
-1432|Pausen, die länger als die kürzeste und leiser als die Grenze sind, werden entfernt. Der Puffer lässt vor und nach der Sprache etwas Luft. Bei Hintergrundrauschen die Grenze erhöhen (z. B. −30 dB).
-1433|Endlautstärke:
-1434|Rauschen:
-1435|Auch das Hintergrundrauschen entfernen (KI)
-1436|Schneidet dumpfe Bässe weg, hebt die Sprache hervor, mildert die „s“, fängt Spitzen ab und stellt die Lautstärke ein. In Videos wird das Bild verlustfrei kopiert.
-1437|MP3 (kompatibel)
-1438|OPUS (kleiner)
-1439|Bitrate:
-1440|160 kbps
-1441|Kanäle:
-1442|In Mono umwandeln (halbe Größe; gut für Sprache)
-1443|64–96 kbps ist ideal für Sprache und Podcasts; 128–160 kbps für Musik.
-1444|Anfang:
-1445|ausgewähltes Video: {}
-1446|Dauer:
-1447|Breite:
-1448|320 px
-1449|480 px
-1450|640 px
-1451|800 px
-1452|GIFs werden schnell groß: kurze Ausschnitte, 480 px und 12 fps bleiben meist unter 5 MB.
-1453|Ungültiger Anfang. Nutze das Format 00:01:30 (oder nur Sekunden).
-1454|Drehen:
-1455|Nicht drehen
-1456|Spiegeln:
-1457|Horizontal ↔
-1458|Zuschneiden:
-1459|Der Zuschnitt ist zentriert. Der Ton wird verlustfrei kopiert.
-1460|Untertitel:
-1461|automatisch (gleicher Name wie das Video)
-1462|Untertitel wählen
-1463|Automatisch
-1464|Für das ausgewählte Video gefunden: {}
-1465|Keine Untertitel mit dem Namen des ausgewählten Videos. Wähle die Datei.
-1466|Jedes Video nutzt die Untertitel mit seinem Namen (video.srt), oder wähle eine Datei für alle.
-1467|Textgröße:
-1468|Musik:
-1469|Alle Dateien
-1470|Musik wählen
-1471|Mit der Musik mischen
-1472|Durch die Musik ersetzen
-1473|Musiklautstärke:
-1474|Wiederholen:
-1475|Musik wiederholen, wenn sie kürzer als das Video ist
-1476|Für Hintergrundmusik unter Sprache passen meist 20–40 %. Das Bild wird verlustfrei kopiert.
-1477|Mit ↑ und ↓ in der Liste änderst du die Reihenfolge. Videos gehen auch (ihr Ton wird verwendet).
-1478|{} Dateien
-1479|{} Videos
-1480|keine Untertitel mit dem Namen des Videos; wähle die Untertiteldatei.
-1481|wähle die Musik.
-1482|Transkription (Whisper)
-1483|Gesang und Instrumental trennen (UVR)
-1484|Objekt entfernen (LaMa)
-1485|Objekt mit einem Klick entfernen (SlimSAM)
-1486|Bild erzeugen — schnell (DreamShaper 8)
-1487|Bild erzeugen — SDXL Lightning
-1488|Bild erzeugen — Z-Image Turbo (am besten)
-1489|Bild bearbeiten (FLUX.2 klein)
-1490|Bilder einordnen (SigLIP 2)
-1491|Geräusche einordnen (CLAP)
-1492|Sprach-KI (Qwen 3.5 2B)
-1493|Stimme (Piper)
-1494|Natürliche Stimme (Kokoro)
-1495|Foto restaurieren (GFPGAN)
-1496|Foto einfärben (DDColor)
-1497|Untertitel, Transkribieren, Live-Diktat und Übersetzen und vertonen
-1498|Hintergrund entfernen: Klicken Sie auf einen Bildteil, und er verschwindet; Transparenz bleibt
-1499|Bild in 512 px erzeugen: am leichtesten, für schwache Grafikkarten
-1500|Bild in 1024 px erzeugen (Grafikkarte mit 6 GB oder mehr)
-1501|Bild in 1024 px erzeugen: bestes Ergebnis, versteht lange Anfragen und schreibt Text ins Bild
-1502|Ein Bild bearbeiten, indem du schreibst, was sich ändern soll („mach es zur Nacht“, „tausche die Kleidung“)
-1503|Knoten „Lokale KI: einordnen“ in Abläufen, mit Bildern und Videos
-1504|Knoten „Lokale KI: einordnen“ in Abläufen, mit Audiodateien
-1505|Untertitel übersetzen und Texte in Abläufen einordnen
-1506|Text zu Sprache und Synchronisation, mit der Stimme der Conver-Sprache
-1507|Die natürlichsten Stimmen zum Synchronisieren und Vorlesen: Portugiesisch, Englisch, Spanisch, Französisch, Italienisch und Hindi
-1508|Foto restaurieren: stellt unscharfe Gesichter in alten Fotos wieder her
-1509|Foto einfärben: färbt Schwarzweißfotos ein
-1510|{} konnte nicht gelöscht werden (wird es verwendet?).
-1511|Umwandeln und komprimieren
-1512|Videos für soziale Netzwerke
-1513|Podcast und Audio
-1514|Dokumente und PDF
-1515|Automatisierung mit Abläufen
-1516|Mit KI erstellen
-1517|Bilder, Videos und Audios in anderem Format oder kleiner
-1518|Untertitel, Schnitte, Hochformat-Video, Übersetzung
-1519|Stimme verbessern, transkribieren, Stimme und Musik trennen
-1520|PDFs zusammenführen und teilen, OCR, Tabellen nach Excel
-1521|Fotos, Geräusche und Texte automatisch nach Thema sortieren
-1522|Bilder erzeugen, Objekte entfernen, einen Text vorlesen
-1523|Schon in Conver enthalten, ohne Download: Hintergrund entfernen, mit KI vergrößern, Rauschen entfernen, Gesichter verpixeln und OCR.
-1524|{} {name}…
-1525|Lade
-1526|✔ {name}
-1527|✖ {name}: {}
-1528|{ok} Paket(e) heruntergeladen.
-1529|✔ {} ist auf diesem Computer bereit.
-1530|{} ({}) wird einmal heruntergeladen, beim ersten Gebrauch oder jetzt unter Einstellungen → KI-Modelle.
-1531|Conver — fertig
-1532|Conver — Fehler
-1533|die Sprache {lang} ist für OCR in Windows nicht installiert.
-1534|Bild konvertieren
-1535|Bild komprimieren
-1536|Drehen und zuschneiden
-1537|Farben anpassen
-1538|Bilder zu PDF
-1539|Video konvertieren
-1540|Untertitel im Video
-1541|Audio konvertieren
-1542|Untertitel übersetzen und synchronisieren
-1543|Mit lokaler KI klassifizieren
-1544|Download
-1545|Untertitelsprachen
-1546|Mikrofone und Fenster
-1547|Voreinstellungen auflisten
-1548|Abläufe auflisten
-1549|Ablauf ansehen
-1550|Knotentypen
-1551|Ablauf speichern
-1552|Ablauf löschen
-1553|Ablaufverlauf
-1554|Ablauf ausführen
-1555|Vom Benutzer abgebrochen.
-1556|[{}/{n}] {name}
-1557|✔ {name}   {info}
-1558|Fertig: {ok} von {n} Datei(en).
-1559|Wird verarbeitet…
-1560|✔ {}   {info}
-1561|Fertig.
-1562|Bildgröße ändern
-1563|Bildformat umwandeln
-1564|Drehen, spiegeln und zuschneiden
-1565|Vergrößern
-1566|PDF erstellen
-1567|Breite und Höhe müssen positive ganze Zahlen sein.
-1568|Gib die Breite und/oder die Höhe in Pixeln an.
-1569|keine Vorschau
-1570|Pixel
-1571|Seitenverhältnis beibehalten
-1572|Mit beibehaltenem Seitenverhältnis passt das Bild in die angegebene Breite/Höhe.
-1573|Leicht = kaum sichtbarer Verlust  •  Stark = viel kleinere Datei
-1574|Symbole sind höchstens 256×256; größere Bilder werden verkleinert.
-1575|Vertikal ↕
-1576|JPG, PNG und WEBP: nur die Metadaten werden gelöscht, das Bild wird nicht neu komprimiert.
-1577|Hat das Foto eine Kameradrehung, wird sie zuerst angewendet, damit das Bild nicht seitlich liegt.
-1578|Transparent speichert als PNG. Das erste Bild dauert ein paar Sekunden, bis das Modell geladen ist.
-1579|⚠ KI-Modell nicht gefunden: lege silueta.onnx in den Ordner modelos.
-1580|Vergrößern:
-1581|Ideal für kleine Fotos, Screenshots und alte Bilder. Große Bilder dauern länger (die Vorschau auch).
-1582|⚠ KI-Modell nicht gefunden: legen Sie realesr-general-x4v3.onnx in den Ordner modelos.
-1583|Seitengröße:
-1584|Mit ↑ und ↓ in der Liste änderst du die Reihenfolge der Seiten.
-1585|Ergebnis
-1586|Füge ein Bild hinzu, um die Vorschau zu sehen
-1587|Ergebnis: {}×{}  •  {}   ({})
-1588|Vorschau wird erstellt…
-1589|Seite {}  •
-1590|{page}Original: {}×{}  •  {orig_size}
-1591|Wird geladen…
-1592|Dieses Bild konnte nicht geöffnet werden.
-1593|{} Bilder
-1594|{pages} Seite(n) • {}
-1595|Nicht verwenden
-1596|aus dem Video
-1597|automatisch
-1598|automatische Übersetzung
-1599|Original (die im Video gesprochene Sprache)
-1600|Sprachen werden gesucht…
-1601|dieses Video hat keine Untertitel.
-1602|{} Sprache(n)
-1603|Sprachen anzeigen
-1604|Datei:
-1605|SRT (mit Zeiten)
-1606|TXT (nur Text)
-1607|Lädt einen einzigen Untertitel ohne das Video: den der gesprochenen Sprache oder den unter Sprachen anzeigen gewählten (die des Videos und die automatischen Übersetzungen von YouTube). Automatische kommen ohne die wiederholten Zeilen.
-1608|Videos und Musik herunterladen
-1609|{n} Links — werden nacheinander heruntergeladen
-1610|Füge hier den Link zum Video, Song oder zur Playlist ein (einen oder mehrere, einen pro Zeile)
-1611|MP4 (Video)
-1612|MP3 (Audio)
-1613|Lädt nur das Titelbild (.jpg) herunter, ohne das Video.
-1614|Browser-Anmeldung:
-1615|für Websites mit Konto (Instagram, Facebook). Schließe den Browser vor dem Download.
-1616|Zusätzlich laden:
-1617|Untertitel (.srt, in der Originalsprache)
-1618|Titelbild (.jpg)
-1619|Ganze Playlist herunterladen (wenn der Link eine Playlist ist)
-1620|Lade nur Inhalte herunter, zu deren Download du berechtigt bist.
-1621|Wähle einen gültigen Ausgabeordner.
-1622|[Link {}/{n}]
-1623|{prefix}Informationen werden abgerufen…
-1624| ({failed} Link(s) mit Fehler)
-1625|Fertig: {total} Datei(en) heruntergeladen{errors}.
-1626|ungültiges Bild.
-1627|{}: PDF konnte nicht geöffnet werden ({e})
-1628|{} ist passwortgeschützt.
-1629|füge mindestens 2 PDFs hinzu.
-1630|ungültiger Bereich: „{part}“. Nutze z. B. 1-3, 7, 10-
-1631|Seite {a} existiert nicht (die PDF hat {total}).
-1632|gib die Seiten an, z. B. 1-3, 7
-1633|ungültige Seite: "{part}" (das PDF hat {total}).
-1634|gib mindestens eine Seite an.
-1635|das PDF muss mindestens eine Seite behalten.
-1636|das PDF hat keinen Seitenbaum.
-1637|das PDF hat keine Seite {n} (es hat {total}).
-1638|Seite {n} konnte nicht gelesen werden.
-1639|{n} Seiten ({removed} entfernt)
-1640|{n} Seiten
-1641|{} von {total} Seiten
-1642|{total} PDFs im Ordner {}
-1643|{} ist passwortgeschützt; entfernen Sie zuerst das Passwort.
-1644|das PDF war bereits optimiert (keine Verkleinerung)
-1645|{changed} Bild(er) neu komprimiert • {}
-1646|Passwort eingeben.
-1647|{} ist bereits passwortgeschützt.
-1648|Schutz nicht möglich: {e}
-1649|mit Passwort geschützt (AES-128)
-1650|falsches Passwort.
-1651|Passwort entfernt
-1652|Geschütztes PDF: Passwort eingeben.
-1653|das PDF konnte nicht geöffnet werden ({})
-1654|{} Bild(er) im Ordner {}
-1655|{done} Seite(n) mit erkanntem Text • {words_total} Wörter
-1656| • {skipped} hatten schon Text
-1657|keine Tabelle im PDF gefunden.
-1658|kein Text im PDF gefunden.
-1659|{rows} Zeile(n) auf {} Seite(n)
-1660|Text zu lang für einen QR-Code.
-1661|die Aufnahme wurde beendet.
-1662|von diesem Mikrofon kam kein Ton. Wähle einen anderen Eingang aus der Liste (z. B. „Mikrofon (…)“).
-1663|das Mikrofon reagiert nicht mehr.
-1664|dieses Video ist schon vertikal (oder schmaler als das gewählte Format).
-1665|kein Gesicht gefunden: die Mitte wurde behalten
-1666|folgt dem Gesicht
-1667|doppelter Name
-1668|eine Datei mit diesem Namen gibt es schon
-1669|das DDColor-Modell konnte nicht entpackt werden.
-1670|kein Gesicht gefunden
-1671|{} Gesicht(er) restauriert
-1672|es wurde nichts aufgenommen.
-1673|der temporäre Ordner konnte nicht erstellt werden: {e}
-1674|die Teile der Aufnahme konnten nicht zusammengefügt werden: {e}
-1675|UVR MDX-Net (67 MB)
-1676|Nur Instrumental (Karaoke)
-1677|Speichern fehlgeschlagen: {}
-1678|das Audio ist zu kurz (weniger als eine halbe Sekunde).
-1679|{} • {dur}
-1680|funktioniert nur mit MP4, MOV und MKV
-1681|die Datei hat kein Video
-1682|funktioniert nur mit H.264-Video
-1683|funktioniert nur mit 8-Bit-Video
-1684|funktioniert nicht mit Interlaced-Video
-1685|funktioniert nicht mit gedrehtem Video, etwa vom Handy
-1686|H.264-Profil nicht unterstützt
-1687|die Videoinformationen konnten nicht gelesen werden.
-1688|YouTube bat um eine Pause; neuer Versuch in {} s…
-1689|YouTube hat Anfragen zur automatischen Übersetzung begrenzt. Versuchen Sie es in ein paar Minuten erneut, oder laden Sie den in der Originalsprache und nutzen Sie Übersetzen und vertonen.
-1690|YouTube hat die Anfragen begrenzt. Versuchen Sie es in ein paar Minuten erneut.
-1691|Fehler {} beim Herunterladen des Untertitels
-1692|der Download des Untertitels ist fehlgeschlagen.
-1693|der Untertitel kam in einem unerwarteten Format.
-1694|der Untertitel kam leer an.
-1695|der Untertitel konnte nicht gespeichert werden: {}
-1696|Untertitel werden gesucht…
-1697|Untertitel wird geladen: {}
-1698|keine Untertitel gefunden.
-1699|{} → {} ({sign}{:.0}%)
-1700|Ausgewogen (264 MB)
-1701|Genau (574 MB)
-1702|Whisper base (82 MB)
-1703|Whisper small (264 MB)
-1704|Whisper large-v3 turbo (574 MB)
-1705|Automatisch erkennen
-1706|Portugiesisch
-1707|Englisch
-1708|Spanisch
-1709|Französisch
-1710|Deutsch
-1711|Italienisch
-1712|Russisch
-1713|Chinesisch
-1714|Japanisch
-1715|Koreanisch
-1716|Arabisch
-1717|Hindi
-1718|Türkisch
-1719|Polnisch
-1720|Ukrainisch
-1721|Niederländisch
-1722|Indonesisch
-1723|Vietnamesisch
-1724|Persisch
-1725|Whisper konnte nicht gestartet werden: {e}
-1726|Whisper-Fehler: {}
-1727|Whisper hat keine Datei erzeugt.
-1728|{words} Wörter • {}
-1729|Whisper hat kein Ergebnis erzeugt.
-1730|ungültige WAV
-1731|WAV ohne Daten
-1732|Piper nicht gefunden (Ordner bin\piper).
-1733|die Stimme hat kein Audio erzeugt.
-1734|keine Sätze zum Übersetzen.
-1735|unbekannte Sprache: {code}
-1736|die Synchronisation konnte nicht zusammengefügt werden.
-1737| • {faster} Satz/Sätze beschleunigt, damit sie passen
-1738|{} Satz/Sätze synchronisiert{extra}
-1739|nichts zu tun: wähle übersetzen und/oder synchronisieren.
-1740|{} Satz/Sätze übersetzt
-1741|Kein Zeitplan.
-1742|ungültige Uhrzeit; nutze HH:MM, etwa 08:30.
-1743|die Aufgabenplanung konnte nicht genutzt werden: {e}
-1744|die Aufgabenplanung hat abgelehnt: {msg}
-1745|Geplant für {h:02}:{m:02}.
-1746|Der überwachte Ordner existiert nicht.
-1747|Ordner wird überwacht.
-1748|Läuft mit {n} neuen Datei(en)…
-1749|{when}: {n} Datei(en), {outs} Ergebnis(se){}
-1750|, {fails} Fehler
-1751|{when}: Fehler — {e}
-1752|Conver — Ablauf fertig
-1753|Conver — Ablauf mit Fehlern
-1754|Ungültiges Ende. Nutze das Format 00:02:45 (oder nur Sekunden).
-1755|Das Ende muss nach dem Anfang liegen.
-1756|Ende:
-1757|bis zum Ende
-1758|+ Abschnitt behalten
-1759|+ Abschnitt entfernen
-1760|Anfang hier
-1761|Ende hier
-1762|Ergebnis: {} Datei(en) • {} von {}
-1763|Schnittdatei lesen
-1764|Schnittdatei speichern
-1765|Bei mehreren Dateien nutzen die mit einer gleichnamigen .cortes.json daneben ihre eigene; die anderen die Abschnitte oben.
-1766|Ein zu entfernender Abschnitt in einem behaltenen öffnet dort eine Lücke. Bei einer Datei pro Abschnitt kann einer im anderen liegen, und beide kommen vollständig heraus.
-1767|Im Schnell-Modus beginnt ein Schnitt {} s vor der Marke, am vorherigen Keyframe. Für den exakten Punkt nutzen Sie Intelligent.
-1768|Im Modus „Schnell“ landet jede Naht auf dem nächsten Keyframe, und etwas vom Entfernten kann bleiben. Für den exakten Schnitt nutzen Sie „Präzise“.
-1769|Portugiesisch (Brasilien) — Faber, männlich
-1770|Portugiesisch (Brasilien) — Cadu, männlich
-1771|Portugiesisch (Brasilien) — Jeff, männlich
-1772|Englisch (USA) — Amy, weiblich
-1773|Englisch (USA) — Lessac, weiblich
-1774|Spanisch (Spanien) — Davefx, männlich
-1775|Spanisch (Mexiko) — Claude, männlich
-1776|Deutsch — Thorsten, männlich
-1777|Italienisch — Paola, weiblich
-1778|das MP3 konnte nicht erstellt werden.
-1779|in diesem Text gibt es nichts zu sprechen.
-1780|Piper konnte nicht gestartet werden: {e}
-1781|Piper hat kein Audio erzeugt.
-1782|konnte nicht in MP3 umgewandelt werden.
-1783|Wie Windows
-1784|Mitternacht
-1785|Wald
-1786|Amethyst
-1787|Sand
-1788|Hoher Kontrast
-1789|Video
-1790|Videos
-1791|Audio
-1792|Audios
-1793|Suchen
-1794|Warteschlange
-1795|Einstellungen
-1796|Werkzeug suchen
-1797|Strg+K
-1798|Dateien hier ablegen, um zu beginnen
-1799|oder klicken zum Auswählen
-1800|Strg+V fügt einen Screenshot ein
-1801|Zuletzt verwendet
-1802|+ Hinzufügen
-1803|Aus der Liste entfernen
-1804|Kein Werkzeug öffnet diesen Dateityp.
-1805|Was damit tun
-1806|↑ ↓ zum Auswählen, Enter zum Öffnen mit den {} Datei(en) vom Startbildschirm, Esc zum Schließen
-1807|↑ ↓ zum Auswählen, Enter zum Öffnen, Esc zum Schließen
-1808|Aufgaben laufen weiter, während Sie andere Werkzeuge nutzen.
-1809|Noch keine Aufgaben.
-1810|Aufgabe
-1811|Erledigte entfernen
-1812|diese Conver-Kopie wurde nicht mit dem Installationsprogramm installiert und ist nicht die portable; laden Sie sie von der Website.
-1813|die neue Version hat keine Datei für diese Conver-Kopie; laden Sie sie von der Website.
-1814|die neue Version hat keine Prüfsummen veröffentlicht; laden Sie sie von der Website.
-1815|die Update-Datei steht nicht in der Prüfsummenliste; laden Sie sie von der Website.
-1816|das Update konnte nicht entpackt werden: {e}
-1817|das Update konnte nicht entpackt werden.
-1818|das Installationsprogramm konnte nicht gestartet werden: {e}
-1819|das Update konnte nicht gestartet werden: {e}
-1820|automatisches Update für diese Kopie nicht verfügbar.
-1821|Das Update konnte nicht abgeschlossen werden: {e}
-1822|das Vergrößerungsmodell wurde nicht gefunden (Ordner modelos).
-1823|das Bild hätte mehr als {MAX_SIDE} Pixel Seitenlänge; verkleinern Sie es vorher oder nutzen Sie 2×.
-1824|MP3 (nur Audio)
-1825|{mb} MB sind zu wenig für {:.0} s Video (mindestens ≈ {:.1} MB).
-1826|Bilder komprimieren
-1827|Bilder umwandeln
-1828|Videos komprimieren
-1829|Videos umwandeln
-1830|Audios umwandeln
-1831|✖ der Ordner {OUT_FOLDER} konnte nicht erstellt werden: {e}
-1832|Überwache {} — {}
-1833|Die Ergebnisse landen im Unterordner „{OUT_FOLDER}“.
-1834|Ordner wird überwacht… ({count} verarbeitet)
-1835|Verarbeite {name}…
-1836|{name}: {info}
-1837|{name}: {e}
-1838|Gestoppt. {count} Datei(en) verarbeitet.
-1839|schreib den Text des Wasserzeichens.
-1840|wähle das Bild des Logos.
-1841|{} konnte nicht gelesen werden: {e}
-1842|Wasserzeichen im Video
-1843|Wasserzeichen
-1844|{label} • {}
-1845|Willkommen bei Conver
-1846|Wofür wirst du Conver nutzen? Wähle so viel du willst: Conver schlägt dann vor, welche KI-Modelle sich zum Herunterladen lohnen. An den Werkzeugen ändert sich nichts, alle bleiben im Menü.
-1847|Ohne Auswahl zeigt Conver alle Modelle.
-1848|Weiter
-1849|Einige Werkzeuge nutzen Modelle, die nicht im Conver-Download enthalten sind. Lade jetzt, was du brauchst, oder warte bis zum ersten Öffnen des Werkzeugs: Es nennt vorher die Größe.
-1850|Der Download läuft im Hintergrund weiter, während du Conver benutzt.
-1851|Zurück
-1852|Loslegen
-1853|{} laden und loslegen
-1854|Ohne Download loslegen
-1855|Dateien auswählen
-1856|Keine Dateien
-1857|1 Datei
-1858|{n} Dateien
-1859|Reihenfolge:
-1860|Dateien hierher ziehen
-1861|oder klicken zum Auswählen
-1862|{w}×{h}  •  {size}
-1863|{t}  •  {size}
-1864|{}º  •  {sub}
-1865|Hier erscheint die Tonspur
-1866|0 dB
-1867|{d:.1} dB
-1868|Warte auf Ton vom Mikrofon…
-1869|⚠ Fast kein Ton: sprich näher oder erhöhe die Mikrofonlautstärke in Windows.
-1870|Etwas leise: sprich näher am Mikrofon.
-1871|✔ Guter Pegel.
-1872|Gleicher Ordner wie die Originaldatei
-1873|Ausgabeordner wählen
-1874|Zum Hinzufügen loslassen
-1875|Bilder und Videos landen im richtigen Werkzeug
+59|Hintergrundfarbe
+60|Freistellen
+61|Normal
+62|Detailliert (langsam)
+63|Lädt beim ersten Mal das Modell herunter (224 MB).
+64|Feineinstellung
+65|Inneres des Objekts
+66|Bei einer Umrisszeichnung bewahrt „Behalten“ die dunklen Teile im Inneren; „Entfernen“ stanzt Löcher aus, wie die Mitte des Buchstabens O. Hat der Umriss eine Lücke, malen Sie „Behalten“ darüber, um sie zu schließen.
+67|Kante
+68|Scharf
+69|Weich (Haare, Fell)
+70|Genauigkeit
+71|Höher schneidet mehr (nur was sicher das Motiv ist); niedriger behält mehr (Schatten, lose Haare).
+72|Rand anpassen
+73|Positiv macht den Ausschnitt breiter, negativ schmaler.
+74| px
+75|Rand glätten
+76|Glatter Rand ohne „Treppen“
+77|Auf Standard zurücksetzen
+78|"Füllen (KI)" lädt beim ersten Mal das Modell LaMa herunter (208 MB).
+79|"Objekt entfernen" lädt beim ersten Mal das Modell SlimSAM herunter.
+80|auf diesem Bild ist nichts markiert.
+81|konnte nicht gespeichert werden: {e}
+82|Hintergrund entfernt • {kept:.0}% des Bildes behalten
+83|Füge ein Bild hinzu, um zu beginnen.
+84|Male an, was bleiben soll
+85|Male an, was weg soll
+86|Klicke auf ein Objekt, um es zu entfernen
+87|Male an, was die KI löschen und füllen soll
+88|Vorschau wird aktualisiert…
+89|das Modell zum Entfernen des Hintergrunds wurde nicht gefunden (Ordner modelos).
+90|Das detaillierte Freistellen nutzt ein anderes KI-Modell (BiRefNet, 224 MB, wird beim ersten Mal heruntergeladen). Es trifft Haare und bewegte Hände besser, ist aber viel langsamer: etwa 15 s pro Foto auf einem normalen PC, gegenüber 1 bis 2 s beim normalen Freistellen.
+91|unerwartete Antwort des Modells.
+92|Reels
+93|Farbige Box
+94|Ein Wort nach dem anderen
+95|Erscheinen
+96|Klassisch
+97|Dunkler Balken
+98|die Datei hat kein Video.
+99|kein Gesprochenes im Video gefunden.
+100|der Untertitel konnte nicht gespeichert werden: {e}
+101|{} Wörter • {}
+102|ffmpeg fehlgeschlagen
+103|Videos
+104|So sieht der Untertitel in deinem Video aus
+105|Wird vorbereitet…
+106|Rechtsklick, um diesen Stil zu löschen.
+107|Animation:
+108|Wort für Wort hervorheben
+109|Effekt:
+110|Farbiges Wort
+111|Kasten
+112|Hüpfer
+113|Farben:
+114|Text
+115|Hervorhebung
+116|Kontur
+117|Position:
+118|Oben
+119|In der Mitte
+120|Unten
+121|Wörter zusammen:
+122|In Großbuchstaben
+123|Weitere Einstellungen
+124|Schriftart:
+125|Fett
+126|Kursiv
+127|Größe:
+128|Kontur:
+129|Schatten:
+130|Balken dahinter:
+131|Horizontal:
+132|Vertikal:
+133|Stil speichern:
+134|Name des Stils
+135|Speichern
+136|Video transkribieren
+137|Wird transkribiert…
+138|{} Wörter
+139|Fehler.
+140|Untertitel öffnen…
+141|✖ keine Sätze in der Datei gefunden.
+142|✔ {} Sätze
+143|✖ Untertitel konnte nicht gelesen werden: {e}
+144|.srt speichern…
+145|✔ Gespeichert: {}
+146|✖ konnte nicht gespeichert werden: {e}
+147|Füge ein Video hinzu, um zu beginnen.
+148|Transkribiere das Video (oder öffne einen .srt-Untertitel), um die Sätze hier zu sehen und zu korrigieren.
+149|Korrigiere Text und Zeiten jedes Satzes. Klicke auf die Nummer, um den Satz in der Vorschau zu sehen.
+150|Satz löschen
+151|Neuer Satz danach
+152|{n} Sätze  •  {words} Wörter
+153|Untertitel
+154|Untertitle Videos mit Whisper, auf deinem PC und offline: direkt einbrennen oder den Text vorher prüfen, als feste Zeilen oder Wort für Wort animiert.
+155|✖ keine Sprache im Video gefunden.
+156|✔ {} Sätze. Korrigiere, was nötig ist, und brenne sie ins Video ein.
+157|Modus:
+158|Text vorher prüfen
+159|Transkribiert das gewählte Video und zeigt die Sätze, damit du sie vor dem Einbrennen korrigierst.
+160|Transkribiert alle Videos der Liste und brennt die Untertitel ohne Pause ein.
+161|Gesprochene Sprache:
+162|Modell:
+163|Klicke oder ziehe in der Vorschau, um die Position zu ändern.
+164|Auch den Untertitel speichern (.ass)
+165|Ins Video einbrennen
+166|Untertiteln
+167|ungültiges Vokabular: {e}
+168|die KI hat den erwarteten Vektor nicht geliefert.
+169|konnte kein Bild aus dem Video lesen.
+170|das Bild konnte nicht geöffnet werden: {e}
+171|das Element hat keinen Text.
+172|Dropbox
+173|Google Drive
+174|kein OneDrive, Google Drive oder Dropbox auf diesem PC gefunden (App des Dienstes installieren und anmelden).
+175|unbekannter Dienst.
+176|der Ordner von {} wurde auf diesem PC nicht gefunden: installieren Sie die App und melden Sie sich an.
+177|{} konnte nicht erstellt werden: {e}
+178|der Webhook antwortete mit Fehler {}: {}
+179|der Webhook konnte nicht aufgerufen werden: {}
+180|{} Element(e) gesendet (Antwort {})
+181|{} Datei(en) gesendet
+182|Schnitt {}: „{}“ ist ungültig (Sekunden oder 1:30 verwenden).
+183|Schnitt {}: Objekt mit "start" und "end" erwartet.
+184|Schnitt {}: unbekanntes Feld „{}“.
+185|Schnitt {}: "start" fehlt.
+186|Schnitt {}: Das Ende muss nach dem Anfang liegen.
+187|Schnitt {}: "action" muss "keep" oder "remove" sein.
+188|ungültiges JSON: {}
+189|unbekanntes Feld „{}“.
+190|die Liste "cuts" fehlt.
+191|die Liste "cuts" ist leer.
+192|"output" muss "together" oder "separate" sein.
+193|"precise" muss true oder false sein.
+194|"mode" muss "fast", "precise" oder "smart" sein.
+195|{} konnte nicht gelesen werden: {}
+196|die Spracherkennung hat nicht geantwortet: {e}
+197|Modell wird vorbereitet…
+198|Modell wird heruntergeladen… {:.0}%
+199|kein freier Port für die Spracherkennung.
+200|die Spracherkennung konnte nicht gestartet werden: {e}
+201|die Spracherkennung wurde beim Laden des Modells beendet.
+202|die Spracherkennung hat zu lange zum Starten gebraucht.
+203|Hört zu… sprich einfach.
+204|Gestoppt: {e}
+205|Gestoppt.
+206|{size} • {}
+207|Blatt nicht gefunden (ganzes Foto)
+208|320 kbps
+209|192 kbps
+210|128 kbps
+211|yt-dlp nicht gefunden (sollte im Ordner bin sein).
+212|ffmpeg nicht gefunden (sollte im Ordner bin sein).
+213|Beste
+214|yt-dlp konnte nicht gestartet werden: {e}
+215|Verarbeitung mit ffmpeg…
+216|{prefix}Wird heruntergeladen: {title}   {speed}
+217|dieses Video hat kein Titelbild.
+218|diese Website verlangt eine Anmeldung. Wähle unter „Browser-Anmeldung“ den Browser, in dem du auf der Website angemeldet bist, und versuche es erneut.
+219|der Download ist fehlgeschlagen.
+220|Bild bearbeiten
+221|Ändere ein Bild mit KI auf deinem PC: beschreiben, malen oder variieren.
+222|Pinsel
+223|Wie bearbeiten:
+224|Änderung anfragen
+225|Malen und anfragen
+226|Bild variieren
+227|Was ändern
+228|z. B.: mach es zur Nacht mit Sternenhimmel; tausche das Hemd gegen ein blaues; entferne die Leute im Hintergrund
+229|Was in den gemalten Bereich soll
+230|z. B.: ein Strohhut; ein Fenster; rote Blumen
+231|Wie es aussehen soll
+232|z. B.: dieselbe Szene im Herbst; Aquarellstil
+233|Z-Image Turbo (am besten)
+234|SDXL Lightning
+235|Schnell
+236|Wie stark ändern:
+237|Wenig
+238|Mittel
+239|Viel
+240|Qualität:
+241|Schnell
+242|Besser (langsamer)
+243|Wie viele:
+244|Sprache:
+245|Die Anfrage mit der eingerichteten KI ins Englische übersetzen
+246|FLUX.2 klein 4B
+247|✔ Auf diesem Computer bereit.
+248|Wird einmal heruntergeladen, bei der ersten Bearbeitung ({}).
+249|Nutzt das Bearbeitungsmodell {what}; es ändert nur, was du verlangst, und behält den Rest. Ein paar Minuten pro Bild.
+250|Nur der gemalte Bereich ändert sich; der Rest des Bildes bleibt gleich.
+251|Erstellt ein neues, dem Original ähnliches Bild: „Wenig“ behält fast alles, „Viel“ ändert deutlich.
+252|Ergebnis
+253|Zum Öffnen klicken
+254|Dieses weiter bearbeiten
+255|Bearbeiten
+256|Anfrage wird übersetzt…
+257|Anfrage auf Englisch: {t}
+258|Ohne Übersetzung ({e}); der Text wird unverändert verwendet.
+259|Wird bearbeitet…
+260|✔ {} Bild(er) in {}
+261|Bereit.
+262|Die KI bearbeitet…
+263|Dateien
+264|Stapel-Umbenennung
+265|Benenne viele Dateien auf einmal um. Prüfe die neuen Namen vor dem Anwenden; Rückgängig ist möglich.
+266|Neue Namen
+267|Füge Dateien hinzu, um die neuen Namen zu sehen.
+268|→ {n}   ({why})
+269|Basisname:
+270|leer = aktuellen Namen behalten
+271|Text ersetzen:
+272|suchen
+273|durch
+274|ersetzen
+275|Hinzufügen:
+276|davor (Präfix)
+277|danach (Suffix)
+278|Nummerierung:
+279|Nummerieren
+280|beginnend bei
+281|Stellen
+282|Trennzeichen
+283|Schreibweise:
+284|kleinbuchstaben
+285|GROSSBUCHSTABEN
+286|Die Erweiterung (.jpg, .mp4…) bleibt immer erhalten. Die Dateien werden im selben Ordner umbenannt.
+287|{changed} Datei(en) werden umbenannt.
+288|Umbenennen
+289|✔ {} Datei(en) umbenannt.
+290|Rückgängig
+291|Ursprüngliche Namen wiederhergestellt.
+292|QR-Code-Generator
+293|Erstelle einen QR-Code aus einem Link, Text, WLAN oder Kontakt und speichere ihn als PNG-Bild.
+294|Inhalt
+295|https://… oder beliebiger Text
+296|Einfügen
+297|WLAN-Vorlage
+298|Ersetze in der WLAN-Vorlage NomeDaRede und SenhaDaRede durch die Daten deines Netzwerks.
+299|Farbe:
+300|Fehlerkorrektur:
+301|Niedrig
+302|Mittel
+303|Hoch
+304|Hohe Korrektur macht den Code dichter, aber er bleibt lesbar, auch wenn er schmutzig oder zerknittert ist.
+305|Vorschau
+306|Gib etwas ein, um ihn zu erzeugen
+307|PNG speichern…
+308|QR-Code
+309|✔ Gespeichert unter {}
+310|Bild kopieren
+311|✔ Kopiert; mit Strg+V einfügen.
+312|Verlauf
+313|Die letzten Umwandlungen und Downloads in Conver.
+314|Ja, löschen
+315|Abbrechen
+316|Verlauf löschen
+317|Hier ist noch nichts
+318|Dateien, die du umwandelst oder herunterlädst, erscheinen in dieser Liste.
+319|{} → {out}
+320|Datei existiert nicht mehr
+321|Im Ordner anzeigen
+322|Öffnen
+323|Füge ein PDF hinzu, um die Seiten zu sehen.
+324|Zieh die Seiten, um die Reihenfolge zu ändern. ⟲ ⟳ drehen und × löscht.
+325|Alles rückgängig
+326|Alle drehen ⟳
+327|{}  •  S. {page}
+328|Nach links drehen
+329|Nach rechts drehen
+330|Seite löschen
+331|{} Seite(n) im neuen PDF{}. Das Original bleibt unverändert.
+332|, {removed} gelöscht
+333|PDFs zusammenführen
+334|Füge mehrere PDFs in der Reihenfolge der Liste zu einem zusammen.
+335|Zusammenführen
+336|PDF teilen
+337|Bestimmte Seiten extrahieren (z. B. 1-3, 7) oder jede Seite als eigene PDF speichern.
+338|Teilen
+339|PDF komprimieren
+340|PDFs verkleinern, indem die enthaltenen Bilder neu komprimiert werden (Fotos, gescannte Seiten).
+341|Komprimieren
+342|PDF in Bilder
+343|Speichern Sie die PDF-Seiten als PNG- oder JPG-Bilder.
+344|Umwandeln
+345|PDF mit Passwort schützen
+346|Legen Sie ein Passwort zum Öffnen fest und wählen Sie, ob das PDF gedruckt oder kopiert werden darf.
+347|Schützen
+348|PDF-Passwort entfernen
+349|Entfernen Sie das Passwort eines eigenen PDFs (das aktuelle Passwort muss bekannt sein).
+350|Passwort entfernen
+351|Durchsuchbares PDF (OCR)
+352|Erkennt den Text gescannter PDFs mit der Windows-OCR: danach kann er durchsucht, markiert und kopiert werden.
+353|Text erkennen
+354|Seiten ordnen
+355|Ändere die Reihenfolge, drehe und lösche PDF-Seiten mit Vorschaubildern.
+356|PDF speichern
+357|PDF-Tabellen nach Excel
+358|Hol die Tabellen aus PDFs (auch gescannten) in eine Excel-Tabelle oder eine CSV, mit Zahlen, die sich gleich addieren lassen.
+359|Tabellen extrahieren
+360|PDF-Name:
+361|Die fertige PDF hat {total_pages} Seiten. Mit ↑ und ↓ änderst du die Reihenfolge.
+362|Seiten extrahieren
+363|Eine Seite pro Datei
+364|Seiten:
+365|„10-“ = ab Seite 10 bis zum Ende
+366|Die Seiten werden in einem Ordner <PDF-Name>_paginas gespeichert.
+367|Die ausgewählte PDF hat {n} Seiten.
+368|Stufe:
+369|Leicht
+370|Stark
+371|Leicht = fast verlustfrei  •  Stark = Bilder bis 1200 px, viel kleiner. Der Text verliert keine Qualität.
+372|Format:
+373|Auflösung:
+374|96 dpi (Bildschirm)
+375|150 dpi
+376|300 dpi (Druck)
+377|leer = alle  •  z. B.: 1-3, 7
+378|Passwort:
+379|nur falls das PDF eines hat
+380|Die Bilder werden in einem Ordner <PDF-Name>_imagens gespeichert.
+381|Passwort wiederholen:
+382|die Passwörter stimmen nicht überein
+383|Erlauben:
+384|Drucken
+385|Text kopieren
+386|Besitzerpasswort:
+387|gibt alles frei für alle, die es kennen
+388|Bewahren Sie das Passwort auf: ohne es lässt sich das PDF nicht öffnen.
+389|Aktuelles Passwort:
+390|Nur für eigene PDFs oder solche, die Sie ändern dürfen.
+391|Speichern als:
+392|Excel (.xlsx)
+393|Was extrahieren:
+394|Nur die Tabellen
+395|Die ganze Seite, in Spalten
+396|Jede Seite wird von der Windows-Texterkennung gelesen, daher klappt es auch mit gescannten PDFs. In Excel wird jede Seite ein Blatt und Zahlen (1.234,56 oder 1,234.56) werden echte Zahlen.
+397|Tabellen mit verbundenen Zellen oder umbrochenem Text brauchen in der Tabelle eventuell etwas Nacharbeit.
+398|Sprache des Textes:
+399|Automatisch (Windows-Sprachen)
+400|Seiten mit Text:
+401|Überspringen
+402|Neu erkennen
+403|Das Aussehen des PDFs ändert sich nicht: der erkannte Text liegt in einer unsichtbaren Ebene über den Seiten.
+404|Die ausgewählte PDF konnte nicht gelesen werden (möglicherweise beschädigt oder geschützt).
+405|{} PDFs
+406|{n} Seiten • {}
+407|Überwachter Ordner
+408|Wähle einen Ordner: alles, was dort landet, wird automatisch umgewandelt, solange Conver geöffnet ist.
+409|Ordner:
+410|keiner gewählt
+411|Auswählen…
+412|Zu überwachender Ordner
+413|Aktion:
+414|Umwandeln in:
+415|Auch die Dateien verarbeiten, die schon im Ordner liegen
+416|Die Ergebnisse landen im Unterordner „{}“. Die Originale werden nicht verändert.
+417|Überwacht…
+418|Überwachung starten
+419|Klicke auf „Abbrechen“, um die Überwachung zu beenden.
+420|alle
+421|optional
+422|Audiorekorder
+423|✔ Aufnahme gespeichert: {}  ({info})
+424|Nimm das Mikrofon (oder einen anderen Audioeingang des PCs) direkt als MP3, WAV oder M4A auf.
+425|✖ Die Aufnahme wurde beendet: {e}
+426|Mikrofon:
+427|Mikrofone werden gesucht…
+428|kein Audioeingang gefunden
+429|Liste aktualisieren
+430|WAV (verlustfrei)
+431|Speichern in:
+432|Ordner für Aufnahmen
+433|●  Aufnahme läuft
+434|Mikrofon wird getestet (nichts wird aufgenommen)
+435|Bereit zur Aufnahme
+436|Spur der letzten Aufnahme.
+437|Mit „Mikrofon testen“ siehst du den Pegel vor der Aufnahme.
+438|⚠ Von diesem Eingang kommt kein Ton. Stoppe und wähle ein anderes Mikrofon aus der Liste.
+439|■  Stopp
+440|●  Aufnehmen
+441|Test beenden
+442|Mikrofon testen
+443|Anhören
+444|Tipp: Ist die Liste leer, prüfe unter Windows-Einstellungen › Datenschutz › Mikrofon, ob Apps das Mikrofon verwenden dürfen.
+445|die Zwischenablage enthält kein Bild.
+446|Text aus Bild (OCR)
+447|Lies Text aus Screenshots, Dokumentfotos und Schildern mit der Texterkennung von Windows, ohne Internet.
+448|Gefundener Text
+449|.txt speichern
+450|Kopieren
+451|✔ Text kopiert.
+452|Klicke auf „Text lesen“, um den Text dieses Bildes zu erkennen.
+453|In diesem Bild wurde kein Text gefunden.
+454|Der Text erscheint hier. Du kannst ihn vor dem Kopieren korrigieren.
+455|Screenshot:
+456|Bild einfügen (Strg+V)
+457|mach einen Screenshot mit Win+Umschalt+S und füge ihn hier ein
+458|In Windows ist keine OCR-Sprache installiert. Installiere sie unter Einstellungen › Zeit und Sprache › Sprache.
+459|Weitere Sprachen: Windows-Einstellungen › Zeit und Sprache › Sprache › Sprache mit „Optische Zeichenerkennung“ hinzufügen.
+460|Text lesen
+461|[{}/{n}] Lese {name}…
+462|✔ {name}   {lines} Zeile(n)
+463|✖ {name}: {e}
+464|Fertig: {ok} von {n} Bild(ern).
+465|Dateiinformationen
+466|Sieh dir Details von Bildern, Videos, Audios und PDFs an: Auflösung, Dauer, Codecs, Kamera, Aufnahmeort und mehr.
+467|Füge eine Datei hinzu oder ziehe sie hierher, um ihre Informationen zu sehen.
+468|Alles kopieren
+469|✔ Informationen kopiert.
+470|Auf der Karte ansehen
+471|⚠ Dieses Foto enthält den Aufnahmeort. Nutze „Metadaten entfernen“, bevor du es teilst.
+472|Audios und Videos
+473|Transkribieren / untertiteln
+474|Wandeln Sie Sprache in Audios und Videos in Text und Untertitel (SRT/VTT) um, mit Whisper, auf Ihrem PC und offline.
+475|Ins Englische übersetzen
+476|Text (.txt)
+477|Untertitel (.srt)
+478|Web-Untertitel (.vtt)
+479|Der .srt-Untertitel bekommt denselben Namen wie das Video: Untertitel einbrennen und Player finden ihn selbst.
+480|Transkribieren
+481|Lieder
+482|Gesang und Instrumental trennen
+483|Entfernen Sie den Gesang aus einem Lied (Karaoke) oder isolieren Sie ihn mit künstlicher Intelligenz, auf Ihrem PC.
+484|Speichern:
+485|MP3 320 kbps
+486|Dauert etwa 15 bis 30 Sekunden pro Minute Musik, je nach Computer.
+487|Trennen
+488|Wähle ein Fenster
+489|❚❚  PAUSIERT
+490|●  REC
+491|Das Fenster ist minimiert oder wurde geschlossen.
+492|Vorschau wird geladen…
+493|Bildschirm aufnehmen
+494|Nimm den ganzen Bildschirm, einen Monitor, ein Fenster oder einen Bereich als MP4 auf, mit oder ohne Mikrofon.
+495|Aufnehmen:
+496|Ganzer Bildschirm
+497|Ein Monitor
+498|Ein Fenster
+499|Ein Bereich
+500|Bei mehreren Monitoren nimmt „Ganzer Bildschirm“ alle zusammen auf. Um nur einen aufzunehmen, wähle „Ein Monitor“.
+501|Monitor:
+502|kein Monitor gefunden
+503|Monitor
+504|Fenster:
+505|kein Fenster gefunden
+506|Bereich (px):
+507|Breite
+508|Höhe
+509|Leicht (kleinere Datei)
+510|Maximale Auflösung:
+511|Original
+512|Bilder pro Sekunde:
+513|Ohne Ton (Mikrofone werden gesucht…)
+514|Ohne Ton
+515|Optionen:
+516|Mauszeiger anzeigen
+517|Conver beim Start minimieren
+518|❚❚  Pausiert
+519|▶  Fortsetzen
+520|❚❚  Pause
+521|Ansehen
+522|Zum Pausieren oder Beenden zurück zu Conver wechseln (es bleibt in der Taskleiste). Pausierte Teile werden zu einer MP4 zusammengefügt.
+523|Voreinstellungen
+524|Ihre Lieblingseinstellungen, mit einem Klick nutzbar, per Befehlszeile oder durch einen KI-Agenten (MCP).
+525|Noch keine Voreinstellungen. Erstellen Sie unten die erste.
+526|Löschen
+527|Formular schließen
+528|+ Neue Voreinstellung
+529|Mitgelieferte wiederherstellen
+530|Name:
+531|Beschreibung:
+532|Werkzeug:
+533|Voreinstellung speichern
+534|✔ Voreinstellung gespeichert: {}
+535|Befehlszeile: conver-cli preset "{}" Dateien…
+536|Voreinstellung verwenden
+537|Verwende: {}
+538|Fertig: {} ok, {} mit Fehler.
+539|Gespeichert unter: {}
+540|Hauptbildschirm
+541|Objekt entfernen
+542|Übermale, was weg soll, und die KI füllt den Hintergrund.
+543|✖ das Bild konnte nicht geöffnet werden: {e}
+544|✔ Fertig. Male weiter, um mehr zu entfernen, oder speichere das Bild.
+545|Die KI füllt auf…
+546|Male an, was weg soll. Das Mausrad zoomt; Leertaste oder mittlere Taste verschieben das Bild.
+547|Bild speichern
+548|Zurück zum Original
+549|Wird entfernt…
+550|Text zu Sprache
+551|Mach aus Texten und Untertiteln eine Sprachaufnahme mit natürlicher Stimme, auf deinem PC und offline.
+552|Leeren
+553|Datei öffnen…
+554|Texte und Untertitel
+555|{n} Zeichen  •  ~{} Sprache
+556|Schreib oder füge den Text hier ein (oder zieh eine .txt- oder .srt-Datei ins Fenster).
+557|Stimme:
+558|{} (Kokoro)
+559|Geschwindigkeit:
+560|Langsam
+561|Sehr schnell
+562|✔ Stimme auf diesem Computer bereit.
+563|Kokoro-Stimme: natürlicher. Das Modell (92 MB) wird einmal heruntergeladen, beim ersten Gebrauch (die Signatur wird geprüft).
+564|Die Stimme (etwa 63 MB) wird einmal heruntergeladen, beim ersten Gebrauch (die Signatur wird geprüft).
+565|Sprachaufnahme erstellen
+566|Bild erzeugen
+567|Beschreibe ein Bild und die KI erstellt es auf deinem PC mit der Grafikkarte. Offline und ohne Limit.
+568|Was das Bild zeigt
+569|z. B.: eine Holzhütte in einem verschneiten Wald bei Sonnenuntergang, warmes Licht in den Fenstern
+570|Wird einmal heruntergeladen, beim ersten Bild ({}).
+571|Versteht lange Anfragen, Hände und Gesichter am besten und schreibt Text ins Bild. Am langsamsten: ein paar Minuten pro Bild (768 px bei schneller Qualität, 1024 px bei besserer).
+572|Detailreiche 1024-px-Bilder; etwa 2 Minuten pro Bild auf einer üblichen Grafikkarte.
+573|512-px-Bilder in wenigen Sekunden, für schwache Grafikkarten; macht öfter Fehler bei Händen, Gesichtern und Text.
+574|{}  {state}
+575|Vermeiden:
+576|optional: was nicht erscheinen soll
+577|Quadratisch
+578|Hochformat
+579|Querformat
+580|Das Modell versteht Anfragen auf Englisch besser. Mit einer in den Einstellungen eingerichteten KI übersetzt Conver selbst.
+581|Nutzt die Grafikkarte (Vulkan). Vor dem ersten Bild dauert das Laden des Modells ein paar Sekunden; die 1024-px-Modelle brauchen eine Karte mit 6 GB oder mehr.
+582|Erzeugen
+583|Wird erzeugt…
+584|Live-Diktat
+585|Sprich, und der Text erscheint auf dem Bildschirm, während du sprichst, mit Whisper auf deinem PC. Zum Diktieren, für Live-Untertitel oder Notizen.
+586|Schnell (82 MB)
+587|Ausgewogen (264 MB, langsamer)
+588|Der Text erscheint mit 1 bis 2 Sekunden Verzögerung; bei einer Pause wird der Satz bestätigt. Nichts verlässt deinen Computer.
+589|●  Hört zu
+590|Gestoppt
+591|●  Diktat starten
+592|Der diktierte Text erscheint hier. Du kannst ihn frei bearbeiten.
+593|… {partial}
+594|✔ Kopiert.
+595|Wird geladen…
+596|die erste Seite konnte nicht gelesen werden.
+597|Bilder, Videos und PDFs
+598|Wasserzeichen
+599|Dein Logo oder ein Text auf vielen Bildern, Videos und PDFs auf einmal.
+600|Füge Dateien hinzu, um die Vorschau zu sehen.
+601|Marke:
+602|Logo (Bild)
+603|Logo:
+604|Bild auswählen…
+605|PNG, JPG, WEBP
+606|Ein PNG mit transparentem Hintergrund sieht am besten aus.
+607|Text:
+608|z. B.: © Dein Name 2026
+609|Diagonal, in der Mitte
+610|Deckkraft:
+611|Rand:
+612|Bilder und PDFs behalten ihre Qualität; Videos werden mit dem Zeichen neu kodiert (der Ton wird kopiert).
+613|Anwenden
+614|Fotos und Videos
+615|Gesichter unkenntlich machen
+616|Finde und verberge Gesichter in Fotos und Videos, auf deinem PC.
+617|Füge Fotos oder Videos hinzu, um die Vorschau zu sehen.
+618|Verdecken mit:
+619|Unschärfe
+620|Verpixelt
+621|Schwarzer Balken
+622|Empfindlichkeit:
+623|Empfindlicher findet kleine, seitliche oder dunkle Gesichter, kann aber auch anderes markieren.
+624|{n} Gesicht(er) in der Vorschau
+625|Videos werden Bild für Bild analysiert (der Ton wird kopiert); ein 1-Minuten-Video in 1080p dauert etwa 1 bis 2 Minuten.
+626|Gesichter verdecken
+627|Farbe und Unschärfe
+628|Machen Sie Videos schwarz-weiß, unscharf oder ändern Sie die Farben über Helligkeit, Kontrast und Sättigung.
+629|Helligkeit:
+630|Kontrast:
+631|Sättigung:
+632|Zurücksetzen
+633|Filter:
+634|Unschärfe:
+635|Vorschaubild:
+636|Der Ton des Videos bleibt gleich. Um nur einen Teil zu ändern, schneiden Sie ihn zuerst aus.
+637|Fügen Sie Videos hinzu, um die Vorschau zu sehen.
+638|Anpassungen anwenden
+639|Untertitel, Videos und Audios
+640|Übersetzen und synchronisieren
+641|Übersetze Untertitel in eine andere Sprache und synchronisiere das Video auf Wunsch mit einer natürlichen Stimme, alles auf deinem PC und offline.
+642|Übersetzen nach:
+643|Nicht übersetzen (nur synchronisieren)
+644|Synchronisieren:
+645|Die Sprache mit einer natürlichen Stimme erzeugen
+646|Für diese Sprache gibt es noch keine Stimme; der übersetzte Untertitel wird normal gespeichert.
+647|Originalton:
+648|Jeder Satz kommt zur Zeit des Untertitels; passt er nicht, wird er beschleunigt (höchstens 1,5×). Das Video mit demselben Namen wie der Untertitel bekommt die Synchronisation; ohne Video entsteht eine MP3.
+649|Videos und Audios ohne Untertitel werden zuerst transkribiert (Whisper). Die Übersetzung macht eine kleine lokale KI: prüfe Namen und Fachbegriffe.
+650|Übersetzen
+651|Fotos von Dokumenten
+652|Dokument scannen
+653|Das Foto eines Blatts wird zum geraden, sauberen Dokument, als PDF oder Bild.
+654|Füge Fotos von Dokumenten hinzu, um die Vorschau zu sehen.
+655|Bereinigung:
+656|Dokument (schwarz-weiß)
+657|Graustufen
+658|Zuschnitt:
+659|Blatt finden und gerade richten
+660|Ganzes Foto
+661|PDF (alles in einer Datei)
+662|Eine Seite pro Foto, in der Reihenfolge der Liste (mit ↑ und ↓ änderst du sie).
+663|Klappt am besten mit dem ganzen Blatt im Foto, auf einem Tisch, der dunkler als das Papier ist.
+664|⚠ Das Blatt wurde auf diesem Foto nicht gefunden: es wird nur bereinigt, nicht zugeschnitten.
+665|Scannen
+666|{n} Seite(n)
+667|Keine
+668|Automatisch vertikal
+669|Machen Sie horizontale Videos vertikal für Reels, Shorts und TikTok und folgen Sie dabei dem Gesicht der sprechenden Person, statt immer die Mitte zu schneiden.
+670|9:16 (Reels, Shorts, TikTok)
+671|4:5 (Feed)
+672|Folgen:
+673|Weich
+674|Die Kamera bleibt stehen, solange das Gesicht in der Mitte ist, und folgt, wenn es sie verlässt; bei einem Szenenwechsel springt sie direkt. Ohne Gesicht bleibt die Mitte. Ausgabe 1080 px breit, mit dem Originalton.
+675|Vertikal machen
+676|Videos und Audios
+677|Beste Momente
+678|Die KI hört lange Videos (Podcasts, Lives, Kurse) und wählt die stärksten Stellen als Clips aus, jeweils mit einem Titel.
+679|Wie viele Momente:
+680|Länge je Moment:
+681|KI, die auswählt:
+682|Lokal (offline)
+683|Die aus den Einstellungen
+684|Danach:
+685|Nur vorschlagen (in Ausschnitt schneiden prüfen)
+686|Gleich schneiden
+687|Die Sprache wird mit Whisper transkribiert und in Abschnitten von ~10 Minuten gelesen. Die Momente kommen in eine <Video>.cortes.json neben dem Video: öffnen Sie das Video in Ausschnitt schneiden, um jeden auf der Zeitleiste zu sehen und anzupassen. Die lokale KI (1,3 GB) und Whisper werden beim ersten Gebrauch heruntergeladen.
+688|Momente finden
+689|Foto restaurieren
+690|Stelle unscharfe oder beschädigte Gesichter in alten Fotos wieder her, mit KI auf deinem PC.
+691|Füge ein Foto hinzu, um die Vorschau zu sehen.
+692|Stärke:
+693|Rest des Fotos:
+694|2× vergrößern (schärfer)
+695|Größe behalten
+696|Die Gesichter gehen durch GFPGAN (340 MB), der Rest des Fotos kann mit Real-ESRGAN vergrößert werden. Funktioniert am besten mit Gesichtern von vorn. Gespeichert als PNG mit dem Suffix _restaurada.
+697|Restaurieren
+698|Foto einfärben
+699|Färben Sie Schwarzweißfotos mit KI ein, auf Ihrem PC und offline.
+700|Die KI (DDColor, 206 MB) wählt die Farben; Helligkeit und Details bleiben die des Originals, in voller Auflösung. Funktioniert auch mit Farbfotos (die Farben werden neu berechnet).
+701|Einfärben
+702|Symbole und Favicon
+703|Ein .ico-Symbol in allen Größen oder das Symbolpaket einer Website.
+704|Füge ein Bild hinzu, um die Vorschau zu sehen.
+705|Erzeugen:
+706|.ico-Symbol (Windows)
+707|Paket für Websites
+708|Nicht quadratisches Bild:
+709|Ganz einpassen
+710|Mitte zuschneiden
+711|So sieht es aus:
+712|Ein Ordner mit favicon.ico, PNGs von 16 bis 512 px, dem Apple-Symbol, site.webmanifest und den Zeilen für den <head> der Website.
+713|Eine .ico mit 16, 24, 32, 48, 64, 128 und 256 px für Verknüpfungen, Ordner und Programme. Verwenden Sie ein Bild mit mindestens 256 px.
+714|Symbole erzeugen
+716|{} Gesicht(er)
+717|ffmpeg konnte nicht gestartet werden: {e}
+718|ungültiges Bild
+719|ffmpeg hat aufgehört, Bilder anzunehmen.
+720|ffmpeg fehlgeschlagen: {}
+721|keine Bilder
+722|{n} Bilder • bis zu {most} Gesicht(er) pro Bild
+723|der Ablauf hat eine Schleife (ein Knoten führt zu einem früheren zurück).
+724|der Ablauf braucht einen Namen.
+725|es gibt zwei Knoten mit der ID {}.
+726|Knoten {}: unbekannter Typ "{}" (siehe flow_node_types).
+727|Verbindung {} → {}: Knoten {} hat keinen Ausgang "{}" (er hat: {}).
+728|Verbindung {} → {}: Knoten {} nimmt keine Eingaben an.
+729|Verbindung {} → {}: Knoten existiert nicht.
+730|BILD
+731|VIDEO
+732|AUDIO
+733|DOWNLOADS
+734|WERKZEUGE
+735|Eingabedateien
+736|In Ordner speichern
+737|KI: Anweisung
+738|KI: bewerten
+739|Dateien filtern
+740|Lokale KI: klassifizieren
+741|Mit Muster umbenennen
+742|Bedingung
+743|Webhook aufrufen
+744|In die Cloud senden
+745|der Ablauf "{}" existiert bereits und nutzt dieselbe Datei. Wähle einen anderen Namen.
+746|der Ablauf konnte nicht gespeichert werden: {e}
+747|Ablauf nicht gefunden: {name}
+748|der Arbeitsordner konnte nicht erstellt werden: {e}
+749|der Ablauf ist leer.
+750|nichts angekommen
+751|▶ {title}
+752|{n} Element(e)
+753|✔ {title}: {note}
+754|✖ {title}: {e}
+755|keine Eingabedateien (füge dem Knoten Dateien hinzu oder übergib "files").
+756|{n} Datei(en)
+757|der Text ist leer.
+758|{} ja, {} nein
+759|gib den Vergleichswert ein.
+760|schreib mindestens zwei Optionen.
+761|{n} gespeichert in {}
+762|nichts zu senden
+763|{} Datei(en) in {}
+764|geben Sie die Webhook-Adresse ein.
+765|schreib die Anweisung für die KI.
+766|   KI: {label}
+767|{label}: {e}
+768|{n} Antwort(en)
+769|schreib das Bewertungskriterium.
+770|   {} {}: {reason}
+771|unbekannter Typ: {other}
+772|unbekanntes Werkzeug: {name}
+773|keine Datei hat diesen Knoten erreicht.
+774|{} Element(e), {failed} fehlgeschlagen
+775|{} Element(e)
+776|EINGABE UND AUSGABE
+777|Füge einen Knoten "Eingabedateien" hinzu, um die Dateien zu empfangen.
+778|Der Ablauf wurde von außen geändert (MCP oder ein anderes Programm) und neu geladen.
+779|Neuer Ablauf
+780|Automatisierung
+781|Ein Ablauf mit diesem Namen existiert bereits.
+782|+ Neu
+783|Duplizieren
+784|Kopie
+785|Exportieren
+786|Conver-Ablauf
+787|✔ Exportiert: {}
+788|Importieren
+789|✔ Importiert: {name}
+790|Zum Löschen erneut klicken
+791|Löschen
+792|🔍  Knoten suchen…
+793|Dateien hierher ziehen
+794|{k} Datei(en) oder Ordner
+795|(leer)
+796|schreib die Anweisung
+797|schreib das Kriterium
+798|schreib die Optionen
+799|{n} Optionen
+800|Mindestsicherheit {min:.0} %
+801|Dokumente\Conver
+802|Adresse einfügen
+803|{what}: {}
+804|{what} {op} {v}
+805|alles kommt durch
+806|Standardeinstellungen
+807|Erstelle einen Ablauf mit "+ Neu".
+808|läuft…
+809|Entfernen
+810|Dieser Knoten nimmt keine Eingaben an.
+811|Diese Verbindung würde eine Schleife erzeugen.
+812|+  Knoten hinzufügen
+813|Einpassen
+814|Den ganzen Ablauf zeigen
+815|Vergrößern
+816|Verkleinern
+817|Füge Knoten mit der Schaltfläche "+ Knoten hinzufügen" hinzu.
+818|Zieh vom Punkt rechts an einem Knoten zu einem anderen Knoten, um sie zu verbinden.
+819|Verbindung
+820|nein
+821|unsicher
+822|Verbindung entfernen
+823|Tipp: Die Entf-Taste entfernt auch.
+824|Ablauf
+825|Beschreibung
+826|Von selbst ausführen
+827|Wenn eine neue Datei in einem Ordner ankommt
+828|Ändern
+829|Funktioniert, solange Conver geöffnet ist (auch minimiert). Was schon im Ordner war, zählt nicht.
+830|Zu einer Uhrzeit
+831|HH:MM, zum Beispiel 08:30
+832|So
+833|Mo
+834|Di
+835|Mi
+836|Do
+837|Fr
+838|Sa
+839|Nutzt die Windows-Aufgabenplanung: läuft auch bei geschlossenem Conver. Ohne markierte Tage läuft es täglich.
+840|Benachrichtigen, wenn fertig (Windows-Benachrichtigung)
+841|So funktioniert es
+842|1. Füge Knoten mit der Schaltfläche "+ Knoten hinzufügen" hinzu (Werkzeuge, KI, Filter).
+843|2. Zieh vom Punkt rechts an einem Knoten zu einem anderen, um sie zu verbinden: das Ergebnis des einen geht an den nächsten.
+844|3. Klick auf einen Knoten, um ihn einzustellen; zieh Dateien ins Fenster, um sie in die Eingabe zu legen.
+845|4. Klick auf Ablauf ausführen.
+846|KI-Knoten nutzen die in den Einstellungen festgelegte API. KI-Agenten können Abläufe auch über MCP erstellen und ausführen (flow_save, flow_run).
+847|⚠ KI: {e}
+848|KI einrichten
+849|Unbekannter Typ: {}
+850|Name auf der Arbeitsfläche
+851|Zielordner
+852|Dokumente\Conver\<Ablauf>
+853|In Texten wird {text} zum ankommenden Text und {file} zum Dateinamen.
+854|Knoten entfernen
+855|Dateien und Ordner
+856|Noch keine: zieh Dateien ins Fenster oder nutze die Schaltflächen unten.
+857|Aus der Liste entfernen
+858|+ Dateien…
+859|+ Ordner…
+860|Über die Befehlszeile oder MCP ersetzen die an flow_run übergebenen Dateien diese hier.
+861|▶  Ablauf ausführen
+862|„{}“ wird ausgeführt…
+863|Fertig, {failed} Knoten mit Fehler.
+864|Fertig: {n} Ergebnis(se).
+865|Ergebnis der letzten Ausführung
+866|Dieser Knoten lief bei der letzten Ausführung nicht.
+867|Bei diesem Knoten kam nichts an.
+868|{name} ({})
+869|und {} weitere
+870|Aus diesem Knoten kam nichts.
+871|Datei zeigen
+872|Letzte Ausführungen
+873|Der Ablauf wurde noch nicht ausgeführt.
+874|{when}  •  {secs:.0} s
+875|{outs} Ergebnis(se)
+876|{outs} Ergebnis(se), {bad_nodes} Node(s) mit Fehler
+877|{outs} Ergebnis(se), {} Datei(en) mit Fehler
+878|Ordner
+879|Fehler wiederholen
+880|(Standard)
+881|(automatisch)
+882|eins pro Zeile
+883|Bild
+884|Audio
+885|Video
+886|Untertitel
+887|Schnittdatei
+888|#ffffff
+889|Der erste in der Liste
+890|Kein Mikrofon
+891|die Datei ist kein Conver-Ablauf.
+892|Importierter Ablauf
+893|der Ablauf nutzt einen Knoten, den dieses Conver nicht hat: {} (aktualisiere Conver).
+894|Animiert (Wort für Wort)
+895|Kastenfarbe
+896|Kastendeckkraft (%)
+897|Wie viele
+898|Auch Rauschen entfernen
+899|Vertonen
+900|Effekt
+901|Schriftart
+902|Textgröße
+903|Hervorhebungsfarbe
+904|Die .ass behalten
+905|Endlautstärke
+906|Rand (%)
+907|Maske
+908|Vermeiden
+909|Deckkraft (%)
+910|Seitenreihenfolge
+911|Originalton (%)
+912|Konturfarbe
+913|Fertiger Stil
+914|Bereiche
+915|Seed
+916|Empfindlichkeit
+917|Schatten
+918|Format
+919|In Ordner sortieren
+920|Geschwindigkeit
+921|Stärke
+922|Verdecken mit
+923|Untertiteldatei
+924|Textfarbe
+925|Übersetzen nach
+926|Die Anfrage ins Englische übersetzen
+927|Stimme
+928|Wörter pro Zeile
+929|Horizontale Position (%)
+930|Vertikale Position (%)
+931|Optionen (eine pro Zeile)
+932|Was prüfen
+933|Präzision (%)
+934|Rand anpassen (px)
+935|Rand weichzeichnen (px)
+936|Kantenglättung
+937|Wie bearbeiten
+938|Ausrichtung
+939|Bereinigung
+940|Vergleich
+941|Wert
+942|Basisname
+943|Suchen
+944|Ersetzen durch
+945|Vor dem Namen
+946|Nach dem Namen
+947|Trennzeichen
+948|Schreibweise
+949|Fehlerkorrektur
+950|Namensmuster
+951|Stellen der Nummer
+952|Pro Option getrennt zählen
+953|Mindestsicherheit (%)
+954|Worauf achten
+955|Qualität
+956|Stufe
+957|Sprache
+958|Prozent
+959|Seitenverhältnis beibehalten
+960|Anfang
+961|Ende
+962|Dauer (s)
+963|Größe
+964|Drehen (Grad)
+965|Genauer Schnitt
+966|Schnittdatei (JSON oder auto)
+967|Dienst
+968|Ordner in der Cloud
+969|Webhook-Adresse
+970|Senden
+971|Nachricht
+972|Lautstärkegrenze (dB)
+973|Kürzeste Pause (s)
+974|Puffer (s)
+975|Folgen
+976|Kürzeste Länge (s)
+977|Längste Länge (s)
+978|KI, die auswählt
+979|Foto 2× vergrößern
+980|Schnittmodus
+981|Abschnitte behalten
+982|Abschnitte entfernen
+983|Seiten
+984|Bilder pro Sekunde
+985|Horizontal spiegeln
+986|Vertikal spiegeln
+987|Kodierung
+988|Fenster
+989|Lautstärke
+990|Links
+991|Endgröße (MB)
+992|Untertitel herunterladen
+993|Seiten mit Text überspringen
+994|Sekunden
+995|Skalierung
+996|Sättigung
+997|Auflösung
+998|Ton ersetzen
+999|Bereich
+1000|Position
+1001|Ganze Playlist
+1002|Seitengröße
+1003|Besitzerpasswort
+1004|Passwort
+1005|Musik
+1006|Mono
+1007|Modell
+1008|Mikrofon
+1009|Ziellautheit (LUFS)
+1010|Wiederholen
+1011|Typ
+1012|Ton behalten
+1013|Kbps
+1014|Speichern als
+1015|Filter
+1016|Faktor
+1017|Alle (s)
+1018|Auflösung (DPI)
+1019|Zuschneiden
+1020|Cover herunterladen
+1021|Kontrast
+1022|Browser-Anmeldung
+1023|Untertitelsprache
+1024|Untertitelformat
+1025|Helligkeit
+1026|Hintergrund
+1027|Ton (kbps)
+1028|Seitenverhältnis
+1029|Drucken erlauben
+1030|Kopieren erlauben
+1031|Ausgabedatei
+1032|Name
+1033|Anweisung für die KI
+1034|Eine Antwort pro Datei
+1035|Dateien weitergeben
+1036|Antwort speichern als
+1037|Kriterium
+1038|Erlaubte Arten
+1039|Erlaubte Endungen
+1040|Mindestgröße (MB)
+1041|Höchstgröße (MB)
+1042|Verschieben statt kopieren
+1043|Texte als .txt speichern
+1044|Detailliert (langsamer)
+1045|Ausgewogen
+1046|Genau
+1047|Gesang und Instrumental
+1048|Nur Gesang
+1049|Nur das Instrumental
+1050|Keiner
+1051|Schwarzweiß
+1052|Sepia
+1053|Invertieren
+1054|Klein
+1055|Groß
+1056|Intelligent
+1057|In einer Datei zusammenfügen
+1058|Daten (JSON)
+1059|Die Dateien
+1060|.ico-Symbol
+1061|Nur die Untertitel
+1062|Nur das Titelbild
+1063|Eine Datei pro Abschnitt
+1064|Audios
+1065|PDFs
+1066|Texte
+1067|Ton
+1068|A4 hoch
+1069|A4 quer
+1070|Oben links
+1071|Oben rechts
+1072|Unten links
+1073|Unten rechts
+1074|Mittig
+1075|Links
+1076|Rechts
+1077|Podcast (−16 LUFS)
+1078|Reels und YouTube (−14 LUFS)
+1079|Breite (px)
+1080|Höhe (px)
+1081|Größe (MB)
+1082|PDF-Seiten
+1083|Hat Ton
+1084|Hochformat
+1085|Querformat
+1086|Größer als
+1087|Kleiner als
+1088|Anfang des Ablaufs: die Dateien, die durch die Knoten laufen.
+1089|Ein Text von dir, der an die nächsten Knoten geht.
+1090|Speichert alles, was ankommt (Dateien und Texte), in einem Ordner.
+1091|Kopiert die Dateien in den OneDrive-, Google-Drive- oder Dropbox-Ordner des PCs; die App des Dienstes lädt sie hoch.
+1092|Benachrichtigt einen anderen Dienst (n8n, Zapier, Make, Discord) über die Webhook-URL, mit den Daten oder den Dateien selbst.
+1093|Bittet die in den Einstellungen eingerichtete KI, etwas mit dem Ankommenden zu tun: beschreiben, zusammenfassen, übersetzen, Untertitel schreiben… Die Antwort geht als Text weiter.
+1094|Die eingerichtete KI prüft jedes Element nach deinem Kriterium und schickt es an den Ausgang „ja“ oder „nein“.
+1095|Lässt nur Dateien des gewählten Typs, der Endung oder Größe durch.
+1096|Ein Handyfoto von Papier wird zum geraden, sauberen Dokument: Conver findet das Blatt, richtet es gerade und entfernt Schatten. Für PDF oder OCR.
+1097|Ändere ein Bild mit KI auf deinem PC: Schreibe, was sich ändern soll, male einen Bereich und sage, was dorthin soll, oder erstelle eine ähnliche Version.
+1098|Sortiert Dateien nach einer Eigenschaft: Ausrichtung, Dauer, Breite, Höhe, Größe, PDF-Seiten oder ob Ton vorhanden ist.
+1099|Kopiert die Dateien mit neuen Namen: Basisname, Suchen und Ersetzen, vor und nach dem Namen, Schreibweise und Nummerierung.
+1100|Kopiert jede Datei mit neuem Namen, gebildet aus der von der KI gewählten Option, dem Datum, einem Zähler oder dem Originalnamen.
+1101|Eine KI auf deinem PC sieht jedes Bild an, hört jedes Geräusch oder liest jeden Text und schickt es an den Ausgang der passendsten Option.
+1102|Wandle zwischen PNG, JPG, WEBP, BMP, GIF, TIFF und ICO um.
+1103|Ändere die Abmessungen eines oder mehrerer Bilder, in Prozent oder in Pixeln.
+1104|Verkleinere die Datei und behalte das Format (JPG, PNG, WEBP…).
+1105|Wähle 1 bis 100. JPG und WEBP behalten ihr Format; die anderen werden zu JPG (oder WEBP bei Transparenz).
+1106|Drehe, spiegle oder schneide Bilder auf ein festes Seitenverhältnis zu (der Zuschnitt ist zentriert).
+1107|Ändere Helligkeit, Kontrast und Sättigung oder wende einen Filter an. Prüfe die Vorschau vor dem Speichern.
+1108|Löscht versteckte Informationen im Foto (EXIF, GPS-Ort, Kamera, Datum) ohne Qualitätsverlust.
+1109|Entferne den Hintergrund von Fotos mit Personen, Produkten und Tieren per künstlicher Intelligenz, auf deinem PC und ohne Internet.
+1110|Vergrößern Sie Bilder 2× oder 4× ohne Unschärfe: die künstliche Intelligenz erzeugt die Details neu. Läuft auf Ihrem PC, offline.
+1111|Füge mehrere Bilder in einer PDF zusammen, eins pro Seite, in der Reihenfolge der Liste.
+1112|Wandle zwischen MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF um oder extrahiere den Ton als MP3.
+1113|Mach Videos kleiner, indem du eine Komprimierungsstufe oder die Endgröße in MB wählst.
+1114|Entfernt die Pausen aus Videos und Audios, für durchgehende Sprache.
+1115|Macht das Video vertikal (9:16) und folgt dem Gesicht der sprechenden Person.
+1116|Die KI wählt die besten Stellen langer Videos und speichert die vorgeschlagenen Schnitte.
+1117|Stellt unscharfe Gesichter in alten Fotos mit KI wieder her.
+1118|Färbt Schwarzweißfotos mit KI ein.
+1119|Erzeugt aus einem Bild ein .ico-Symbol oder das Symbolpaket für Websites.
+1120|Wählen Sie Anfang und Ende oder mehrere Abschnitte zum Behalten und Entfernen (0:10-1:00; 2:00-3:30).
+1121|Füge mehrere Videos in der Reihenfolge der Liste zu einem zusammen.
+1122|Beschleunigen oder verlangsamen (0,25× bis 4×). Der Ton folgt, ohne höher oder tiefer zu klingen.
+1123|Schalte das Video stumm oder speichere in festen Abständen Bilder daraus.
+1124|Mach aus einem Teil des Videos ein animiertes GIF.
+1125|Drehe seitlich aufgenommene Videos oder schneide sie auf 9:16 (Reels/TikTok), 1:1, 4:5 oder 16:9 zu.
+1126|Brenne Untertitel (.srt, .ass oder .vtt) ins Video ein, damit sie in jedem Player und sozialen Netzwerk erscheinen.
+1127|Füge dem Video Musik hinzu, gemischt mit dem Originalton oder an dessen Stelle.
+1128|Wandle zwischen MP3, WAV, FLAC, OGG, M4A und OPUS um. Holt auch den Ton aus Videos.
+1129|Füge mehrere Songs oder Aufnahmen in der Reihenfolge der Liste zu einer Datei zusammen.
+1130|Bring mehrere Audios (oder Videos) auf dieselbe Lautstärke, ohne Übersteuerung.
+1131|Entferne Rauschen, Lüfter, Straßen- und Hintergrundgeräusche aus Sprachaufnahmen, in Audios und Videos.
+1132|Gib der Stimme mit einem Klick Podcast-Klang: weniger Rauschen, klarer und präsenter, ohne Spitzen und in der richtigen Lautstärke.
+1133|Verkleinere Audiodateien, indem du die Bitrate wählst.
+1134|Setz dein Logo oder einen Text auf viele Bilder, Videos und PDFs auf einmal, mit Position und Transparenz.
+1135|Finde und verdecke Gesichter in Fotos und Videos, um die Privatsphäre zu schützen, auf deinem PC und offline.
+1136|Male über ein Objekt, eine Person, einen Text oder ein Wasserzeichen und die KI füllt den Hintergrund. Auf deinem PC, offline.
+1137|Lade Videos und Musik von Hunderten Websites per Link herunter.
+1138|Nutzt eine gespeicherte Voreinstellung: das Werkzeug mit deinen gespeicherten Einstellungen.
+1139|in dieser Datei wird fast nicht gesprochen: die besten Momente werden nach dem Gesagten gewählt.
+1140|die KI lieferte keinen gültigen Moment; versuchen Sie es erneut oder nutzen Sie eine andere KI.
+1141|{} Moment(e): {}
+1142|{} Moment(e) geschnitten: {}
+1143|Untertitel
+1144|7 Größen (16 bis 256 px)
+1145|das Bild ist kleiner als 256 px: die großen Größen werden unscharf
+1146|der Ordner konnte nicht erstellt werden: {e}
+1147|10 Dateien für Websites
+1148|das Bild ist kleiner als 512 px: die großen PNGs werden unscharf
+1149|beschreibe das Bild.
+1150|schreibe, was im Bild geändert werden soll.
+1151|der Generator konnte nicht gestartet werden: {e}
+1152|der Generator hat ohne Speichern des Bildes gestoppt.
+1153|der Grafikkarte fehlte Speicher; versuche das quadratische Format. ({why})
+1154|Kein Zuschnitt
+1155|Farben umkehren
+1156|Gib die Breite und/oder die Höhe an.
+1157|Ohne Seitenverhältnis gib Breite UND Höhe an.
+1158|{w}x{h} → {nw}x{nh}
+1159| • als PNG gespeichert
+1160|Qualität {q} • {}
+1161|um {rotate}° gedreht
+1162|gespiegelt ↔
+1163|gespiegelt ↕
+1164|Zuschnitt {}
+1165|keine Änderungen
+1166|{what} • {}×{}
+1167|Metadaten entfernt (Kameradrehung auf das Bild angewendet)
+1168|Metadaten entfernt ({})
+1169|keine Metadaten gefunden
+1170|Sättigung
+1171|{name} {v:+}
+1172|{w}x{h} → {}x{} (KI {scale}×)
+1173|Bildgröße
+1174|A4 Hochformat
+1175|A4 Querformat
+1176|vor {d} Tagen
+1177|vor {} Monaten
+1178|vor {} Jahren
+1179|Aufnahmedatum
+1180|Belichtung
+1181|Blende
+1182|Brennweite
+1183|Software
+1184|Autor
+1185|Urheberrecht
+1186|Ort (GPS)
+1187|{lat:.6}, {lon:.6}
+1188|EXIF-Felder insgesamt
+1189|Foto (EXIF)
+1190|Dauer
+1191|Gesamtbitrate
+1192|Cover
+1193|Medien
+1194|Spuren
+1195|Tags
+1196|{} ({} Bytes)
+1197|Geändert
+1198|Erstellt
+1199|Datei
+1200|Abmessungen
+1201|{w} × {h} px ({mp:.1} Megapixel)
+1202|Farben
+1203| (mit Transparenz)
+1204|nicht lesbar (beschädigt oder geschützt)
+1205|die Maske muss die Größe des Bildes haben.
+1206|male, was entfernt werden soll.
+1207|GitHub konnte nicht abgefragt werden: {e}
+1208|GitHub ist nicht erreichbar: {e}
+1209|Download fehlgeschlagen: {e}
+1210|die heruntergeladene Datei passt nicht zur veröffentlichten Signatur; nichts wurde geändert.
+1211|yt-dlp konnte nicht ersetzt werden (wird es verwendet?): {e}
+1212|die heruntergeladene Version funktionierte nicht; die vorherige wurde behalten.
+1213|Wird abgebrochen…
+1214|Wird gestartet…
+1215|Unerwarteter Fehler.
+1216|Portugiesisch (Brasilien) — Dora, weiblich
+1217|Portugiesisch (Brasilien) — Alex, männlich
+1218|Portugiesisch (Brasilien) — Santa, männlich
+1219|Englisch (USA) — Heart, weiblich
+1220|Englisch (USA) — Michael, männlich
+1221|Spanisch (Spanien) — Dora, weiblich
+1222|Spanisch (Spanien) — Alex, männlich
+1223|Französisch — Siwis, weiblich
+1224|Italienisch — Sara, weiblich
+1225|Italienisch — Nicola, männlich
+1226|Hindi — Alpha, weiblich
+1227|Hindi — Omega, männlich
+1228|diese Stimme ist nicht verfügbar.
+1229|ungültige Stimmdatei.
+1230|Qwen 3.5 2B (1,3 GB)
+1231|llama.cpp konnte nicht entpackt werden.
+1232|der Prozess wurde beendet
+1233|die lokale KI brauchte zu lange zum Starten.
+1234|die lokale KI konnte nicht gestartet werden: {last}
+1235|die lokale KI hat nicht geantwortet: {e}
+1236|die lokale KI hat keinen Text zurückgegeben.
+1237|die lokale KI hat keine Option gewählt.
+1238|die lokale KI hat die Übersetzung nicht im erwarteten Format geliefert.
+1239|die Übersetzung kam mit einer anderen Anzahl von Sätzen zurück.
+1240|Downloads
+1241|AUTOMATISIERUNG
+1242|Automatisierungsabläufe
+1243|Bildeditor
+1244|Größe ändern
+1245|Qualität senken
+1246|Format umwandeln
+1247|Mit KI vergrößern
+1248|Drehen / zuschneiden
+1249|Farbanpassungen
+1250|Metadaten entfernen
+1251|Bilder → PDF
+1252|Videoeditor
+1253|Ausschnitt schneiden
+1254|Stille schneiden
+1255|Videos zusammenfügen
+1256|Geschwindigkeit ändern
+1257|Video → GIF
+1258|Untertitel einbrennen
+1259|Hintergrundmusik
+1260|Ton entfernen / Einzelbilder
+1261|Audio schneiden
+1262|Audios zusammenfügen
+1263|Lautstärke normalisieren
+1264|Rauschen entfernen
+1265|Stimme verbessern
+1266|PDF → Bilder
+1267|Tabellen nach Excel
+1268|Mit Passwort schützen
+1269|Videos und Musik
+1270|Künstliche Intelligenz (Automatisierungsabläufe)
+1271|Wird von den Knoten "KI: Anweisung" und "KI: bewerten" genutzt. Dateien, die durch diese Knoten gehen, werden an den gewählten Dienst gesendet; der Rest von Conver bleibt offline.
+1272|Dienst:
+1273|Anthropic (Claude)
+1274|OpenAI-kompatibel
+1275|z. B. gpt-4o-mini, llama3.1 (Ollama)
+1276|Kurzwahl:
+1277|API-Adresse:
+1278|API-Schlüssel:
+1279|gespeichert (von Windows geschützt)
+1280|Schlüssel hier einfügen
+1281|Schlüssel speichern
+1282|Verbindung testen
+1283|Wird getestet…
+1284|✔ Die KI hat geantwortet.
+1285|Modelle dieses Kontos ({}): zum Verwenden klicken
+1286|KI-Modelle
+1287|Jedes Werkzeug lädt das fehlende Modell beim ersten Gebrauch herunter. Hier kannst du es vorab laden oder löschen, um Platz freizugeben.
+1288|{} löschen?
+1289|✔ Heruntergeladen • {}
+1290|Wird geladen… {:.0} %
+1291|In der Warteschlange
+1292|Herunterladen
+1293|Belegter Speicher: {}
+1294|Ordner öffnen
+1295|Downloads abbrechen
+1296|Universal-Konverter
+1297|🔍  Werkzeug suchen…
+1298|Ctrl+F
+1299|Überwachter Ordner  ●
+1300|Audiorekorder  ●
+1301|Bildschirm aufnehmen  ●
+1302|Live-Diktat  ●
+1303|Kein Werkzeug gefunden.
+1304|⚙  Einstellungen
+1305|🕘  Verlauf
+1306|KI-Modelle werden geladen… {:.0} %
+1307|Einstellungen
+1308|Passe Conver an.
+1309|({here})  {native}
+1310|{native}  ({here})
+1311|Die 20 meistgesprochenen Sprachen der Welt. Dateinamen und Meldungen von FFmpeg und yt-dlp werden nicht übersetzt.
+1312|Darstellung
+1313|Hell
+1314|Dunkel
+1315|Oberfläche
+1316|Neu (Windows 11)
+1317|Die neue beginnt mit der Datei: ablegen oder einfügen und nur passende Werkzeuge sehen. Strg+K findet jedes Werkzeug, die Warteschlange zeigt alle Aufgaben.
+1318|Hinweise
+1319|Windows-Benachrichtigung, wenn eine lange Aufgabe fertig ist (mit Conver im Hintergrund)
+1320|Beim Abschluss einen Ton abspielen
+1321|Einen Ton abspielen, wenn Dateien auf das Fenster gezogen werden
+1322|Hinweis testen
+1323|So erscheint der Hinweis, wenn eine Aufgabe fertig ist.
+1324|die Benachrichtigung erscheint unter dem Namen „Windows PowerShell“; so handhabt Windows Apps ohne Installationsprogramm.
+1325|Standardordner:
+1326|Ändern…
+1327|Standardordner für Downloads
+1328|Über
+1329|Version:
+1330|nicht gefunden
+1331|wird geprüft…
+1332|Projekt:
+1333|Automatisierung (KI-Agenten und Befehlszeile)
+1334|KI-Agenten (Claude, Cursor, VS Code…) können alle Werkzeuge von Conver über MCP nutzen. Fügen Sie die Konfiguration unten in die MCP-Datei Ihres Agenten ein.
+1335|Programm:
+1336|MCP-Konfiguration kopieren
+1337|Befehlszeilen-Beispiel kopieren
+1338|"{}" image_convert foto.png --format webp
+1339|In der Befehlszeile: conver-cli help  •  conver-cli <Werkzeug> Dateien… --Option Wert
+1340|Windows-Integration
+1341|„Mit Conver öffnen“ im Rechtsklickmenü anzeigen (Bilder, Videos, Audios und PDFs)
+1342|Das Menü konnte nicht geändert werden: {e}
+1343|Unter Windows 11 findest du die Option unter „Weitere Optionen anzeigen“. Wenn du den Conver-Ordner verschiebst, deaktiviere und aktiviere dies erneut.
+1344|Updates
+1345|Beim Start nach einer neuen Conver-Version suchen (fragt GitHub ab)
+1346|✔ du hast die neueste Version ({})
+1347|Version {} verfügbar
+1348|Jetzt prüfen
+1349|„Jetzt aktualisieren" lädt das neue Installationsprogramm, prüft die Signatur und installiert ohne Rückfragen: Conver schließt sich und öffnet sich von selbst wieder, mit denselben Einstellungen.
+1350|„Jetzt aktualisieren" lädt die neue portable Version, prüft die Signatur und ersetzt die Dateien in diesem Ordner (der Ordner dados bleibt erhalten): Conver schließt sich und öffnet sich von selbst wieder.
+1351|Diese Kopie wurde nicht mit dem Installationsprogramm installiert und ist nicht die portable Version: Laden Sie die neue Version von der Website.
+1352|yt-dlp (Download-Engine)
+1353|Websites ändern sich oft. Wenn Downloads nicht mehr funktionieren, aktualisiere yt-dlp (lädt die offizielle Version von GitHub und prüft die Signatur).
+1354|yt-dlp aktualisieren
+1355|Neueste Version von yt-dlp wird heruntergeladen…
+1356|Du hattest bereits die neueste Version ({after}).
+1357|Aktualisiert: {before} → {after}.
+1358|✔ {text}
+1359|Aktualisierung fehlgeschlagen.
+1360|Conver {} wird heruntergeladen…
+1361|Wird installiert… Conver schließt sich und öffnet sich von selbst wieder.
+1362|Das Update ist bereit und schließt Conver.
+1363|Es laufen Aufgaben (Export, Konvertierung…), die abgebrochen werden.
+1364|Das Projekt im Videoeditor hat ungespeicherte Änderungen.
+1365|Das Bild im Bildeditor hat ungespeicherte Änderungen.
+1366|Trotzdem schließen?
+1367|Jetzt aktualisieren
+1368|Neue Conver-Version verfügbar: {}
+1369|Neuigkeiten
+1370|Nicht jetzt
+1371|der Anfang ({}) liegt nach dem Ende der Datei ({}).
+1372|das Ende muss nach dem Anfang liegen.
+1373| ({} Video, ab dem Schlüsselbild)
+1374|{range} • {}
+1375|es bleibt kein Abschnitt übrig.
+1376|die Dauer der Datei konnte nicht gelesen werden.
+1377|die Teile würden Abschnitte wiederholen (wenige Keyframes im Video)
+1378|{} Datei(en) • {} • {}
+1379|im Präzise-Modus erledigt: {}
+1380|mit diesen Einstellungen wurde keine Pause gefunden (versuchen Sie eine höhere Lautstärkegrenze oder eine kürzere Pause).
+1381|es bliebe nur Stille übrig: die Datei scheint mit diesen Einstellungen stumm zu sein.
+1382|{} Pause(n) entfernt • {} → {} • {}
+1383|füge mindestens 2 Videos hinzu.
+1384|{} hat kein Video.
+1385|{} Videos • {}{extra} • {}
+1386|{e} — wenn sich die Videos unterscheiden, nutze „Neu kodieren“
+1387|{label}×{d}
+1388|Ton entfernt • {}
+1389|{n} Bilder im Ordner {}
+1390|Lautstärke auf {lufs} LUFS eingestellt
+1391|Rauschen entfernt (KI)
+1392|Rauschen entfernt (stark)
+1393|Rauschen entfernt
+1394|Stimme verbessert • {lufs} LUFS
+1395|der Anfang liegt nach dem Ende des Videos.
+1396|{} → {} • {} fps • {}
+1397|9:16 (Reels/TikTok)
+1398|1:1 (Feed)
+1399|4:5 (Instagram)
+1400|16:9 (YouTube)
+1401|wähle eine Drehung, Spiegelung oder einen Zuschnitt.
+1402|Untertitel konnten nicht gelesen werden: {e}
+1403|Untertitel: {}
+1404|{} hat keinen Ton.
+1405|die Videodauer konnte nicht gelesen werden.
+1406|mit dem Originalton gemischt
+1407|anstelle des Originaltons
+1408|{} {how} • Lautstärke {volume}%
+1409|füge mindestens 2 Dateien hinzu.
+1410|{} Dateien • {} • {}
+1411|Unschärfe {}
+1412|Wählen Sie mindestens eine Anpassung.
+1413|Videoformat umwandeln
+1414|Video komprimieren
+1415|Videoausschnitt schneiden
+1416|Markieren Sie einen oder mehrere Abschnitte zum Behalten oder Entfernen, auch ineinander.
+1417|Schneiden
+1418|Ton entfernen / Einzelbilder extrahieren
+1419|Audioformat umwandeln
+1420|Markieren Sie einen oder mehrere Abschnitte eines Songs oder einer Aufnahme zum Behalten oder Entfernen.
+1421|Normalisieren
+1422|Audio komprimieren
+1423|Video zu GIF
+1424|GIF erstellen
+1425|Video drehen und zuschneiden
+1426|Entfernen Sie automatisch die Pausen aus Videos und Audios, für durchgehende Sprache (Jump Cut).
+1427|Verbessern
+1428|Ausgabeformat:
+1429|Komprimieren nach:
+1430|Endgröße
+1431|Gewünschte Größe:
+1432|jedes Video hat ungefähr diese Größe (2 Durchgänge, langsamer)
+1433|Kodierung:
+1434|H.264 (kompatibel)
+1435|H.265 (kleiner, langsamer)
+1436|Audio:
+1437|64 kbps
+1438|96 kbps
+1439|Das Ergebnis wird als MP4 mit dem Suffix _comprimido gespeichert.
+1440|Schnell (verlustfrei)
+1441|Genau (neu kodieren)
+1442|Schneidet genau an den angegebenen Zeiten; dauert länger, weil die Datei neu kodiert wird.
+1443|Genau am Punkt: Nur Anfang und Ende jedes Abschnitts werden neu geschrieben, der Rest des Videos wird verlustfrei kopiert. Der Ton wird neu geschrieben. Für H.264 in MP4, MOV und MKV; sonst wird Präzise verwendet.
+1444|Sofort und verlustfrei; bei Videos kann der Schnitt einige Sekunden vor dem Anfang liegen.
+1445|Neu kodieren (empfohlen)
+1446|Schnell (nur aneinanderhängen)
+1447|Funktioniert mit unterschiedlichen Videos: alle erhalten die Auflösung des ersten, bei Bedarf mit Rändern. Speichert als MP4.
+1448|Sofort, funktioniert aber nur, wenn alle Videos dasselbe Format, dieselbe Auflösung und Kodierung haben.
+1449|Mit ↑ und ↓ in der Liste änderst du die Reihenfolge.
+1450|Benutzerdefiniert:
+1451|Ton behalten (mit beschleunigt/verlangsamt)
+1452|Ton entfernen
+1453|Einzelbilder extrahieren
+1454|Ein Bild alle:
+1455|PNG (verlustfrei)
+1456|Die Bilder werden in einem Ordner <Videoname>_frames gespeichert.
+1457|Das Video wird ohne Neukodierung kopiert: schnell und ohne Qualitätsverlust.
+1458|WAV und FLAC sind verlustfrei: es gibt keine Qualität zu wählen.
+1459|Ziel-Lautstärke:
+1460|Laut (−14, Streaming)
+1461|Standard (−16)
+1462|Leise (−23, TV)
+1463|Bei Videos wird das Bild verlustfrei kopiert; nur der Ton wird neu kodiert.
+1464|Stärke:
+1465|Leicht (nur Rauschen)
+1466|Mittel (KI)
+1467|Die KI-Option (RNNoise) wurde für Stimmen trainiert: sie säubert Sprache, Podcasts und Kurse gut, kann aber Musik dämpfen.
+1468|Kürzeste Pause:
+1469|Lautstärkegrenze:
+1470|Puffer:
+1471|Pausen, die länger als die kürzeste und leiser als die Grenze sind, werden entfernt. Der Puffer lässt vor und nach der Sprache etwas Luft. Bei Hintergrundrauschen die Grenze erhöhen (z. B. −30 dB).
+1472|Endlautstärke:
+1473|Rauschen:
+1474|Auch das Hintergrundrauschen entfernen (KI)
+1475|Schneidet dumpfe Bässe weg, hebt die Sprache hervor, mildert die „s“, fängt Spitzen ab und stellt die Lautstärke ein. In Videos wird das Bild verlustfrei kopiert.
+1476|MP3 (kompatibel)
+1477|OPUS (kleiner)
+1478|Bitrate:
+1479|160 kbps
+1480|Kanäle:
+1481|In Mono umwandeln (halbe Größe; gut für Sprache)
+1482|64–96 kbps ist ideal für Sprache und Podcasts; 128–160 kbps für Musik.
+1483|Anfang:
+1484|ausgewähltes Video: {}
+1485|Dauer:
+1486|Breite:
+1487|320 px
+1488|480 px
+1489|640 px
+1490|800 px
+1491|GIFs werden schnell groß: kurze Ausschnitte, 480 px und 12 fps bleiben meist unter 5 MB.
+1492|Ungültiger Anfang. Nutze das Format 00:01:30 (oder nur Sekunden).
+1493|Drehen:
+1494|Nicht drehen
+1495|Spiegeln:
+1496|Horizontal ↔
+1497|Zuschneiden:
+1498|Der Zuschnitt ist zentriert. Der Ton wird verlustfrei kopiert.
+1499|Untertitel:
+1500|automatisch (gleicher Name wie das Video)
+1501|Untertitel wählen
+1502|Automatisch
+1503|Für das ausgewählte Video gefunden: {}
+1504|Keine Untertitel mit dem Namen des ausgewählten Videos. Wähle die Datei.
+1505|Jedes Video nutzt die Untertitel mit seinem Namen (video.srt), oder wähle eine Datei für alle.
+1506|Textgröße:
+1507|Musik:
+1508|Alle Dateien
+1509|Musik wählen
+1510|Mit der Musik mischen
+1511|Durch die Musik ersetzen
+1512|Musiklautstärke:
+1513|Wiederholen:
+1514|Musik wiederholen, wenn sie kürzer als das Video ist
+1515|Für Hintergrundmusik unter Sprache passen meist 20–40 %. Das Bild wird verlustfrei kopiert.
+1516|Mit ↑ und ↓ in der Liste änderst du die Reihenfolge. Videos gehen auch (ihr Ton wird verwendet).
+1517|{} Dateien
+1518|{} Videos
+1519|keine Untertitel mit dem Namen des Videos; wähle die Untertiteldatei.
+1520|wähle die Musik.
+1521|⚠ ffmpeg nicht gefunden — lege ffmpeg.exe in den Ordner bin.
+1522|Transkription (Whisper)
+1523|Gesang und Instrumental trennen (UVR)
+1524|Objekt entfernen (LaMa)
+1525|Objekt mit einem Klick entfernen (SlimSAM)
+1526|Bild erzeugen — schnell (DreamShaper 8)
+1527|Bild erzeugen — SDXL Lightning
+1528|Bild erzeugen — Z-Image Turbo (am besten)
+1529|Bild bearbeiten (FLUX.2 klein)
+1530|Bilder einordnen (SigLIP 2)
+1531|Geräusche einordnen (CLAP)
+1532|Sprach-KI (Qwen 3.5 2B)
+1533|Stimme (Piper)
+1534|Natürliche Stimme (Kokoro)
+1535|Foto restaurieren (GFPGAN)
+1536|Foto einfärben (DDColor)
+1537|Detailliertes Freistellen (BiRefNet)
+1538|Untertitel, Transkribieren, Live-Diktat und Übersetzen und vertonen
+1539|Hintergrund entfernen: Klicken Sie auf einen Bildteil, und er verschwindet; Transparenz bleibt
+1540|Bild in 512 px erzeugen: am leichtesten, für schwache Grafikkarten
+1541|Bild in 1024 px erzeugen (Grafikkarte mit 6 GB oder mehr)
+1542|Bild in 1024 px erzeugen: bestes Ergebnis, versteht lange Anfragen und schreibt Text ins Bild
+1543|Ein Bild bearbeiten, indem du schreibst, was sich ändern soll („mach es zur Nacht“, „tausche die Kleidung“)
+1544|Knoten „Lokale KI: einordnen“ in Abläufen, mit Bildern und Videos
+1545|Knoten „Lokale KI: einordnen“ in Abläufen, mit Audiodateien
+1546|Untertitel übersetzen und Texte in Abläufen einordnen
+1547|Text zu Sprache und Synchronisation, mit der Stimme der Conver-Sprache
+1548|Die natürlichsten Stimmen zum Synchronisieren und Vorlesen: Portugiesisch, Englisch, Spanisch, Französisch, Italienisch und Hindi
+1549|Foto restaurieren: stellt unscharfe Gesichter in alten Fotos wieder her
+1550|Foto einfärben: färbt Schwarzweißfotos ein
+1551|Hintergrund entfernen und Bildeditor, Option "Detailliert": trifft Haare und bewegte Hände besser, ist aber viel langsamer (etwa 15 s pro Foto, gegenüber 1 bis 2 s beim normalen Freistellen)
+1552|{} konnte nicht gelöscht werden (wird es verwendet?).
+1553|Umwandeln und komprimieren
+1554|Videos für soziale Netzwerke
+1555|Podcast und Audio
+1556|Dokumente und PDF
+1557|Automatisierung mit Abläufen
+1558|Mit KI erstellen
+1559|Bilder, Videos und Audios in anderem Format oder kleiner
+1560|Untertitel, Schnitte, Hochformat-Video, Übersetzung
+1561|Stimme verbessern, transkribieren, Stimme und Musik trennen
+1562|PDFs zusammenführen und teilen, OCR, Tabellen nach Excel
+1563|Fotos, Geräusche und Texte automatisch nach Thema sortieren
+1564|Bilder erzeugen, Objekte entfernen, einen Text vorlesen
+1565|Schon in Conver enthalten, ohne Download: Hintergrund entfernen, mit KI vergrößern, Rauschen entfernen, Gesichter verpixeln und OCR.
+1566|{} {name}…
+1567|Lade
+1568|✔ {name}
+1569|✖ {name}: {}
+1570|{ok} Paket(e) heruntergeladen.
+1571|✔ {} ist auf diesem Computer bereit.
+1572|{} ({}) wird einmal heruntergeladen, beim ersten Gebrauch oder jetzt unter Einstellungen → KI-Modelle.
+1573|Conver — fertig
+1574|Conver — Fehler
+1575|die Sprache {lang} ist für OCR in Windows nicht installiert.
+1576|Bild konvertieren
+1577|Bild komprimieren
+1578|Drehen und zuschneiden
+1579|Farben anpassen
+1580|Bilder zu PDF
+1581|Video konvertieren
+1582|Untertitel im Video
+1583|Audio konvertieren
+1584|Untertitel übersetzen und synchronisieren
+1585|Mit lokaler KI klassifizieren
+1586|Download
+1587|Untertitelsprachen
+1588|Mikrofone und Fenster
+1589|Voreinstellungen auflisten
+1590|Abläufe auflisten
+1591|Ablauf ansehen
+1592|Knotentypen
+1593|Ablauf speichern
+1594|Ablauf löschen
+1595|Ablaufverlauf
+1596|Ablauf ausführen
+1597|Bild zusammenstellen (Editor)
+1598|Video zusammenstellen (Editor)
+1599|Videoprojekt ansehen
+1600|Editorprojekt ansehen
+1601|Vom Benutzer abgebrochen.
+1602|[{}/{n}] {name}
+1603|✔ {name}   {info}
+1604|Fertig: {ok} von {n} Datei(en).
+1605|Wird verarbeitet…
+1606|✔ {}   {info}
+1607|Fertig.
+1608|Bildgröße ändern
+1609|Ändere die Größe vieler Bilder, in Prozent oder Pixeln.
+1610|Wähle von 1 bis 100; JPG und WEBP behalten das Format.
+1611|Bildformat umwandeln
+1612|Drehen, spiegeln und zuschneiden
+1613|Drehe, spiegele oder schneide auf ein fertiges Seitenverhältnis zu.
+1614|Löscht EXIF, GPS, Kamera und Datum ohne Qualitätsverlust.
+1615|Vergrößere Bilder 2× oder 4× ohne Unschärfe, mit KI auf deinem PC.
+1616|Vergrößern
+1617|Helligkeit, Kontrast, Sättigung und fertige Filter.
+1618|Füge Bilder zu einem PDF zusammen, eins pro Seite, in der Reihenfolge der Liste.
+1619|PDF erstellen
+1620|Breite und Höhe müssen positive ganze Zahlen sein.
+1621|Gib die Breite und/oder die Höhe in Pixeln an.
+1622|keine Vorschau
+1623|Pixel
+1624|Seitenverhältnis beibehalten
+1625|Mit beibehaltenem Seitenverhältnis passt das Bild in die angegebene Breite/Höhe.
+1626|Leicht = kaum sichtbarer Verlust  •  Stark = viel kleinere Datei
+1627|Symbole sind höchstens 256×256; größere Bilder werden verkleinert.
+1628|Vertikal ↕
+1629|JPG, PNG und WEBP: nur die Metadaten werden gelöscht, das Bild wird nicht neu komprimiert.
+1630|Hat das Foto eine Kameradrehung, wird sie zuerst angewendet, damit das Bild nicht seitlich liegt.
+1631|Neuer Hintergrund:
+1632|Kante:
+1633|Transparent speichert als PNG. Das erste Bild dauert ein paar Sekunden, bis das Modell geladen ist.
+1634|⚠ KI-Modell nicht gefunden: lege silueta.onnx in den Ordner modelos.
+1635|Vergrößern:
+1636|Ideal für kleine Fotos, Screenshots und alte Bilder. Große Bilder dauern länger (die Vorschau auch).
+1637|⚠ KI-Modell nicht gefunden: legen Sie realesr-general-x4v3.onnx in den Ordner modelos.
+1638|Seitengröße:
+1639|Mit ↑ und ↓ in der Liste änderst du die Reihenfolge der Seiten.
+1640|Seite {}  •
+1641|Füge ein Bild hinzu, um die Vorschau zu sehen
+1642|Vorschau wird erstellt…
+1643|Dieses Bild konnte nicht geöffnet werden.
+1644|{} Bilder
+1645|{pages} Seite(n) • {}
+1646|Nicht verwenden
+1647|aus dem Video
+1648|automatisch
+1649|automatische Übersetzung
+1650|Original (die im Video gesprochene Sprache)
+1651|Sprachen werden gesucht…
+1652|dieses Video hat keine Untertitel.
+1653|{} Sprache(n)
+1654|Sprachen anzeigen
+1655|Datei:
+1656|SRT (mit Zeiten)
+1657|TXT (nur Text)
+1658|Lädt einen einzigen Untertitel ohne das Video: den der gesprochenen Sprache oder den unter Sprachen anzeigen gewählten (die des Videos und die automatischen Übersetzungen von YouTube). Automatische kommen ohne die wiederholten Zeilen.
+1659|Videos und Musik herunterladen
+1660|{n} Links — werden nacheinander heruntergeladen
+1661|Füge hier den Link zum Video, Song oder zur Playlist ein (einen oder mehrere, einen pro Zeile)
+1662|MP4 (Video)
+1663|MP3 (Audio)
+1664|Lädt nur das Titelbild (.jpg) herunter, ohne das Video.
+1665|Browser-Anmeldung:
+1666|für Websites mit Konto (Instagram, Facebook). Schließe den Browser vor dem Download.
+1667|Zusätzlich laden:
+1668|Untertitel (.srt, in der Originalsprache)
+1669|Titelbild (.jpg)
+1670|Ganze Playlist herunterladen (wenn der Link eine Playlist ist)
+1671|Lade nur Inhalte herunter, zu deren Download du berechtigt bist.
+1672|Wähle einen gültigen Ausgabeordner.
+1673|[Link {}/{n}]
+1674|{prefix}Informationen werden abgerufen…
+1675| ({failed} Link(s) mit Fehler)
+1676|Fertig: {total} Datei(en) heruntergeladen{errors}.
+1678|ungültiges Bild.
+1679|{}: PDF konnte nicht geöffnet werden ({e})
+1680|{} ist passwortgeschützt.
+1681|füge mindestens 2 PDFs hinzu.
+1682|ungültiger Bereich: „{part}“. Nutze z. B. 1-3, 7, 10-
+1683|Seite {a} existiert nicht (die PDF hat {total}).
+1684|gib die Seiten an, z. B. 1-3, 7
+1685|ungültige Seite: "{part}" (das PDF hat {total}).
+1686|gib mindestens eine Seite an.
+1687|das PDF muss mindestens eine Seite behalten.
+1688|das PDF hat keinen Seitenbaum.
+1689|das PDF hat keine Seite {n} (es hat {total}).
+1690|Seite {n} konnte nicht gelesen werden.
+1691|{n} Seiten ({removed} entfernt)
+1692|{n} Seiten
+1693|{} von {total} Seiten
+1694|{total} PDFs im Ordner {}
+1695|{} ist passwortgeschützt; entfernen Sie zuerst das Passwort.
+1696|das PDF war bereits optimiert (keine Verkleinerung)
+1697|{changed} Bild(er) neu komprimiert • {}
+1698|Passwort eingeben.
+1699|{} ist bereits passwortgeschützt.
+1700|Schutz nicht möglich: {e}
+1701|mit Passwort geschützt (AES-128)
+1702|falsches Passwort.
+1703|Passwort entfernt
+1704|Geschütztes PDF: Passwort eingeben.
+1705|das PDF konnte nicht geöffnet werden ({})
+1706|{} Bild(er) im Ordner {}
+1707|{done} Seite(n) mit erkanntem Text • {words_total} Wörter
+1708| • {skipped} hatten schon Text
+1709|keine Tabelle im PDF gefunden.
+1710|kein Text im PDF gefunden.
+1711|{rows} Zeile(n) auf {} Seite(n)
+1712|Multiplizieren
+1713|Negativ multiplizieren
+1714|Ineinanderkopieren
+1715|Abdunkeln
+1716|Aufhellen
+1717|Leinwandgröße
+1718|Kursiv
+1719|Bild der Ebene nicht gefunden.
+1720|Projekt konnte nicht gespeichert werden: {}
+1721|diese Datei ist kein Conver-Projekt.
+1722|konnte nicht gespeichert werden: {}
+1723|Qualität {q}
+1724|verkleinert auf {w} × {h}
+1725|passt nicht in die gewünschte Größe.
+1726|Verschieben und transformieren
+1727|Auswahl
+1728|Textfeld
+1729|Formen
+1730|Radierer
+1731|Retusche (weichzeichnen, schärfen, aufhellen, abdunkeln)
+1732|Farbeimer
+1733|Verlauf
+1734|Pipette
+1735|Zuschneiden und Leinwandgröße
+1736|Frei
+1737|Quadrat (Instagram)
+1738|Hochformat (Stories, Reels, TikTok)
+1739|YouTube-Thumbnail
+1740|A4-Blatt (300 dpi)
+1741|Änderungen an diesem Bild verwerfen?
+1742|Pfeil
+1743|Ellipse
+1744|Hervorhebungen
+1745|Ohne Titel
+1746|Exportieren…
+1747|Mehrere Größen…
+1748|Projekt speichern
+1749|Als Vorlage speichern…
+1750|Wiederholen
+1751|Öffnen…
+1752|Neu
+1753|Weitere Aktionen
+1754|Bilder und Projekte
+1755|Wird geöffnet…
+1756|Eine Arbeit im Editor wurde nicht gespeichert
+1757|Kopie aufbewahrt in {}
+1758|Wiederherstellen
+1759|Verwerfen
+1760|Bild öffnen
+1761|Die Bearbeitung beginnt mit dem Bild selbst, in seiner Größe. Das Original bleibt unverändert.
+1762|oder hier ablegen
+1763|Strg+V fügt einen Screenshot ein
+1764|Projekt öffnen (.conver)…
+1765|Conver-Projekt
+1766|Das Projekt behält die Ebenen, damit du später weitermachen kannst.
+1767|Einzelbild aus einem Video…
+1768|Wähle den Moment im Video: Das Einzelbild wird zum bearbeiteten Bild.
+1769|Neu erstellen
+1770|Eine leere Leinwand in beliebiger Größe.
+1771|Breite und Höhe tauschen
+1772|Transparent (PNG)
+1773|Erstellen
+1774|Mit einer Vorlage beginnen
+1775|Bei geöffnetem Bild behält "Als Vorlage speichern…" das Layout (Ebenen, Texte, Effekte), damit du das nächste daraus machst und nur Fotos und Texte austauschst.
+1776|Mit dieser Vorlage beginnen (Rechtsklick: löschen)
+1777|Vorlage löschen
+1778|Vorlage löschen
+1779|Als Vorlage speichern
+1780|Die Vorlage behält das ganze Layout. Sie erscheint unter "Mit einer Vorlage beginnen", wenn nichts geöffnet ist; die aktuelle Arbeit bleibt, wie sie ist.
+1781|Name der Vorlage
+1783|Eine Vorlage mit diesem Namen existiert bereits. Ersetzen
+1784|✔ Vorlage gespeichert: {name}
+1785|Einzelbild des Videos
+1786|Vorheriges Bild
+1787|Nächstes Bild
+1788|Ziehe den Balken, um den Moment zu finden; die Pfeile gehen ein Bild weiter.
+1789|Dieses Bild verwenden
+1790|Bild als Ebene einfügen
+1791|Einzelbild eines Videos als Ebene einfügen
+1792|Farben tauschen
+1793|Hauptfarbe
+1794|Zweitfarbe
+1795|Zuletzt verwendet
+1796|Code
+1797|Verkleinern (Ctrl+-)
+1798|Klicken, um den Zoom einzugeben. Ctrl+1: Originalgröße
+1799|Vergrößern (Ctrl+=)
+1800|Ganzes Bild zeigen (Ctrl+0)
+1801|Lineale
+1802|Raster
+1803|Rechteck
+1804|Linie
+1805|Wähle unter Ebenen eine Bild- oder Malebene.
+1806|Malerei
+1807|Klicke auf ein Foto oder Bild.
+1808|neue Ebene
+1809|Eigenschaften
+1810|Klicken zum Auswählen (Ctrl oder Shift für mehrere), ziehen zum Verschieben; die Griffe ändern die Größe und der obere dreht. Shift sperrt Seitenverhältnis und Winkel; Alt ändert von der Mitte aus und nimmt beim Ziehen der Ebene eine Kopie mit. Halte Ctrl, um die Hilfslinien zu ignorieren.
+1811|Klicken, um direkt ins Bild zu schreiben (das Feld wächst mit dem Text), oder ziehen für ein Feld mit fester Breite, in dem der Text umbricht. Klicke auf einen Text, um ihn zu ändern; ziehe oder doppelklicke, um Wörter zu wählen und farbig hervorzuheben. Esc oder ein Klick daneben beendet.
+1812|Mit der Hauptfarbe füllen
+1813|Abgerundete Ecken
+1814|Randstärke
+1815|Ziehe auf dem Bild, um zu zeichnen. Shift: Quadrat, Kreis oder gerade Linie.
+1816|Lasso
+1817|Zauberstab
+1818|Objekt (KI)
+1819|Toleranz
+1820|Nur der mit dem Punkt verbundene Bereich
+1821|Klicke auf eine Farbe: wählt den Bereich ähnlicher Farbe im ganzen Bild.
+1822|Klicke auf eine Person oder ein Objekt im Foto: Die KI wählt den Umriss. Klicke erneut, um Teile hinzuzufügen, und Alt-Klick zum Entfernen. Enter schließt ab; Shift-Klick beginnt ein weiteres Objekt dazu.
+1823|{} Punkt(e) hinzu, {} weg
+1824|Abschließen
+1825|Polygon
+1826|Magnetisch
+1827|Ziehe um das, was du auswählen willst; loslassen schließt.
+1828|Klicke Punkt für Punkt. Schließe mit einem Klick auf den ersten Punkt, Doppelklick oder Enter; Backspace nimmt den letzten Punkt zurück, Esc bricht ab.
+1829|Klicke auf den Rand des Objekts und fahre mit der Maus herum: Die Linie haftet von selbst am Rand. Klicke, um einen Punkt zu fixieren, wo sie falsch liegt; schließe am ersten Punkt, mit Doppelklick oder Enter.
+1830|Ziehe, um den Bereich auszuwählen.
+1831|Shift fügt zur Auswahl hinzu, Ctrl nimmt weg. Ctrl+A alles, Ctrl+D nichts, Ctrl+Shift+I kehrt um.
+1832|Alles
+1833|Auswahl aufheben
+1834|Rand der Auswahl
+1835|Glätten
+1836|Erweitern / verkleinern
+1837|Eine positive Zahl vergrößert die Auswahl, eine negative verkleinert sie.
+1838|Abdunkeln, was außerhalb der Auswahl liegt
+1839|In neue Ebene kopieren (Ctrl+J)
+1840|Bereich löschen (Delete)
+1841|Zur Ebenenmaske machen
+1842|Weichzeichnen
+1843|Schärfe
+1844|Fahre mit dem Pinsel über die gewählte Bildebene: Der Effekt wirkt nur dort (und innerhalb der Auswahl, falls vorhanden).
+1845|Deckkraft
+1846|Malt auf der gewählten Ebene, wenn sie eine Bild- oder Malebene ist; sonst entsteht eine Malebene.
+1847|Löscht nur auf der gewählten Ebene (Bild oder Malerei) und macht sie dort transparent.
+1848|[ und ] ändern die Größe; Shift+[ und Shift+] die Härte; 1 bis 0 die Deckkraft. Shift-Klick zieht eine gerade Linie ab dem Ende des letzten Strichs; Alt-Klick nimmt die Farbe auf.
+1849|Im Bild wird der Bereich ähnlicher Farbe gefüllt; bei Texten und Formen ändert sich die Farbe; außerhalb von allem der Hintergrund.
+1850|Ziehe auf der Ebene: Verlauf von der Haupt- zur Zweitfarbe. Bei Texten und Formen wird er zur Füllung; ohne gewählte Ebene entsteht eine neue.
+1851|Klicke ins Bild, um die Farbe als Hauptfarbe zu nehmen.
+1852|Zuschnitt anwenden
+1853|Enter oder Doppelklick wendet an. Ebenen werden nicht beschnitten: Du kannst sie später verschieben.
+1854|Leinwandgröße
+1855|Leinwandgröße ändern
+1856|Vergrößert oder verkleinert die Leinwand von der Mitte aus, ohne die Ebenen zu verzerren.
+1857|Stil neuer Texte
+1858|Zwischen den gewählten Ebenen ausrichten
+1859|An der Leinwand ausrichten
+1860|Links ausrichten
+1861|Horizontal zentrieren
+1862|Rechts ausrichten
+1863|Oben ausrichten
+1864|Vertikal zentrieren
+1865|Unten ausrichten
+1866|Horizontal verteilen
+1867|Vertikal
+1868|Wähle eine Ebene, um ihre Eigenschaften zu sehen und zu ändern.
+1869|{} Ebenen ausgewählt
+1870|Drehung
+1871|Spiegeln
+1872|Kippen
+1873|Füllmethode
+1874|Transparenz sperren (nur malen, wo schon Pixel sind)
+1875|An Breite anpassen
+1876|Die längste Zeile füllt die Breite des Felds (Zeilenumbrüche bleiben, wo sie sind)
+1877|Ausrichtung
+1878|Links
+1879|Mitte
+1880|Rechts
+1881|Zeilenabstand
+1882|Wortfarben entfernen
+1883|Um nur einige Wörter zu färben, wähle sie direkt im Text auf dem Bild (ziehen oder Doppelklick) und klicke auf eine Farbe in der kleinen Leiste darüber.
+1884|Textstile
+1885|Speichere das Aussehen dieses Textes (Schrift, Farben, Kontur, Schatten und Leuchten), um es mit einem Klick wiederzuverwenden.
+1886|Auf diesen Text anwenden (Rechtsklick: löschen)
+1887|Stil löschen
+1888|Name des Stils
+1889|Stil speichern
+1890|Form
+1891|Füllung
+1892|Linienfarbe
+1893|Stärke
+1894|Licht und Farbe
+1895|Künstliche Intelligenz
+1896|Entfernt den Hintergrund dieser Ebene und macht ihn transparent
+1897|Hintergrund entfernen (detailliert)
+1898|Wie "Hintergrund entfernen", mit einem anderen KI-Modell (BiRefNet), das Haare und bewegte Hände besser trifft, aber viel langsamer ist und beim ersten Mal heruntergeladen wird (224 MB)
+1899|2× vergrößern
+1900|Mehr Pixel und mehr Schärfe (Real-ESRGAN); die Ebene bleibt auf der Leinwand gleich groß
+1901|Gesicht restaurieren
+1902|Stellt unscharfe oder beschädigte Gesichter wieder her (GFPGAN)
+1903|Färbt ein Schwarz-Weiß-Foto ein (DDColor)
+1904|Maske aus Auswahl
+1905|Maske hinzufügen
+1906|Auf der Maske malen
+1907|Maske entfernen
+1908|Mit "Auf der Maske malen" verbirgt der Pinsel mit dunkler Farbe und zeigt mit heller Farbe (oder dem Radierer) wieder an.
+1909|Schnittmaske: nur über der darunterliegenden Ebene sichtbar
+1910|Effekte
+1911|Abstand
+1912|Konturbreite
+1913|Äußeres Leuchten
+1914|Größe des Leuchtens
+1915|Ebene weichzeichnen
+1916|Ebenen
+1917|Weitere Ebenenaktionen
+1918|Ebene löschen (Delete)
+1919|Ebene duplizieren (Ctrl+J)
+1920|Gruppierung aufheben (Ctrl+Shift+G)
+1921|Gruppieren (Ctrl+G)
+1922|Nach unten
+1923|Nach oben
+1924|Neue Malebene
+1925|Ausblenden
+1926|Einblenden
+1927|Sperren
+1928|Gruppe öffnen oder schließen
+1929|Transparenz gesperrt
+1930|Schnittmaske
+1931|Ctrl+Klick: Umriss der Ebene auswählen
+1932|Transparenter Hintergrund
+1933|Kein transparenter Rand zum Beschneiden.
+1934|Keine sichtbare Ebene darunter zum Zusammenfügen.
+1935|Keine sichtbare Ebene darüber zum Zusammenfügen.
+1936|Entsperre die Ebenen vor dem Zusammenfügen.
+1937|Wähle zwei oder mehr sichtbare Ebenen zum Zusammenfügen.
+1938|Wähle unter Ebenen die Bildebene, aus der kopiert wird.
+1939|✔ {} Ebene(n) kopiert
+1940|Gewählte Buchstaben in der Hauptfarbe färben
+1941|Ganzen Text in der Hauptfarbe färben
+1942|Gewählte Buchstaben in dieser Farbe färben
+1943|Ganzen Text in dieser Farbe färben (für einzelne Buchstaben diese vorher auswählen)
+1944|Die gewählten Buchstaben bekommen wieder die Textfarbe
+1945|Alle Buchstaben bekommen wieder die Textfarbe
+1946|✔ Projekt gespeichert: {}
+1947|Wird exportiert…
+1948|✔ Exportiert: {}   {}{}
+1949|Exportieren mit höchstens
+1950|JPG und WEBP senken die Qualität und, falls das nicht reicht, wird das Bild kleiner; PNG wird nur kleiner. YouTube-Thumbnails dürfen bis zu 2 MB haben.
+1951|Härte
+1952|Umbenennen (F2)
+1953|Duplizieren (Ctrl+J)
+1954|Mit der darunter zusammenfügen (Ctrl+E)
+1955|Mit der darüber zusammenfügen
+1956|Gewählte zusammenfügen (Ctrl+E)
+1957|Entsperren
+1958|Transparenz entsperren
+1959|Transparenz sperren
+1960|Umriss auswählen
+1961|Transparenten Rand beschneiden
+1962|Schrift suchen…
+1963|{} Schriften
+1964|Lichter
+1965|Tiefen
+1966|Dynamik
+1967|Temperatur
+1968|Farbton
+1969|Vignette
+1970|Gradationskurve
+1971|Licht und Farbe zurücksetzen
+1972|Wähle unter Ebenen die Bildebene, auf der gelöscht wird.
+1973|Wähle unter Ebenen die Ebene, die die Maske bekommt.
+1974|Gruppe
+1975|Hintergrund wird entfernt…
+1976|Hintergrund wird entfernt (detailliert, dauert länger)…
+1977|Wird vergrößert…
+1978|Gesichter werden restauriert…
+1979|Wird eingefärbt…
+1980|✔ Bereit.
+1981|In mehreren Größen exportieren
+1982|Eine Datei pro angekreuzter Größe, im selben Ordner, mit der Größe im Namen.
+1983|Porträt (Feed)
+1984|+ Weitere Größe
+1985|Einpassung
+1986|Füllen (beschneidet)
+1987|Ganz (mit Rändern)
+1988|Ordner wählen und exportieren
+1989|Schließen
+1990|✔ {} Bilder exportiert
+1991|Objekt wird erkannt…
+1992|Kopiert den Bereich in eine neue Ebene (Ctrl+J)
+1993|Nimmt den Bereich aus der Ebene und legt ihn in eine neue
+1994|Löscht den Bereich auf der gewählten Ebene (Delete)
+1995|Füllen
+1996|Malt den Bereich in der Hauptfarbe aus
+1997|Der Bereich wird zur Maske der gewählten Ebene
+1998|Hier zuschneiden
+1999|Schneidet das ganze Bild auf den Auswahlrahmen zu
+2000|Wählt das Gegenteil (Ctrl+Shift+I)
+2001|Auswahl aufheben (Ctrl+D)
+2002|Wähle unter Ebenen die Bildebene, aus der ausgeschnitten wird.
+2005|BILD
+2006|Text zu lang für einen QR-Code.
+2007|die Aufnahme wurde beendet.
+2008|von diesem Mikrofon kam kein Ton. Wähle einen anderen Eingang aus der Liste (z. B. „Mikrofon (…)“).
+2009|das Mikrofon reagiert nicht mehr.
+2010|dieses Video ist schon vertikal (oder schmaler als das gewählte Format).
+2011|kein Gesicht gefunden: die Mitte wurde behalten
+2012|folgt dem Gesicht
+2013|leerer Name
+2014|Name zu lang
+2015|von Windows reservierter Name
+2016|doppelter Name
+2017|eine Datei mit diesem Namen gibt es schon
+2018|das DDColor-Modell konnte nicht entpackt werden.
+2019|kein Gesicht gefunden
+2020|{} Gesicht(er) restauriert
+2021|Das Fenster ist minimiert oder wurde geschlossen.
+2022|es wurde nichts aufgenommen.
+2023|der temporäre Ordner konnte nicht erstellt werden: {e}
+2024|{e} — die aufgenommenen Teile wurden in {} gespeichert
+2025|{e} — die aufgenommenen Teile liegen weiter in {}
+2026|die Teile der Aufnahme konnten nicht zusammengefügt werden: {e}
+2027|UVR MDX-Net (67 MB)
+2028|Nur Instrumental (Karaoke)
+2029|Speichern fehlgeschlagen: {}
+2030|das Audio ist zu kurz (weniger als eine halbe Sekunde).
+2031|{} • {dur}
+2032|funktioniert nur mit MP4, MOV und MKV
+2033|die Datei hat kein Video
+2034|funktioniert nur mit H.264-Video
+2035|funktioniert nur mit 8-Bit-Video
+2036|funktioniert nicht mit Interlaced-Video
+2037|funktioniert nicht mit gedrehtem Video, etwa vom Handy
+2038|H.264-Profil nicht unterstützt
+2039|die Videoinformationen konnten nicht gelesen werden.
+2040|YouTube bat um eine Pause; neuer Versuch in {} s…
+2041|YouTube hat Anfragen zur automatischen Übersetzung begrenzt. Versuchen Sie es in ein paar Minuten erneut, oder laden Sie den in der Originalsprache und nutzen Sie Übersetzen und vertonen.
+2042|YouTube hat die Anfragen begrenzt. Versuchen Sie es in ein paar Minuten erneut.
+2043|Fehler {} beim Herunterladen des Untertitels
+2044|der Download des Untertitels ist fehlgeschlagen.
+2045|der Untertitel kam in einem unerwarteten Format.
+2046|der Untertitel kam leer an.
+2047|der Untertitel konnte nicht gespeichert werden: {}
+2048|Untertitel werden gesucht…
+2049|Untertitel wird geladen: {}
+2050|keine Untertitel gefunden.
+2051|{} → {} ({sign}{:.0}%)
+2052|Ausgewogen (264 MB)
+2053|Genau (574 MB)
+2054|Whisper base (82 MB)
+2055|Whisper small (264 MB)
+2056|Whisper large-v3 turbo (574 MB)
+2057|Automatisch erkennen
+2058|Portugiesisch
+2059|Englisch
+2060|Spanisch
+2061|Französisch
+2062|Deutsch
+2063|Italienisch
+2064|Russisch
+2065|Chinesisch
+2066|Japanisch
+2067|Koreanisch
+2068|Arabisch
+2069|Hindi
+2070|Türkisch
+2071|Polnisch
+2072|Ukrainisch
+2073|Niederländisch
+2074|Indonesisch
+2075|Vietnamesisch
+2076|Persisch
+2077|Whisper konnte nicht gestartet werden: {e}
+2078|Whisper-Fehler: {}
+2079|Whisper hat keine Datei erzeugt.
+2080|{words} Wörter • {}
+2081|Whisper hat kein Ergebnis erzeugt.
+2082|ungültige WAV
+2083|WAV ohne Daten
+2084|Piper nicht gefunden (Ordner bin\piper).
+2085|die Stimme hat kein Audio erzeugt.
+2086|keine Sätze zum Übersetzen.
+2087|unbekannte Sprache: {code}
+2088|die Synchronisation konnte nicht zusammengefügt werden.
+2089| • {faster} Satz/Sätze beschleunigt, damit sie passen
+2090|{} Satz/Sätze synchronisiert{extra}
+2091|nichts zu tun: wähle übersetzen und/oder synchronisieren.
+2092|{} Satz/Sätze übersetzt
+2093|Kein Zeitplan.
+2094|ungültige Uhrzeit; nutze HH:MM, etwa 08:30.
+2095|die Aufgabenplanung konnte nicht genutzt werden: {e}
+2096|die Aufgabenplanung hat abgelehnt: {msg}
+2097|Geplant für {h:02}:{m:02}.
+2098|Der überwachte Ordner existiert nicht.
+2099|Ordner wird überwacht.
+2100|Läuft mit {n} neuen Datei(en)…
+2101|{when}: {n} Datei(en), {outs} Ergebnis(se){}
+2102|, {fails} Fehler
+2103|{when}: Fehler — {e}
+2104|Conver — Ablauf fertig
+2105|Conver — Ablauf mit Fehlern
+2106|Ungültiges Ende. Nutze das Format 00:02:45 (oder nur Sekunden).
+2107|Das Ende muss nach dem Anfang liegen.
+2108|Ende:
+2109|bis zum Ende
+2110|Diesen Abschnitt entfernen
+2111|+ Abschnitt behalten
+2112|+ Abschnitt entfernen
+2113|Anfang hier
+2114|Ende hier
+2115|Ergebnis: {} Datei(en) • {} von {}
+2116|Schnittdatei lesen
+2117|Schnittdatei speichern
+2118|Bei mehreren Dateien nutzen die mit einer gleichnamigen .cortes.json daneben ihre eigene; die anderen die Abschnitte oben.
+2119|Ein zu entfernender Abschnitt in einem behaltenen öffnet dort eine Lücke. Bei einer Datei pro Abschnitt kann einer im anderen liegen, und beide kommen vollständig heraus.
+2120|Im Schnell-Modus beginnt ein Schnitt {} s vor der Marke, am vorherigen Keyframe. Für den exakten Punkt nutzen Sie Intelligent.
+2121|Im Modus „Schnell“ landet jede Naht auf dem nächsten Keyframe, und etwas vom Entfernten kann bleiben. Für den exakten Schnitt nutzen Sie „Präzise“.
+2122|Portugiesisch (Brasilien) — Faber, männlich
+2123|Portugiesisch (Brasilien) — Cadu, männlich
+2124|Portugiesisch (Brasilien) — Jeff, männlich
+2125|Englisch (USA) — Amy, weiblich
+2126|Englisch (USA) — Lessac, weiblich
+2127|Spanisch (Spanien) — Davefx, männlich
+2128|Spanisch (Mexiko) — Claude, männlich
+2129|Deutsch — Thorsten, männlich
+2130|Italienisch — Paola, weiblich
+2131|das MP3 konnte nicht erstellt werden.
+2132|in diesem Text gibt es nichts zu sprechen.
+2133|Piper konnte nicht gestartet werden: {e}
+2134|Piper hat kein Audio erzeugt.
+2135|konnte nicht in MP3 umgewandelt werden.
+2136|Wie Windows
+2137|Mitternacht
+2138|Wald
+2139|Amethyst
+2140|Sand
+2141|Hoher Kontrast
+2142|Video
+2143|Videos
+2144|Audio
+2145|Audios
+2146|Aus der Seitenleiste entfernen
+2147|An die Seitenleiste anheften
+2148|Suchen
+2149|Editor
+2150|Warteschlange
+2151|Aufnahme
+2152|Diktat
+2153|Einstellungen
+2154|Werkzeug suchen
+2155|Strg+K
+2156|Dateien hier ablegen, um zu beginnen
+2157|oder klicken zum Auswählen
+2158|Zuletzt verwendet
+2159|+ Hinzufügen
+2160|Aus der Liste entfernen
+2161|Kein Werkzeug öffnet diesen Dateityp.
+2162|Was damit tun
+2163|↑ ↓ zum Auswählen, Enter zum Öffnen mit den {} Datei(en) vom Startbildschirm, Esc zum Schließen
+2164|↑ ↓ zum Auswählen, Enter zum Öffnen, Esc zum Schließen
+2165|Aufgaben laufen weiter, während Sie andere Werkzeuge nutzen.
+2166|Noch keine Aufgaben.
+2167|Aufgabe
+2168|Erledigte entfernen
+2169|diese Conver-Kopie wurde nicht mit dem Installationsprogramm installiert und ist nicht die portable; laden Sie sie von der Website.
+2170|die neue Version hat keine Datei für diese Conver-Kopie; laden Sie sie von der Website.
+2171|die neue Version hat keine Prüfsummen veröffentlicht; laden Sie sie von der Website.
+2172|die Update-Datei steht nicht in der Prüfsummenliste; laden Sie sie von der Website.
+2173|das Update konnte nicht entpackt werden: {e}
+2174|das Update konnte nicht entpackt werden.
+2175|das Installationsprogramm konnte nicht gestartet werden: {e}
+2176|das Update konnte nicht gestartet werden: {e}
+2177|automatisches Update für diese Kopie nicht verfügbar.
+2178|Das Update konnte nicht abgeschlossen werden: {e}
+2179|das Vergrößerungsmodell wurde nicht gefunden (Ordner modelos).
+2180|das Bild hätte mehr als {MAX_SIDE} Pixel Seitenlänge; verkleinern Sie es vorher oder nutzen Sie 2×.
+2181|Warm
+2182|Kalt
+2183|Lebhaft
+2184|Verblasst
+2185|Einfach
+2186|Bewegung
+2187|Licht und Glitch
+2188|Überblenden
+2189|Durch Schwarz
+2190|Weißer Blitz
+2191|Nach links schieben
+2192|Nach rechts schieben
+2193|Drücken
+2194|Zoom
+2195|Reißschwenk
+2196|Zoom mit Unschärfe
+2197|Lichtblitz
+2198|Glitch
+2199|Keine
+2200|Einblenden
+2201|Schieben
+2202|Wachsen
+2203|ungültiges Projekt: {e}
+2204|Titel
+2205|Gelb hervorgehoben
+2206|Dunkel
+2207|Datei des Clips nicht gefunden.
+2208|der Hall konnte nicht erzeugt werden.
+2209|die Zeitleiste ist leer.
+2210|Bild der Ebene nicht gefunden.
+2211|Video der Ebene nicht gefunden.
+2212|ffmpeg ist fehlgeschlagen.
+2213|die Zieldatei ist eine der Dateien des Projekts: wähle einen anderen Namen.
+2214|nicht unterstütztes Ausgabeformat: .{ext} (Video: .mp4, .mov oder .mkv; Ton: .mp3, .m4a oder .wav).
+2215|{} konnte nicht gespeichert werden: {e}
+2216|ohne Neukodierung kopiert
+2217|Ebenen angewendet
+2218|ohne Neukodierung zusammengefügt
+2219|Stimmung und Licht
+2220|Glitch und Retro
+2221|Raum
+2222|Gerät
+2223|Schneller Zoom
+2224|Langsamer Zoom
+2225|Wackeln
+2226|Takt
+2227|Handkamera
+2228|Lupe
+2229|Rest abdunkeln
+2230|Bereich weichzeichnen
+2231|Kreis
+2232|Textmarker
+2233|Körnung
+2234|Lichteinfall
+2235|Kinobalken
+2236|Digitaler Fehler
+2237|Farbtrennung
+2238|Alter Fernseher
+2239|Echo
+2240|Saal
+2241|Höhle
+2242|Dumpf
+2243|Unter Wasser
+2244|Tiefe Stimme
+2245|Hohe Stimme
+2246|Roboter
+2247|Telefon
+2248|Altes Radio
+2249|Megafon
+2250|Dicke
+2251|Tonhöhe
+2252|Rund
+2253|Rechteckig
+2254|Stimme des Videos
+2255|Gesamter Ton
+2256|Linear
+2257|Elastisch
+2258|Bässe
+2259|Höhen
+2260|Maximaler Zoom
+2261|Neigen
+2262|Verwischen
+2263|Tempo
+2264|Gleichmäßig
+2265|Wird schneller
+2266|Wird langsamer
+2267|Seitlich
+2268|Nach oben
+2269|Verzögerung
+2270|Geschwindigkeit
+2271|Aufblitzen
+2272|Atmung
+2273|Außen abdunkeln
+2274|Weichheit
+2275|Ecken
+2276|Außen weichzeichnen
+2277|Farbe entfernen
+2278|Mosaik
+2279|Voller Balken
+2280|Wo
+2281|Innen
+2282|Außen
+2283|Strich
+2284|Durchgezogen
+2285|Gestrichelt
+2286|Spitze
+2287|Biegen
+2288|Pulsieren
+2289|Oval
+2290|Runden
+2291|Freihand
+2292|Markieren
+2293|Unterstreichen
+2294|Durchstreichen
+2295|Linien
+2296|Unregelmäßig
+2297|Abrunden
+2298| fps
+2299|Farbig
+2300|Ab
+2301|Ausbreiten
+2302|Rosa
+2303|Blau
+2304|Mischung
+2305|Seite
+2306|Beide
+2307|Richtung
+2308|Oben und unten
+2309|An den Seiten
+2310|Versetzen
+2311|Farben trennen
+2312|Blöcke
+2313|Rot und Blau
+2314|Grün und Rosa
+2315|Nur an den Rändern
+2316|Zittern
+2317|Verlaufene Farbe
+2318|Schnee
+2319|Rauschstreifen
+2320|Grau
+2321|Grün
+2322|Bläulich
+2323|Wölbung
+2324|Flackern
+2325|Klangfarbe
+2326|Ändert sich mit
+2327|Natürlich
+2328|Summen
+2329|Hoch
+2330|Tief
+2331|Metallisch
+2332|Intervall
+2333|Wiederholungen
+2334|Seiten
+2335|Abwechselnd
+2336|Originalstimme
+2337|Dämpfen
+2338|Nebenraum
+2339|Wellen
+2340|Tiefe
+2341|Verzerrung
+2342|Rauschen
+2343|Aussetzer
+2344|Schwankung
+2345|Straßenecho
+2346|MP3 (nur Audio)
+2347|Einzelbild konnte nicht aus dem Video geholt werden.
+2348|{mb} MB sind zu wenig für {:.0} s Video (mindestens ≈ {:.1} MB).
+2349|Untertitel und Transkription
+2350|Übergänge
+2351|die Datei konnte nicht gelesen werden.
+2352|✔ Am Ende der Zeitleiste hinzugefügt.
+2353|Dein Text hier
+2354|Videoprojekt speichern
+2355|Conver-Videoprojekt
+2356|Projekt
+2357|✔ Projekt gespeichert.
+2358|{} fps
+2359|Neues Projekt
+2360|Projekt öffnen…
+2361|Speichern als…
+2362|Es gibt ein Videoprojekt, das nicht gespeichert wurde.
+2363|Videoformat
+2364|Shorts, Reels, TikTok (9:16)
+2365|Quadrat (1:1)
+2366|Feed hochkant (4:5)
+2367|Kino (21:9)
+2368|+ Video importieren…
+2369|Noch keine Videos. Lege Dateien im Fenster ab.
+2370|+ Bild importieren…
+2371|Noch keine Bilder. Lege Dateien im Fenster ab.
+2372|+ Ton importieren…
+2373|Noch keine Töne. Lege Musik und Aufnahmen im Fenster ab.
+2374|An der Abspielposition einfügen
+2375|Am Ende des Videos einfügen
+2376|Über dem Video einfügen, an der Abspielposition
+2377|Aus dem Projekt entfernen (die Datei bleibt auf dem Computer)
+2378|Aus dem Projekt entfernen
+2379|✔ {name} wurde aus Projekt und Zeitleiste entfernt. Ctrl+Z macht es rückgängig.
+2380|+ Text hinzufügen
+2381|Wird an der Abspielposition eingefügt, für 3 Sekunden. In der Vorschau ziehen, um ihn zu verschieben.
+2382|Fertige Stile
+2383|Mit diesem Stil hinzufügen
+2384|Bei gewähltem Text: Rechtsklick auf einen Stil, um ihn anzuwenden.
+2385|Klicken, um an der Abspielposition einzufügen, oder auf die Zeitleiste ziehen.
+2386|Effekte verändern das Video: Lege zuerst einen Clip auf die Zeitleiste.
+2387|Klicken, um an der Abspielposition einzufügen und anzuhören, oder auf die Zeitleiste ziehen.
+2388|Effekte verändern den Ton des Projekts: Füge zuerst ein Video oder Audio hinzu.
+2389|Klicke auf einen Übergang: Er kommt an den Schnitt vor jedem gewählten Clip.
+2390|Klicke auf einen Übergang: Er kommt an den gewählten Schnitt und läuft in der Vorschau.
+2391|Klicke auf einen Übergang: Er kommt an den Schnitt vor dem gewählten Clip und läuft in der Vorschau.
+2392|Übergänge liegen zwischen zwei Clips. Teile das Video (S) oder lege einen weiteren Clip dahinter.
+2393|Der erste Clip hat keinen Schnitt davor. Klicke auf die Schaltfläche zwischen zwei Clips in der Zeitleiste.
+2394|Klicke auf die Schaltfläche zwischen zwei Clips in der Zeitleiste und wähle den Übergang.
+2395|Ohne Übergang
+2396|Übergang ansehen
+2397|Auf alle Schnitte anwenden
+2398|Alle entfernen
+2399|Bereich
+2400|Marker
+2401|Transkription
+2402|Neu transkribieren
+2403|Keine Sprache gefunden. Wähle die Sprache, ein genaueres Modell oder kreuze die leise Stimme an und versuche es erneut.
+2404|Transkribiere die Sprache, um über den Text zu schneiden und Untertitel zu erzeugen. Bleibt für das nächste Mal gespeichert.
+2405|Leise Stimme: Ton vorher anheben
+2406|Erneut versuchen
+2407|Auswahl löschen
+2408|Untertitel erzeugen
+2409|Klicke auf ein Wort, um dorthin zu springen; Shift+Klick wählt einen Abschnitt.
+2410|Wird transkribiert
+2411|+ Untertitel
+2412|Laden…
+2413|Speichern…
+2414|Zu welchem Video gehören die Zeiten?
+2415|Zum Original, vor den Schnitten
+2416|Zu diesem Projekt
+2417|Schreibe an der Abspielposition, lade eine .srt-, .vtt- oder .ass-Datei oder erzeuge sie aus der Transkription.
+2418|In dieser Datei wurden keine Untertitel gefunden.
+2419|Kein Untertitel fällt in die Abschnitte, die im Projekt geblieben sind.
+2420|Untertitel im Projekt.
+2421|Die alten wurden entfernt (Ctrl+Z holt sie zurück).
+2422|Untertitel • auf die Zeit klicken, um dorthin zu springen
+2423|Stil
+2424|Auf alle anwenden…
+2425|Mitte
+2426|Untertitel schreiben
+2427|Diesen Untertitel löschen
+2428|Alle Untertitel löschen
+2429|Anfang
+2430|An der Abspielposition beginnen
+2431|An der Abspielposition enden
+2432|Entfernt die Pausen aus der Hauptspur; der Rest rückt zusammen.
+2433|Stille unter
+2434|Pausen länger als
+2435|Pausen werden gesucht…
+2436|Die KI liest die Sprache und markiert die Abschnitte, die für sich stehen, als Bereiche.
+2437|Beste Momente finden
+2438|Beste Momente werden gesucht…
+2439|Moment
+2440|Gesicht verfolgen
+2441|Richtet den gewählten Clip auf das Hauptgesicht aus, mit einem Punkt pro Sekunde. Ideal für 9:16-Projekte.
+2442|Gesicht im gewählten Clip verfolgen
+2443|Gesicht wird gesucht…
+2444|Beats
+2445|Beats anpassen
+2446|Lege Musik auf die Audiospur, um ihren Rhythmus zu markieren.
+2447|der Rhythmus ist in diesem Ton nicht deutlich. Prüfe die Markierungen vor der Verwendung.
+2448|✔ {name}: {n} {}, {bpm:.0} BPM.
+2449|Beats
+2450|Die Transkription hat in {} keine Sprache gefunden.
+2451|Mit diesen Einstellungen wurden keine Pausen gefunden.
+2452|✔ {} Pausen geschnitten ({} kürzer).
+2453|✔ {n} Momente als Bereiche markiert.
+2454|✔ Der Ausschnitt folgt dem Gesicht.
+2455|Videos, Fotos und Musik hier ablegen
+2456|Zurück zum Anfang (Home)
+2457|Vorheriges Bild (←)
+2458|Abspielen / Pause (Leertaste)
+2459|Nächstes Bild (→)
+2460|Bildränder des Clips an der Abspielposition beschneiden
+2461|Einpassen
+2462|Zoom der Vorschau (Mausrad); ändert das Video nicht
+2463|Dieses Bild im Bildeditor öffnen
+2464|Zurücksetzen
+2465|Einzelbilder
+2466|{} ausgewählt
+2467|Löschen (Delete)
+2468|Duplizieren (Ctrl+D)
+2469|Verschiebe, dupliziere oder lösche alle zusammen. Um Einstellungen zu ändern, wähle nur solche derselben Art.
+2470|Was du hier änderst, gilt für alle.
+2471|Schnitt
+2472|Übergang wählen
+2473|Projekt
+2474|Klicke auf einen Clip, Text oder Ton, um seine Einstellungen zu sehen.
+2475|Leertaste
+2476|abspielen / Pause
+2477|zurück, Pause, abspielen
+2478|S  oder  Ctrl+B
+2479|an der Abspielposition teilen
+2480|davor entfernen, danach entfernen
+2481|Magnet ein- und ausschalten
+2482|löschen (der Rest rückt zusammen)
+2483|Bild für Bild (Shift: 1 s)
+2484|Anfang und Ende markieren
+2485|rückgängig, wiederholen
+2486|kopieren, an der Abspielposition einfügen
+2487|Ctrl+Klick
+2488|noch eins auswählen
+2489|Shift+Klick
+2490|bis dorthin auswählen
+2491|alles auswählen
+2492|Mausrad
+2493|Shift+Mausrad
+2494|auf der Zeitleiste bewegen
+2495|Leere Fläche ziehen
+2496|gezoomte Vorschau verschieben
+2497|Clip
+2498|Ohne Ton
+2499|Einblenden
+2500|Ausblenden
+2501|Ein- und Ausblenden gelten für Ton und Bild.
+2502|Audio abtrennen
+2503|Farbe zurücksetzen
+2504|Filter
+2505|Abstand von der Bildschirmmitte, in Pixeln. Ziehen oder zum Eingeben klicken.
+2506|Animieren
+2507|Zum vorherigen Punkt
+2508|Punkt an der Abspielposition entfernen
+2509|Hier einen Punkt setzen: danach die Abspielposition verschieben und Größe oder Position ändern
+2510|Zum nächsten Punkt
+2511|Sprung
+2512|Setze die Abspielposition auf den Clip, um Größe und Position zu ändern.
+2513|Ganz zeigen
+2514|Unscharfer Hintergrund
+2515|Bildränder in der Vorschau beschneiden
+2516|Drehen
+2517|Um 90° im Uhrzeigersinn drehen
+2518|Auf den Kopf stellen
+2519|Alles zurücksetzen
+2520|Video darüber
+2521|Wörter zwischen *Sternchen* erscheinen in der Hervorhebungsfarbe.
+2522|Zeit und Animation
+2523|Eingang
+2524|Ausgang
+2525|Vollbild
+2526|Markiert den Rhythmus der Musik auf der Zeitleiste. Der Magnet haftet an den Markierungen.
+2527|Beats finden
+2528|Beats werden gesucht…
+2529|Beats entfernen
+2530|Beats und halbe Beats
+2531|Alle Beats
+2532|Jeder zweite
+2533|Nur die betonten
+2534|Alle 2 Takte
+2535|Alle 4 Takte
+2536|Betonter Beat
+2537|Einen Beat früher
+2538|Einen Beat später
+2539|Schnitte auf die Beats legen
+2540|Schnitte auf die Beats gelegt.
+2541|Video auf den Beats teilen
+2542|Schnitte auf den Beats.
+2543|Die Schnitte liegen schon auf den Beats.
+2544|Bei Sprache absenken
+2545|Automatisch absenken, wenn jemand spricht
+2546|Wie viel
+2547|Effekt ansehen
+2548|Standardeinstellungen wiederherstellen
+2549|Klicke in der Vorschau auf den Punkt, der herangeholt wird.
+2550|Ziehe in der Vorschau den Bereich oder zeichne einen anderen.
+2551|Ziehe in der Vorschau Spitze und Ende oder zeichne einen anderen Pfeil.
+2552|Beats/min
+2553|Der Musik folgen
+2554|Andere Farbe
+2555|Ein- und Ausgang
+2556|Lautstärke und Klang
+2557|Texte, Bilder und Videos darüber: hierher ziehen
+2558|Musik und Töne: hierher ziehen
+2559|Toneffekte: hierher ziehen
+2560|Effekte: hierher ziehen
+2561|Miniaturen werden vorbereitet…
+2562|Einen Übergang an diesen Schnitt setzen
+2563|Bereich abspielen
+2564|Bereich exportieren…
+2565|Übergang entfernen
+2566|An der Abspielposition teilen (S)
+2567|Entfernen, was vor der Abspielposition liegt (Q)
+2568|Entfernen, was nach der Abspielposition liegt (W)
+2569|Marker an der Abspielposition (M)
+2570|Bereich aus dem markierten Abschnitt (I und O)
+2571|Ganzes Projekt ansehen
+2572|Rückgängig (Ctrl+Z)
+2573|Wiederholen (Ctrl+Y)
+2574|Ausgewähltes löschen (Delete)
+2575|Vergrößern (+)
+2576|Zoom der Zeitleiste (Mausrad)
+2577|Verkleinern (-)
+2578|Magnet an: Abspielposition und Clips haften an Schnitten und Markern (N)
+2579|Magnet aus (N)
+2580|Trenne das Audio bei einer Geschwindigkeit von 1× ab.
+2581|✔ Audio auf eine Audiospur abgetrennt.
+2582|Video (MP4)
+2583|Nur Audio (MP3)
+2584|Kleine Datei
+2585|Grafikkarte verwenden
+2586|Keine kompatible Grafikkarte: Der Export nutzt den Prozessor.
+2587|Wie im Projekt
+2588|Abschnitt
+2589|Markierter Abschnitt (I/O)
+2590|Ändern…
+2591|Du kannst weiterbearbeiten: Der Export erscheint in der Warteschlange. Abschnitte ohne Effekte werden ohne Neukodierung kopiert.
+2592|Export abbrechen
+2593|Behält das Projekt, wie es ist (Intro, Logo, Texte, Stil), um weitere daraus zu beginnen.
+2594|Vorlage speichern
+2596|Wähle einen anderen Namen für die Vorlage.
+2597|✔ Vorlage gespeichert.
+2598|Das Projekt hat ungespeicherte Änderungen. Trotzdem fortfahren?
+2599|das Video konnte nicht gelesen werden.
+2600|video
+2601|{}: enthält weder Video noch Audio.
+2602|{}: die Dauer konnte nicht gelesen werden.
+2603|Ohne Ton
+2604|Bilder komprimieren
+2605|Bilder umwandeln
+2606|Videos komprimieren
+2607|Videos umwandeln
+2608|Audios umwandeln
+2609|✖ der Ordner {OUT_FOLDER} konnte nicht erstellt werden: {e}
+2610|Überwache {} — {}
+2611|Die Ergebnisse landen im Unterordner „{OUT_FOLDER}“.
+2612|Ordner wird überwacht… ({count} verarbeitet)
+2613|Verarbeite {name}…
+2614|{name}: {info}
+2615|{name}: {e}
+2616|Gestoppt. {count} Datei(en) verarbeitet.
+2617|schreib den Text des Wasserzeichens.
+2618|wähle das Bild des Logos.
+2619|{} konnte nicht gelesen werden: {e}
+2620|Wasserzeichen im Video
+2621|Wasserzeichen
+2622|{label} • {}
+2623|der Text des Wasserzeichens konnte nicht gezeichnet werden.
+2624|Willkommen bei Conver
+2625|Wofür wirst du Conver nutzen? Wähle so viel du willst: Conver schlägt dann vor, welche KI-Modelle sich zum Herunterladen lohnen. An den Werkzeugen ändert sich nichts, alle bleiben im Menü.
+2626|Ohne Auswahl zeigt Conver alle Modelle.
+2627|Weiter
+2628|Einige Werkzeuge nutzen Modelle, die nicht im Conver-Download enthalten sind. Lade jetzt, was du brauchst, oder warte bis zum ersten Öffnen des Werkzeugs: Es nennt vorher die Größe.
+2629|Der Download läuft im Hintergrund weiter, während du Conver benutzt.
+2630|Zurück
+2631|Loslegen
+2632|{} laden und loslegen
+2633|Ohne Download loslegen
+2634|Liste leeren
+2635|Diese Datei aus der Liste entfernen
+2636|Nach unten verschieben
+2637|Nach oben verschieben
+2638|Einfügen (Ctrl+V)
+2639|Dateien hinzufügen
+2640|Dateien hier ablegen oder auf + klicken
+2641|Dateien auswählen
+2642|Keine Dateien
+2643|1 Datei
+2644|{n} Dateien
+2645|Reihenfolge:
+2646|Dateien hierher ziehen
+2647|oder klicken zum Auswählen
+2648|{w}×{h}  •  {size}
+2649|{t}  •  {size}
+2650|{}º  •  {sub}
+2651|Hier erscheint die Tonspur
+2652|0 dB
+2653|{d:.1} dB
+2654|Warte auf Ton vom Mikrofon…
+2655|⚠ Fast kein Ton: sprich näher oder erhöhe die Mikrofonlautstärke in Windows.
+2656|Etwas leise: sprich näher am Mikrofon.
+2657|✔ Guter Pegel.
+2658|Gleicher Ordner wie die Originaldatei
+2659|Ausgabeordner wählen
+2660|Zurück zum Ordner der Originaldatei
+2661|Ordner wählen
+2662|Ordner der Originaldatei
+2663|Im Videoeditor öffnen
+2664|Zum Hinzufügen loslassen
+2665|Bilder und Videos landen im richtigen Werkzeug

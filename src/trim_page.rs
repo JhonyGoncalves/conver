@@ -282,13 +282,13 @@ impl TrimPanel {
                     self.current = i;
                 }
                 ui.label(RichText::new(tr("Início:")).color(p.text));
-                let a = ui.add(egui::TextEdit::singleline(&mut row.start).margin(widgets::FIELD_MARGIN).hint_text(tr("00:00:00")).desired_width(100.0));
+                let a = ui.add(egui::TextEdit::singleline(&mut row.start).margin(widgets::field_margin()).hint_text(tr("00:00:00")).desired_width(100.0));
                 ui.label(RichText::new(tr("Fim:")).color(p.text));
-                let b = ui.add(egui::TextEdit::singleline(&mut row.end).margin(widgets::FIELD_MARGIN).hint_text(tr("até o fim")).desired_width(100.0));
+                let b = ui.add(egui::TextEdit::singleline(&mut row.end).margin(widgets::field_margin()).hint_text(tr("até o fim")).desired_width(100.0));
                 if a.gained_focus() || b.gained_focus() {
                     self.current = i;
                 }
-                if many && secondary(ui, p, "×", true) {
+                if many && crate::ico::button(ui, "fechar", "Tirar este trecho", true) {
                     remove = Some(i);
                 }
             });

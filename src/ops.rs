@@ -393,6 +393,7 @@ fn t_image_remove_bg(a: &Args, ctx: &Ctx) -> Result<Value, String> {
         grow: a.num_or("grow", 0.0)?.clamp(-30.0, 30.0) as i32,
         feather: a.num_or("feather", 0.0)?.clamp(0.0, 30.0) as f32,
         antialias: a.bool_or("antialias", true)?,
+        detailed: a.choice("quality", &[("fast", false), ("detailed", true)], false)?,
     };
     image_op("Remover fundo", a, ctx, ImageOp::RemoveBg { bg, refine })
 }
@@ -1608,6 +1609,357 @@ fn t_flow_run(a: &Args, ctx: &Ctx) -> Result<Value, String> {
     r
 }
 
+// ================================================================ editor de imagens (montar por JSON)
+
+use crate::photo::{self, Content, Doc, Fill, Layer, ShapeKind, TextAlign};
+
+fn color4(v: Option<String>, d: [u8; 4]) -> Result<[u8; 4], String> {
+    match v {
+        None => Ok(d),
+        Some(s) => {
+            if let Some(c) = crate::photo_page::parse_hex(&s) {
+                return Ok(c);
+            }
+            let (r, g, b) = parse_color(&s)?;
+            Ok([r, g, b, 255])
+        }
+    }
+}
+
+/// Imagem de uma camada: arquivo de imagem, ou um quadro de vídeo em `time` (segundos).
+fn compose_source(m: &Args) -> Result<image::RgbaImage, String> {
+    let f = m.str("file").filter(|s| !s.trim().is_empty()).ok_or("informe \"file\".")?;
+    let p = PathBuf::from(f.trim());
+    if !p.is_file() {
+        return Err(format!("arquivo não encontrado: {}", p.display()));
+    }
+    let ext = tools::ext_lower(&p);
+    let mut img = if video::VIDEO_EXTS.contains(&ext.as_str()) && !imaging::IMAGE_EXTS.contains(&ext.as_str()) {
+        video::frame_at(&p, m.num_or("time", 0.0)?, None)?
+    } else {
+        imaging::load(&p)?.to_rgba8()
+    };
+    // aparar a sobra transparente
+    if m.bool_or("trim", false)? {
+        let (mut x0, mut y0, mut x1, mut y1) = (img.width(), img.height(), 0, 0);
+        for (x, y, px) in img.enumerate_pixels() {
+            if px[3] > 0 {
+                (x0, y0, x1, y1) = (x0.min(x), y0.min(y), x1.max(x + 1), y1.max(y + 1));
+            }
+        }
+        if x1 > x0 && y1 > y0 {
+            img = image::imageops::crop_imm(&img, x0, y0, x1 - x0, y1 - y0).to_image();
+        }
+    }
+    // a base some aos poucos (recorte de pessoa cortado no peito)
+    let fade = m.num_or("fade_bottom", 0.0)?.clamp(0.0, 1.0);
+    if fade > 0.0 {
+        let h = img.height() as f64;
+        let band = (h * fade).max(1.0);
+        for (_, y, px) in img.enumerate_pixels_mut() {
+            let k = ((h - y as f64) / band).clamp(0.0, 1.0);
+            px[3] = (px[3] as f64 * k).round() as u8;
+        }
+    }
+    Ok(img)
+}
+
+/// Tamanho (largura, altura; um só mantém a proporção) e posição: centro em x/y, ou uma borda (left, right, top,
+/// bottom). Sem nada, no centro da tela.
+fn compose_place(l: &mut Layer, m: &Args, nat: (f32, f32), doc: (f32, f32)) -> Result<(), String> {
+    let (w, h) = match (m.num("width")?, m.num("height")?) {
+        (Some(w), Some(h)) => (w as f32, h as f32),
+        (Some(w), None) => (w as f32, w as f32 * nat.1 / nat.0.max(1.0)),
+        (None, Some(h)) => (h as f32 * nat.0 / nat.1.max(1.0), h as f32),
+        (None, None) => nat,
+    };
+    l.w = w.max(1.0);
+    l.h = h.max(1.0);
+    let h = l.height();
+    l.cx = match (m.num("x")?, m.num("left")?, m.num("right")?) {
+        (Some(x), _, _) => x as f32,
+        (_, Some(v), _) => v as f32 + l.w / 2.0,
+        (_, _, Some(v)) => v as f32 - l.w / 2.0,
+        _ => doc.0 / 2.0,
+    };
+    l.cy = match (m.num("y")?, m.num("top")?, m.num("bottom")?) {
+        (Some(y), _, _) => y as f32,
+        (_, Some(v), _) => v as f32 + h / 2.0,
+        (_, _, Some(v)) => v as f32 - h / 2.0,
+        _ => doc.1 / 2.0,
+    };
+    Ok(())
+}
+
+/// Opacidade, giro, espelhar, sombra, contorno, brilho e desfoque de qualquer camada.
+fn compose_effects(l: &mut Layer, m: &Args) -> Result<(), String> {
+    if let Some(o) = m.num("opacity")? {
+        l.opacity = (o as f32 / 100.0).clamp(0.0, 1.0);
+    }
+    l.angle = m.num_or("rotate", l.angle as f64)? as f32;
+    l.flip_h = m.bool_or("flip", l.flip_h)?;
+    l.blur = m.num_or("blur", l.blur as f64)?.max(0.0) as f32;
+    let alpha = |a: &Args, d: f64| -> Result<u8, String> { Ok((a.num_or("opacity", d)?.clamp(0.0, 100.0) * 2.55).round() as u8) };
+    if let Some(Value::Object(s)) = m.get("shadow") {
+        let s = Args(s);
+        let c = color4(s.str("color"), [0, 0, 0, 255])?;
+        l.shadow = Some(photo::Shadow {
+            color: [c[0], c[1], c[2], alpha(&s, 60.0)?],
+            dx: s.num_or("dx", 4.0)? as f32,
+            dy: s.num_or("dy", 6.0)? as f32,
+            blur: s.num_or("blur", 10.0)?.max(0.0) as f32,
+        });
+    }
+    if let Some(Value::Object(s)) = m.get("outline") {
+        let s = Args(s);
+        l.outline = Some(photo::Outline { color: color4(s.str("color"), [0, 0, 0, 255])?, width: s.num_or("width", 4.0)?.max(0.0) as f32 });
+    }
+    if let Some(Value::Object(s)) = m.get("glow") {
+        let s = Args(s);
+        let c = color4(s.str("color"), [255, 255, 255, 255])?;
+        l.glow = Some(photo::Glow { color: [c[0], c[1], c[2], alpha(&s, 60.0)?], size: s.num_or("size", 20.0)?.max(1.0) as f32 });
+    }
+    Ok(())
+}
+
+/// Trechos coloridos: cada {"text": "...", "color": "#..."} colore todas as vezes que o trecho aparece.
+fn compose_highlights(text: &str, m: &Args) -> Result<Vec<photo::Span>, String> {
+    let mut spans = Vec::new();
+    if let Some(Value::Array(list)) = m.get("highlights") {
+        for h in list {
+            let Value::Object(h) = h else { continue };
+            let h = Args(h);
+            let part = h.str("text").unwrap_or_default();
+            let color = color4(h.str("color"), [255, 212, 0, 255])?;
+            if part.is_empty() {
+                continue;
+            }
+            let mut found = false;
+            for (b, _) in text.match_indices(&part) {
+                let from = text[..b].chars().count() as u32;
+                spans.push(photo::Span { from, to: from + part.chars().count() as u32, color });
+                found = true;
+            }
+            if !found {
+                return Err(format!("o trecho \"{part}\" de highlights não aparece no texto."));
+            }
+        }
+    }
+    Ok(spans)
+}
+
+/// Uma camada nova (imagem, texto, retângulo ou elipse) por cima das que já existem.
+fn compose_layer(doc: &mut Doc, assets: &mut photo::Assets, m: &Args) -> Result<(), String> {
+    let kind = m.str_or("type", "image").to_lowercase();
+    let dims = (doc.width as f32, doc.height as f32);
+    let id = doc.new_id();
+    let mut l = match kind.as_str() {
+        "image" => {
+            let img = compose_source(m)?;
+            let nat = (img.width() as f32, img.height() as f32);
+            let asset = photo::add_asset(assets, photo::pixmap_from_rgba(&img));
+            let name = m.str("name").unwrap_or_else(|| m.str("file").map(|f| tools::file_name(Path::new(&f))).unwrap_or_default());
+            let mut l = Layer::new(id, name, Content::Image { asset }, 0.0, 0.0, nat.0, nat.1);
+            compose_place(&mut l, m, nat, dims)?;
+            l
+        }
+        "text" => {
+            let text = m.str("text").ok_or("informe \"text\".")?;
+            let font = m.str_or("font", photo::DEFAULT_FONT);
+            let bold = m.bool_or("bold", false)?;
+            let spacing = m.num_or("line_height", 1.0)?.clamp(0.5, 3.0) as f32;
+            let color = color4(m.str("color"), [255, 255, 255, 255])?;
+            let align = m.choice("align", &[("left", TextAlign::Left), ("center", TextAlign::Center), ("right", TextAlign::Right)], TextAlign::Center)?;
+            // a caixa: [x, y, largura, altura] a partir do canto de cima; ou x/y (centro) e width
+            let bx: Option<[f32; 4]> = match m.get("box") {
+                Some(Value::Array(v)) if v.len() == 4 => Some([0, 1, 2, 3].map(|i| v[i].as_f64().unwrap_or(0.0) as f32)),
+                Some(_) => return Err("\"box\" deve ser [x, y, largura, altura].".into()),
+                None => None,
+            };
+            let width = bx.map(|b| b[2]).or(m.num("width")?.map(|w| w as f32)).unwrap_or(dims.0 * 0.9);
+            let mut size = m.num_or("size", 72.0)? as f32;
+            if m.bool_or("fit", false)? {
+                size = photo::fit_text_size(&text, &font, bold, width, spacing, bx.map(|b| b[3]).filter(|h| *h > 0.0));
+            }
+            let spans = compose_highlights(&text, m)?;
+            let content = Content::Text { text: text.clone(), font, size, bold, fill: Fill::Solid(color), align, spacing, accent: None, spans };
+            let mut l = Layer::new(id, m.str("name").unwrap_or_else(|| text.lines().next().unwrap_or("").to_string()), content, 0.0, 0.0, width, 0.0);
+            let h = l.height();
+            match bx {
+                Some(b) => {
+                    l.cx = b[0] + b[2] / 2.0;
+                    l.cy = b[1] + h / 2.0;
+                }
+                None => {
+                    l.cx = m.num_or("x", dims.0 as f64 / 2.0)? as f32;
+                    l.cy = match (m.num("y")?, m.num("top")?, m.num("bottom")?) {
+                        (Some(y), _, _) => y as f32,
+                        (_, Some(t), _) => t as f32 + h / 2.0,
+                        (_, _, Some(b)) => b as f32 - h / 2.0,
+                        _ => dims.1 / 2.0,
+                    };
+                }
+            }
+            l
+        }
+        "rect" | "ellipse" => {
+            let fill = match m.str("color") {
+                Some(_) => Some(Fill::Solid(color4(m.str("color"), [255; 4])?)),
+                None => None,
+            };
+            let stroke = match m.get("stroke") {
+                Some(Value::Object(s)) => {
+                    let s = Args(s);
+                    Some((color4(s.str("color"), [0, 0, 0, 255])?, s.num_or("width", 4.0)? as f32))
+                }
+                _ => None,
+            };
+            let shape = if kind == "rect" { ShapeKind::Rect } else { ShapeKind::Ellipse };
+            let mut l = Layer::new(id, m.str("name").unwrap_or_else(|| kind.clone()), Content::Shape { kind: shape, fill, stroke, radius: m.num_or("radius", 0.0)? as f32 }, 0.0, 0.0, 100.0, 100.0);
+            compose_place(&mut l, m, (dims.0, dims.1), dims)?;
+            l
+        }
+        other => return Err(format!("\"type\" inválido: {other} (use image, text, rect ou ellipse).")),
+    };
+    compose_effects(&mut l, m)?;
+    doc.layers.push(l);
+    Ok(())
+}
+
+/// Troca o conteúdo de uma camada do modelo: imagem (no mesmo lugar e altura, apoiada na mesma base) ou texto.
+fn compose_replace(doc: &mut Doc, assets: &mut photo::Assets, name: &str, v: &Value) -> Result<(), String> {
+    let i = doc.layers.iter().position(|l| l.name == name).ok_or_else(|| format!("o modelo não tem a camada \"{name}\" (veja editor_project_info)."))?;
+    let obj = match v {
+        Value::String(s) => {
+            let mut m = Map::new();
+            let key = if matches!(doc.layers[i].content, Content::Text { .. }) { "text" } else { "file" };
+            m.insert(key.into(), Value::String(s.clone()));
+            m
+        }
+        Value::Object(m) => m.clone(),
+        _ => return Err(format!("\"replace\".\"{name}\": use um texto, um arquivo ou um objeto.")),
+    };
+    let m = Args(&obj);
+    let l = &mut doc.layers[i];
+    match &mut l.content {
+        Content::Text { text, spans, accent, .. } => {
+            if let Some(t) = m.str("text") {
+                *text = t;
+                *accent = None;
+                *spans = compose_highlights(text, &m)?;
+            }
+        }
+        Content::Image { .. } => {
+            let img = compose_source(&m)?;
+            let (w, h) = (img.width() as f32, img.height() as f32);
+            let asset = photo::add_asset(assets, photo::pixmap_from_rgba(&img));
+            // mesma altura e mesma base: a pessoa nova fica onde estava a do modelo
+            let bottom = l.cy + l.h / 2.0;
+            let nh = m.num("height")?.map(|v| v as f32).unwrap_or(l.h);
+            l.content = Content::Image { asset };
+            l.mask = None;
+            l.h = nh;
+            l.w = nh * w / h.max(1.0);
+            l.cy = bottom - nh / 2.0;
+        }
+        Content::Shape { .. } => return Err(format!("a camada \"{name}\" é uma forma: só imagem e texto podem ser trocados.")),
+    }
+    compose_effects(l, &m)
+}
+
+fn t_image_compose(a: &Args, _ctx: &Ctx) -> Result<Value, String> {
+    let t0 = std::time::Instant::now();
+    let mut assets = photo::Assets::new();
+    let mut doc = match a.str("template").filter(|s| !s.trim().is_empty()) {
+        Some(t) => {
+            let p = crate::photo_page::find_template(&t).ok_or_else(|| format!("modelo não encontrado: {t} (veja editor_project_info)."))?;
+            photo::load_project(&p, &mut assets)?
+        }
+        None => Doc::new(a.num_or("width", 1280.0)?.clamp(1.0, 12000.0) as u32, a.num_or("height", 720.0)?.clamp(1.0, 12000.0) as u32, Some([0, 0, 0, 255])),
+    };
+    match a.str("background").map(|s| s.trim().to_lowercase()) {
+        Some(s) if s == "transparent" => doc.background = None,
+        Some(s) => doc.background = Some(color4(Some(s), [0, 0, 0, 255])?),
+        None => {}
+    }
+    if let Some(Value::Object(m)) = a.get("replace") {
+        for (name, v) in m {
+            compose_replace(&mut doc, &mut assets, name, v)?;
+        }
+    }
+    if let Some(Value::Array(list)) = a.get("layers") {
+        for (i, v) in list.iter().enumerate() {
+            let Value::Object(m) = v else { return Err(format!("layers[{i}] deve ser um objeto.")) };
+            compose_layer(&mut doc, &mut assets, &Args(m)).map_err(|e| format!("layers[{i}]: {e}"))?;
+        }
+    }
+    let out = a.str("out").filter(|s| !s.trim().is_empty()).map(PathBuf::from);
+    let project = a.str("project").filter(|s| !s.trim().is_empty()).map(PathBuf::from);
+    if out.is_none() && project.is_none() {
+        return Err("informe \"out\" (imagem .jpg/.png/.webp) e/ou \"project\" (.conver).".into());
+    }
+    let mut note = None;
+    if let Some(o) = &out {
+        if let Some(dir) = o.parent() {
+            std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+        }
+        let max = a.num("max_mb")?.map(|mb| (mb * 1024.0 * 1024.0) as u64);
+        note = photo::export_limited(&doc, &assets, o, max)?;
+        history::record("Editor de imagens", "", o, &tools::human_size(tools::file_size(o)));
+    }
+    if let Some(pj) = &project {
+        if let Some(dir) = pj.parent() {
+            std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+        }
+        photo::save_project(&doc, &assets, pj)?;
+    }
+    Ok(json!({
+        "output": out.map(|p| p.display().to_string()),
+        "project": project.map(|p| p.display().to_string()),
+        "note": note,
+        "width": doc.width, "height": doc.height,
+        "layers": doc.layers.iter().map(|l| l.name.clone()).collect::<Vec<_>>(),
+        "seconds": (t0.elapsed().as_secs_f64() * 100.0).round() / 100.0,
+    }))
+}
+
+fn t_editor_project_info(a: &Args, _ctx: &Ctx) -> Result<Value, String> {
+    let templates: Vec<Value> = crate::photo_page::list_templates().into_iter().map(|(n, p)| json!({ "name": n, "file": p.display().to_string() })).collect();
+    let Some(f) = a.str("file").filter(|s| !s.trim().is_empty()) else { return Ok(json!({ "templates": templates })) };
+    let p = crate::photo_page::find_template(&f).ok_or_else(|| format!("projeto ou modelo não encontrado: {f}"))?;
+    let mut assets = photo::Assets::new();
+    let doc = photo::load_project(&p, &mut assets)?;
+    let layers: Vec<Value> = doc
+        .layers
+        .iter()
+        .rev()
+        .map(|l| {
+            let mut v = json!({ "name": l.name, "x": l.cx.round(), "y": l.cy.round(), "width": l.w.round(), "height": l.height().round(),
+                "rotate": l.angle, "visible": l.visible, "opacity": (l.opacity * 100.0).round() });
+            match &l.content {
+                Content::Image { .. } => v["type"] = json!("image"),
+                Content::Text { text, font, size, .. } => {
+                    v["type"] = json!("text");
+                    v["text"] = json!(text);
+                    v["font"] = json!(font);
+                    v["size"] = json!(size.round());
+                }
+                Content::Shape { kind, .. } => v["type"] = json!(if *kind == ShapeKind::Ellipse { "ellipse" } else { "shape" }),
+            }
+            v
+        })
+        .collect();
+    Ok(json!({ "file": p.display().to_string(), "width": doc.width, "height": doc.height, "layers_top_first": layers, "templates": templates }))
+}
+
+fn t_video_compose(a: &Args, ctx: &Ctx) -> Result<Value, String> {
+    crate::vcompose::compose(&Value::Object(a.0.clone()), ctx.progress, ctx.cancelled)
+}
+
+fn t_video_project_info(a: &Args, _ctx: &Ctx) -> Result<Value, String> {
+    crate::vcompose::info(a.str("file").as_deref())
+}
+
 // ================================================================ tabela
 
 macro_rules! tool {
@@ -1640,6 +1992,7 @@ pub static TOOLS: &[Tool] = &[
         schema(json!({ "files": files_prop("images"), "background": str_prop("\"transparent\" (default) or a color like \"#ffffff\"."),
             "detect": enum_prop("How to find the background: auto (solid-color backgrounds by color, the rest by AI), ai (photos) or color (logos, icons, drawings).", &["auto", "ai", "color"], "auto"),
             "interior": enum_prop("Background-colored areas enclosed by the object: auto (kept when detecting by color), keep or remove (e.g. inside the letter O).", &["auto", "keep", "remove"], "auto"),
+            "quality": enum_prop("AI model: fast (U2-Net silueta, under a second, bundled) or detailed (BiRefNet lite: much better on hair and motion-blurred hands, but much slower, several seconds per photo, and a 224 MB download on first use).", &["fast", "detailed"], "fast"),
             "edge": enum_prop("Edge style: hard (crisp) or soft (better for hair).", &["hard", "soft"], "hard"),
             "precision": int_prop("Cut precision 0-100: higher cuts more (only what is surely the subject), lower keeps more (shadows, loose hair).", 0, 100, 50),
             "grow": int_prop("Grow (positive) or shrink (negative) the cutout, in pixels.", -30, 30, 0),
@@ -1899,6 +2252,40 @@ pub static TOOLS: &[Tool] = &[
             "notify": bool_prop("Show a Windows notification when it finishes.", false),
             "texts": json!({ "type": "array", "items": { "type": "string" }, "description": "Extra input texts (e.g. links)." }),
             "out_dir": str_prop("Folder for output nodes that have no folder set.") }, "required": ["name"] }), t_flow_run),
+    tool!("image_compose", "Montar imagem (editor)", "Build an image (thumbnail, cover, post) with the Conver image editor from a JSON description and export it (JPG/PNG/WEBP, optionally under max_mb) and/or save an editable .conver project that opens in the editor. Start blank (width/height/background) or from a saved template (see editor_project_info) whose layers can be swapped by name with \"replace\": {\"Layer name\": \"new text\" or \"C:/new/photo.png\" or {\"file\": ..., \"time\": 12.5, \"height\": 540}} (images keep the slot's height and bottom edge). \"layers\" adds layers on top, in order: {\"type\": \"image\", \"file\": image or video (with \"time\" in seconds for a frame), \"trim\": true crops transparent margins, \"fade_bottom\": 0.16 fades the bottom 16%, \"height\" or \"width\" (px, keeps aspect), \"x\"/\"y\" center or \"left\"/\"right\"/\"top\"/\"bottom\" edges, \"flip\", \"rotate\", \"opacity\" 0-100}; {\"type\": \"text\", \"text\" (\\n for line breaks), \"font\" (installed family name, e.g. \"Mosk Ultra-Bold 900\"), \"size\" px, \"bold\", \"color\", \"align\" left/center/right, \"box\": [x, y, width, height] from the top-left, \"fit\": true picks the size so the longest line fills the box width (and fits its height), \"line_height\" multiplier, \"highlights\": [{\"text\": \"WORD\", \"color\": \"#ffd400\"}] colors every occurrence}; {\"type\": \"rect\"|\"ellipse\", \"color\", \"stroke\": {\"color\", \"width\"}, \"radius\", size/position like images}. Any layer may have \"shadow\": {\"color\", \"opacity\" 0-100, \"dx\", \"dy\", \"blur\"}, \"outline\": {\"color\", \"width\"}, \"glow\": {\"color\", \"opacity\", \"size\"}, \"blur\". Colors are \"#rrggbb\" or \"#rrggbbaa\". Returns the files, the layer names and the seconds it took.",
+        json!({ "type": "object", "properties": {
+            "template": str_prop("Saved template name or a .conver file to start from (optional)."),
+            "width": num_prop("Canvas width in px when not using a template (default 1280)."),
+            "height": num_prop("Canvas height in px when not using a template (default 720)."),
+            "background": str_prop("Canvas color \"#rrggbb\" or \"transparent\" (default black)."),
+            "replace": json!({ "type": "object", "description": "Template layers to swap, by layer name: a new text, an image/video file, or {file, time, height, text, highlights, shadow, glow...}." }),
+            "layers": json!({ "type": "array", "items": { "type": "object" }, "description": "Layers to add on top, bottom first (see the tool description for the fields)." }),
+            "out": str_prop("Output image (.jpg, .png or .webp)."),
+            "project": str_prop("Also save the editable project here (.conver)."),
+            "max_mb": num_prop("Keep the exported file under this size in MB (JPG/WEBP lower the quality, then the size; YouTube thumbnails: 2).") }, "required": [] }), t_image_compose),
+    tool!("video_compose", "Montar vídeo (editor)", "Build a video with the Conver video editor from a JSON description, export it (MP4, MP3 or GIF, GPU-accelerated when available; projects made only of cuts of one H.264 video are copied without re-encoding) and/or save an editable .cvid project that opens in the editor. Start blank (width/height/fps/background; default 1920x1080 30 fps) or from a saved template (see video_project_info) or from \"project_json\" (a full project as saved in .cvid). \"clips\" is the main magnetic track, in order: {\"file\" (video or image), \"start\"/\"end\" seconds in the file (images: \"duration\"), \"speed\" (0.25-4), \"volume\" % (100 = as is), \"mute\", \"fade_in\"/\"fade_out\" s, \"fit\": \"fill\" (default) or \"contain\", \"color\": {\"brightness\"/\"contrast\"/\"saturation\" -1..1, \"look\": bw|sepia|warm|cold|vivid|faded}, \"transition\": {\"type\": dissolve|blur|black|white|slide_left|slide_right|push|zoom|whip|zoom_blur|spin|light_flash|glitch, \"duration\"} (entering this clip from the previous one; they overlap), \"zoom\": [{\"t\" seconds from the clip start on the timeline, \"zoom\" 1-8, \"x\"/\"y\" center 0-1 of the source frame, \"ease\": smooth|linear|hold}] keyframes for dynamic zooms and reframing}. \"texts\": [{\"text\" (*word* uses the accent color), \"start\", \"duration\", \"x\"/\"y\" center px, \"width\" px, \"size\" px, \"font\", \"bold\", \"color\", \"accent\", \"style\": one of Título, Destaque amarelo, Legenda, Neon, Simples, Escuro, \"anim_in\"/\"anim_out\": fade|up|slide|grow, \"opacity\" %}]. \"overlays\": [{\"file\" image/video/.conver, \"start\", \"duration\", \"x\"/\"y\" center, \"width\"/\"height\" px, \"from\" (video start in the file), \"volume\" %, \"opacity\", \"anim_in\"/\"anim_out\"}]. \"effects\": [{\"type\": punch_zoom|slow_zoom|shake|beat|handheld|magnifier|spotlight|blur_area|arrow|circle|highlighter|vignette|grain|glow|light_leak|blur|cinema_bars|glitch|rgb_split|vhs|old_tv, \"start\"/\"duration\" on the timeline, \"strength\" 0-100, \"ease_in\"/\"ease_out\" s, \"x\"/\"y\" 0-1 of the screen (zoom point, area center or arrow tip), \"w\"/\"h\" 0-1 (area size; arrow: tail offset from the tip; the magnifier uses only h), \"color\" #rrggbb (arrow, circle, highlighter), \"bpm\" (beat), \"alt\" (slow_zoom: zoom out; spotlight and blur_area: rectangle instead of ellipse), \"adjust\": {\"<id>\": number} fine settings of each effect (call video_project_info without a file to list them; for options use the index)}]: they change only the main track, not texts or overlays. Sound effects go in the same list: echo|hall|cave|muffled|underwater|deep_voice|high_voice|robot|phone|old_radio|megaphone (\"alt\": false = only the voice of the video, true = all the audio). \"audio\": [{\"file\", \"start\" on the timeline, \"from\"/\"to\" in the file, \"volume\" %, \"fade_in\"/\"fade_out\", \"duck\" (default true: lowers under speech)}]. \"markers\": [{\"time\", \"end\", \"name\"}]. \"out\": output file (.mp4/.mp3/.gif), \"quality\": high|medium|light, \"gpu\" (default true), \"range\": [start, end] to export only part, \"project\": .cvid path to save. Returns the files, duration and seconds taken.",
+        json!({ "type": "object", "properties": {
+            "clips": { "type": "array", "items": { "type": "object" }, "description": "Main track clips, in order." },
+            "texts": { "type": "array", "items": { "type": "object" } },
+            "overlays": { "type": "array", "items": { "type": "object" } },
+            "effects": { "type": "array", "items": { "type": "object" } },
+            "audio": { "type": "array", "items": { "type": "object" } },
+            "markers": { "type": "array", "items": { "type": "object" } },
+            "width": num_prop("Video width in px (default 1920; the first video sets it only in the editor screen)."),
+            "height": num_prop("Video height in px (default 1080)."),
+            "fps": num_prop("Frames per second (default 30)."),
+            "background": str_prop("Background color #rrggbb (bars and empty time)."),
+            "template": str_prop("Saved video template name or .cvid file to start from."),
+            "project_json": { "type": "object", "description": "A full project as saved in a .cvid file." },
+            "out": str_prop("Output file: .mp4, .mp3 or .gif."),
+            "quality": str_prop("high (default), medium or light."),
+            "gpu": bool_prop("Use the graphics card to encode when available.", true),
+            "range": { "type": "array", "items": { "type": "number" }, "description": "[start, end] in seconds of the timeline to export only that part." },
+            "project": str_prop("Save the editable project here (.cvid).") }, "required": [] }), t_video_compose),
+    tool!("video_project_info", "Ver projeto de vídeo", "List the saved video editor templates and, given \"file\" (a template name or a .cvid project), its format, duration, clips (file, position, source range, speed, zoom keyframes, transition), texts/overlays (start, duration, position), audio and markers.",
+        json!({ "type": "object", "properties": { "file": str_prop("Template name or .cvid file (optional: without it only the template list is returned).") }, "required": [] }), t_video_project_info),
+    tool!("editor_project_info", "Ver projeto do editor", "List the saved image editor templates and, given \"file\" (a template name or a .conver project), its size and layers (name, type, center x/y, width, height, text, font, size), top layer first. Use the names with image_compose \"replace\".",
+        json!({ "type": "object", "properties": { "file": str_prop("Template name or .conver file (optional: without it only the template list is returned).") }, "required": [] }), t_editor_project_info),
     tool!("preset_save", "Salvar predefinição", "Save (or replace) a preset: a tool name plus its arguments (without files).",
         json!({ "type": "object", "properties": { "name": str_prop("Preset name."), "tool": str_prop("Tool name, e.g. video_compress."),
             "args": json!({ "type": "object", "description": "Arguments for the tool." }), "description": str_prop("Short description.") },

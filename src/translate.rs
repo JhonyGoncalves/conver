@@ -253,7 +253,7 @@ pub fn run(src: &Path, out_dir: Option<&Path>, o: &Opts, on_progress: &dyn Fn(f3
         made.push(srt);
     }
     if let Some(voice) = o.voice {
-        let work = std::env::temp_dir().join(format!("conver_dublagem_{}", std::process::id()));
+        let work = std::env::temp_dir().join(format!("conver_dublagem_{}", crate::tools::temp_tag()));
         let _ = std::fs::remove_dir_all(&work);
         std::fs::create_dir_all(&work).map_err(|e| e.to_string())?;
         let total = video.as_ref().and_then(|v| video::probe(v).duration).unwrap_or(0.0).max(cues.last().map_or(0.0, |c| c.end + 1.0));

@@ -4,14 +4,14 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
-use eframe::egui::{self, Align2, Color32, FontId, RichText, Sense, Stroke, StrokeKind, Ui, vec2};
+use eframe::egui::{self, Align2, Color32, FontId, RichText, Sense, Stroke, Ui, vec2};
 
 use crate::bgremove::Dot;
 use crate::i18n::tr;
 use crate::imagegen::{EditMode, EditRequest, Engine, Quality};
 use crate::job::{Job, LogKind};
 use crate::theme::{Palette, bold};
-use crate::widgets::{self, Act, FileQueue, OutDir, card, row, segmented};
+use crate::widgets::{self, Act, FileQueue, OutDir, row, segmented};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Mode {
@@ -40,6 +40,7 @@ pub struct EditPage {
     tex: Option<egui::TextureHandle>,
     results: Arc<Mutex<Vec<PathBuf>>>,
     shown: Vec<(PathBuf, egui::TextureHandle)>,
+    zoom: widgets::ZoomView,
 }
 
 impl EditPage {
@@ -62,6 +63,7 @@ impl EditPage {
             tex: None,
             results: Arc::default(),
             shown: Vec::new(),
+            zoom: Default::default(),
         }
     }
 
@@ -81,10 +83,11 @@ impl EditPage {
         self.cur = sel.clone();
         self.strokes.clear();
         self.tex = None;
+        self.zoom.reset();
         if let Some(f) = sel {
             if let Ok(img) = crate::imaging::load(&f) {
                 self.dims = (img.width(), img.height());
-                let rgba = img.thumbnail(1200, 1200).to_rgba8();
+                let rgba = img.thumbnail(1600, 1600).to_rgba8();
                 let ci = egui::ColorImage::from_rgba_unmultiplied([rgba.width() as usize, rgba.height() as usize], rgba.as_raw());
                 self.tex = Some(ctx.load_texture("editar_base", ci, egui::TextureOptions::LINEAR));
             }
@@ -93,13 +96,35 @@ impl EditPage {
 
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
         let title = "Editar imagem";
-        widgets::header(ui, p, title, "Mude uma imagem com IA no seu PC: escreva o que mudar, pinte uma área e diga o que colocar, ou crie uma versão parecida.");
-        widgets::file_list(ui, p, &mut self.queue, None, None, 96.0);
+        widgets::header(ui, p, title, "Mude uma imagem com IA no seu PC: peça, pinte ou varie.");
+        let ws = widgets::ws_begin(ui, p, 96.0);
+        widgets::ws_files(ui, p, &ws, &mut self.queue, None, None);
         self.load_selected(ui.ctx());
         let running = self.job.state().running;
         let ai_ok = crate::ai_api::Settings::load().has_key() || !crate::ai_api::Settings::load().base_url.is_empty();
-        ui.add_space(4.0);
-        card(ui, p, |ui| {
+        // prévia: no modo pintar, o pincel em cima
+        let mut canvas_r = ws.preview;
+        if self.mode == Mode::Pintar {
+            let bar = egui::Rect::from_min_size(ws.preview.min, vec2(ws.preview.width(), 34.0));
+            widgets::ws_at(ui, bar, |ui| {
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new(tr("Pincel")).size(13.0).color(p.muted));
+                    ui.add(crate::widgets::Slider::new(&mut self.brush, 8.0..=160.0).show_value(false));
+                    let icon = |ui: &mut Ui, g: char, tip: &str, on: bool| {
+                        ui.add_enabled(on, egui::Button::image(crate::ico::img(g, 15.0)).min_size(vec2(32.0, 30.0))).on_hover_text(tr(tip)).clicked()
+                    };
+                    if icon(ui, '\u{E7A7}', "Desfazer a última pincelada", !self.strokes.is_empty() && !running) {
+                        self.strokes.pop();
+                    }
+                    if icon(ui, '\u{E74D}', "Apagar todas as pinceladas", !self.strokes.is_empty() && !running) {
+                        self.strokes.clear();
+                    }
+                });
+            });
+            canvas_r.min.y += 40.0;
+        }
+        self.canvas(ui, p, canvas_r, running);
+        widgets::ws_body(ui, ws.body, "editar_ajustes", |ui| {
             row(ui, p, "Como editar:", |ui| {
                 segmented(ui, p, &mut self.mode, &[(Mode::Instrucao, "Pedir uma mudança"), (Mode::Pintar, "Pintar e pedir"), (Mode::Variar, "Variar a imagem")]);
             });
@@ -109,20 +134,7 @@ impl EditPage {
                 Mode::Variar => ("Como deve ficar", "ex.: a mesma cena no outono; estilo aquarela"),
             };
             ui.label(RichText::new(tr(label)).family(bold()).color(p.text));
-            ui.add(egui::TextEdit::multiline(&mut self.prompt).hint_text(tr(example)).desired_rows(2).desired_width(f32::INFINITY));
-            if self.mode == Mode::Pintar {
-                ui.horizontal(|ui| {
-                    ui.label(RichText::new(tr("Pincel:")).color(p.text));
-                    ui.add(egui::Slider::new(&mut self.brush, 8.0..=160.0).show_value(false));
-                    if widgets::secondary(ui, p, "Desfazer", !self.strokes.is_empty() && !running) {
-                        self.strokes.pop();
-                    }
-                    if widgets::secondary(ui, p, "Limpar", !self.strokes.is_empty() && !running) {
-                        self.strokes.clear();
-                    }
-                });
-            }
-            self.canvas(ui, p, running);
+            ui.add(egui::TextEdit::multiline(&mut self.prompt).hint_text(tr(example)).desired_rows(3).desired_width(f32::INFINITY));
             if self.mode != Mode::Instrucao {
                 row(ui, p, "Modelo:", |ui| {
                     segmented(ui, p, &mut self.engine, &[(Engine::ZImage, "Z-Image Turbo (melhor)"), (Engine::Xl, "SDXL Lightning"), (Engine::Rapido, "Rápido")]);
@@ -158,30 +170,29 @@ impl EditPage {
                 Mode::Pintar => tr("Só a área pintada muda; o resto da imagem fica igual.") + "  " + &state,
                 Mode::Variar => tr("Cria uma imagem nova parecida com a original: \"Pouco\" mantém quase tudo, \"Muito\" muda bastante.") + "  " + &state,
             };
-            ui.label(RichText::new(info).size(12.5).color(p.muted));
-        });
-        // versões prontas
-        let new: Vec<PathBuf> = std::mem::take(&mut *self.results.lock().unwrap());
-        if !new.is_empty() {
-            self.shown.clear();
-            for f in new {
-                if let Ok(img) = image::open(&f) {
-                    let rgba = img.thumbnail(360, 360).to_rgba8();
-                    let ci = egui::ColorImage::from_rgba_unmultiplied([rgba.width() as usize, rgba.height() as usize], rgba.as_raw());
-                    let tex = ui.ctx().load_texture(format!("editada_{}", f.display()), ci, egui::TextureOptions::LINEAR);
-                    self.shown.push((f, tex));
+            widgets::hint(ui, p, &info);
+            // versões prontas
+            let new: Vec<PathBuf> = std::mem::take(&mut *self.results.lock().unwrap());
+            if !new.is_empty() {
+                self.shown.clear();
+                for f in new {
+                    if let Ok(img) = image::open(&f) {
+                        let rgba = img.thumbnail(360, 360).to_rgba8();
+                        let ci = egui::ColorImage::from_rgba_unmultiplied([rgba.width() as usize, rgba.height() as usize], rgba.as_raw());
+                        let tex = ui.ctx().load_texture(format!("editada_{}", f.display()), ci, egui::TextureOptions::LINEAR);
+                        self.shown.push((f, tex));
+                    }
                 }
             }
-        }
-        if !self.shown.is_empty() {
-            ui.add_space(4.0);
-            let mut use_as_base = None;
-            card(ui, p, |ui| {
+            if !self.shown.is_empty() {
+                ui.add_space(8.0);
+                ui.label(RichText::new(tr("Resultado")).family(bold()).color(p.text));
+                let mut use_as_base = None;
                 ui.horizontal_wrapped(|ui| {
                     for (f, tex) in &self.shown {
                         widgets::vt(ui, |ui| {
                             let s = tex.size_vec2();
-                            let size = widgets::fit((s.x, s.y), vec2(220.0, 220.0));
+                            let size = widgets::fit((s.x, s.y), vec2(150.0, 150.0));
                             let r = ui.add(egui::Image::new(tex).fit_to_exact_size(size).corner_radius(6).sense(Sense::click()));
                             if r.on_hover_text(tr("Clique para abrir")).clicked() {
                                 crate::tools::open_file(f);
@@ -192,16 +203,14 @@ impl EditPage {
                         });
                     }
                 });
-            });
-            if let Some(f) = use_as_base {
-                self.open_file(f);
+                if let Some(f) = use_as_base {
+                    self.open_file(f);
+                }
             }
-        }
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
+        });
         let painted = self.mode != Mode::Pintar || !self.strokes.is_empty();
         let ready = self.cur.is_some() && !self.prompt.trim().is_empty() && painted;
-        match widgets::action_bar(ui, p, &self.job, "Editar", ready) {
+        match widgets::ws_foot(ui, p, &ws, &mut self.out, &self.job, "Editar", ready) {
             Act::Start => {
                 let Some(src) = self.cur.clone() else { return };
                 let mode = match self.mode {
@@ -259,21 +268,17 @@ impl EditPage {
     }
 
     /// A imagem; no modo "pintar", onde se marca a área.
-    fn canvas(&mut self, ui: &mut Ui, p: &Palette, running: bool) {
-        let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 360.0), Sense::click_and_drag());
-        let painter = ui.painter_at(rect);
-        painter.rect_filled(rect, 8, p.input);
-        let Some(tex) = self.tex.clone() else {
-            painter.text(rect.center(), Align2::CENTER_CENTER, tr("Adicione uma imagem para começar."), FontId::proportional(14.0), p.muted);
+    fn canvas(&mut self, ui: &mut Ui, p: &Palette, rect: egui::Rect, running: bool) {
+        let paint = self.mode == Mode::Pintar;
+        let tex = self.tex.clone();
+        let dims = (self.dims.0 as f32, self.dims.1 as f32);
+        let Some((r, resp)) = widgets::zoom_image(ui, p, &mut self.zoom, rect, tex.as_ref(), Some(dims), false, "Adicione uma imagem para começar.", !paint, !paint) else {
             return;
         };
-        let s = tex.size_vec2();
-        let shown = widgets::fit((s.x, s.y), rect.size() - vec2(12.0, 12.0));
-        let r = egui::Rect::from_center_size(rect.center(), shown);
-        painter.image(tex.id(), r, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), Color32::WHITE);
-        if self.mode == Mode::Pintar {
-            if !running {
-                if let Some(pos) = resp.interact_pointer_pos().filter(|q| r.contains(*q)) {
+        let painter = ui.painter_at(rect);
+        if paint {
+            if !running && !self.zoom.panning && !resp.dragged_by(egui::PointerButton::Middle) {
+                if let Some(pos) = resp.interact_pointer_pos().filter(|q| r.contains(*q) && rect.contains(*q)) {
                     if resp.drag_started() || resp.clicked() || self.strokes.is_empty() {
                         self.strokes.push(Vec::new());
                     }
@@ -291,7 +296,7 @@ impl EditPage {
                         last.push(d);
                     }
                 }
-                if let Some(h) = resp.hover_pos().filter(|h| r.contains(*h)) {
+                if let Some(h) = resp.hover_pos().filter(|h| r.contains(*h) && rect.contains(*h)) {
                     painter.circle_stroke(h, self.brush / 2.0, Stroke::new(1.5f32, p.accent));
                     ui.ctx().set_cursor_icon(egui::CursorIcon::Crosshair);
                 }
@@ -303,8 +308,8 @@ impl EditPage {
         }
         if running {
             painter.rect_filled(r, 0, Color32::from_black_alpha(90));
-            painter.text(r.center(), Align2::CENTER_CENTER, tr("A IA está editando…"), FontId::new(16.0, bold()), Color32::WHITE);
+            painter.text(r.intersect(rect).center(), Align2::CENTER_CENTER, tr("A IA está editando…"), FontId::new(16.0, bold()), Color32::WHITE);
         }
-        painter.rect_stroke(r, 0, Stroke::new(1.0f32, p.border), StrokeKind::Outside);
+        self.zoom.bar(ui, p, rect);
     }
 }

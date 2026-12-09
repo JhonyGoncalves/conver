@@ -166,6 +166,12 @@ fn parse_args(tool: &ops::Tool, args: &[String]) -> Result<(Map<String, Value>, 
                 Some((k, v)) => (k.replace('-', "_"), Some(v.to_string())),
                 None => (k.replace('-', "_"), None),
             };
+            // nome errado não pode virar o valor padrão em silêncio
+            if !props.is_empty() && !props.contains_key(&k) && tool.name != "preset_run" {
+                let mut known: Vec<&String> = props.keys().collect();
+                known.sort();
+                return Err(format!("opção desconhecida: --{k} (veja: conver-cli help {}). Opções: {}", tool.name, known.iter().map(|s| format!("--{s}")).collect::<Vec<_>>().join(", ")));
+            }
             let ty = props.get(&k).and_then(|p| p["type"].as_str()).unwrap_or("string").to_string();
             let next_is_value = args.get(i + 1).is_some_and(|n| !n.starts_with("--"));
             let raw = match inline {
@@ -178,6 +184,8 @@ fn parse_args(tool: &ops::Tool, args: &[String]) -> Result<(Map<String, Value>, 
                 None => return Err(format!("--{k} precisa de um valor.")),
             };
             let value = match ty.as_str() {
+                // lista em JSON (ex.: --clips '[{"file": "a.mp4"}]')
+                "array" if raw.trim_start().starts_with('[') => serde_json::from_str(&raw).map_err(|e| format!("--{k}: JSON inválido ({e})"))?,
                 "array" => {
                     let mut list = match map.remove(&k) {
                         Some(Value::Array(a)) => a,

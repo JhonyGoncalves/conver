@@ -98,7 +98,13 @@ pub fn trim(
     };
     let dst = tools::out_path(src, out_dir, "_trecho", &ext);
     encode_to(input, codec, &dst, stop.map(|e| e - start), on_progress, cancelled)?;
-    let range = format!("{} → {}", fmt_time(start), stop.map(fmt_time).unwrap_or_else(|| "fim".into()));
+    let mut range = format!("{} → {}", fmt_time(start), stop.map(fmt_time).unwrap_or_else(|| "fim".into()));
+    // copiando, o começo cai no quadro-chave anterior: o tamanho de verdade pode ser outro
+    if !precise {
+        if let Some(d) = probe(&dst).duration {
+            range.push_str(&format!(" ({} de vídeo, desde o quadro-chave)", fmt_time(d)));
+        }
+    }
     Ok((format!("{range} • {}", tools::human_size(tools::file_size(&dst))), dst))
 }
 
@@ -245,7 +251,7 @@ pub(crate) fn write_parts(
         return encode_to(input, output, dst, Some(total), on_progress, cancelled);
     }
     // rápido: copia cada parte para um arquivo temporário e emenda
-    let dir = std::env::temp_dir().join(format!("conver_cortes_{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("conver_cortes_{}", crate::tools::temp_tag()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let result = (|| {
@@ -253,6 +259,17 @@ pub(crate) fn write_parts(
         let mut body = String::new();
         let mut done = 0.0;
         for (i, p) in parts.iter().enumerate() {
+            // a cópia começa no quadro-chave anterior ao início: depois da 1ª parte, isso repetiria o fim da anterior.
+            // Começa no primeiro quadro-chave dentro da parte (se houver).
+            let p = if i > 0 && info.has_video {
+                match crate::smartcut::keyframes_in(src, p.0, p.1).ok().and_then(|k| k.into_iter().find(|k| *k >= p.0 - 0.02)) {
+                    // um pouco depois do quadro-chave: com 3 casas, 8,3333 viraria 8,333 e a cópia voltaria ao anterior
+                    Some(k) if k < p.1 - 0.1 => &(k + 0.005, p.1),
+                    _ => p,
+                }
+            } else {
+                p
+            };
             let tmp = dir.join(format!("{i}.{ext}"));
             let span = p.1 - p.0;
             let step = |f: f32| on_progress(((done + span * f as f64) / total) as f32 * 0.9);
@@ -294,7 +311,20 @@ pub fn cut(
         },
         _ => (None, None),
     };
-    let precise = mode != CutMode::Rapido;
+    let mut precise = mode != CutMode::Rapido;
+    // copiando, cada parte depois da primeira começa num quadro-chave dentro dela; sem nenhum, ela repetiria o fim da
+    // anterior: aí tudo vai no Preciso
+    if !precise && info.has_video {
+        let repeats = plan.iter().any(|list| {
+            list.iter().skip(1).any(|p| {
+                !crate::smartcut::keyframes_in(src, p.0, p.1).map(|k| k.iter().any(|k| *k >= p.0 - 0.02 && *k < p.1 - 0.1)).unwrap_or(false)
+            })
+        });
+        if repeats {
+            precise = true;
+            fallback = Some("as partes repetiriam trechos (poucos quadros-chave no vídeo)".to_string());
+        }
+    }
     let (ext, codec) = if precise {
         reencode_for(src, info.has_video)
     } else {
@@ -305,6 +335,7 @@ pub fn cut(
     let mut done = 0.0;
     let mut last = None;
     let mut size = 0;
+    let mut real = 0.0;
     for (i, list) in plan.iter().enumerate() {
         let suffix = if plan.len() == 1 { "_cortado".to_string() } else { format!("_trecho_{}", i + 1) };
         let dst = tools::out_path(src, out_dir, &suffix, &ext);
@@ -326,10 +357,12 @@ pub fn cut(
         }
         done += span;
         size += tools::file_size(&dst);
+        // o tamanho de verdade (copiando, as pontas caem nos quadros-chave)
+        real += if precise { span } else { probe(&dst).duration.unwrap_or(span) };
         last = Some(dst);
     }
     let dst = last.ok_or("não sobrou nenhum trecho.")?;
-    let mut text = format!("{} arquivo(s) • {} • {}", plan.len(), fmt_time(total), tools::human_size(size));
+    let mut text = format!("{} arquivo(s) • {} • {}", plan.len(), fmt_time(real), tools::human_size(size));
     if let Some(why) = fallback {
         let note = format!("feito no modo Preciso: {}", why);
         text.push_str(" • ");
@@ -438,7 +471,7 @@ pub fn merge(
     };
 
     if !precise {
-        let list = std::env::temp_dir().join(format!("conver_concat_{}.txt", std::process::id()));
+        let list = std::env::temp_dir().join(format!("conver_concat_{}.txt", crate::tools::temp_tag()));
         let body: String = files.iter().map(|f| format!("file '{}'\n", path_s(f).replace('\'', "'\\''"))).collect();
         std::fs::write(&list, body).map_err(|e| e.to_string())?;
         let dst = tools::out_path(first, out_dir, "_juntado", &tools::ext_lower(first));
@@ -455,7 +488,8 @@ pub fn merge(
         return Ok((done(&dst, ""), dst));
     }
 
-    // resolução do primeiro vídeo (números pares); os outros se encaixam com bordas
+    // resolução do primeiro vídeo (números pares); os outros se encaixam com bordas. O giro dos vídeos de celular já vem
+    // aplicado nos quadros: a marca de giro sai (`sidedata`), senão o player giraria de novo
     let (w, h) = infos[0].size.unwrap_or((1280, 720));
     let (w, h) = ((w / 2 * 2).max(2), (h / 2 * 2).max(2));
     let mut input = Vec::new();
@@ -467,7 +501,7 @@ pub fn merge(
     let mut filter = String::new();
     for (i, info) in infos.iter().enumerate() {
         filter.push_str(&format!(
-            "[{i}:v]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p[v{i}];"
+            "[{i}:v]sidedata=mode=delete:type=DISPLAYMATRIX,scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p[v{i}];"
         ));
         if info.has_audio {
             filter.push_str(&format!("[{i}:a]aresample=48000,aformat=channel_layouts=stereo[a{i}];"));
@@ -576,7 +610,8 @@ pub fn extract_frames(
     if !png {
         out.extend(s(&["-q:v", "2"]));
     }
-    let pattern = folder.join(format!("frame_%04d.{ext}"));
+    // o ffmpeg lê o caminho inteiro como molde: um "%" da pasta precisa virar "%%"
+    let pattern = PathBuf::from(folder.to_string_lossy().replace('%', "%%")).join(format!("frame_%04d.{ext}"));
     if let Err(e) = encode_to(s(&["-i", &path_s(src)]), out, &pattern, duration(src), on_progress, cancelled) {
         let _ = std::fs::remove_dir_all(&folder);
         return Err(e);

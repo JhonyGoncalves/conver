@@ -918,8 +918,9 @@ checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
 
 [[package]]
 name = "conver"
-version = "2.1.2"
+version = "2.5.0"
 dependencies = [
+ "ab_glyph",
  "ar-reshaper",
  "arboard",
  "color_quant",
@@ -939,6 +940,7 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "tauri-winrt-notification",
+ "tiny-skia",
  "unicode-bidi",
  "ureq",
  "webp",
@@ -4236,6 +4238,7 @@ dependencies = [
  "bytemuck",
  "cfg-if",
  "log",
+ "png 0.17.16",
  "tiny-skia-path",
 ]
 

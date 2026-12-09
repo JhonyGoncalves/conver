@@ -83,16 +83,16 @@ impl RenamePage {
         let r = &mut self.rules;
         card(ui, p, |ui| {
             row(ui, p, "Nome base:", |ui| {
-                ui.add(egui::TextEdit::singleline(&mut r.base).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("vazio = manter o nome atual")).desired_width(240.0));
+                ui.add(egui::TextEdit::singleline(&mut r.base).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("vazio = manter o nome atual")).desired_width(240.0));
             });
             row(ui, p, "Trocar texto:", |ui| {
-                ui.add(egui::TextEdit::singleline(&mut r.find).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("procurar")).desired_width(150.0));
+                ui.add(egui::TextEdit::singleline(&mut r.find).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("procurar")).desired_width(150.0));
                 ui.label(crate::i18n::tr("por"));
-                ui.add(egui::TextEdit::singleline(&mut r.replace).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("substituir")).desired_width(150.0));
+                ui.add(egui::TextEdit::singleline(&mut r.replace).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("substituir")).desired_width(150.0));
             });
             row(ui, p, "Adicionar:", |ui| {
-                ui.add(egui::TextEdit::singleline(&mut r.prefix).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("antes (prefixo)")).desired_width(150.0));
-                ui.add(egui::TextEdit::singleline(&mut r.suffix).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("depois (sufixo)")).desired_width(150.0));
+                ui.add(egui::TextEdit::singleline(&mut r.prefix).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("antes (prefixo)")).desired_width(150.0));
+                ui.add(egui::TextEdit::singleline(&mut r.suffix).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("depois (sufixo)")).desired_width(150.0));
             });
             row(ui, p, "Numeração:", |ui| {
                 crate::widgets::check(ui, &mut r.numbering, crate::i18n::tr("Numerar"));
@@ -102,7 +102,7 @@ impl RenamePage {
                     ui.label(crate::i18n::tr("dígitos"));
                     ui.add(egui::DragValue::new(&mut r.digits).range(1..=6));
                     ui.label(crate::i18n::tr("separador"));
-                    ui.add(egui::TextEdit::singleline(&mut r.sep).margin(crate::widgets::FIELD_MARGIN).desired_width(40.0));
+                    ui.add(egui::TextEdit::singleline(&mut r.sep).margin(crate::widgets::field_margin()).desired_width(40.0));
                 });
             });
             row(ui, p, "Letras:", |ui| {
@@ -217,7 +217,7 @@ impl QrPage {
                     hint(ui, p, "No modelo de Wi-Fi, troque NomeDaRede e SenhaDaRede pelos dados da sua rede.");
                     ui.add_space(8.0);
                     row(ui, p, "Tamanho:", |ui| {
-                        ui.add(egui::Slider::new(&mut self.size, 150..=2000).suffix(" px"));
+                        ui.add(crate::widgets::Slider::new(&mut self.size, 150..=2000).suffix(" px"));
                     });
                     row(ui, p, "Cor:", |ui| {
                         let opts: Vec<(usize, &str)> = QR_COLORS.iter().enumerate().map(|(i, (n, _))| (i, *n)).collect();
@@ -337,7 +337,7 @@ impl HistoryPage {
             card(ui, p, |ui| {
                 ui.add_space(30.0);
                 ui.vertical_centered(|ui| {
-                    ui.label(RichText::new(crate::i18n::tr("Nada por aqui ainda")).family(bold()).size(16.0).color(p.text));
+                    ui.label(RichText::new(crate::i18n::tr("Nada por aqui ainda")).family(bold()).size(15.0).color(p.text));
                     ui.label(RichText::new(crate::i18n::tr("Os arquivos que você converter ou baixar aparecem nesta lista.")).color(p.muted));
                 });
                 ui.add_space(30.0);

@@ -181,13 +181,13 @@ impl PdfPage {
                             ui.horizontal(|ui| {
                                 ui.spacing_mut().item_spacing.x = 2.0;
                                 ui.add_space(6.0);
-                                if ui.small_button("⟲").on_hover_text(crate::i18n::tr("Girar para a esquerda")).clicked() {
+                                if crate::ico::button(ui, "girar_esquerda", "Girar para a esquerda", true) {
                                     rotate = Some((i, -90));
                                 }
-                                if ui.small_button("⟳").on_hover_text(crate::i18n::tr("Girar para a direita")).clicked() {
+                                if crate::ico::button(ui, "girar", "Girar para a direita", true) {
                                     rotate = Some((i, 90));
                                 }
-                                if ui.small_button("×").on_hover_text(crate::i18n::tr("Apagar a página")).clicked() {
+                                if crate::ico::button(ui, "apagar", "Apagar a página", true) {
                                     remove = Some(i);
                                 }
                             });
@@ -265,7 +265,7 @@ impl PdfPage {
             PdfTool::Organize => self.organizer(ui, p, selected.clone(), selected_pages),
             PdfTool::Merge => {
                 row(ui, p, "Nome do PDF:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.name).margin(crate::widgets::FIELD_MARGIN).desired_width(240.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.name).margin(crate::widgets::field_margin()).desired_width(240.0));
                     ui.label(RichText::new(crate::i18n::tr(".pdf")).color(p.muted));
                 });
                 if !self.queue.files.is_empty() {
@@ -278,7 +278,7 @@ impl PdfPage {
                 });
                 if !self.each_page {
                     row(ui, p, "Páginas:", |ui| {
-                        ui.add(egui::TextEdit::singleline(&mut self.ranges).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("1-3, 7, 10-")).desired_width(200.0));
+                        ui.add(egui::TextEdit::singleline(&mut self.ranges).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("1-3, 7, 10-")).desired_width(200.0));
                         hint(ui, p, "\"10-\" = da 10 até o fim");
                     });
                     if let Some(n) = selected_pages {
@@ -307,20 +307,20 @@ impl PdfPage {
                     segmented(ui, p, &mut self.dpi, &[(96, "96 dpi (tela)"), (150, "150 dpi"), (300, "300 dpi (impressão)")]);
                 });
                 row(ui, p, "Páginas:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.ranges).margin(crate::widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("todas")).desired_width(200.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.ranges).margin(crate::widgets::field_margin()).hint_text(crate::i18n::tr("todas")).desired_width(200.0));
                     hint(ui, p, "vazio = todas  •  ex.: 1-3, 7");
                 });
                 row(ui, p, "Senha:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.password).margin(crate::widgets::FIELD_MARGIN).password(true).hint_text(crate::i18n::tr("só se o PDF tiver")).desired_width(200.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.password).margin(crate::widgets::field_margin()).password(true).hint_text(crate::i18n::tr("só se o PDF tiver")).desired_width(200.0));
                 });
                 hint(ui, p, "As imagens são salvas numa pasta <nome do PDF>_imagens.");
             }
             PdfTool::Protect => {
                 row(ui, p, "Senha:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.password).margin(crate::widgets::FIELD_MARGIN).password(true).desired_width(200.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.password).margin(crate::widgets::field_margin()).password(true).desired_width(200.0));
                 });
                 row(ui, p, "Repita a senha:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.password2).margin(crate::widgets::FIELD_MARGIN).password(true).desired_width(200.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.password2).margin(crate::widgets::field_margin()).password(true).desired_width(200.0));
                     if !self.password2.is_empty() && self.password != self.password2 {
                         ui.label(RichText::new(crate::i18n::tr("as senhas não conferem")).color(p.accent));
                     }
@@ -331,14 +331,14 @@ impl PdfPage {
                     crate::widgets::check(ui, &mut self.allow_copy, crate::i18n::tr("Copiar o texto"));
                 });
                 row(ui, p, "Senha do dono:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.owner).margin(crate::widgets::FIELD_MARGIN).password(true).hint_text(crate::i18n::tr("opcional")).desired_width(200.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.owner).margin(crate::widgets::field_margin()).password(true).hint_text(crate::i18n::tr("opcional")).desired_width(200.0));
                     hint(ui, p, "libera tudo para quem souber");
                 });
                 hint(ui, p, "Guarde a senha: sem ela não há como abrir o PDF.");
             }
             PdfTool::Unlock => {
                 row(ui, p, "Senha atual:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.password).margin(crate::widgets::FIELD_MARGIN).password(true).desired_width(200.0));
+                    ui.add(egui::TextEdit::singleline(&mut self.password).margin(crate::widgets::field_margin()).password(true).desired_width(200.0));
                 });
                 hint(ui, p, "Use só em PDFs seus ou que você tem autorização para alterar.");
             }

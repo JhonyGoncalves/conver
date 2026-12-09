@@ -31,16 +31,18 @@ pub enum Pack {
     Kokoro,
     Restore,
     Colorize,
+    CutDetailed,
 }
 
 impl Pack {
-    pub const ALL: [Pack; 15] = [
+    pub const ALL: [Pack; 16] = [
         Pack::Transcribe,
         Pack::Separate,
         Pack::Kokoro,
         Pack::Voice,
         Pack::Erase,
         Pack::Cut,
+        Pack::CutDetailed,
         Pack::GenerateZ,
         Pack::GenerateXl,
         Pack::Generate,
@@ -70,6 +72,7 @@ impl Pack {
             Pack::Kokoro => "Voz natural (Kokoro)",
             Pack::Restore => "Restaurar foto (GFPGAN)",
             Pack::Colorize => "Colorir foto (DDColor)",
+            Pack::CutDetailed => "Recorte detalhado (BiRefNet)",
         }
     }
 
@@ -91,6 +94,7 @@ impl Pack {
             Pack::Kokoro => "As vozes mais naturais para dublar e narrar: português, inglês, espanhol, francês, italiano e hindi",
             Pack::Restore => "Restaurar foto: recupera rostos borrados de fotos antigas",
             Pack::Colorize => "Colorir foto: dá cor a fotos em preto e branco",
+            Pack::CutDetailed => "Remover fundo e editor de imagens, opção \"Detalhado\": acerta melhor cabelo e mãos em movimento, mas é bem mais lento (cerca de 15 s por foto, contra 1 a 2 s do recorte normal)",
         }
     }
 
@@ -114,6 +118,7 @@ impl Pack {
             }
             Pack::Restore => vec![crate::restore::GFPGAN],
             Pack::Colorize => vec![crate::restore::DDCOLOR],
+            Pack::CutDetailed => vec![crate::bgremove::BIREFNET],
             Pack::Kokoro => {
                 let lang = crate::i18n::current().code;
                 let v = crate::kokoro::voice_for(lang).unwrap_or(&crate::kokoro::VOICES[0]);

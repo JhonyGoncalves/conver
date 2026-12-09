@@ -20,10 +20,11 @@ pub const WATERMARK_EXTS: &[&str] = &[
 ];
 // i18n: dentro
 
-/// Prévia calculada em segundo plano (com uma pequena espera depois da última mudança).
+/// Prévia calculada em segundo plano (com uma pequena espera depois da última mudança), mostrada com zoom.
 #[derive(Default)]
-struct LivePreview {
-    tex: Option<egui::TextureHandle>,
+pub(crate) struct LivePreview {
+    pub(crate) tex: Option<egui::TextureHandle>,
+    pub(crate) zoom: widgets::ZoomView,
     shown: String,
     want: String,
     since: Option<Instant>,
@@ -34,7 +35,7 @@ struct LivePreview {
 
 impl LivePreview {
     /// Pede uma prévia nova se `key` mudou; `make` roda numa thread e devolve um PNG.
-    fn update(&mut self, ctx: &egui::Context, key: String, make: impl FnOnce() -> Result<Vec<u8>, String> + Send + 'static) {
+    pub(crate) fn update(&mut self, ctx: &egui::Context, key: String, make: impl FnOnce() -> Result<Vec<u8>, String> + Send + 'static) {
         if let Some((k, r)) = self.slot.lock().unwrap().take() {
             match r {
                 Ok(img) => {
@@ -69,6 +70,20 @@ impl LivePreview {
         });
     }
 
+    /// Na área `rect` da prévia, com zoom. `has` = há um arquivo escolhido (sem ele, só o convite).
+    pub(crate) fn show_in(&mut self, ui: &mut Ui, p: &Palette, rect: egui::Rect, has: bool, empty: &str) {
+        let tex = if has { self.tex.clone() } else { None };
+        let waiting = if has { "Carregando…" } else { empty };
+        widgets::zoom_image(ui, p, &mut self.zoom, rect, tex.as_ref(), None, true, waiting, true, true);
+        if has && self.want != self.shown {
+            widgets::preview_chip(ui, rect, 0, "Atualizando a prévia…");
+        }
+        if let Some(e) = self.err.as_ref().filter(|_| has) {
+            ui.painter_at(rect).text(rect.center_bottom() - vec2(0.0, 48.0), Align2::CENTER_BOTTOM, tr(e), FontId::proportional(12.0), p.accent);
+        }
+    }
+
+    #[allow(dead_code)]
     fn show(&self, ui: &mut Ui, p: &Palette, size: egui::Vec2, empty: &str) {
         let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
         let painter = ui.painter_at(rect);
@@ -96,12 +111,21 @@ impl LivePreview {
 }
 
 /// Imagem base da prévia: a própria imagem, um quadro do vídeo ou a primeira página do PDF (PNG temporário).
-fn base_image(src: &std::path::Path) -> Result<PathBuf, String> {
+/// Arquivo temporário apagado quando sai de uso.
+pub(crate) struct TempFile(pub PathBuf);
+
+impl Drop for TempFile {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.0);
+    }
+}
+
+pub(crate) fn base_image(src: &std::path::Path) -> Result<TempFile, String> {
     let ext = crate::tools::ext_lower(src);
-    let tmp = std::env::temp_dir().join(format!("conver_base_{}.png", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("conver_base_{}.png", crate::tools::temp_tag()));
     if crate::imaging::IMAGE_EXTS.contains(&ext.as_str()) {
         let img = image::open(src).map_err(|e| e.to_string())?;
-        img.thumbnail(1280, 1280).save(&tmp).map_err(|e| e.to_string())?;
+        img.thumbnail(1600, 1600).save(&tmp).map_err(|e| e.to_string())?;
     } else if ext == "pdf" {
         let mut first: Option<Vec<u8>> = None;
         crate::pdf_extra::thumbnails(src, 72.0, |_, png| {
@@ -112,7 +136,15 @@ fn base_image(src: &std::path::Path) -> Result<PathBuf, String> {
     } else {
         crate::classify::video_frame(src)?.save(&tmp).map_err(|e| e.to_string())?;
     }
-    Ok(tmp)
+    Ok(TempFile(tmp))
+}
+
+/// A imagem escolhida (um quadro, num vídeo; a 1ª página, num PDF), na prévia com zoom.
+pub(crate) fn source_preview(ui: &mut Ui, p: &Palette, prev: &mut LivePreview, rect: egui::Rect, sel: Option<&PathBuf>, empty: &str) {
+    if let Some(src) = sel.cloned() {
+        prev.update(ui.ctx(), format!("{src:?}"), move || base_image(&src).and_then(|f| std::fs::read(&f.0).map_err(|e| e.to_string())));
+    }
+    prev.show_in(ui, p, rect, sel.is_some(), empty);
 }
 
 // ============================================================== marca d'água
@@ -163,9 +195,9 @@ impl WatermarkPage {
 
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
         let title = "Marca d'água";
-        widgets::header(ui, p, title, "Coloque seu logo ou um texto em várias imagens, vídeos e PDFs de uma vez, com posição e transparência.");
-        widgets::file_list(ui, p, &mut self.queue, None, None, 120.0);
-        ui.add_space(4.0);
+        widgets::header(ui, p, title, "Seu logo ou um texto em várias imagens, vídeos e PDFs de uma vez.");
+        let ws = widgets::ws_begin(ui, p, 96.0);
+        widgets::ws_files(ui, p, &ws, &mut self.queue, None, None);
         let opts = self.opts();
         let sel = self.queue.selected_path().cloned();
         if let Some(src) = sel.clone() {
@@ -178,13 +210,13 @@ impl WatermarkPage {
             self.prev.update(ui.ctx(), key, move || {
                 let base = base_image(&src)?;
                 // sem texto ou logo ainda: mostra a imagem como está
-                if ready { watermark::preview(&base, &o, 420) } else { std::fs::read(&base).map_err(|e| e.to_string()) }
+                if ready { watermark::preview(&base.0, &o, 1400) } else { std::fs::read(&base.0).map_err(|e| e.to_string()) }
             });
         }
-        card(ui, p, |ui| {
-            ui.horizontal_top(|ui| {
-                crate::widgets::vt(ui, |ui| {
-                    ui.set_width((ui.available_width() - 250.0).max(330.0));
+        self.prev.show_in(ui, p, ws.preview, sel.is_some(), "Adicione arquivos para ver a prévia.");
+        widgets::ws_body(ui, ws.body, "marca_ajustes", |ui| {
+            {
+                {
                     row(ui, p, "Marca:", |ui| {
                         segmented(ui, p, &mut self.logo_mode, &[(false, "Texto"), (true, "Logo (imagem)")]);
                     });
@@ -201,7 +233,7 @@ impl WatermarkPage {
                         hint(ui, p, "Um PNG com fundo transparente fica melhor.");
                     } else {
                         row(ui, p, "Texto:", |ui| {
-                            ui.add(egui::TextEdit::singleline(&mut self.text).hint_text(tr("ex.: © Seu nome 2026")).desired_width(220.0).margin(widgets::FIELD_MARGIN));
+                            ui.add(egui::TextEdit::singleline(&mut self.text).hint_text(tr("ex.: © Seu nome 2026")).desired_width(200.0).margin(widgets::field_margin()));
                             egui::color_picker::color_edit_button_srgb(ui, &mut self.color);
                         });
                     }
@@ -229,27 +261,20 @@ impl WatermarkPage {
                     row(ui, p, "Tamanho:", |ui| {
                         let v = if self.logo_mode { &mut self.logo_size } else { &mut self.text_size };
                         let range = if self.logo_mode { 3.0..=80.0 } else { 1.0..=25.0 };
-                        ui.add(egui::Slider::new(v, range).step_by(0.5).suffix(" %"));
+                        ui.add(crate::widgets::Slider::new(v, range).step_by(0.5).suffix(" %"));
                     });
                     row(ui, p, "Opacidade:", |ui| {
-                        ui.add(egui::Slider::new(&mut self.opacity, 5..=100).suffix(" %"));
+                        ui.add(crate::widgets::Slider::new(&mut self.opacity, 5..=100).suffix(" %"));
                     });
                     row(ui, p, "Margem:", |ui| {
-                        ui.add(egui::Slider::new(&mut self.margin, 0.0..=15.0).step_by(0.5).suffix(" %"));
+                        ui.add(crate::widgets::Slider::new(&mut self.margin, 0.0..=15.0).step_by(0.5).suffix(" %"));
                     });
-                });
-                ui.add_space(8.0);
-                crate::widgets::vt(ui, |ui| {
-                    ui.set_width(232.0);
-                    self.prev.show(ui, p, vec2(232.0, 300.0), if sel.is_some() { "Preparando…" } else { "Adicione arquivos para ver a prévia." });
-                });
-            });
+                }
+            }
             hint(ui, p, "Imagens e PDFs ficam com a mesma qualidade; vídeos são regravados com a marca (o áudio é copiado).");
         });
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
         let ready = !self.queue.files.is_empty() && if self.logo_mode { self.logo.is_some() } else { !self.text.trim().is_empty() };
-        match widgets::action_bar(ui, p, &self.job, "Aplicar", ready) {
+        match widgets::ws_foot(ui, p, &ws, &mut self.out, &self.job, "Aplicar", ready) {
             Act::Start => {
                 let (files, out, o) = (self.queue.files.clone(), self.out.path.clone(), opts);
                 self.job.start(ui.ctx(), move |ctl| {
@@ -294,34 +319,34 @@ impl FacesPage {
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
         use crate::faces::Style;
         let title = "Desfocar rostos";
-        widgets::header(ui, p, title, "Ache e esconda os rostos de fotos e vídeos para preservar a privacidade, no seu PC e sem internet.");
-        widgets::file_list(ui, p, &mut self.queue, None, None, 120.0);
-        ui.add_space(4.0);
+        widgets::header(ui, p, title, "Ache e esconda os rostos de fotos e vídeos, no seu PC.");
+        let ws = widgets::ws_begin(ui, p, 96.0);
+        widgets::ws_files(ui, p, &ws, &mut self.queue, None, None);
         let (style, min) = (self.style, self.sensitivity / 100.0);
         if let Some(src) = self.queue.selected_path().cloned() {
             let found = self.found.clone();
             self.prev.update(ui.ctx(), format!("{src:?}|{style:?}|{min}"), move || {
                 let base = base_image(&src)?;
-                let mut img = image::open(&base).map_err(|e| e.to_string())?.to_rgb8();
+                let mut img = image::open(&base.0).map_err(|e| e.to_string())?.to_rgb8();
                 let faces = crate::faces::detect(&img, min)?;
                 *found.lock().unwrap() = Some(faces.len());
                 crate::faces::hide(&mut img, &faces, style, 0.25);
                 let mut png = Vec::new();
-                image::DynamicImage::ImageRgb8(img).thumbnail(800, 600).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).map_err(|e| e.to_string())?;
+                image::DynamicImage::ImageRgb8(img).thumbnail(1600, 1600).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).map_err(|e| e.to_string())?;
                 Ok(png)
             });
         }
-        card(ui, p, |ui| {
-            ui.horizontal_top(|ui| {
-                crate::widgets::vt(ui, |ui| {
-                    ui.set_width((ui.available_width() - 316.0).max(300.0));
+        self.prev.show_in(ui, p, ws.preview, self.queue.selected_path().is_some(), "Adicione fotos ou vídeos para ver a prévia.");
+        widgets::ws_body(ui, ws.body, "rostos_ajustes", |ui| {
+            {
+                {
                     row(ui, p, "Esconder com:", |ui| {
                         segmented(ui, p, &mut self.style, &[(Style::Desfoque, "Desfoque"), (Style::Pixelado, "Pixelado"), (Style::Tarja, "Tarja preta")]);
                     });
                     row(ui, p, "Sensibilidade:", |ui| {
                         // mais sensível = aceita rostos com nota menor
                         let mut s = 100.0 - self.sensitivity;
-                        if ui.add(egui::Slider::new(&mut s, 5.0..=80.0).show_value(false)).changed() {
+                        if ui.add(crate::widgets::Slider::new(&mut s, 5.0..=80.0).show_value(false)).changed() {
                             self.sensitivity = 100.0 - s;
                         }
                     });
@@ -330,17 +355,10 @@ impl FacesPage {
                         ui.label(RichText::new(tr(format!("{n} rosto(s) na prévia"))).color(p.muted));
                     }
                     hint(ui, p, "Vídeos são analisados quadro a quadro (o som é copiado); um vídeo de 1 minuto em 1080p leva cerca de 1 a 2 minutos.");
-                });
-                ui.add_space(8.0);
-                crate::widgets::vt(ui, |ui| {
-                    ui.set_width(296.0);
-                    self.prev.show(ui, p, vec2(296.0, 240.0), if self.queue.selected_path().is_some() { "Preparando…" } else { "Adicione fotos ou vídeos para ver a prévia." });
-                });
-            });
+                }
+            }
         });
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
-        match widgets::action_bar(ui, p, &self.job, "Esconder rostos", !self.queue.files.is_empty()) {
+        match widgets::ws_foot(ui, p, &ws, &mut self.out, &self.job, "Esconder rostos", !self.queue.files.is_empty()) {
             Act::Start => {
                 let (files, out) = (self.queue.files.clone(), self.out.path.clone());
                 let min = self.sensitivity / 100.0;
@@ -400,7 +418,7 @@ impl VideoAdjustPage {
                     let a = &mut self.adjust;
                     for (label, v) in [("Brilho:", &mut a.brightness), ("Contraste:", &mut a.contrast), ("Saturação:", &mut a.saturation)] {
                         row(ui, p, label, |ui| {
-                            ui.add(egui::Slider::new(v, -100..=100));
+                            ui.add(crate::widgets::Slider::new(v, -100..=100));
                             if *v != 0 && widgets::secondary(ui, p, "Zerar", true) {
                                 *v = 0;
                             }
@@ -411,10 +429,10 @@ impl VideoAdjustPage {
                         segmented(ui, p, &mut a.filter, &opts);
                     });
                     row(ui, p, "Desfoque:", |ui| {
-                        ui.add(egui::Slider::new(&mut a.blur, 0..=100));
+                        ui.add(crate::widgets::Slider::new(&mut a.blur, 0..=100));
                     });
                     row(ui, p, "Quadro da prévia:", |ui| {
-                        ui.add(egui::Slider::new(&mut self.pos, 0.0..=1.0).show_value(false));
+                        ui.add(crate::widgets::Slider::new(&mut self.pos, 0.0..=1.0).show_value(false));
                     });
                     hint(ui, p, "O som do vídeo continua o mesmo. Para mudar só um pedaço, corte o trecho antes.");
                 });
@@ -508,7 +526,7 @@ impl TranslatePage {
                     });
                 });
                 row(ui, p, "Som original:", |ui| {
-                    ui.add(egui::Slider::new(&mut self.original, 0.0..=60.0).step_by(5.0).suffix(" %"));
+                    ui.add(crate::widgets::Slider::new(&mut self.original, 0.0..=60.0).step_by(5.0).suffix(" %"));
                 });
                 hint(ui, p, "Cada fala entra na hora da legenda; quando não cabe no tempo, ela é acelerada (no máximo 1,5×). O vídeo com o mesmo nome da legenda recebe a dublagem; sem vídeo, sai um MP3.");
             }
@@ -575,10 +593,10 @@ impl ScanPage {
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
         use crate::docscan::{Mode, Opts, Out};
         let title = "Escanear documento";
-        widgets::header(ui, p, title, "Foto de papel tirada com o celular vira documento reto e limpo: o Conver acha a folha, endireita e tira as sombras. Para PDF ou OCR.");
+        widgets::header(ui, p, title, "Foto de uma folha vira documento reto e limpo, em PDF ou imagem.");
         self.queue.reorder = self.format == Out::Pdf;
-        widgets::file_list(ui, p, &mut self.queue, None, None, 120.0);
-        ui.add_space(4.0);
+        let ws = widgets::ws_begin(ui, p, 96.0);
+        widgets::ws_files(ui, p, &ws, &mut self.queue, None, None);
         let o = Opts { mode: self.mode, crop: self.crop };
         if let Some(src) = self.queue.selected_path().cloned() {
             let found = self.found.clone();
@@ -587,14 +605,14 @@ impl ScanPage {
                 let (out, ok) = crate::docscan::scan(&img, &o);
                 *found.lock().unwrap() = Some(ok);
                 let mut png = Vec::new();
-                image::DynamicImage::ImageRgb8(out).thumbnail(800, 600).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).map_err(|e| e.to_string())?;
+                image::DynamicImage::ImageRgb8(out).thumbnail(1600, 1600).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).map_err(|e| e.to_string())?;
                 Ok(png)
             });
         }
-        card(ui, p, |ui| {
-            ui.horizontal_top(|ui| {
-                crate::widgets::vt(ui, |ui| {
-                    ui.set_width((ui.available_width() - 316.0).max(300.0));
+        self.prev.show_in(ui, p, ws.preview, self.queue.selected_path().is_some(), "Adicione fotos de documentos para ver a prévia.");
+        widgets::ws_body(ui, ws.body, "escanear_ajustes", |ui| {
+            {
+                {
                     row(ui, p, "Limpeza:", |ui| {
                         segmented(ui, p, &mut self.mode, &[(Mode::Documento, "Documento (preto e branco)"), (Mode::Cinza, "Tons de cinza"), (Mode::Cor, "Cor")]);
                     });
@@ -606,7 +624,7 @@ impl ScanPage {
                     });
                     if self.format == Out::Pdf {
                         row(ui, p, "Nome do PDF:", |ui| {
-                            ui.add(egui::TextEdit::singleline(&mut self.pdf_name).margin(widgets::FIELD_MARGIN).desired_width(200.0));
+                            ui.add(egui::TextEdit::singleline(&mut self.pdf_name).margin(widgets::field_margin()).desired_width(180.0));
                             ui.label(RichText::new(".pdf").color(p.muted));
                         });
                         hint(ui, p, "Uma página por foto, na ordem da lista (use ↑ e ↓ para mudar).");
@@ -617,17 +635,10 @@ impl ScanPage {
                             ui.label(RichText::new(tr("⚠ A folha não foi encontrada nesta foto: ela será só limpa, sem recorte.")).size(12.5).color(p.accent));
                         }
                     }
-                });
-                ui.add_space(8.0);
-                crate::widgets::vt(ui, |ui| {
-                    ui.set_width(296.0);
-                    self.prev.show(ui, p, vec2(296.0, 240.0), if self.queue.selected_path().is_some() { "Preparando…" } else { "Adicione fotos de documentos para ver a prévia." });
-                });
-            });
+                }
+            }
         });
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
-        match widgets::action_bar(ui, p, &self.job, "Escanear", !self.queue.files.is_empty()) {
+        match widgets::ws_foot(ui, p, &ws, &mut self.out, &self.job, "Escanear", !self.queue.files.is_empty()) {
             Act::Start => {
                 let (files, out, format) = (self.queue.files.clone(), self.out.path.clone(), self.format);
                 let name = if self.pdf_name.trim().is_empty() { "documento_escaneado".to_string() } else { self.pdf_name.trim().to_string() };

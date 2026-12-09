@@ -323,7 +323,7 @@ pub fn process(src: &Path, out_dir: Option<&Path>, o: &Opts, out: Out) -> Result
 
 /// Escaneia vários arquivos e junta tudo num PDF só (uma página por foto, na ordem).
 pub fn to_pdf(files: &[PathBuf], dst: &Path, o: &Opts, on_progress: &dyn Fn(f32), cancelled: &dyn Fn() -> bool) -> Result<usize, String> {
-    let tmp = std::env::temp_dir().join(format!("conver_scan_{}", std::process::id()));
+    let tmp = std::env::temp_dir().join(format!("conver_scan_{}", crate::tools::temp_tag()));
     std::fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
     let mut pages = Vec::new();
     let r = (|| -> Result<usize, String> {

@@ -178,9 +178,10 @@ pub fn apply(src: &Path, out_dir: Option<&Path>, o: &Opts, on_progress: &dyn Fn(
         None => image::image_dimensions(src).map_err(|e| format!("não foi possível ler {}: {e}", tools::file_name(src)))?,
     };
     let tf = text_file(o)?;
-    let mut input = s(&["-i", &path_s(src)]);
+    let mut input = if is_video { s(&["-i", &path_s(src)]) } else { image_in(src) };
     if let Mark::Logo { path } = &o.mark {
-        input.extend(s(&["-loop", "1", "-i", &path_s(path)]));
+        input.extend(s(&["-loop", "1"]));
+        input.extend(image_in(path));
     }
     let mut out = s(&["-filter_complex", &filter(w, h, o, &tf), "-map", "[out]"]);
     let (dst, label) = if is_video {
@@ -215,6 +216,16 @@ pub fn apply(src: &Path, out_dir: Option<&Path>, o: &Opts, on_progress: &dyn Fn(
     Ok((format!("{label} • {}", tools::human_size(tools::file_size(&dst))), dst))
 }
 
+/// Uma imagem como entrada do ffmpeg: com "%" no nome, sem procurar sequência numerada.
+fn image_in(p: &Path) -> Vec<String> {
+    let mut v = Vec::new();
+    if p.to_string_lossy().contains('%') {
+        v.extend(s(&["-f", "image2", "-pattern_type", "none"]));
+    }
+    v.extend(s(&["-i", &path_s(p)]));
+    v
+}
+
 /// Prévia: a marca aplicada numa imagem (PNG em memória), reduzida para `max` de altura.
 pub fn preview(base_png: &Path, o: &Opts, max: u32) -> Result<Vec<u8>, String> {
     check(o)?;
@@ -239,6 +250,25 @@ pub fn preview(base_png: &Path, o: &Opts, max: u32) -> Result<Vec<u8>, String> {
 // ------------------------------------------------------------------ PDF
 
 /// Texto no WinAnsi da fonte padrão (português e espanhol cabem; o resto vira "?").
+/// Altura da letra ao desenhar o texto como imagem.
+const TEXT_PX: f32 = 160.0;
+
+/// O texto da marca como imagem transparente, com as fontes do Windows (todos os alfabetos).
+fn text_image(text: &str, [r, g, b]: [u8; 3]) -> Result<image::RgbaImage, String> {
+    let mut l = crate::vedit::new_text_layer(text, TEXT_PX);
+    (l.outline, l.shadow) = (None, None);
+    if let crate::photo::Content::Text { fill, align, .. } = &mut l.content {
+        *fill = crate::photo::Fill::Solid([r, g, b, 255]);
+        *align = crate::photo::TextAlign::Left;
+    }
+    l.w = TEXT_PX * 0.7 * text.chars().count() as f32 + TEXT_PX;
+    l.id = 1;
+    let mut doc = crate::photo::Doc::new(l.w as u32 + 40, (TEXT_PX * 2.0) as u32, None);
+    doc.layers.push(l);
+    let (pm, _, _) = crate::photo::render_subset(&doc, &Default::default(), &[1], false).ok_or("não foi possível desenhar o texto da marca.")?;
+    Ok(crate::photo::rgba_from_pixmap(&pm))
+}
+
 fn win_ansi(text: &str) -> Vec<u8> {
     text.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect()
 }
@@ -274,10 +304,15 @@ fn apply_pdf(src: &Path, out_dir: Option<&Path>, o: &Opts) -> Result<(String, Pa
     let alpha = o.alpha();
     let gs = doc.add_object(dictionary! { "Type" => "ExtGState", "ca" => alpha, "CA" => alpha });
     let font = doc.add_object(dictionary! { "Type" => "Font", "Subtype" => "Type1", "BaseFont" => "Helvetica-Bold", "Encoding" => "WinAnsiEncoding" });
-    // o logo vira uma imagem do PDF (RGB) com a transparência numa máscara (SMask)
-    let logo = match &o.mark {
-        Mark::Logo { path } => {
-            let img = image::open(path).map_err(|e| format!("não foi possível abrir o logo: {e}"))?.to_rgba8();
+    // o logo vira uma imagem do PDF (RGB) com a transparência numa máscara (SMask); o texto com letras fora do
+    // Latin-1 (russo, japonês, árabe, €, emoji) também, pois a fonte padrão do PDF só tem essas
+    let as_image = match &o.mark {
+        Mark::Logo { path } => Some(image::open(path).map_err(|e| format!("não foi possível abrir o logo: {e}"))?.to_rgba8()),
+        Mark::Text { text, color } if text.trim().chars().any(|c| c as u32 >= 256) => Some(text_image(text.trim(), *color)?),
+        Mark::Text { .. } => None,
+    };
+    let logo = match as_image {
+        Some(img) => {
             let (lw, lh) = img.dimensions();
             let rgb: Vec<u8> = img.pixels().flat_map(|p| [p[0], p[1], p[2]]).collect();
             let a: Vec<u8> = img.pixels().map(|p| p[3]).collect();
@@ -291,7 +326,7 @@ fn apply_pdf(src: &Path, out_dir: Option<&Path>, o: &Opts) -> Result<(String, Pa
             let _ = st.compress();
             Some((doc.add_object(st), lw as f32, lh as f32))
         }
-        Mark::Text { .. } => None,
+        None => None,
     };
     let pages: Vec<_> = doc.get_pages().into_values().collect();
     for pid in &pages {
@@ -328,7 +363,7 @@ fn apply_pdf(src: &Path, out_dir: Option<&Path>, o: &Opts) -> Result<(String, Pa
         let angle = dh.atan2(dw);
         let mut ops: Vec<u8> = format!("q /ConverWmG gs {cm} cm\n").into_bytes();
         match (&o.mark, logo) {
-            (Mark::Text { text, color: [r, g, b] }, _) => {
+            (Mark::Text { text, color: [r, g, b] }, None) => {
                 let size = (short * o.size / 100.0).max(6.0);
                 let bytes = win_ansi(text.trim());
                 let tw = bytes.len() as f32 * size * 0.58;
@@ -346,8 +381,12 @@ fn apply_pdf(src: &Path, out_dir: Option<&Path>, o: &Opts) -> Result<(String, Pa
                 ops.extend(pdf_string(&bytes));
                 ops.extend(b" Tj ET\n");
             }
-            (Mark::Logo { .. }, Some((_, lw, lh))) => {
-                let w = dw * o.size / 100.0;
+            (mark, Some((_, lw, lh))) => {
+                // texto desenhado como imagem: a letra com a mesma altura do texto comum
+                let w = match mark {
+                    Mark::Text { .. } => (short * o.size / 100.0).max(6.0) * lw / TEXT_PX,
+                    Mark::Logo { .. } => dw * o.size / 100.0,
+                };
                 let h = w * lh / lw;
                 if o.pos == Pos::Diagonal {
                     let (c, s) = (angle.cos(), angle.sin());

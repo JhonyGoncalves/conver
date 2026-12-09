@@ -9,6 +9,12 @@
 //! CONVER_BUSCA=cortar                                      (opcional: texto na busca do menu)
 //! CONVER_ESPERA=300                                        (opcional: quadros de espera por cena; padrão 45)
 //! CONVER_DEMO_AUDIO=1                                      (opcional: o gravador de áudio mostra um som gerado)
+//! CONVER_FOTO_FERRAMENTA=mover|texto|forma|pincel|cortar [+ CONVER_FOTO_DEMO=1]   (opcional: editor com a 1ª imagem de CONVER_ARQUIVOS)
+//! CONVER_FOTO_REGUAS=1 / CONVER_FOTO_RECUPERAR=1            (opcional: editor com grade e réguas / aviso de trabalho para recuperar)
+//! CONVER_FOTO_DESTAQUE=1                                    (opcional: o texto de exemplo com uma palavra na cor de destaque)
+//! CONVER_FOTO_ESCREVER=1                                    (opcional: escrevendo no texto de exemplo, com uma palavra escolhida)
+//! CONVER_FOTO_VIDEO=<vídeo>                                (opcional: a escolha do quadro de um vídeo aberta)
+//! CONVER_FOTO_ROLAR=600                                     (opcional: o painel Propriedades rolado, em pixels)
 //! CONVER_LEGENDA=<link> [+ CONVER_LEGENDA_ID=tr:pt]          (opcional: Download em "Só a legenda", com os idiomas listados)
 //! ```
 
@@ -63,6 +69,7 @@ pub fn from_env() -> Option<Captura> {
     Some(Captura { dir, cenas, atual: 0, quadros: 0, pedida: false })
 }
 
+/// CONVER_FIXADAS=img_resize,v_compress: ferramentas fixadas na barra lateral (não salva).
 /// CONVER_JANELA=1600x1000: tamanho da janela nas capturas.
 pub fn janela() -> Option<[f32; 2]> {
     let v = std::env::var("CONVER_JANELA").ok().filter(|_| active())?;

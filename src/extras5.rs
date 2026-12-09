@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
-use eframe::egui::{self, Align2, Color32, FontId, RichText, Sense, Stroke, StrokeKind, Ui, vec2};
+use eframe::egui::{self, Align2, Color32, FontId, RichText, Sense, Stroke, Ui, vec2};
 
 use crate::job::Job;
 use crate::theme::{Palette, bold};
@@ -29,6 +29,7 @@ pub struct EraserPage {
     show_original: bool,
     edited: bool,
     msg: Option<(bool, String)>,
+    zoom: widgets::ZoomView,
 }
 
 impl EraserPage {
@@ -48,6 +49,7 @@ impl EraserPage {
             show_original: false,
             edited: false,
             msg: None,
+            zoom: Default::default(),
         }
     }
 
@@ -77,12 +79,14 @@ impl EraserPage {
 
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
         let title = "Apagar objeto";
-        widgets::header(ui, p, title, "Pinte por cima de um objeto, pessoa, texto ou marca d'água e a IA preenche o fundo. No seu PC, sem internet.");
-        widgets::file_list(ui, p, &mut self.queue, None, None, 96.0);
+        widgets::header(ui, p, title, "Pinte por cima do que quer tirar e a IA preenche o fundo.");
+        let ws = widgets::ws_begin(ui, p, 96.0);
+        widgets::ws_files(ui, p, &ws, &mut self.queue, None, None);
         // abriu outra imagem
         let sel = self.queue.selected_path().cloned();
         if sel != self.src {
             self.src = sel.clone();
+            self.zoom.reset();
             self.strokes.clear();
             self.edited = false;
             self.msg = None;
@@ -117,38 +121,36 @@ impl EraserPage {
                 Err(e) => self.msg = Some((false, format!("✖ {e}"))),
             }
         }
-        ui.add_space(4.0);
         let running = self.job.state().running;
-        card(ui, p, |ui| {
+        let pr = ws.preview;
+        let bar = egui::Rect::from_min_size(pr.min, vec2(pr.width(), 34.0));
+        widgets::ws_at(ui, bar, |ui| {
             ui.horizontal(|ui| {
-                ui.label(RichText::new(crate::i18n::tr("Pincel:")).color(p.text));
-                ui.add(egui::Slider::new(&mut self.brush, 4.0..=120.0).show_value(false));
-                if widgets::secondary(ui, p, "Desfazer", !self.strokes.is_empty() && !running) {
+                ui.label(RichText::new(crate::i18n::tr("Pincel")).size(13.0).color(p.muted));
+                ui.add(crate::widgets::Slider::new(&mut self.brush, 4.0..=120.0).show_value(false));
+                let icon = |ui: &mut Ui, g: char, tip: &str, on: bool| {
+                    ui.add_enabled(on, egui::Button::image(crate::ico::img(g, 15.0)).min_size(vec2(32.0, 30.0))).on_hover_text(crate::i18n::tr(tip)).clicked()
+                };
+                if icon(ui, '\u{E7A7}', "Desfazer a última pincelada", !self.strokes.is_empty() && !running) {
                     self.strokes.pop();
                 }
-                if widgets::secondary(ui, p, "Limpar", !self.strokes.is_empty() && !running) {
+                if icon(ui, '\u{E74D}', "Apagar todas as pinceladas", !self.strokes.is_empty() && !running) {
                     self.strokes.clear();
                 }
-                ui.add_space(8.0);
-                crate::widgets::check(ui, &mut self.show_original, crate::i18n::tr("Ver o original"));
+                if ui.add(egui::Button::image(crate::ico::img('\u{E7B3}', 15.0)).min_size(vec2(32.0, 30.0)).selected(self.show_original)).on_hover_text(crate::i18n::tr("Ver o original")).clicked() {
+                    self.show_original = !self.show_original;
+                }
             });
-            let avail = vec2(ui.available_width(), 440.0);
-            let (rect, resp) = ui.allocate_exact_size(avail, Sense::click_and_drag());
+        });
+        let rect = egui::Rect::from_min_max(egui::pos2(pr.min.x, pr.min.y + 40.0), pr.max);
+        let tex = if self.show_original { self.tex_orig.clone() } else { self.tex.clone() };
+        let (iw, ih) = self.img.as_ref().map(|i| (i.width() as f32, i.height() as f32)).unwrap_or((1.0, 1.0));
+        if let Some((r, resp)) = widgets::zoom_image(ui, p, &mut self.zoom, rect, tex.as_ref(), Some((iw, ih)), false, "Adicione uma imagem para começar.", false, false) {
             let painter = ui.painter_at(rect);
-            painter.rect_filled(rect, 8, p.input);
-            let tex = if self.show_original { self.tex_orig.clone() } else { self.tex.clone() };
-            let Some(tex) = tex else {
-                painter.text(rect.center(), Align2::CENTER_CENTER, crate::i18n::tr("Adicione uma imagem para começar."), FontId::proportional(14.0), p.muted);
-                return;
-            };
-            let (iw, ih) = self.img.as_ref().map(|i| (i.width() as f32, i.height() as f32)).unwrap_or((1.0, 1.0));
-            let shown = widgets::fit((iw, ih), rect.size() - vec2(12.0, 12.0));
-            let r = egui::Rect::from_center_size(rect.center(), shown);
-            let scale = shown.x / iw;
-            painter.image(tex.id(), r, egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)), Color32::WHITE);
+            let scale = r.width() / iw;
             // pintar: cada ponto do arrasto vira um círculo (em pixels da imagem)
-            if !running && !self.show_original {
-                if let Some(pos) = resp.interact_pointer_pos().filter(|q| r.contains(*q)) {
+            if !running && !self.show_original && !self.zoom.panning && !resp.dragged_by(egui::PointerButton::Middle) {
+                if let Some(pos) = resp.interact_pointer_pos().filter(|q| r.contains(*q) && rect.contains(*q)) {
                     if resp.drag_started() || resp.clicked() || self.strokes.is_empty() {
                         self.strokes.push(Vec::new());
                     }
@@ -174,51 +176,57 @@ impl EraserPage {
                     painter.circle_filled(egui::pos2(r.left() + x * scale, r.top() + y * scale), rad * scale, paint);
                 }
             }
-            if let Some(h) = resp.hover_pos().filter(|h| r.contains(*h)) {
+            if let Some(h) = resp.hover_pos().filter(|h| r.contains(*h)).filter(|_| !self.zoom.panning) {
                 painter.circle_stroke(h, self.brush / 2.0, Stroke::new(1.5f32, p.accent));
                 ui.ctx().set_cursor_icon(egui::CursorIcon::Crosshair);
             }
             if running {
                 painter.rect_filled(r, 0, Color32::from_black_alpha(90));
-                painter.text(r.center(), Align2::CENTER_CENTER, crate::i18n::tr("A IA está preenchendo…"), FontId::new(16.0, bold()), Color32::WHITE);
+                painter.text(r.intersect(rect).center(), Align2::CENTER_CENTER, crate::i18n::tr("A IA está preenchendo…"), FontId::new(16.0, bold()), Color32::WHITE);
             }
-            painter.rect_stroke(r, 0, Stroke::new(1.0f32, p.border), StrokeKind::Outside);
-        });
-        crate::ai::model_hint(ui, p, &crate::inpaint::MODEL);
-        if let Some((good, text)) = &self.msg {
-            ui.label(RichText::new(crate::i18n::tr(text)).color(if *good { p.ok } else { p.accent }));
+            if self.show_original {
+                widgets::preview_chip(ui, rect, 0, "Original");
+            }
+            self.zoom.bar(ui, p, rect);
         }
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
-        ui.horizontal(|ui| {
-            if widgets::secondary(ui, p, "Salvar imagem", self.edited && !running) {
-                if let (Some(src), Some(img)) = (&self.src, &self.img) {
-                    let ext = match crate::tools::ext_lower(src).as_str() {
-                        "jpg" | "jpeg" => "jpg",
-                        "webp" => "webp",
-                        _ => "png",
-                    };
-                    let dst = crate::tools::out_path(src, self.out.path.as_deref(), "_apagado", ext);
-                    self.msg = Some(match img.save(&dst) {
-                        Ok(()) => {
-                            crate::history::record(title, &crate::tools::file_name(src), &dst, &format!("{}×{}", img.width(), img.height()));
-                            (true, format!("✔ Salvo: {}", crate::tools::file_name(&dst)))
-                        }
-                        Err(e) => (false, format!("✖ não foi possível salvar: {e}")),
-                    });
-                }
+        widgets::ws_body(ui, ws.body, "apagar_ajustes", |ui| {
+            hint(ui, p, "Pinte o que quer tirar. Roda do mouse aproxima; espaço ou o botão do meio arrastam a imagem.");
+            crate::ai::model_hint(ui, p, &crate::inpaint::MODEL);
+            if let Some((good, text)) = &self.msg {
+                ui.add_space(6.0);
+                ui.label(RichText::new(crate::i18n::tr(text)).color(if *good { p.ok } else { p.accent }));
             }
-            if widgets::secondary(ui, p, "Voltar ao original", self.edited && !running) {
-                if let Some(o) = self.original.clone() {
-                    self.tex = self.tex_orig.clone();
-                    self.img = Some(o);
-                    self.strokes.clear();
-                    self.edited = false;
-                    self.msg = None;
+            ui.add_space(8.0);
+            ui.horizontal_wrapped(|ui| {
+                if widgets::secondary(ui, p, "Salvar imagem", self.edited && !running) {
+                    if let (Some(src), Some(img)) = (&self.src, &self.img) {
+                        let ext = match crate::tools::ext_lower(src).as_str() {
+                            "jpg" | "jpeg" => "jpg",
+                            "webp" => "webp",
+                            _ => "png",
+                        };
+                        let dst = crate::tools::out_path(src, self.out.path.as_deref(), "_apagado", ext);
+                        self.msg = Some(match img.save(&dst) {
+                            Ok(()) => {
+                                crate::history::record(title, &crate::tools::file_name(src), &dst, &format!("{}×{}", img.width(), img.height()));
+                                (true, format!("✔ Salvo: {}", crate::tools::file_name(&dst)))
+                            }
+                            Err(e) => (false, format!("✖ não foi possível salvar: {e}")),
+                        });
+                    }
                 }
-            }
+                if widgets::secondary(ui, p, "Voltar ao original", self.edited && !running) {
+                    if let Some(o) = self.original.clone() {
+                        self.tex = self.tex_orig.clone();
+                        self.img = Some(o);
+                        self.strokes.clear();
+                        self.edited = false;
+                        self.msg = None;
+                    }
+                }
+            });
         });
-        match widgets::action_bar(ui, p, &self.job, "Apagar", self.img.is_some() && !self.strokes.is_empty()) {
+        match widgets::ws_foot(ui, p, &ws, &mut self.out, &self.job, "Apagar", self.img.is_some() && !self.strokes.is_empty()) {
             Act::Start => {
                 if let (Some(img), Some(mask)) = (self.img.clone(), self.mask()) {
                     let slot = self.result.clone();
@@ -441,7 +449,7 @@ impl ImageGenPage {
             hint(ui, p, &format!("{}  {state}", crate::i18n::tr(what)));
             if e.uses_negative() {
                 row(ui, p, "Evitar:", |ui| {
-                    ui.add(egui::TextEdit::singleline(&mut self.negative).margin(widgets::FIELD_MARGIN).hint_text(crate::i18n::tr("opcional: o que não deve aparecer")).desired_width(ui.available_width()));
+                    ui.add(egui::TextEdit::singleline(&mut self.negative).margin(widgets::field_margin()).hint_text(crate::i18n::tr("opcional: o que não deve aparecer")).desired_width(ui.available_width()));
                 });
             }
             row(ui, p, "Formato:", |ui| {

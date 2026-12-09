@@ -96,7 +96,12 @@ pub fn install_fonts(ctx: &egui::Context) {
     cjk.push(("arial", "arial.ttf"));
     for (name, file) in cjk {
         if let Ok(bytes) = std::fs::read(format!("{windir}\\Fonts\\{file}")) {
-            fonts.font_data.insert(name.into(), std::sync::Arc::new(egui::FontData::from_owned(bytes)));
+            let mut data = egui::FontData::from_owned(bytes);
+            if name == "yugothic" {
+                // a linha de base dela é outra: sem isto o japonês fica um terço da altura acima das letras latinas
+                data.tweak.y_offset_factor = 0.33;
+            }
+            fonts.font_data.insert(name.into(), std::sync::Arc::new(data));
             let at = proportional.len().min(2);
             proportional.insert(at, name.into());
             let at = bold.len().min(2);
@@ -105,15 +110,44 @@ pub fn install_fonts(ctx: &egui::Context) {
     }
     fonts.families.insert(FontFamily::Proportional, proportional);
     fonts.families.insert(FontFamily::Name("bold".into()), bold);
-    crate::ui2::add_icons(&mut fonts);
     ctx.set_fonts(fonts);
+    crate::widgets::fix_rtl_lines(ctx);
 }
 
 pub fn bold() -> FontFamily {
     FontFamily::Name("bold".into())
 }
 
+/// Mistura duas cores (`t` = quanto de `b`).
+pub fn mix(a: Color32, b: Color32, t: f32) -> Color32 {
+    let f = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * t).round() as u8;
+    Color32::from_rgb(f(a.r(), b.r()), f(a.g(), b.g()), f(a.b(), b.b()))
+}
+
+/// Cores dos controles do Fluent (botão, campo, caixa), derivadas da paleta: (normal, mouse em cima, apertado,
+/// trilho do slider).
+pub fn control(p: &Palette) -> (Color32, Color32, Color32, Color32) {
+    if p.dark {
+        (mix(p.card, p.text, 0.07), mix(p.card, p.text, 0.11), mix(p.card, p.text, 0.04), mix(p.card, p.text, 0.32))
+    } else {
+        (mix(p.card, Color32::WHITE, 0.8), mix(p.card, p.text, 0.035), mix(p.card, p.text, 0.06), mix(p.card, p.text, 0.42))
+    }
+}
+
+static CURRENT: std::sync::Mutex<Option<Palette>> = std::sync::Mutex::new(None);
+
+/// A paleta aplicada por último (para componentes que não a recebem).
+pub fn current() -> Palette {
+    CURRENT.lock().ok().and_then(|c| *c).unwrap_or_else(|| Palette::new(true))
+}
+
 pub fn apply(ctx: &egui::Context, p: &Palette) {
+    if let Ok(mut c) = CURRENT.lock() {
+        *c = Some(*p);
+    }
+    if crate::widgets::fluent() {
+        return apply_fluent(ctx, p);
+    }
     ctx.set_theme(if p.dark { egui::Theme::Dark } else { egui::Theme::Light });
     let mut v = if p.dark { Visuals::dark() } else { Visuals::light() };
     v.panel_fill = p.bg;
@@ -161,6 +195,73 @@ pub fn apply(ctx: &egui::Context, p: &Palette) {
             (TextStyle::Button, FontId::proportional(14.5)),
             (TextStyle::Small, FontId::proportional(12.0)),
             (TextStyle::Monospace, FontId::monospace(13.0)),
+        ]
+        .into();
+    });
+}
+
+/// Estilo A (Windows 11 Fluent, denso): controles de 26px preenchidos um tom acima do cartão, borda discreta que não
+/// muda de cor no mouse, cantos de 4, texto de 13,5 e barras de rolagem finas que aparecem por cima.
+fn apply_fluent(ctx: &egui::Context, p: &Palette) {
+    ctx.set_theme(if p.dark { egui::Theme::Dark } else { egui::Theme::Light });
+    let (fill, hover, press, _) = control(p);
+    let mut v = if p.dark { Visuals::dark() } else { Visuals::light() };
+    v.panel_fill = p.bg;
+    v.window_fill = p.card;
+    v.window_stroke = Stroke::new(1.0f32, p.border);
+    v.window_corner_radius = CornerRadius::same(8);
+    v.menu_corner_radius = CornerRadius::same(8);
+    v.window_shadow = egui::epaint::Shadow { offset: [0, 8], blur: 24, spread: 0, color: Color32::from_black_alpha(if p.dark { 90 } else { 40 }) };
+    v.popup_shadow = egui::epaint::Shadow { offset: [0, 4], blur: 16, spread: 0, color: Color32::from_black_alpha(if p.dark { 80 } else { 32 }) };
+    v.extreme_bg_color = fill;
+    v.faint_bg_color = p.card;
+    v.code_bg_color = fill;
+    v.override_text_color = None;
+    v.hyperlink_color = p.accent;
+    // seleção discreta (item de lista, botão ligado, texto marcado): o destaque cheio fica só para a ação
+    v.selection.bg_fill = p.accent_soft;
+    v.selection.stroke = Stroke::new(1.0f32, p.text);
+    v.slider_trailing_fill = true;
+    v.handle_shape = egui::style::HandleShape::Circle;
+    let r = CornerRadius::same(4);
+    let border = if p.dark { mix(p.card, p.text, 0.12) } else { mix(p.card, p.text, 0.13) };
+    for (w, f) in [
+        (&mut v.widgets.noninteractive, p.card),
+        (&mut v.widgets.inactive, fill),
+        (&mut v.widgets.hovered, hover),
+        (&mut v.widgets.active, press),
+        (&mut v.widgets.open, hover),
+    ] {
+        w.bg_fill = f;
+        w.weak_bg_fill = f;
+        w.corner_radius = r;
+        w.expansion = 0.0;
+        w.fg_stroke = Stroke::new(1.0f32, p.text);
+        w.bg_stroke = Stroke::new(1.0f32, border);
+    }
+    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0f32, p.border);
+    v.widgets.noninteractive.fg_stroke = Stroke::new(1.0f32, p.text);
+
+    ctx.style_mut(|s| {
+        s.visuals = v;
+        s.spacing.item_spacing = egui::vec2(8.0, 6.0);
+        s.spacing.button_padding = egui::vec2(10.0, 3.0);
+        s.spacing.interact_size = egui::vec2(32.0, 26.0);
+        s.spacing.icon_width = 16.0;
+        s.spacing.icon_width_inner = 9.0;
+        s.spacing.icon_spacing = 6.0;
+        s.spacing.slider_width = 220.0;
+        s.spacing.slider_rail_height = 4.0;
+        s.spacing.combo_height = 320.0;
+        s.spacing.menu_margin = egui::Margin::same(4);
+        s.spacing.window_margin = egui::Margin::same(12);
+        s.spacing.scroll = egui::style::ScrollStyle::thin();
+        s.text_styles = [
+            (TextStyle::Heading, FontId::new(20.0, bold())),
+            (TextStyle::Body, FontId::proportional(13.5)),
+            (TextStyle::Button, FontId::proportional(13.5)),
+            (TextStyle::Small, FontId::proportional(11.5)),
+            (TextStyle::Monospace, FontId::monospace(12.5)),
         ]
         .into();
     });

@@ -181,7 +181,8 @@ pub struct KindInfo {
 }
 
 /// Ferramentas que não fazem sentido dentro de um fluxo.
-const HIDDEN_TOOLS: &[&str] = &["list_devices", "preset_list", "preset_save", "subtitles_list"];
+// a montagem do editor recebe um JSON de camadas: é para agentes e scripts, não cabe num node
+const HIDDEN_TOOLS: &[&str] = &["list_devices", "preset_list", "preset_save", "subtitles_list", "image_compose", "editor_project_info", "video_compose", "video_project_info"];
 
 fn tool_category(name: &str) -> &'static str {
     if name.starts_with("image") || name == "qr_code" {
@@ -405,16 +406,25 @@ pub fn find(name: &str) -> Option<Flow> {
 
 pub fn save(flow: &Flow) -> Result<(), String> {
     flow.validate()?;
-    std::fs::create_dir_all(dir()).map_err(|e| e.to_string())?;
-    let text = serde_json::to_string_pretty(flow).map_err(|e| e.to_string())?;
-    std::fs::write(path_of(&flow.name), text).map_err(|e| format!("não foi possível salvar o fluxo: {e}"))
+    save_draft(flow)
 }
 
 /// Salva sem validar (o editor guarda o trabalho em andamento, mesmo incompleto).
 pub fn save_draft(flow: &Flow) -> Result<(), String> {
     std::fs::create_dir_all(dir()).map_err(|e| e.to_string())?;
+    let path = path_of(&flow.name);
+    // dois nomes diferentes podem virar o mesmo arquivo ("Clientes/2025" e "Clientes?2025"): um não apaga o outro
+    if let Some(other) = std::fs::read_to_string(&path).ok().and_then(|t| serde_json::from_str::<Flow>(&t).ok()) {
+        if other.name.trim().to_lowercase() != flow.name.trim().to_lowercase() {
+            return Err(format!("já existe o fluxo \"{}\", que fica no mesmo arquivo. Escolha outro nome.", other.name));
+        }
+    }
     let text = serde_json::to_string_pretty(flow).map_err(|e| e.to_string())?;
-    std::fs::write(path_of(&flow.name), text).map_err(|e| format!("não foi possível salvar o fluxo: {e}"))
+    let tmp = path.with_extension("json.tmp");
+    std::fs::write(&tmp, text).and_then(|_| std::fs::rename(&tmp, &path)).map_err(|e| {
+        let _ = std::fs::remove_file(&tmp);
+        format!("não foi possível salvar o fluxo: {e}")
+    })
 }
 
 pub fn remove(name: &str) -> Result<(), String> {
@@ -621,13 +631,18 @@ pub const RUN_RECORD: &str = "execucao.json";
 /// Pastas de execução de um fluxo, da mais nova para a mais antiga.
 fn run_dirs(name: &str) -> Vec<PathBuf> {
     let prefix = format!("{}_", slug(name));
+    // só as deste fluxo: "Casa_praia_<data>" é de outro fluxo, não de "Casa"
+    let ours = |n: &str| n.strip_prefix(&prefix).is_some_and(|rest| {
+        let stamp = rest.split(" (").next().unwrap_or(rest);
+        !stamp.is_empty() && stamp.chars().all(|c| c.is_ascii_digit() || c == '-')
+    });
     let root = dir().join("execucoes");
     let mut v: Vec<PathBuf> = std::fs::read_dir(&root)
         .into_iter()
         .flatten()
         .flatten()
         .map(|e| e.path())
-        .filter(|p| p.is_dir() && p.file_name().is_some_and(|n| n.to_string_lossy().starts_with(&prefix)))
+        .filter(|p| p.is_dir() && p.file_name().is_some_and(|n| ours(&n.to_string_lossy())))
         .collect();
     v.sort_by_key(|p| std::cmp::Reverse(std::fs::metadata(p).and_then(|m| m.modified()).ok()));
     v
@@ -661,7 +676,9 @@ pub fn last_failures(name: &str) -> Vec<PathBuf> {
 /// Pasta da execução: `fluxos/execucoes/<fluxo>_<data>`. Guarda as 15 mais recentes de cada fluxo.
 fn new_work_dir(flow: &Flow) -> Result<PathBuf, String> {
     let root = dir().join("execucoes");
-    let stamp: String = tools::now_string().chars().map(|c| if c.is_ascii_digit() { c } else { '-' }).collect();
+    // com os segundos: execuções no mesmo minuto não reaproveitam números depois da limpeza
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() % 60).unwrap_or(0);
+    let stamp: String = format!("{}-{secs:02}", tools::now_string()).chars().map(|c| if c.is_ascii_digit() { c } else { '-' }).collect();
     let d = tools::unique_path(root.join(format!("{}_{stamp}", slug(&flow.name))));
     std::fs::create_dir_all(&d).map_err(|e| format!("não foi possível criar a pasta de trabalho: {e}"))?;
     for old in run_dirs(&flow.name).into_iter().skip(15) {

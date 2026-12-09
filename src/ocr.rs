@@ -86,7 +86,7 @@ pub fn recognize(path: &Path, lang: &str) -> Result<String, String> {
     } else {
         img
     };
-    let tmp = std::env::temp_dir().join(format!("conver_ocr_{}_{}.png", std::process::id(), tools::file_size(path)));
+    let tmp = std::env::temp_dir().join(format!("conver_ocr_{}_{}.png", crate::tools::temp_tag(), tools::file_size(path)));
     img.save(&tmp).map_err(|e| e.to_string())?;
 
     let result = (|| -> windows::core::Result<String> {

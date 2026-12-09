@@ -66,6 +66,10 @@ Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$stage\Conver" | Out-Null
 Copy-Item Conver\* "$stage\Conver" -Recurse
 Remove-Item "$stage\Conver\bin\llm" -Recurse -Force -ErrorAction SilentlyContinue
+# modelos grandes que o app baixa no primeiro uso e configurações locais de desenvolvimento também ficam de fora
+foreach ($extra in "modelos\birefnet-general-lite.onnx", "bin\yt-dlp.conf") {
+    Remove-Item "$stage\Conver\$extra" -Force -ErrorAction SilentlyContinue
+}
 
 # 3. versão portátil
 New-Item -ItemType Directory -Force dist | Out-Null

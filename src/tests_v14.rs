@@ -132,3 +132,38 @@ fn recorder_low_latency() {
     }
     println!("nenhuma entrada de áudio entregando som: pulando");
 }
+
+/// Gravar uma janela copia os quadros pelo PrintWindow (como a prévia): o vídeo tem a duração certa, inclusive com
+/// pausa, e o tamanho da parte de dentro da janela. Usa a janela da área de trabalho, que sempre existe.
+#[test]
+fn screen_record_window() {
+    let area = Area::Janela("Program Manager".into());
+    let Some(g) = screenrec::grab(&area, u32::MAX) else {
+        println!("sem a janela da área de trabalho: pulando");
+        return;
+    };
+    let d = std::env::temp_dir().join("conver_tests").join("tela_janela");
+    let _ = std::fs::remove_dir_all(&d);
+    std::fs::create_dir_all(&d).unwrap();
+    let dst = d.join("janela.mp4");
+    let mut o = screenrec::Options::new(area);
+    o.fps = 15;
+    o.quality = screenrec::Quality::Leve;
+    o.max_height = Some(240);
+    let mut s = screenrec::Session::start(&o, &dst, || {}).unwrap();
+    std::thread::sleep(std::time::Duration::from_millis(1600));
+    s.pause().unwrap();
+    std::thread::sleep(std::time::Duration::from_millis(800));
+    s.resume().unwrap();
+    std::thread::sleep(std::time::Duration::from_millis(1600));
+    let out = s.stop().unwrap();
+    let p = crate::video::probe(&out);
+    println!("janela {}x{}: {p:?}", g.width, g.height);
+    let _ = std::fs::remove_file(&out); // não guarda o que estava na tela
+    let dur = p.duration.unwrap_or(0.0);
+    assert!(p.has_video && (2.2..4.2).contains(&dur), "duração {dur} (devia ser ~3,2 s)");
+    let (w, h) = p.size.expect("tamanho");
+    assert_eq!(h, 240);
+    let ratio = (w as f32 / h as f32) / (g.width as f32 / g.height as f32);
+    assert!((ratio - 1.0).abs() < 0.05, "proporção da janela: {ratio}");
+}

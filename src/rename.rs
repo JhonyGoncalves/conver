@@ -76,8 +76,14 @@ pub fn problems(files: &[PathBuf], names: &[String]) -> Vec<Option<&'static str>
         .map(|(f, n)| {
             let target = f.with_file_name(n);
             let key = target.to_string_lossy().to_lowercase();
+            let stem = Path::new(n).file_stem().map(|s| s.to_string_lossy().to_uppercase()).unwrap_or_default();
+            let reserved = ["CON", "PRN", "AUX", "NUL"].contains(&stem.as_str()) || ((stem.starts_with("COM") || stem.starts_with("LPT")) && stem.len() == 4 && stem.as_bytes()[3].is_ascii_digit());
             if Path::new(n).file_stem().is_none_or(|s| s.is_empty()) {
                 Some("nome vazio")
+            } else if n.chars().count() > 255 {
+                Some("nome longo demais")
+            } else if reserved {
+                Some("nome reservado do Windows")
             } else if !seen.insert(key) {
                 Some("nome repetido")
             } else if target.exists() && !batch.contains(&target) && target.to_string_lossy().to_lowercase() != f.to_string_lossy().to_lowercase() {
@@ -105,15 +111,19 @@ pub fn apply(files: &[PathBuf], names: &[String]) -> Result<Vec<(PathBuf, PathBu
         }
         temps.push((from.clone(), tmp));
     }
-    let mut undo = Vec::new();
-    for ((from, to), (_, tmp)) in pairs.iter().zip(&temps) {
-        match std::fs::rename(tmp, to) {
-            Ok(()) => undo.push((to.clone(), from.clone())),
-            Err(e) => {
-                let _ = std::fs::rename(tmp, from);
-                return Err(format!("{}: {e}", to.display()));
+    let mut undo: Vec<(PathBuf, PathBuf)> = Vec::new();
+    for (k, ((from, to), (_, tmp))) in pairs.iter().zip(&temps).enumerate() {
+        if let Err(e) = std::fs::rename(tmp, to) {
+            // tudo volta como estava: os já renomeados e os que ainda estão com o nome temporário
+            for (orig, t) in &temps[k..] {
+                let _ = std::fs::rename(t, orig);
             }
+            for (new, old) in undo.iter().rev() {
+                let _ = std::fs::rename(new, old);
+            }
+            return Err(format!("{}: {e}", to.display()));
         }
+        undo.push((to.clone(), from.clone()));
     }
     Ok(undo)
 }

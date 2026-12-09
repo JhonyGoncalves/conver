@@ -148,7 +148,7 @@ impl RecorderPage {
                 });
                 row(ui, p, "Salvar em:", |ui| {
                     let dir = self.folder.display().to_string();
-                    ui.add(egui::TextEdit::singleline(&mut dir.as_str()).margin(widgets::FIELD_MARGIN).desired_width((ui.available_width() - 110.0).clamp(160.0, 460.0)));
+                    ui.add(egui::TextEdit::singleline(&mut dir.as_str()).margin(widgets::field_margin()).desired_width((ui.available_width() - 110.0).clamp(160.0, 460.0)));
                     if widgets::secondary(ui, p, "Escolher…", true) {
                         if let Some(d) = rfd::FileDialog::new().set_title(crate::i18n::tr("Pasta das gravações")).pick_folder() {
                             self.folder = d;
@@ -477,7 +477,7 @@ impl InfoPage {
                             if let Some((lat, lon)) = info.gps {
                                 if widgets::secondary(ui, p, "Ver no mapa", true) {
                                     let url = format!("https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=16/{lat}/{lon}");
-                                    let _ = std::process::Command::new("explorer").arg(url).spawn();
+                                    let _ = crate::tools::spawn_free(std::process::Command::new("explorer").arg(url));
                                 }
                             }
                         });

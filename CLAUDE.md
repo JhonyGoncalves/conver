@@ -123,10 +123,68 @@ Se existir `portatil.txt` ao lado do exe, os dados vão para `dados\` em vez de 
   e `recent`. Casca nova: barra lateral (`rail`), `Page::Home` (arquivos esperam em `State.files` até a escolha da ferramenta;
   `add_paths` na Home não roteia), busca central (`palette_ui`, `egui::Modal`) e Fila (`queue_ui`, com `job::all`: cada `Job::start`
   se registra com a ferramenta da tela, `job::set_origin`). `widgets::fluent()` muda o estilo de cabeçalho, botões, `segmented`,
-  lista de arquivos e `action_bar` (`action_bar_fluent`); cores em `ui2::palette` (destaque e tema lidos do registro); ícones da
-  fonte Segoe Fluent Icons / MDL2 (`ui2::icon`, família `icons`). Temas: `ui2::THEMES` e `theme_palette` (`Config.theme`;
+  lista de arquivos e `action_bar` (`action_bar_fluent`); cores em `ui2::palette` (destaque e tema lidos do registro); ícones próprios
+  em `ico.rs` (veja abaixo). Temas: `ui2::THEMES` e `theme_palette` (`Config.theme`;
   vazio = deduzido de `follow_system`/`dark`). Capturas: `home`, `home_busca`, `home_fila`; `CONVER_TEMA=<id>`, `CONVER_JANELA=1600x900`
   e `CONVER_FLUXO=vitrine` (fluxo grande em execução, `flow::showcase`, nunca gravado). Prints do README em `docs\`.
+- Editor de vídeo (`Page::Video`, layout "prévia em primeiro lugar"): `vedit.rs` (projeto `.cvid`: faixa principal magnética
+  `main` com `Clip` — trecho, velocidade, volume, cor `Color`, quadros-chave de zoom `Key`/`view_at`, transição de entrada que
+  sobrepõe os clipes —, camadas `Item` com `Visual::Text` do motor do editor de fotos, imagens e vídeos, `AudioClip` com ducking,
+  `Marker`; `split`, `remove_range`, `trim_clip`, `slice`, `History`), `vmedia.rs` (fila única em segundo plano: onda, miniaturas
+  só dos quadros-chave e cópia leve 720p com quadro-chave a cada 0,5 s para vídeos >1080p ou com quadros-chave espaçados; tudo em
+  `cacheideo`), `vplay.rs` (um ffmpeg por clipe mandando RGBA no tamanho da prévia; quadro parado por trabalhadores com o
+  último pedido valendo; som pelo waveOut com o grafo de áudio da exportação, que é o relógio), `vexport.rs` (pedaços por clipe e
+  por transição com `-ss` antes do `-i`, concat sem recodificar, passada final com camadas e áudio; só cortes de um H.264 vão pelo
+  corte Inteligente; GPU testada uma vez em `gpu_encoder`), `vcompose.rs` (op `video_compose` / `video_project_info`), tela em
+  `video_page.rs`. Zoom no ffmpeg: `scale` com `eval=frame` + `pad` + `crop`, a mesma conta de `VideoPage::placement`.
+  Um clique na linha do tempo só escolhe: a agulha anda pela régua, pelo vazio, pelos marcadores e pelos pontos (`needle_to`, com o
+  ímã `magnet`). `Sel::Cut(id)` = o corte antes do clipe `id` (botão entre dois clipes); mude transições por `Project::set_transition`
+  (leva camadas e áudios junto). `Clip.free` = quadro posto à mão na prévia (sem limite nas bordas; `Clip::place` e o `overlay` em
+  `vexport::clip_video` fazem a mesma conta); `Clip.animate` = o losango foi ligado (sem ele, um ponto só é o enquadramento parado):
+  use `set_view`, `add_key` e `remove_key`. Num slider com casas fixas, passe o valor já arredondado e compare (ele arredonda ao
+  desenhar). Testes com mouse e teclado simulados na tela de verdade: `tests_v24.rs` (`Rig`, sem janela).
+  Efeitos e transições: `vfx.rs` desenha tudo em RGBA com medidas em proporção do quadro, e a prévia (`VideoPage::draw_fx`) e a
+  exportação (`vexport::fx_piece`, quadros por pipe; só os trechos com efeito passam por ele) chamam as mesmas `apply` e `transition`:
+  nada de `xfade`. `Project.effects` é a faixa de efeitos (muda só a faixa principal); ordem de desenho em `active`: movimento primeiro.
+  Efeito novo = entrada em `FxKind`, `GROUPS`, `Effect::new` e `one`. A ida e volta RGB usa a matriz de cor do arquivo (`Matrix`).
+  `vfx_sheets` salva folhas com todos em `%TEMP%` (`CONVER_FX_A`/`_B` = imagens); `vfx_speed` mede (meta: até 10 ms na prévia).
+  Efeitos de som (`vfx::SOUNDS`, `FxKind::is_sound`): os mesmos blocos em `Project.effects`, com faixas (`lane`) próprias embaixo do vídeo;
+  o som é feito em `vexport::sound_fx` no grafo do ffmpeg (prévia e exportação), só nos trechos dos blocos (`audio_piece` divide a entrada e
+  cruza 8 ms nas emendas); `alt` = todo o som, não só a voz do vídeo. O `amix` ignora peso negativo: para subtrair, inverta com `pan`.
+  `sound_samples` com `CONVER_SOM=<vídeo>` gera um .mp3 de cada em `%TEMP%\conver_sons`. Gaveta na captura: `efeitos_som`.
+  Ajustes próprios de cada efeito: `FxKind::params` (`Param`: id, nome, intervalo, padrão, opções); o `Effect` guarda só os mexidos em
+  `adjust` e lê com `e.v("id")`. Ajuste novo = entrada ali e uso em `vfx::one`/`vexport::sound_fx`; o painel, o arquivo e o
+  `video_compose` (`adjust`) se viram sozinhos. Os testes `vfx_adjustments` e `editor_sound_adjustments` exigem que todo ajuste mude algo.
+  No grafo de som, nada de `apad` sem `whole_dur`/`pad_dur` nem `anullsink`: o ffmpeg às vezes gira para sempre (`sound_never_hangs`).
+  Legendas do editor: camadas de texto com nome `CAPTION`; `put_captions` troca todas, `load_subs` lê .srt/.vtt/.ass (também soltos na
+  janela) e `subs_from_source` passa os tempos do vídeo original para a linha do tempo. Resultados da IA em fila (`ai_out`).
+  Batidas: `beats.rs` (ataques do espectro → andamento por autocorrelação → caminho por programação dinâmica; `clear` baixo = sem ritmo).
+  Ficam em `Project.beats` por mídia, em tempos do arquivo; `beat_marks` passa para a linha do tempo (áudio e clipes), `beat_snaps` dá ao
+  ímã só quando há espaço entre elas, `fit_to_beats` leva os cortes (a música não anda) e `split_on_beats` divide. `beats_real` com
+  `CONVER_MUSICAS=<a;b>` grava as músicas com cliques em `%TEMP%\conver_batidas`. Captura: `CONVER_VIDEO_BATIDAS=<bpm>`.
+  Vários escolhidos: `picked()` (o principal `sel` e o `group`, que deixa de valer se `sel` mudar por fora); escolha por `choose`/`only`, arraste no
+  vazio (`Drag::Box`), Ctrl, Shift ou Ctrl+A. Apagar, duplicar (`place`), copiar, dividir e mover (`GroupMove`, `move_clips`) valem para todos, e
+  `group_inspector` copia para os outros do mesmo tipo os campos que o painel do principal mudou: campo novo no painel = pôr na lista `follow!`.
+  Na linha do tempo, desenhe nas faixas com `painter` (já limitado a elas); `wide` alcança os ícones (agulha). Captura: `CONVER_VIDEO_SEL=varios|clipes`, `CONVER_VIDEO_PPS`.
+  Centenas de cortes: clipes só divididos (`Project::follows`, `run_start`) usam um decodificador só na prévia (`clip_want`) e uma entrada
+  de som só; a exportação os junta (`joined`). Nunca uma entrada do ffmpeg por clipe ou legenda sem limite: passa de 32 mil letras e o
+  Windows recusa. `vexport::windows` divide no tempo (`MAX_INPUTS`): som por `Pcm`, camadas em `export`. Abrir processo só fora da thread da tela.
+  Captura: `CONVER_VIDEO_DIVIDIR=1` com `CONVER_VIDEO_BATIDAS`.
+  Captura: `CONVER_VIDEO_FX=magnifier,vignette` e `CONVER_VIDEO_TRANSICAO=whip` (nomes do `video_compose`).
+  Resultado em vídeo de outra ferramenta: `widgets::OPEN_IN_VIDEO`. Captura: `video` com `CONVER_ARQUIVOS`,
+  `CONVER_VIDEO_GAVETA`, `CONVER_VIDEO_SEL=clipe|corte`, `CONVER_VIDEO_ABA`, `CONVER_VIDEO_T`. Medição: `CONVER_VIDEO_BENCH=<vídeo>` nos testes ignorados de `tests_v23.rs`.
+- Estilo A (Fluent denso, só na interface 2.0): `theme::apply_fluent` (controles de 26px preenchidos com `theme::control`,
+  texto 13,5, cantos 4, seleção discreta em `accent_soft`, rolagem fina). Sliders por `widgets::Slider` (mesmos métodos do
+  `egui::Slider`; troca as formas desenhadas pelo egui por trilho fino e botão com anel) e caixas por `widgets::check`
+  (marcada = cheia no destaque); não use `egui::Slider`/`ui.checkbox` direto. `widgets::row` no painel estreito põe o
+  rótulo na mesma linha quando cabe; o subtítulo da página vira o ⓘ ao lado do título; "+ Algo" em `primary`/`secondary`
+  vira o ícone `mais` e o texto. `theme::current()` dá a paleta a quem não a recebe.
+- Ícones (`ico.rs`): conjunto próprio em SVG no estilo contorno fino do Windows 11 (grade 24, traço 1,5, pontas redondas),
+  desenhados pelo tiny-skia no tamanho exato da tela, em cache e tingidos na cor pedida. Use pelo nome:
+  `ico::text(painter, pos, align, "nome", tamanho, cor)`, `ico::img("nome", tamanho)` (em `Button::image`, `ui.add`,
+  `menu_image_button`), `ico::button`, `ico::labeled`. Ícone novo = entrada em `ICONS` (caminho SVG e as formas `c r F D R G`);
+  `glyph_name` só traduz glifos antigos. Não use a fonte de ícones do Windows nem símbolos de texto (× ↔ ▶) como ícone.
+  O teste `icons_render_all` desenha todos e salva a folha em `%TEMP%\conver_icones.png`.
 - `paste.rs`: Ctrl+V e botão Colar. O egui engole o Ctrl+V sem texto (nem `Event::Key` chega), por isso `main::handle_paste` olha a
   tecla com `GetKeyState`. Prints vão para Imagens\Conver\Prints e entram por `add_paths`, como arquivos soltos.
 - `media_extra::adjust_video` (`VideoAdjust`): cor e desfoque do vídeo inteiro por filtros do ffmpeg, com os mesmos intervalos e `Filter` de `image_adjust`; tela em `extras6.rs`, op `video_adjust`.
@@ -137,7 +195,7 @@ Se existir `portatil.txt` ao lado do exe, os dados vão para `dados\` em vez de 
   num zip extraído pelo `tar.exe`; `image::resize` corta f32 em 0..1, por isso o ab é deslocado), `icons.rs` (.ico e pacote
   favicon), `cloud.rs` (pastas do OneDrive/Google Drive/Dropbox e webhook; nodes `cloud` e `webhook` em `flow.rs`), `sfx.rs`
   (som ao soltar, WAV gerado e `PlaySoundW`, `Config.drop_sound`). `download::Kind::{Subtitles, Thumbnail}` usam
-  `--skip-download`. `ai_api::PRESETS`, `url_problem` e `list_models` (Testar conexão). `ui2::tool_icon`: ícone MDL2 por tela.
+  `--skip-download`. `ai_api::PRESETS`, `url_problem` e `list_models` (Testar conexão). `ui2::tool_icon`: nome do ícone de cada tela.
 - `subdl.rs`: "Só a legenda" como o DownSub. `list` (yt-dlp `-J`) → `Track` (`Source`: do autor, automática `-orig`, tradução; nome
   nativo pelo `Windows.Globalization.Language`), `pick` (padrão: o idioma falado; tradução só se pedida), `fetch` direto da URL com
   nova tentativa no 429. A automática vem em json3 e é remontada pelas palavras (`regroup`); .vtt/.srt de outros sites passam por
@@ -165,6 +223,9 @@ Se existir `portatil.txt` ao lado do exe, os dados vão para `dados\` em vez de 
   deixando nomes de arquivo e números como estão.
 - Árabe, urdu e persa: `reshape_line` + `unicode-bidi` (ordem visual, parênteses espelhados). Fontes CJK vêm do
   Windows (`theme.rs`).
+- `widgets::fix_rtl_lines` (registrada com as fontes) troca a ordem das linhas dos textos quebrados nesses três idiomas, no fim de cada
+  quadro. A Yu Gothic (japonês) tem outra linha de base: o `tweak` dela em `install_fonts` (teste `cjk_fonts_are_centered`).
+- Palavra de tela minúscula e sem acento não é extraída: escreva com maiúscula ou ponha em `WORDS` no `extrair.py`.
 
 ## Armadilhas conhecidas
 
@@ -176,6 +237,16 @@ Se existir `portatil.txt` ao lado do exe, os dados vão para `dados\` em vez de 
   carrega o `onnxruntime.dll` antigo do System32 ("does not export OrtGetApiBase"). O link estático falha com o
   VS local (LNK1120).
 - `widgets.rs`: o `egui::Label::new(text).truncate()` da lista de arquivos não deve receber `tr()`.
+- Nome temporário sempre com `tools::temp_tag()` (pid + contador + tempo): dois trabalhos ao mesmo tempo não podem dividir arquivo.
+- Processos filhos morrem com o app (`tools::kill_children_on_exit`, Job Object; o `conver-cli` tem a sua cópia). O que deve
+  sobreviver (Explorer, instalador da atualização) abre com `tools::spawn_free`.
+- Nunca apague o destino antes de terminar: a exportação do editor grava em `<nome>.conver-parcial.<ext>` e só troca no fim, e recusa
+  gravar por cima de uma mídia do projeto. JSON de configuração (fluxos, predefinições, projetos de foto) grava `.tmp` + rename.
+- Recuperação dos editores: o `recuperar.cvid` vira `recuperar_pendente.cvid` no primeiro uso, e só some por Recuperar/Descartar.
+  Pergunta de sim/não: `pages::confirm`. Fechar o app com trabalho ou edição sem salvar pergunta antes (`main::close_warning`).
+- Emenda de pedaços com o concat do ffmpeg: `-reinit_filter 0` na entrada e todos os pedaços com `-color_range tv` (uma foto JPG
+  sai em faixa "pc" e a reconfiguração dos filtros no meio travava o ffmpeg).
+- `extrair.py` extrai todo `tr("…")` literal, mesmo minúsculo e sem acento.
 - O teste `recorder_devices` grava de verdade; sem microfone com som ele só verifica a detecção de silêncio.
 - Não tire capturas de tela nem simule cliques com o usuário usando o PC (já houve cliques no navegador dele).
 - Para revisar o visual sem cliques, use o modo de captura da compilação de depuração (`src/captura.rs`):

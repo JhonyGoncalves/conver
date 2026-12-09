@@ -9,10 +9,16 @@ use crate::widgets::{self, Act, FileQueue, OutDir, card, hint, row, segmented};
 
 /// Página simples da leva: lista de arquivos, ajustes e a barra de ação rodando uma função por arquivo.
 fn run_simple(ui: &mut Ui, p: &Palette, job: &Job, files: &[std::path::PathBuf], label: &str, title: &'static str, work: impl Fn(&std::path::Path, &dyn Fn(f32), &dyn Fn() -> bool) -> Result<(String, std::path::PathBuf), String> + Send + 'static) {
-    match widgets::action_bar(ui, p, job, label, !files.is_empty()) {
+    let act = widgets::action_bar(ui, p, job, label, !files.is_empty());
+    act_simple(ui.ctx(), act, job, files, title, work);
+}
+
+/// O que fazer com o botão da barra: rodar `work` em cada arquivo, ou cancelar.
+fn act_simple(ctx: &egui::Context, act: Act, job: &Job, files: &[std::path::PathBuf], title: &'static str, work: impl Fn(&std::path::Path, &dyn Fn(f32), &dyn Fn() -> bool) -> Result<(String, std::path::PathBuf), String> + Send + 'static) {
+    match act {
         Act::Start => {
             let files = files.to_vec();
-            job.start(ui.ctx(), move |ctl| {
+            job.start(ctx, move |ctl| {
                 run_batch(ctl, title, &files, |src, progress| work(src, progress, &|| ctl.cancelled()));
                 if ctl.cancelled() {
                     ctl.log(LogKind::Info, "Cancelado.");
@@ -78,7 +84,7 @@ impl HighlightsPage {
         ui.add_space(4.0);
         card(ui, p, |ui| {
             row(ui, p, "Quantos momentos:", |ui| {
-                ui.add(egui::Slider::new(&mut self.opts.count, 1..=15));
+                ui.add(crate::widgets::Slider::new(&mut self.opts.count, 1..=15));
             });
             row(ui, p, "Duração de cada um:", |ui| {
                 ui.add(egui::DragValue::new(&mut self.opts.min_len).range(5.0..=self.opts.max_len).speed(1.0).suffix(" s"));
@@ -109,19 +115,22 @@ pub struct RestorePage {
     out: OutDir,
     job: Job,
     opts: crate::restore::RestoreOpts,
+    prev: crate::extras6::LivePreview,
 }
 
 impl RestorePage {
     pub fn new() -> Self {
-        Self { queue: FileQueue::new(crate::imaging::IMAGE_EXTS, "Imagens"), out: OutDir::same_as_source(), job: Job::default(), opts: Default::default() }
+        Self { queue: FileQueue::new(crate::imaging::IMAGE_EXTS, "Imagens"), out: OutDir::same_as_source(), job: Job::default(), opts: Default::default(), prev: Default::default() }
     }
 
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette, thumbs: &widgets::Thumbs) {
         let title = "Restaurar foto";
-        widgets::header(ui, p, title, "Recupere rostos borrados, desgastados ou com pouca resolução em fotos antigas e escaneadas, com IA no próprio PC.");
-        widgets::file_list(ui, p, &mut self.queue, Some(thumbs), None, 120.0);
-        ui.add_space(4.0);
-        card(ui, p, |ui| {
+        widgets::header(ui, p, title, "Recupere rostos borrados ou gastos em fotos antigas, com IA no seu PC.");
+        let ws = widgets::ws_begin(ui, p, 96.0);
+        widgets::ws_files(ui, p, &ws, &mut self.queue, Some(thumbs), None);
+        let sel = self.queue.selected_path().cloned();
+        crate::extras6::source_preview(ui, p, &mut self.prev, ws.preview, sel.as_ref(), "Adicione uma foto para ver a prévia.");
+        widgets::ws_body(ui, ws.body, "restaurar_ajustes", |ui| {
             row(ui, p, "Intensidade:", |ui| {
                 segmented(ui, p, &mut self.opts.strength, &[(0.6, "Leve"), (0.85, "Normal"), (1.0, "Forte")]);
             });
@@ -131,10 +140,9 @@ impl RestorePage {
             hint(ui, p, "Os rostos passam pelo GFPGAN (340 MB) e o resto da foto pode ser ampliado pelo Real-ESRGAN. Funciona melhor com rostos de frente. Sai em PNG, com o sufixo _restaurada.");
             crate::ai::model_hint(ui, p, &crate::restore::GFPGAN);
         });
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
+        let act = widgets::ws_foot(ui, p, &ws, &mut self.out, &self.job, "Restaurar", !self.queue.files.is_empty());
         let (out, o) = (self.out.path.clone(), self.opts);
-        run_simple(ui, p, &self.job, &self.queue.files, "Restaurar", title, move |src, pr, c| crate::restore::restore_file(src, out.as_deref(), o, pr, c));
+        act_simple(ui.ctx(), act, &self.job, &self.queue.files, title, move |src, pr, c| crate::restore::restore_file(src, out.as_deref(), o, pr, c));
     }
 }
 
@@ -142,26 +150,28 @@ pub struct ColorizePage {
     pub queue: FileQueue,
     out: OutDir,
     job: Job,
+    prev: crate::extras6::LivePreview,
 }
 
 impl ColorizePage {
     pub fn new() -> Self {
-        Self { queue: FileQueue::new(crate::imaging::IMAGE_EXTS, "Imagens"), out: OutDir::same_as_source(), job: Job::default() }
+        Self { queue: FileQueue::new(crate::imaging::IMAGE_EXTS, "Imagens"), out: OutDir::same_as_source(), job: Job::default(), prev: Default::default() }
     }
 
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette, thumbs: &widgets::Thumbs) {
         let title = "Colorir foto";
         widgets::header(ui, p, title, "Dê cor a fotos em preto e branco com IA, no seu PC e sem internet.");
-        widgets::file_list(ui, p, &mut self.queue, Some(thumbs), None, 120.0);
-        ui.add_space(4.0);
-        card(ui, p, |ui| {
+        let ws = widgets::ws_begin(ui, p, 96.0);
+        widgets::ws_files(ui, p, &ws, &mut self.queue, Some(thumbs), None);
+        let sel = self.queue.selected_path().cloned();
+        crate::extras6::source_preview(ui, p, &mut self.prev, ws.preview, sel.as_ref(), "Adicione uma foto para ver a prévia.");
+        widgets::ws_body(ui, ws.body, "colorir_ajustes", |ui| {
             hint(ui, p, "A IA (DDColor, 206 MB) escolhe as cores; o brilho e os detalhes continuam os da foto original, na resolução cheia. Funciona com fotos coloridas também (as cores são refeitas).");
             crate::ai::model_hint(ui, p, &crate::restore::DDCOLOR);
         });
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
+        let act = widgets::ws_foot(ui, p, &ws, &mut self.out, &self.job, "Colorir", !self.queue.files.is_empty());
         let out = self.out.path.clone();
-        run_simple(ui, p, &self.job, &self.queue.files, "Colorir", title, move |src, pr, c| crate::restore::colorize_file(src, out.as_deref(), pr, c));
+        act_simple(ui.ctx(), act, &self.job, &self.queue.files, title, move |src, pr, c| crate::restore::colorize_file(src, out.as_deref(), pr, c));
     }
 }
 
@@ -172,6 +182,7 @@ pub struct IconsPage {
     opts: crate::icons::Opts,
     /// Miniaturas dos tamanhos, da imagem escolhida.
     preview: Option<(std::path::PathBuf, bool, Vec<egui::TextureHandle>)>,
+    prev: crate::extras6::LivePreview,
 }
 
 impl IconsPage {
@@ -182,14 +193,17 @@ impl IconsPage {
             job: Job::default(),
             opts: crate::icons::Opts { web: false, crop: false },
             preview: None,
+            prev: Default::default(),
         }
     }
 
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
         let title = "Ícones e favicon";
-        widgets::header(ui, p, title, "De uma imagem, um ícone .ico com todos os tamanhos do Windows, ou o pacote completo de ícones para um site.");
-        widgets::file_list(ui, p, &mut self.queue, None, None, 120.0);
-        ui.add_space(4.0);
+        widgets::header(ui, p, title, "Um ícone .ico com todos os tamanhos, ou o pacote de ícones de um site.");
+        let ws = widgets::ws_begin(ui, p, 96.0);
+        widgets::ws_files(ui, p, &ws, &mut self.queue, None, None);
+        let sel = self.queue.selected_path().cloned();
+        crate::extras6::source_preview(ui, p, &mut self.prev, ws.preview, sel.as_ref(), "Adicione uma imagem para ver a prévia.");
         // miniaturas nos tamanhos de verdade, para ver como o ícone fica pequeno
         if let Some(src) = self.queue.selected_path().cloned() {
             if self.preview.as_ref().is_none_or(|(f, c, _)| *f != src || *c != self.opts.crop) {
@@ -209,12 +223,12 @@ impl IconsPage {
         } else {
             self.preview = None;
         }
-        card(ui, p, |ui| {
+        widgets::ws_body(ui, ws.body, "icones_ajustes", |ui| {
             row(ui, p, "Gerar:", |ui| {
                 segmented(ui, p, &mut self.opts.web, &[(false, "Ícone .ico (Windows)"), (true, "Pacote para sites")]);
             });
             row(ui, p, "Imagem não quadrada:", |ui| {
-                segmented(ui, p, &mut self.opts.crop, &[(false, "Caber inteira (bordas transparentes)"), (true, "Cortar o centro")]);
+                segmented(ui, p, &mut self.opts.crop, &[(false, "Caber inteira"), (true, "Cortar o centro")]);
             });
             if let Some((_, _, texs)) = &self.preview {
                 if !texs.is_empty() {
@@ -236,9 +250,7 @@ impl IconsPage {
                 },
             );
         });
-        ui.add_space(4.0);
-        self.out.ui(ui, p);
-        match widgets::action_bar(ui, p, &self.job, "Gerar ícones", !self.queue.files.is_empty()) {
+        match widgets::ws_foot(ui, p, &ws, &mut self.out, &self.job, "Gerar ícones", !self.queue.files.is_empty()) {
             Act::Start => {
                 let (files, out, o) = (self.queue.files.clone(), self.out.path.clone(), self.opts);
                 self.job.start(ui.ctx(), move |ctl| {
