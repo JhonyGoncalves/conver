@@ -39,8 +39,8 @@ impl RenamePage {
         let problems = rename::problems(&self.queue.files, &names);
 
         let height = 260.0;
-        ui.horizontal_top(|ui| {
-            let left = (ui.available_width() * 0.42).max(300.0);
+        crate::widgets::side_by_side(ui, |ui| {
+            let left = crate::widgets::col_width(ui, 0.42, 300.0);
             ui.allocate_ui_with_layout(vec2(left, height + 80.0), crate::widgets::down(), |ui| {
                 widgets::file_list(ui, p, &mut self.queue, None, None, height);
             });
@@ -193,8 +193,8 @@ impl QrPage {
             });
         }
 
-        ui.horizontal_top(|ui| {
-            let left = (ui.available_width() * 0.55).max(320.0);
+        crate::widgets::side_by_side(ui, |ui| {
+            let left = crate::widgets::col_width(ui, 0.55, 320.0);
             ui.allocate_ui_with_layout(vec2(left, 420.0), crate::widgets::down(), |ui| {
                 card(ui, p, |ui| {
                     ui.label(RichText::new(crate::i18n::tr("Conteúdo")).family(bold()).color(p.text));
@@ -266,10 +266,10 @@ impl QrPage {
                     };
                     ui.horizontal(|ui| {
                         if widgets::primary(ui, p, "Salvar PNG…", img.is_some()) {
-                            if let (Some(img), Some(dst)) = (
-                                &img,
-                                rfd::FileDialog::new().set_file_name("qrcode.png").add_filter(crate::i18n::tr("PNG"), &["png"]).save_file(),
-                            ) {
+                            crate::picker::Dialog::new("qr_salvar").name("qrcode.png").filter("PNG", &["png"]).save_file();
+                        }
+                        {
+                            if let (Some(img), Some(dst)) = (&img, crate::picker::got_one("qr_salvar")) {
                                 let dst = if tools::ext_lower(&dst) == "png" { dst } else { dst.with_extension("png") };
                                 self.msg = Some(match img.save(&dst) {
                                     Ok(()) => {
@@ -352,9 +352,9 @@ impl HistoryPage {
                 .inner_margin(Margin::symmetric(14, 10))
                 .show(ui, |ui| {
                     ui.set_width(ui.available_width());
-                    ui.horizontal(|ui| {
+                    crate::widgets::side_by_side(ui, |ui| {
                         crate::widgets::vt(ui, |ui| {
-                            ui.set_width((ui.available_width() - 210.0).max(200.0));
+                            ui.set_width(if crate::widgets::compact() { ui.available_width() } else { (ui.available_width() - 210.0).max(200.0) });
                             ui.horizontal(|ui| {
                                 ui.label(RichText::new(crate::i18n::tr(&e.tool)).family(bold()).color(p.text));
                                 ui.label(RichText::new(crate::i18n::tr(&e.time)).size(12.5).color(p.muted));

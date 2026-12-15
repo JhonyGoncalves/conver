@@ -49,6 +49,9 @@ pub const MP4_QUALITIES: &[&str] = &["Melhor", "1080p", "720p", "480p", "360p"];
 pub const MP3_QUALITIES: &[&str] = &["320 kbps", "192 kbps", "128 kbps"];
 
 pub fn version() -> Option<String> {
+    #[cfg(target_os = "android")]
+    let out = crate::pyrt::installed().then(|| crate::pyrt::command(&crate::pyrt::ytdlp_file()))??.arg("--version").output().ok()?;
+    #[cfg(not(target_os = "android"))]
     let out = tools::command(&tools::find_tool("yt-dlp")?).arg("--version").output().ok()?;
     Some(String::from_utf8_lossy(&out.stdout).trim().to_string())
 }
@@ -59,8 +62,21 @@ fn field(v: Option<&str>) -> Option<&str> {
 
 /// yt-dlp com o básico de todo pedido: UTF-8, sem avisos, o interpretador de JavaScript que o YouTube exige e o login do navegador.
 pub fn ytdlp_command(cookies: Option<&str>) -> Result<std::process::Command, String> {
-    let ytdlp = tools::find_tool("yt-dlp").ok_or("yt-dlp não encontrado (deveria estar na pasta bin).")?;
-    let mut cmd = tools::command(&ytdlp);
+    // Android: Python e yt-dlp são baixados no primeiro uso; JavaScript pelo QuickJS que vai no APK
+    #[cfg(target_os = "android")]
+    let mut cmd = {
+        crate::pyrt::ensure(&|_| {}, &|| false)?;
+        let mut cmd = crate::pyrt::command(&crate::pyrt::ytdlp_file()).ok_or("o lançador do Python não está no aplicativo.")?;
+        if let Some(q) = tools::find_tool("qjs") {
+            cmd.arg("--js-runtimes").arg(format!("quickjs:{}", q.display()));
+        }
+        cmd
+    };
+    #[cfg(not(target_os = "android"))]
+    let mut cmd = {
+        let ytdlp = tools::find_tool("yt-dlp").ok_or("yt-dlp não encontrado (deveria estar na pasta bin).")?;
+        tools::command(&ytdlp)
+    };
     cmd.env("PYTHONIOENCODING", "utf-8").args(["--encoding", "utf-8", "--no-warnings"]);
     for rt in ["deno", "node", "bun"] {
         if let Some(p) = tools::find_in_path(rt) {
@@ -89,6 +105,12 @@ pub fn download(
     }
     let started = std::time::SystemTime::now();
     let ffmpeg = tools::find_tool("ffmpeg").ok_or("ffmpeg não encontrado (deveria estar na pasta bin).")?;
+    #[cfg(target_os = "android")]
+    if !crate::pyrt::installed() {
+        ctl.status("Preparando o download (só na primeira vez)…");
+        crate::pyrt::ensure(&|p| ctl.progress(p), &|| ctl.cancelled())?;
+        ctl.progress(0.0);
+    }
 
     let mut cmd = ytdlp_command(cookies)?;
     cmd.args(["--quiet", "--progress", "--newline"])

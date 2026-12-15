@@ -23,6 +23,19 @@ const PREVIEW_MAX: f32 = 2048.0;
 const DEMO_TEXT: &str = "Olha isso!";
 // i18n: dentro
 
+/// Depois de descartar as alterações: abrir outro arquivo ou começar de novo.
+enum Then {
+    Load(PathBuf),
+    New,
+}
+
+/// Painel de baixo no celular.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Sheet {
+    Props,
+    Layers,
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Tool {
     Move,
@@ -245,9 +258,21 @@ struct Clip {
 
 static CLIP: Mutex<Option<Clip>> = Mutex::new(None);
 
+#[cfg(windows)]
 fn clipboard_seq() -> u32 {
     // SAFETY: só lê um contador do Windows
     unsafe { windows::Win32::System::DataExchange::GetClipboardSequenceNumber() }
+}
+
+/// Linux: sem contador, a cópia de camadas vale até a área de transferência ganhar outra imagem ou arquivo
+/// (o texto não conta: o próprio egui o põe lá).
+#[cfg(not(windows))]
+fn clipboard_seq() -> u32 {
+    let Ok(mut c) = arboard::Clipboard::new() else { return 0 };
+    if let Ok(img) = c.get_image() {
+        return (img.width as u32).wrapping_mul(31).wrapping_add(img.height as u32).wrapping_add(img.bytes.len() as u32);
+    }
+    0
 }
 
 /// Cópia de segurança do trabalho aberto (a cada minuto, se mudou), para recuperar se o Conver fechar no meio.
@@ -460,6 +485,17 @@ pub struct PhotoPage {
     frame_pick: Option<FramePick>,
     /// Salvar como modelo: o nome sendo digitado.
     template_name: Option<String>,
+    /// O que fazer depois que a pessoa aceitar descartar as alterações (a pergunta pode responder num quadro seguinte).
+    after_discard: Option<Then>,
+    /// Modelo esperando a resposta de "apagar?" ou "substituir?".
+    template_pending: Option<PathBuf>,
+    /// Painel aberto embaixo no celular (`compact`).
+    sheet: Option<Sheet>,
+    /// Celular: o texto que está sendo escrito pela barra de baixo (o teclado da tela não serve para escrever direto
+    /// na imagem: a barra mostra o campo de texto de verdade, em cima do teclado). O `bool` = pôr o foco no campo.
+    /// Toque: segurar uma camada abre um menu (onde, na tela); `hold_done` engole o resto daquele toque.
+    hold_menu: Option<Pos2>,
+    hold_done: bool,
     /// O projeto que está abrindo é um modelo: abre como trabalho novo, sem nome.
     from_template: bool,
     template_thumbs: std::collections::HashMap<PathBuf, egui::TextureHandle>,
@@ -574,6 +610,11 @@ impl Default for PhotoPage {
             now: 0.0,
             frame_pick: None,
             template_name: None,
+            after_discard: None,
+            template_pending: None,
+            sheet: None,
+            hold_menu: None,
+            hold_done: false,
             from_template: false,
             template_thumbs: Default::default(),
             sel_kind: SelKind::Rect,
@@ -676,20 +717,62 @@ impl PhotoPage {
         }
     }
 
-    fn confirm_discard(&self) -> bool {
-        if !self.dirty() {
-            return true;
-        }
-        let yes = rfd::MessageDialog::new()
-            .set_title(tr("Conver"))
-            .set_description(tr("Descartar as alterações desta imagem?"))
-            .set_buttons(rfd::MessageButtons::YesNo)
-            .show()
-            == rfd::MessageDialogResult::Yes;
-        if yes {
+    /// Pergunta se pode descartar as alterações (sem alterações, não pergunta) e faz `then` no "sim" (`answers`).
+    fn discard_then(&mut self, then: Then) {
+        self.after_discard = Some(then);
+        crate::picker::confirm_unless(!self.dirty(), "foto_descartar", "Descartar as alterações desta imagem?");
+    }
+
+    /// Respostas que chegam do seletor de arquivos e das perguntas (no toque, num quadro depois do pedido).
+    fn answers(&mut self) {
+        use crate::picker::{confirmed, got, got_one};
+        if confirmed("foto_descartar") {
             clear_recovery();
+            match self.after_discard.take() {
+                Some(Then::Load(f)) => self.load(f),
+                Some(Then::New) => {
+                    self.doc = None;
+                    self.history.clear();
+                    self.saved = None;
+                    self.opened = None;
+                    self.recovery = None;
+                }
+                None => {}
+            }
         }
-        yes
+        if let Some(f) = got_one("foto_abrir") {
+            self.discard_then(Then::Load(f));
+        }
+        if let Some(f) = got_one("foto_abrir_nada") {
+            self.load(f);
+        }
+        if let Some(f) = got_one("foto_quadro") {
+            self.pick_frame(f);
+        }
+        for f in got("foto_inserir").unwrap_or_default() {
+            self.insert_image_file(&f);
+        }
+        if let Some(f) = got_one("foto_salvar_projeto") {
+            self.save_project_to(f);
+        }
+        if let Some(f) = got_one("foto_exportar") {
+            self.export_to(f);
+        }
+        if let Some(d) = got_one("foto_tamanhos") {
+            self.sizes_to(d);
+        }
+        if confirmed("foto_apagar_modelo") {
+            if let Some(d) = self.template_pending.take() {
+                let _ = std::fs::remove_file(&d);
+                let _ = std::fs::remove_file(d.with_extension("png"));
+                self.template_thumbs.remove(&d.with_extension("png"));
+            }
+        }
+        if confirmed("foto_substituir_modelo") {
+            if let Some(path) = self.template_pending.take() {
+                self.save_template(path);
+            }
+        }
     }
 
     /// Arquivos soltos ou colados: sem imagem aberta, abre a primeira; com imagem aberta, entram como camadas.
@@ -707,10 +790,7 @@ impl PhotoPage {
             self.pending_open = paths;
             return;
         }
-        if !self.confirm_discard() {
-            return;
-        }
-        self.load(paths[0].clone());
+        self.discard_then(Then::Load(paths[0].clone()));
     }
 
     fn load(&mut self, p: PathBuf) {
@@ -844,6 +924,11 @@ impl PhotoPage {
             }
         }
         // grade e réguas ligadas, e o aviso de trabalho para recuperar (sem mexer nos arquivos de verdade)
+        self.sheet = match std::env::var("CONVER_FOTO_PAINEL").as_deref() {
+            Ok("ajustes") => Some(Sheet::Props),
+            Ok("camadas") => Some(Sheet::Layers),
+            _ => None,
+        };
         if std::env::var_os("CONVER_FOTO_REGUAS").is_some() {
             self.show_grid = true;
             self.show_rulers = true;
@@ -957,6 +1042,7 @@ impl PhotoPage {
         for f in std::mem::take(&mut self.pending_open) {
             self.insert_image_file(&f);
         }
+        self.answers();
         self.receive_ai();
         self.run_object();
         if self.ai_busy.is_some() {
@@ -974,6 +1060,170 @@ impl PhotoPage {
             self.start_screen(ui, p, area);
             return;
         }
+        if widgets::compact() {
+            self.phone_layout(ui, p, area);
+        } else {
+            self.desktop_layout(ui, p, area);
+        }
+        // fim de uma mexida (soltou o mouse, saiu do campo de texto): entra no histórico
+        if self.drag.is_none() && !ui.input(|i| i.pointer.any_down()) && !ui.ctx().wants_keyboard_input() {
+            self.commit();
+            self.autosave(ui.input(|i| i.time));
+        }
+    }
+
+    /// Celular: a imagem em cima, as ferramentas numa faixa embaixo e, se aberto, o painel (ajustes ou camadas) entre os dois.
+    fn phone_layout(&mut self, ui: &mut Ui, p: &Palette, area: Rect) {
+        let strip_h = 56.0;
+        let strip = Rect::from_min_max(pos2(area.min.x, area.max.y - strip_h), area.max);
+        let sheet_h = if self.sheet.is_some() { (area.height() * 0.46).max(240.0) } else { 0.0 };
+        let sheet = Rect::from_min_max(pos2(area.min.x, strip.min.y - 6.0 - sheet_h), pos2(area.max.x, strip.min.y - 6.0));
+        let canvas = Rect::from_min_max(area.min, pos2(area.max.x, if sheet_h > 0.0 { sheet.min.y - 6.0 } else { strip.min.y - 6.0 }));
+        // escrevendo num texto: a imagem fica com a tela toda acima do teclado, e "Estilo" e "Pronto" flutuam no canto
+        if self.inline.is_some() {
+            self.refresh(ui.ctx());
+            self.canvas(ui, p, area);
+            self.phone_text_chips(ui, p, area);
+            return;
+        }
+        self.refresh(ui.ctx());
+        self.canvas(ui, p, canvas);
+        match self.sheet {
+            Some(Sheet::Props) => {
+                ui.allocate_new_ui(egui::UiBuilder::new().max_rect(sheet).layout(widgets::down()), |ui| self.properties(ui, p));
+            }
+            Some(Sheet::Layers) => {
+                ui.allocate_new_ui(egui::UiBuilder::new().max_rect(sheet).layout(widgets::down()), |ui| self.layers_panel(ui, p));
+            }
+            None => {}
+        }
+        self.tool_strip(ui, p, strip);
+    }
+
+    /// Celular, escrevendo num texto: "Estilo" (para e abre as propriedades) e "Pronto", no canto de cima da imagem.
+    fn phone_text_chips(&mut self, ui: &mut Ui, p: &Palette, area: Rect) {
+        let (mut done, mut style) = (false, false);
+        let r = Rect::from_min_size(pos2(area.min.x + 8.0, area.min.y + 8.0), vec2(area.width() - 16.0, 40.0));
+        ui.allocate_new_ui(egui::UiBuilder::new().max_rect(r).layout(widgets::back(Align::Center)), |ui| {
+            if widgets::primary(ui, p, "Pronto", true) {
+                done = true;
+            }
+            if widgets::secondary(ui, p, "Estilo", true) {
+                style = true;
+            }
+        });
+        if done || style {
+            self.end_inline();
+            if style && !self.selection.is_empty() {
+                self.sheet = Some(Sheet::Props);
+            }
+        }
+    }
+
+    /// A faixa de ferramentas do celular: as ferramentas rolam; ajustes e camadas ficam fixos na ponta. Cada uma tem o
+    /// nome curto embaixo do ícone (só o ícone não dizia o que era).
+    fn tool_strip(&mut self, ui: &mut Ui, p: &Palette, rect: Rect) {
+        ui.painter().rect_filled(rect, 8, p.card);
+        ui.painter().rect_stroke(rect, 8, Stroke::new(1.0f32, p.border), StrokeKind::Inside);
+        let cell = vec2(56.0, 50.0);
+        let fixed_w = 2.0 * cell.x + 8.0;
+        let rtl = widgets::rtl();
+        let (scroll_r, fixed_r) = if rtl {
+            (Rect::from_min_max(pos2(rect.min.x + fixed_w, rect.min.y), rect.max), Rect::from_min_max(rect.min, pos2(rect.min.x + fixed_w, rect.max.y)))
+        } else {
+            (Rect::from_min_max(rect.min, pos2(rect.max.x - fixed_w, rect.max.y)), Rect::from_min_max(pos2(rect.max.x - fixed_w, rect.min.y), rect.max))
+        };
+        // nome curto, encolhido para caber na célula
+        let label = |ui: &Ui, r: Rect, name: &str, on: bool| {
+            let name = tr(name);
+            let wide = ui.painter().layout_no_wrap(name.clone(), FontId::proportional(10.5), p.muted).size().x;
+            let size = (10.5 * (r.width() - 4.0) / wide.max(1.0)).clamp(8.0, 10.5);
+            ui.painter().text(r.center() + vec2(0.0, 14.0), Align2::CENTER_CENTER, name, FontId::proportional(size), if on { p.accent } else { p.muted });
+        };
+        let short = |t: Tool| match t {
+            Tool::Move => "Mover",
+            Tool::Select => "Seleção",
+            Tool::Text => "Texto",
+            Tool::Shape => "Formas",
+            Tool::Brush => "Pincel",
+            Tool::Eraser => "Borracha",
+            Tool::Retouch => "Retoque",
+            Tool::Bucket => "Balde",
+            Tool::Gradient => "Degradê",
+            Tool::Picker => "Conta-gotas",
+            Tool::Crop => "Cortar",
+        };
+        let mut pick: Option<Tool> = None;
+        let mut insert = false;
+        let mut frame = false;
+        ui.allocate_new_ui(egui::UiBuilder::new().max_rect(scroll_r.shrink2(vec2(4.0, 2.0))), |ui| {
+            let area = egui::ScrollArea::horizontal().id_salt("foto_faixa").scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden);
+            let out = area.show(ui, |ui| {
+                ui.with_layout(widgets::fwd(Align::Center), |ui| {
+                    ui.spacing_mut().item_spacing.x = 0.0;
+                    for (t, name, _) in TOOLS {
+                        let (r, resp) = ui.allocate_exact_size(cell, Sense::click());
+                        let on = self.tool == *t;
+                        if on {
+                            ui.painter().rect_filled(r.shrink(3.0), 8, p.accent_soft);
+                        }
+                        tool_icon(ui.painter(), *t, r.center() - vec2(0.0, 7.0), if on { p.accent } else { p.text });
+                        label(ui, r, short(*t), on);
+                        if resp.on_hover_text(tr(name)).clicked() {
+                            pick = Some(*t);
+                        }
+                    }
+                    ui.add_space(6.0);
+                    let (r, resp) = ui.allocate_exact_size(cell, Sense::click());
+                    image_icon(ui.painter(), r.center() - vec2(0.0, 7.0), p.text);
+                    label(ui, r, "Imagem", false);
+                    insert = resp.on_hover_text(tr("Inserir imagem como camada")).clicked();
+                    let (r, resp) = ui.allocate_exact_size(cell, Sense::click());
+                    crate::ico::text(ui.painter(), r.center() - vec2(0.0, 7.0), Align2::CENTER_CENTER, "filme", 20.0, p.text);
+                    label(ui, r, "Quadro", false);
+                    frame = resp.on_hover_text(tr("Inserir um quadro de vídeo como camada")).clicked();
+                });
+            });
+            widgets::scroll_edges(ui, &out, p.card);
+        });
+        // separador e os dois painéis
+        let x = if rtl { fixed_r.max.x } else { fixed_r.min.x };
+        ui.painter().line_segment([pos2(x, rect.min.y + 10.0), pos2(x, rect.max.y - 10.0)], Stroke::new(1.0f32, p.border));
+        let mut toggle: Option<Sheet> = None;
+        for (i, (sheet, icon, tip, name)) in [(Sheet::Props, "ajustes", "Propriedades", "Ajustes"), (Sheet::Layers, "camada", "Camadas", "Camadas")].into_iter().enumerate() {
+            let cx = if rtl { fixed_r.max.x - 4.0 - cell.x / 2.0 - i as f32 * cell.x } else { fixed_r.min.x + 4.0 + cell.x / 2.0 + i as f32 * cell.x };
+            let r = Rect::from_center_size(pos2(cx, rect.center().y), cell);
+            let resp = ui.interact(r, egui::Id::new(("foto_painel", i)), Sense::click()).on_hover_text(tr(tip));
+            let on = self.sheet == Some(sheet);
+            if on {
+                ui.painter().rect_filled(r.shrink(3.0), 8, p.accent_soft);
+            }
+            crate::ico::text(ui.painter(), r.center() - vec2(0.0, 7.0), Align2::CENTER_CENTER, icon, 20.0, if on { p.accent } else { p.text });
+            label(ui, r, name, on);
+            if resp.clicked() {
+                toggle = Some(sheet);
+            }
+        }
+        if let Some(t) = pick {
+            // tocar de novo na ferramenta escolhida abre (ou fecha) os ajustes dela
+            if self.tool == t {
+                self.sheet = if self.sheet == Some(Sheet::Props) { None } else { Some(Sheet::Props) };
+            } else {
+                self.set_tool(t);
+            }
+        }
+        if let Some(t) = toggle {
+            self.sheet = if self.sheet == Some(t) { None } else { Some(t) };
+        }
+        if insert {
+            crate::picker::Dialog::new("foto_inserir").filter("Imagens", crate::imaging::IMAGE_EXTS).pick_files();
+        }
+        if frame {
+            crate::picker::Dialog::new("foto_quadro").filter("Vídeos", crate::video::VIDEO_EXTS).pick_file();
+        }
+    }
+
+    fn desktop_layout(&mut self, ui: &mut Ui, p: &Palette, area: Rect) {
         let rtl = widgets::rtl();
         // painel mais largo em telas grandes
         let panel_w = (area.width() * 0.2).clamp(PANEL_W, 380.0);
@@ -998,11 +1248,6 @@ impl PhotoPage {
         let layers = Rect::from_min_max(pos2(panel.min.x, props.max.y + 8.0), panel.max);
         ui.allocate_new_ui(egui::UiBuilder::new().max_rect(props).layout(widgets::down()), |ui| self.properties(ui, p));
         ui.allocate_new_ui(egui::UiBuilder::new().max_rect(layers).layout(widgets::down()), |ui| self.layers_panel(ui, p));
-        // fim de uma mexida (soltou o mouse, saiu do campo de texto): entra no histórico
-        if self.drag.is_none() && !ui.input(|i| i.pointer.any_down()) && !ui.ctx().wants_keyboard_input() {
-            self.commit();
-            self.autosave(ui.input(|i| i.time));
-        }
     }
 
     /// A cada minuto, se o trabalho mudou, guarda uma cópia (numa thread) para recuperar depois de uma queda.
@@ -1288,7 +1533,54 @@ impl PhotoPage {
 
     fn top_bar(&mut self, ui: &mut Ui, p: &Palette) {
         let has = self.doc.is_some();
+        let phone = widgets::compact();
         ui.horizontal(|ui| {
+            if phone {
+                // celular: desfazer, refazer, ⋯ e Exportar (o nome do editor já está na barra de baixo)
+                let mut act: Option<u8> = None;
+                ui.spacing_mut().item_spacing.x = 4.0;
+                let can_undo = self.at > 0 || self.history.get(self.at) != self.doc.as_ref();
+                let can_redo = self.at + 1 < self.history.len();
+                if ui.add_enabled(has && can_undo, egui::Button::image(crate::ico::img("desfazer", 18.0)).frame(false).min_size(vec2(36.0, 34.0))).on_hover_text(tr("Desfazer")).clicked() {
+                    act = Some(5);
+                }
+                if ui.add_enabled(has && can_redo, egui::Button::image(crate::ico::img("refazer", 18.0)).frame(false).min_size(vec2(36.0, 34.0))).on_hover_text(tr("Refazer")).clicked() {
+                    act = Some(4);
+                }
+                ui.with_layout(widgets::back(Align::Center), |ui| {
+                    if widgets::primary(ui, p, "Exportar…", has) {
+                        act = Some(0);
+                    }
+                    ui.menu_image_button(crate::ico::img("reticencias", 18.0), |ui| {
+                        ui.set_min_width(220.0);
+                        for (k, label, on) in [(7u8, "Novo", has), (6, "Abrir…", true), (2, "Salvar projeto", has), (3, "Salvar como modelo…", has), (1, "Vários tamanhos…", has)] {
+                            if ui.add_enabled(on, egui::Button::new(tr(label)).min_size(vec2(0.0, 40.0))).clicked() {
+                                act = Some(k);
+                                ui.close_menu();
+                            }
+                        }
+                    });
+                    if let Some(d) = &self.doc {
+                        let mark = if self.dirty() { " •" } else { "" };
+                        // i18n: fora
+                        let size = format!("{} × {}{mark}", d.width, d.height);
+                        // i18n: dentro
+                        ui.add(egui::Label::new(RichText::new(size).size(12.5).color(p.muted)).truncate());
+                    }
+                });
+                match act {
+                    Some(0) => self.export_dialog(),
+                    Some(1) => self.sizes_open = true,
+                    Some(2) => self.save_project(false),
+                    Some(3) => self.template_name = Some(String::new()),
+                    Some(4) => self.redo(),
+                    Some(5) => self.undo(),
+                    Some(6) => crate::picker::Dialog::new("foto_abrir").filter("Imagens e projetos", &[crate::imaging::IMAGE_EXTS, &["conver"]].concat()).pick_file(),
+                    Some(7) => self.discard_then(Then::New),
+                    _ => {}
+                }
+                return;
+            }
             widgets::vt(ui, |ui| {
                 ui.spacing_mut().item_spacing.y = 0.0;
                 ui.label(RichText::new(tr("Editor de imagens")).family(bold()).size(22.0).color(p.text));
@@ -1355,20 +1647,8 @@ impl PhotoPage {
                 Some(3) => self.template_name = Some(String::new()),
                 Some(4) => self.redo(),
                 Some(5) => self.undo(),
-                Some(6) => {
-                    if let Some(f) = rfd::FileDialog::new().add_filter(tr("Imagens e projetos"), &[crate::imaging::IMAGE_EXTS, &["conver"]].concat()).pick_file() {
-                        if self.confirm_discard() {
-                            self.load(f);
-                        }
-                    }
-                }
-                Some(7) if self.confirm_discard() => {
-                    self.doc = None;
-                    self.history.clear();
-                    self.saved = None;
-                    self.opened = None;
-                    self.recovery = None;
-                }
+                Some(6) => crate::picker::Dialog::new("foto_abrir").filter("Imagens e projetos", &[crate::imaging::IMAGE_EXTS, &["conver"]].concat()).pick_file(),
+                Some(7) => self.discard_then(Then::New),
                 _ => {}
             }
         });
@@ -1397,12 +1677,35 @@ impl PhotoPage {
             ui.painter().text(area.center(), Align2::CENTER_CENTER, tr("Abrindo…"), FontId::proportional(16.0), p.muted);
             return;
         }
-        let w = ((area.width() - 20.0) / 2.0).min(460.0);
         if self.recovery.is_none() {
             take_recovery();
             self.recovery = Some(read_recovery());
         }
         let banner = self.recovery.clone().flatten();
+        if widgets::compact() {
+            // celular: tudo numa coluna que rola
+            ui.allocate_new_ui(egui::UiBuilder::new().max_rect(area).layout(widgets::down()), |ui| {
+                egui::ScrollArea::vertical().id_salt("foto_comecar").auto_shrink([false, false]).show(ui, |ui| {
+                    if let Some(r) = &banner {
+                        egui::Frame::default().fill(p.accent_soft).stroke(Stroke::new(1.0f32, p.accent)).corner_radius(8).inner_margin(egui::Margin::same(12)).show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.label(RichText::new(tr("Um trabalho do editor não foi salvo")).family(bold()).size(14.5).color(p.text));
+                            ui.label(RichText::new(tr(&format!("Cópia guardada em {}", r.when))).size(12.5).color(p.muted));
+                            ui.add_space(6.0);
+                            ui.horizontal(|ui| self.recovery_buttons(ui, p, r));
+                        });
+                        ui.add_space(10.0);
+                    }
+                    widgets::card(ui, p, |ui| self.open_card(ui, p));
+                    ui.add_space(10.0);
+                    widgets::card(ui, p, |ui| self.new_card(ui, p));
+                    ui.add_space(10.0);
+                    widgets::card(ui, p, |ui| self.templates_card(ui, p));
+                });
+            });
+            return;
+        }
+        let w = ((area.width() - 20.0) / 2.0).min(460.0);
         let down = if banner.is_some() { 76.0 } else { 0.0 };
         if let Some(r) = banner {
             let br = Rect::from_center_size(pos2(area.center().x, area.min.y + 34.0), vec2(w * 2.0 + 20.0, 60.0));
@@ -1414,16 +1717,7 @@ impl PhotoPage {
                     ui.label(RichText::new(tr("Um trabalho do editor não foi salvo")).family(bold()).size(14.5).color(p.text));
                     ui.label(RichText::new(tr(&format!("Cópia guardada em {}", r.when))).size(12.5).color(p.muted));
                 });
-                ui.with_layout(widgets::back(Align::Center), |ui| {
-                    if widgets::primary(ui, p, "Recuperar", true) {
-                        self.recovering = Some(r.clone());
-                        self.load(pending_file());
-                    }
-                    if widgets::secondary(ui, p, "Descartar", true) {
-                        clear_pending();
-                        self.recovery = Some(None);
-                    }
-                });
+                ui.with_layout(widgets::back(Align::Center), |ui| self.recovery_buttons(ui, p, &r));
             });
         }
         let total = Rect::from_center_size(pos2(area.center().x, area.min.y + 250.0 + down), vec2(w * 2.0 + 20.0, 470.0));
@@ -1432,130 +1726,146 @@ impl PhotoPage {
         ui.allocate_new_ui(egui::UiBuilder::new().max_rect(open_r).layout(widgets::down()), |ui| {
             widgets::card(ui, p, |ui| {
                 ui.set_min_height(open_r.height() - 40.0);
-                ui.label(RichText::new(tr("Abrir imagem")).family(bold()).size(16.0).color(p.text));
-                widgets::hint(ui, p, "A edição começa pela própria imagem, do tamanho dela. A original não é alterada.");
-                ui.add_space(12.0);
-                let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 200.0), Sense::click());
-                let hover = resp.hovered();
-                ui.painter().rect_filled(r, 8, if hover { p.accent_soft } else { p.input });
-                ui.painter().rect_stroke(r, 8, Stroke::new(1.0f32, if hover { p.accent } else { p.border }), StrokeKind::Inside);
-                crate::ico::text(ui.painter(), r.center() - vec2(0.0, 24.0), Align2::CENTER_CENTER, '\u{E8B9}', 34.0, p.accent);
-                ui.painter().text(r.center() + vec2(0.0, 18.0), Align2::CENTER_CENTER, tr("Escolher imagem…"), FontId::new(15.0, bold()), p.text);
-                ui.painter().text(r.center() + vec2(0.0, 42.0), Align2::CENTER_CENTER, format!("{}   •   {}", tr("ou solte aqui"), tr("Ctrl+V cola um print")), FontId::proportional(12.5), p.muted);
-                if resp.on_hover_cursor(CursorIcon::PointingHand).clicked() {
-                    if let Some(f) = rfd::FileDialog::new().add_filter(tr("Imagens"), crate::imaging::IMAGE_EXTS).pick_file() {
-                        self.load(f);
-                    }
-                }
-                ui.add_space(14.0);
-                if widgets::secondary(ui, p, "Abrir projeto (.conver)…", true) {
-                    if let Some(f) = rfd::FileDialog::new().add_filter(tr("Projeto do Conver"), &["conver"]).pick_file() {
-                        self.load(f);
-                    }
-                }
-                widgets::hint(ui, p, "O projeto guarda as camadas para continuar editando depois.");
-                ui.add_space(8.0);
-                if widgets::secondary(ui, p, "Usar um quadro de vídeo…", true) {
-                    if let Some(f) = rfd::FileDialog::new().add_filter(tr("Vídeos"), crate::video::VIDEO_EXTS).pick_file() {
-                        self.pick_frame(f);
-                    }
-                }
-                widgets::hint(ui, p, "Escolha o momento do vídeo: o quadro vira a imagem para editar.");
+                self.open_card(ui, p);
             });
         });
         ui.allocate_new_ui(egui::UiBuilder::new().max_rect(new_r).layout(widgets::down()), |ui| {
             widgets::card(ui, p, |ui| {
                 ui.set_min_height(new_r.height() - 40.0);
-                ui.label(RichText::new(tr("Criar do zero")).family(bold()).size(16.0).color(p.text));
-                widgets::hint(ui, p, "Uma tela em branco do tamanho que você quiser.");
-                ui.add_space(8.0);
-                for (name, w, h) in PRESETS {
-                    let sel = self.new_w == *w && self.new_h == *h;
-                    if ui.selectable_label(sel, format!("{}   {w} × {h}", tr(name))).clicked() {
-                        self.new_w = *w;
-                        self.new_h = *h;
-                    }
-                }
-                ui.add_space(8.0);
-                ui.horizontal(|ui| {
-                    ui.label(tr("Largura"));
-                    ui.add(egui::DragValue::new(&mut self.new_w).range(1..=12000).suffix(" px"));
-                    ui.label(tr("Altura"));
-                    ui.add(egui::DragValue::new(&mut self.new_h).range(1..=12000).suffix(" px"));
-                    if crate::ico::button(ui, "converter", "Trocar largura e altura", true) {
-                        std::mem::swap(&mut self.new_w, &mut self.new_h);
-                    }
-                });
-                ui.add_space(6.0);
-                ui.horizontal(|ui| {
-                    ui.label(tr("Fundo"));
-                    widgets::segmented(ui, p, &mut self.new_transparent, &[(false, "Cor"), (true, "Transparente (PNG)")]);
-                    if !self.new_transparent {
-                        let mut c = c32(self.new_bg);
-                        if egui::color_picker::color_edit_button_srgba(ui, &mut c, egui::color_picker::Alpha::Opaque).changed() {
-                            self.new_bg = arr(c);
-                        }
-                    }
-                });
-                ui.add_space(12.0);
-                if widgets::primary(ui, p, "Criar", true) {
-                    let doc = Doc::new(self.new_w, self.new_h, (!self.new_transparent).then_some(self.new_bg));
-                    self.set_doc(doc, None, None);
-                }
+                self.new_card(ui, p);
             });
         });
         // modelos salvos: começar de um layout pronto
-        let templates = list_templates();
         let tr_rect = Rect::from_min_size(pos2(total.min.x, total.max.y + 20.0), vec2(total.width(), 150.0));
         ui.allocate_new_ui(egui::UiBuilder::new().max_rect(tr_rect).layout(widgets::down()), |ui| {
-            widgets::card(ui, p, |ui| {
-                ui.label(RichText::new(tr("Começar de um modelo")).family(bold()).size(15.0).color(p.text));
-                if templates.is_empty() {
-                    widgets::hint(ui, p, "Com uma imagem aberta, \"Salvar como modelo…\" guarda o layout (camadas, textos, efeitos) para começar a próxima a partir dele, trocando só as fotos e os textos.");
-                    return;
+            widgets::card(ui, p, |ui| self.templates_card(ui, p));
+        });
+    }
+
+    fn recovery_buttons(&mut self, ui: &mut Ui, p: &Palette, r: &Recovery) {
+        if widgets::primary(ui, p, "Recuperar", true) {
+            self.recovering = Some(r.clone());
+            self.load(pending_file());
+        }
+        if widgets::secondary(ui, p, "Descartar", true) {
+            clear_pending();
+            self.recovery = Some(None);
+        }
+    }
+
+    fn open_card(&mut self, ui: &mut Ui, p: &Palette) {
+        ui.label(RichText::new(tr("Abrir imagem")).family(bold()).size(16.0).color(p.text));
+        widgets::hint(ui, p, "A edição começa pela própria imagem, do tamanho dela. A original não é alterada.");
+        ui.add_space(12.0);
+        let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), if widgets::compact() { 150.0 } else { 200.0 }), Sense::click());
+        let hover = resp.hovered();
+        ui.painter().rect_filled(r, 8, if hover { p.accent_soft } else { p.input });
+        ui.painter().rect_stroke(r, 8, Stroke::new(1.0f32, if hover { p.accent } else { p.border }), StrokeKind::Inside);
+        crate::ico::text(ui.painter(), r.center() - vec2(0.0, 24.0), Align2::CENTER_CENTER, '\u{E8B9}', 34.0, p.accent);
+        ui.painter().text(r.center() + vec2(0.0, 18.0), Align2::CENTER_CENTER, tr("Escolher imagem…"), FontId::new(15.0, bold()), p.text);
+        if !widgets::touch() {
+            ui.painter().text(r.center() + vec2(0.0, 42.0), Align2::CENTER_CENTER, format!("{}   •   {}", tr("ou solte aqui"), tr("Ctrl+V cola um print")), FontId::proportional(12.5), p.muted);
+        }
+        if resp.on_hover_cursor(CursorIcon::PointingHand).clicked() {
+            crate::picker::Dialog::new("foto_abrir_nada").filter("Imagens", crate::imaging::IMAGE_EXTS).pick_file();
+        }
+        ui.add_space(14.0);
+        if widgets::secondary(ui, p, "Abrir projeto (.conver)…", true) {
+            crate::picker::Dialog::new("foto_abrir_nada").filter("Projeto do Conver", &["conver"]).pick_file();
+        }
+        widgets::hint(ui, p, "O projeto guarda as camadas para continuar editando depois.");
+        ui.add_space(8.0);
+        if widgets::secondary(ui, p, "Usar um quadro de vídeo…", true) {
+            crate::picker::Dialog::new("foto_quadro").filter("Vídeos", crate::video::VIDEO_EXTS).pick_file();
+        }
+        widgets::hint(ui, p, "Escolha o momento do vídeo: o quadro vira a imagem para editar.");
+    }
+
+    fn new_card(&mut self, ui: &mut Ui, p: &Palette) {
+        ui.label(RichText::new(tr("Criar do zero")).family(bold()).size(16.0).color(p.text));
+        widgets::hint(ui, p, "Uma tela em branco do tamanho que você quiser.");
+        ui.add_space(8.0);
+        for (name, w, h) in PRESETS {
+            let sel = self.new_w == *w && self.new_h == *h;
+            if ui.selectable_label(sel, format!("{}   {w} × {h}", tr(name))).clicked() {
+                self.new_w = *w;
+                self.new_h = *h;
+            }
+        }
+        ui.add_space(8.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("Largura"));
+            ui.add(egui::DragValue::new(&mut self.new_w).range(1..=12000).suffix(" px"));
+            ui.label(tr("Altura"));
+            ui.add(egui::DragValue::new(&mut self.new_h).range(1..=12000).suffix(" px"));
+            if crate::ico::button(ui, "converter", "Trocar largura e altura", true) {
+                std::mem::swap(&mut self.new_w, &mut self.new_h);
+            }
+        });
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("Fundo"));
+            widgets::segmented(ui, p, &mut self.new_transparent, &[(false, "Cor"), (true, "Transparente (PNG)")]);
+            if !self.new_transparent {
+                let mut c = c32(self.new_bg);
+                if egui::color_picker::color_edit_button_srgba(ui, &mut c, egui::color_picker::Alpha::Opaque).changed() {
+                    self.new_bg = arr(c);
                 }
-                let mut delete: Option<PathBuf> = None;
-                egui::ScrollArea::horizontal().id_salt("modelos_editor").show(ui, |ui| {
-                    ui.with_layout(widgets::fwd(Align::Min), |ui| {
-                        for (name, path) in &templates {
-                            let thumb = path.with_extension("png");
-                            if !self.template_thumbs.contains_key(&thumb) {
-                                if let Ok(img) = image::open(&thumb) {
-                                    let img = img.to_rgba8();
-                                    let ci = egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw());
-                                    self.template_thumbs.insert(thumb.clone(), ui.ctx().load_texture(format!("modelo_{name}"), ci, egui::TextureOptions::LINEAR));
-                                }
-                            }
-                            let (r, resp) = ui.allocate_exact_size(vec2(150.0, 108.0), Sense::click());
-                            let hover = resp.hovered();
-                            ui.painter().rect_filled(r, 6, if hover { p.accent_soft } else { p.input });
-                            let img_r = Rect::from_min_size(r.min + vec2(6.0, 6.0), vec2(138.0, 76.0));
-                            if let Some(t) = self.template_thumbs.get(&thumb) {
-                                let size = widgets::fit((t.size()[0] as f32, t.size()[1] as f32), img_r.size());
-                                ui.painter().image(t.id(), Rect::from_center_size(img_r.center(), size), Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
-                            }
-                            ui.painter().text(pos2(r.center().x, r.max.y - 13.0), Align2::CENTER_CENTER, name, FontId::proportional(12.5), p.text);
-                            let resp = resp.on_hover_text(tr("Começar a partir deste modelo (clique direito: apagar)")).on_hover_cursor(CursorIcon::PointingHand);
-                            if resp.clicked() {
-                                self.from_template = true;
-                                self.load(path.clone());
-                            }
-                            resp.context_menu(|ui| {
-                                if ui.button(tr("Apagar modelo")).clicked() {
-                                    delete = Some(path.clone());
-                                    ui.close_menu();
-                                }
-                            });
+            }
+        });
+        ui.add_space(12.0);
+        if widgets::primary(ui, p, "Criar", true) {
+            let doc = Doc::new(self.new_w, self.new_h, (!self.new_transparent).then_some(self.new_bg));
+            self.set_doc(doc, None, None);
+        }
+    }
+
+    fn templates_card(&mut self, ui: &mut Ui, p: &Palette) {
+        let templates = list_templates();
+        ui.label(RichText::new(tr("Começar de um modelo")).family(bold()).size(15.0).color(p.text));
+        if templates.is_empty() {
+            widgets::hint(ui, p, "Com uma imagem aberta, \"Salvar como modelo…\" guarda o layout (camadas, textos, efeitos) para começar a próxima a partir dele, trocando só as fotos e os textos.");
+            return;
+        }
+        let mut delete: Option<PathBuf> = None;
+        egui::ScrollArea::horizontal().id_salt("modelos_editor").show(ui, |ui| {
+            ui.with_layout(widgets::fwd(Align::Min), |ui| {
+                for (name, path) in &templates {
+                    let thumb = path.with_extension("png");
+                    if !self.template_thumbs.contains_key(&thumb) {
+                        if let Ok(img) = image::open(&thumb) {
+                            let img = img.to_rgba8();
+                            let ci = egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw());
+                            self.template_thumbs.insert(thumb.clone(), ui.ctx().load_texture(format!("modelo_{name}"), ci, egui::TextureOptions::LINEAR));
+                        }
+                    }
+                    let (r, resp) = ui.allocate_exact_size(vec2(150.0, 108.0), Sense::click());
+                    let hover = resp.hovered();
+                    ui.painter().rect_filled(r, 6, if hover { p.accent_soft } else { p.input });
+                    let img_r = Rect::from_min_size(r.min + vec2(6.0, 6.0), vec2(138.0, 76.0));
+                    if let Some(t) = self.template_thumbs.get(&thumb) {
+                        let size = widgets::fit((t.size()[0] as f32, t.size()[1] as f32), img_r.size());
+                        ui.painter().image(t.id(), Rect::from_center_size(img_r.center(), size), Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+                    }
+                    ui.painter().text(pos2(r.center().x, r.max.y - 13.0), Align2::CENTER_CENTER, name, FontId::proportional(12.5), p.text);
+                    let resp = resp.on_hover_text(tr("Começar a partir deste modelo (clique direito: apagar)")).on_hover_cursor(CursorIcon::PointingHand);
+                    if resp.clicked() {
+                        self.from_template = true;
+                        self.load(path.clone());
+                    }
+                    resp.context_menu(|ui| {
+                        if ui.button(tr("Apagar modelo")).clicked() {
+                            delete = Some(path.clone());
+                            ui.close_menu();
                         }
                     });
-                });
-                if let Some(d) = delete.filter(|d| crate::pages::confirm(&format!("{} \"{}\"?", tr("Apagar o modelo"), d.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()))) {
-                    let _ = std::fs::remove_file(&d);
-                    let _ = std::fs::remove_file(d.with_extension("png"));
-                    self.template_thumbs.remove(&d.with_extension("png"));
                 }
             });
         });
+        if let Some(d) = delete {
+            crate::picker::confirm("foto_apagar_modelo", &format!("{} \"{}\"?", tr("Apagar o modelo"), d.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()));
+            self.template_pending = Some(d);
+        }
     }
 
     /// "Salvar como modelo…": o nome e o botão.
@@ -1564,7 +1874,7 @@ impl PhotoPage {
         let mut save = false;
         let mut close = false;
         egui::Modal::new(egui::Id::new("editor_salvar_modelo")).show(ctx, |ui| {
-            ui.set_width(380.0);
+            ui.set_width(widgets::modal_width(ui.ctx(), 380.0));
             ui.label(RichText::new(tr("Salvar como modelo")).family(bold()).size(16.0).color(p.text));
             widgets::hint(ui, p, "O modelo guarda o layout inteiro. Ele aparece em \"Começar de um modelo\" quando nada está aberto; o trabalho atual continua como está.");
             let r = ui.add(egui::TextEdit::singleline(name).hint_text(tr("Nome do modelo")).desired_width(f32::INFINITY));
@@ -1587,14 +1897,25 @@ impl PhotoPage {
             if name.is_empty() {
                 return;
             }
-            self.commit();
-            let Some(doc) = self.doc.clone() else { return };
             let dir = templates_dir();
             let _ = std::fs::create_dir_all(&dir);
             let path = dir.join(format!("{name}.conver"));
-            if path.exists() && !crate::pages::confirm(&format!("{} \"{name}\"?", tr("Já existe um modelo com esse nome. Substituir"))) {
-                return;
+            if path.exists() {
+                self.template_pending = Some(path);
+                crate::picker::confirm("foto_substituir_modelo", &format!("{} \"{name}\"?", tr("Já existe um modelo com esse nome. Substituir")));
+            } else {
+                self.save_template(path);
             }
+        } else if close {
+            self.template_name = None;
+        }
+    }
+
+    fn save_template(&mut self, path: PathBuf) {
+        let name = path.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
+        {
+            self.commit();
+            let Some(doc) = self.doc.clone() else { return };
             let r = photo::save_project(&doc, &self.assets, &path).and_then(|_| {
                 // miniatura para a tela de começar
                 let s = (320.0 / doc.width.max(doc.height) as f32).min(1.0);
@@ -1606,8 +1927,6 @@ impl PhotoPage {
                 Ok(()) => Status::Done(format!("✔ Modelo salvo: {name}"), None),
                 Err(e) => Status::Failed(e),
             };
-        } else if close {
-            self.template_name = None;
         }
     }
 
@@ -1644,11 +1963,13 @@ impl PhotoPage {
         let mut close = false;
         let step = 1.0 / 30.0;
         egui::Modal::new(egui::Id::new("editor_quadro_video")).show(ctx, |ui| {
-            ui.set_width(700.0);
+            // tudo pela largura da janela (no celular ela é a da tela)
+            let w = widgets::modal_width(ui.ctx(), 700.0);
+            ui.set_width(w);
             ui.label(RichText::new(tr("Quadro do vídeo")).family(bold()).size(16.0).color(p.text));
-            ui.label(RichText::new(crate::tools::file_name(&fp.path)).size(12.5).color(p.muted));
+            ui.add(egui::Label::new(RichText::new(crate::tools::file_name(&fp.path)).size(12.5).color(p.muted)).truncate());
             ui.add_space(6.0);
-            let (r, _) = ui.allocate_exact_size(vec2(700.0, 394.0), Sense::hover());
+            let (r, _) = ui.allocate_exact_size(vec2(w, w * 9.0 / 16.0), Sense::hover());
             ui.painter().rect_filled(r, 6, Color32::BLACK);
             match (&fp.tex, &fp.error) {
                 (_, Some(e)) => {
@@ -1664,22 +1985,22 @@ impl PhotoPage {
             }
             ui.add_space(6.0);
             let stamp = |t: f64| format!("{}:{:05.2}", (t / 60.0) as u64, t % 60.0);
-            ui.horizontal(|ui| {
-                ui.spacing_mut().slider_width = 520.0;
-                ui.add(crate::widgets::Slider::new(&mut fp.t, 0.0..=fp.duration.max(0.1)).show_value(false));
-                ui.label(stamp(fp.t));
-            });
+            ui.spacing_mut().slider_width = w;
+            ui.add(crate::widgets::Slider::new(&mut fp.t, 0.0..=fp.duration.max(0.1)).show_value(false));
             ui.horizontal(|ui| {
                 if crate::ico::button(ui, "chevron_esquerda", "Quadro anterior", true) {
                     fp.t = (fp.t - step).max(0.0);
                 }
+                ui.label(RichText::new(stamp(fp.t)).monospace().color(p.text));
                 if crate::ico::button(ui, "chevron_direita", "Próximo quadro", true) {
                     fp.t = (fp.t + step).min(fp.duration);
                 }
-                ui.label(RichText::new(tr("Arraste a barra para achar o momento; as setas andam um quadro.")).size(12.0).color(p.muted));
             });
+            if !widgets::touch() {
+                ui.label(RichText::new(tr("Arraste a barra para achar o momento; as setas andam um quadro.")).size(12.0).color(p.muted));
+            }
             ui.add_space(8.0);
-            ui.horizontal(|ui| {
+            ui.horizontal_wrapped(|ui| {
                 if widgets::primary(ui, p, "Usar este quadro", fp.error.is_none()) {
                     insert = true;
                 }
@@ -1746,11 +2067,7 @@ impl PhotoPage {
         }
         image_icon(&painter, r.center(), p.text);
         if resp.clicked() {
-            if let Some(files) = rfd::FileDialog::new().add_filter(tr("Imagens"), crate::imaging::IMAGE_EXTS).pick_files() {
-                for f in files {
-                    self.insert_image_file(&f);
-                }
-            }
+            crate::picker::Dialog::new("foto_inserir").filter("Imagens", crate::imaging::IMAGE_EXTS).pick_files();
         }
         y += 40.0;
         let r = Rect::from_center_size(pos2(rect.center().x, y + 18.0), vec2(38.0, 36.0));
@@ -1760,9 +2077,7 @@ impl PhotoPage {
         }
         crate::ico::text(&painter, r.center(), Align2::CENTER_CENTER, '\u{E714}', 18.0, p.text);
         if resp.clicked() {
-            if let Some(f) = rfd::FileDialog::new().add_filter(tr("Vídeos"), crate::video::VIDEO_EXTS).pick_file() {
-                self.pick_frame(f);
-            }
+            crate::picker::Dialog::new("foto_quadro").filter("Vídeos", crate::video::VIDEO_EXTS).pick_file();
         }
         // cores: principal e secundária
         let base = pos2(rect.center().x, rect.max.y - 56.0);
@@ -1904,6 +2219,18 @@ impl PhotoPage {
                 }
             }
         }
+        // escrevendo no toque: o teclado tomou parte da tela; a vista anda para o texto ficar à mostra
+        if widgets::touch()
+            && let Some(id) = self.inline.as_ref().map(|s| s.id)
+            && let Some(l) = self.doc.as_ref().and_then(|d| d.layer(id))
+        {
+            let view = View { rect: Rect::from_center_size(area.center() + self.pan, vec2(dw * self.zoom, dh * self.zoom)), zoom: self.zoom };
+            let b = Rect::from_points(&l.corners().map(|q| view.to_screen(q)));
+            // a faixa de cima é dos botões "Estilo" e "Pronto"
+            let room = Rect::from_min_max(pos2(area.min.x + 12.0, area.min.y + 56.0), pos2(area.max.x - 12.0, area.max.y - 12.0));
+            let fix = |lo: f32, hi: f32, a: f32, z: f32| if hi - lo > z - a { (a + z - lo - hi) / 2.0 } else if lo < a { a - lo } else if hi > z { z - hi } else { 0.0 };
+            self.pan += vec2(fix(b.min.x, b.max.x, room.min.x, room.max.x), fix(b.min.y, b.max.y, room.min.y, room.max.y));
+        }
         let view = View { rect: Rect::from_center_size(area.center() + self.pan, vec2(dw * self.zoom, dh * self.zoom)), zoom: self.zoom };
         if self.doc.as_ref().is_some_and(|d| d.background.is_none()) {
             widgets::checkerboard(&painter, view.rect.intersect(area));
@@ -1936,9 +2263,20 @@ impl PhotoPage {
         if resp.drag_started_by(egui::PointerButton::Middle) || (space && resp.drag_started_by(egui::PointerButton::Primary)) {
             self.drag = Some(Drag::Pan);
         }
+        // dois dedos (toque): pinça e arrasta a vista; o que o primeiro dedo tinha começado é desfeito
+        let touch = ui.input(|i| i.multi_touch());
+        if touch.is_some() && !matches!(self.drag, Some(Drag::Pan)) {
+            if self.drag.take().is_some() {
+                self.doc = self.history.get(self.at).cloned().or(self.doc.take());
+            }
+            self.drag = Some(Drag::Pan);
+        }
         if matches!(self.drag, Some(Drag::Pan)) {
             ui.ctx().set_cursor_icon(CursorIcon::Grabbing);
-            self.pan += resp.drag_delta();
+            self.pan += touch.map(|t| t.translation_delta).unwrap_or_else(|| resp.drag_delta());
+            if touch.is_none() && !ui.input(|i| i.pointer.any_down()) {
+                self.drag = None;
+            }
             if resp.drag_stopped() {
                 self.drag = None;
             }
@@ -1967,10 +2305,23 @@ impl PhotoPage {
             self.draw_selection(ui, p, view);
         }
         self.selection_bar(ui, p, view, area);
+        self.hold_menu_ui(ui.ctx(), p, area);
         if self.show_rulers {
             self.draw_rulers(ui, p, view, area);
         }
-        // zoom no canto de baixo
+        // zoom no canto de baixo; no toque (zoom pela pinça) só o número, que mostra a imagem inteira
+        if widgets::touch() {
+            let chip = Rect::from_min_size(pos2(area.max.x - 62.0, area.max.y - 34.0), vec2(54.0, 26.0));
+            let chip = if widgets::rtl() { widgets::mirror(chip, area) } else { chip };
+            let r = ui.interact(chip, egui::Id::new("foto_zoom_chip"), Sense::click());
+            ui.painter().rect_filled(chip, 13, p.card.gamma_multiply(0.92));
+            ui.painter().rect_stroke(chip, 13, Stroke::new(1.0f32, p.border), StrokeKind::Inside);
+            ui.painter().text(chip.center(), Align2::CENTER_CENTER, format!("{:.0}%", self.zoom * 100.0), FontId::proportional(12.5), p.text);
+            if r.on_hover_text(tr("Mostrar a imagem inteira (Ctrl+0)")).clicked() {
+                self.fit = true;
+            }
+            return;
+        }
         let bar = Rect::from_min_size(pos2(area.max.x - 206.0, area.max.y - 40.0), vec2(196.0, 30.0));
         let bar = if widgets::rtl() { widgets::mirror(bar, area) } else { bar };
         ui.painter().rect_filled(bar, 6, p.card);
@@ -2079,6 +2430,137 @@ impl PhotoPage {
         }
     }
 
+    /// A ferramenta move e transforma camadas: a de mover e, no toque, também Texto e Formas (arrastar a caixa move,
+    /// sem trocar de ferramenta).
+    fn moves_layers(&self) -> bool {
+        self.tool == Tool::Move || (widgets::touch() && matches!(self.tool, Tool::Text | Tool::Shape))
+    }
+
+    /// Toque com Texto ou Formas: o arrasto começou na camada escolhida (ou numa alça dela), ou num texto (com Texto)
+    /// ou numa forma (com Formas)? Então ele move em vez de criar outra.
+    fn grabs_layer(&self, c: [f32; 2], pos: Pos2, view: View) -> bool {
+        let Some(d) = &self.doc else { return false };
+        if self.selection.len() == 1 {
+            if let Some(l) = d.layer(self.selection[0]).filter(|l| !l.locked) {
+                if l.contains(c) || Self::handles(l, view).iter().any(|(_, pt)| pt.distance(pos) < 24.0) {
+                    return true;
+                }
+            }
+        }
+        self.top_layer_at(c).and_then(|id| d.layer(id)).is_some_and(|l| match self.tool {
+            Tool::Text => matches!(l.content, Content::Text { .. }),
+            Tool::Shape => matches!(l.content, Content::Shape { .. }),
+            _ => false,
+        })
+    }
+
+    /// Toque: segurar parado meio segundo numa camada a escolhe e abre o menu dela. Verdadeiro enquanto esse toque
+    /// não acabar (o soltar não pode virar clique da ferramenta).
+    fn long_press(&mut self, ui: &Ui, resp: &egui::Response, view: View) -> bool {
+        let key = egui::Id::new("foto_segurar");
+        let down = resp.is_pointer_button_down_on() && ui.input(|i| i.multi_touch().is_none());
+        if self.hold_done {
+            if !ui.input(|i| i.pointer.any_down()) {
+                self.hold_done = false;
+            }
+            return true;
+        }
+        if !down || self.drag.is_some() {
+            ui.data_mut(|d| d.remove::<(f64, Pos2, bool)>(key));
+            return false;
+        }
+        let (now, Some(pos)) = (ui.input(|i| i.time), resp.interact_pointer_pos()) else { return false };
+        let (t0, p0, mut moved) = ui.data(|d| d.get_temp::<(f64, Pos2, bool)>(key)).unwrap_or((now, pos, false));
+        moved |= pos.distance(p0) > 12.0;
+        ui.data_mut(|d| d.insert_temp(key, (t0, p0, moved)));
+        if moved {
+            return false;
+        }
+        if now - t0 < 0.45 {
+            ui.ctx().request_repaint_after(std::time::Duration::from_millis(40));
+            return false;
+        }
+        let c = view.to_canvas(p0);
+        let Some(id) = self.top_layer_at(c) else { return false };
+        if !self.selection.contains(&id) {
+            self.selection = vec![id];
+        }
+        self.hold_menu = Some(p0);
+        self.hold_done = true;
+        ui.data_mut(|d| d.remove::<(f64, Pos2, bool)>(key));
+        true
+    }
+
+    /// O menu de segurar uma camada (toque): as ações mais comuns, em botões do tamanho do dedo.
+    fn hold_menu_ui(&mut self, ctx: &egui::Context, p: &Palette, area: Rect) {
+        let Some(at) = self.hold_menu else { return };
+        if self.selection.is_empty() {
+            self.hold_menu = None;
+            return;
+        }
+        let d = self.doc.as_ref();
+        let one = self.selection.first().and_then(|id| d?.layer(*id));
+        let is_text = self.selection.len() == 1 && one.is_some_and(|l| matches!(l.content, Content::Text { .. }));
+        let locked = one.is_some_and(|l| l.locked);
+        let items: Vec<(u8, &str, &str)> = [
+            (1, "texto", "Editar texto"),
+            (2, "copiar", "Duplicar"),
+            (3, "seta_cima", "Trazer para frente"),
+            (4, "seta_baixo", "Enviar para trás"),
+            (5, if locked { "cadeado_aberto" } else { "cadeado" }, if locked { "Destravar" } else { "Travar" }),
+            (6, "ajustes", "Propriedades"),
+            (7, "apagar", "Apagar"),
+        ]
+        .into_iter()
+        .filter(|(k, _, _)| *k != 1 || is_text)
+        .collect();
+        let w = 210.0;
+        let h = items.len() as f32 * 40.0 + 12.0;
+        let x = (at.x - w / 2.0).clamp(area.min.x + 6.0, area.max.x - w - 6.0);
+        let y = if at.y + 16.0 + h < area.max.y { at.y + 16.0 } else { (at.y - 16.0 - h).max(area.min.y + 6.0) };
+        let mut act = 0u8;
+        let r = egui::Area::new(egui::Id::new("foto_menu_segurar")).order(egui::Order::Foreground).fixed_pos(pos2(x, y)).show(ctx, |ui| {
+            egui::Frame::new().fill(p.card).stroke(Stroke::new(1.0f32, p.border)).corner_radius(10).inner_margin(6).shadow(egui::epaint::Shadow { offset: [0, 4], blur: 16, spread: 0, color: Color32::from_black_alpha(60) }).show(ui, |ui| {
+                ui.set_width(w - 12.0);
+                for (k, icon, name) in &items {
+                    let color = if *k == 7 { Color32::from_rgb(0xD1, 0x34, 0x38) } else { p.text };
+                    let b = egui::Button::image_and_text(crate::ico::img(*icon, 16.0).tint(color), RichText::new(tr(name)).size(14.5).color(color)).frame(false).min_size(vec2(w - 12.0, 38.0));
+                    if ui.add(b).clicked() {
+                        act = *k;
+                    }
+                }
+            });
+        });
+        // tocar fora fecha
+        let outside = ctx.input(|i| i.pointer.any_pressed() && i.pointer.interact_pos().is_some_and(|q| !r.response.rect.contains(q)));
+        if outside {
+            self.hold_menu = None;
+        }
+        if act == 0 {
+            return;
+        }
+        self.hold_menu = None;
+        match act {
+            1 => {
+                if let Some(id) = self.selection.first().copied() {
+                    self.start_inline(id, None, true, false);
+                }
+            }
+            2 => self.duplicate(),
+            3 | 4 => {
+                // até a ponta, num passo só do desfazer
+                for _ in 0..self.doc.as_ref().map_or(0, |d| d.layers.len()) {
+                    self.shift_layer(act == 3);
+                }
+                self.commit();
+            }
+            5 => self.layer_act(LayerAct::Lock),
+            6 => self.sheet = Some(Sheet::Props),
+            7 => self.delete_selected(),
+            _ => {}
+        }
+    }
+
     fn top_layer_at(&self, c: [f32; 2]) -> Option<u64> {
         let d = self.doc.as_ref()?;
         d.layers.iter().rev().find(|l| d.shown(l) && d.editable(l) && l.contains(c)).map(|l| l.id)
@@ -2092,8 +2574,14 @@ impl PhotoPage {
         let center = mid(c[0], c[2]);
         let up = (top - center).normalized();
         let up = if up.is_finite() { up } else { vec2(0.0, -1.0) };
-        let mut v = vec![(0, c[0]), (1, c[1]), (2, c[2]), (3, c[3]), (5, mid(c[1], c[2])), (7, mid(c[3], c[0]))];
-        if !matches!(l.content, Content::Text { .. }) {
+        // no toque, numa caixa pequena na tela, só os cantos (as bolinhas do meio cobririam o conteúdo)
+        let small = widgets::touch() && (c[0].distance(c[1]) < 70.0 || c[1].distance(c[2]) < 70.0);
+        let mut v = vec![(0, c[0]), (1, c[1]), (2, c[2]), (3, c[3])];
+        if !small {
+            v.push((5, mid(c[1], c[2])));
+            v.push((7, mid(c[3], c[0])));
+        }
+        if !matches!(l.content, Content::Text { .. }) && !small {
             v.push((4, top));
             v.push((6, mid(c[2], c[3])));
         }
@@ -2112,13 +2600,22 @@ impl PhotoPage {
                 continue;
             }
             painter.add(egui::Shape::closed_line(c.to_vec(), Stroke::new(1.5f32, p.accent)));
-            if i == 0 && self.selection.len() == 1 && self.tool == Tool::Move && !l.locked {
+            if i == 0 && self.selection.len() == 1 && self.moves_layers() && !l.locked {
+                let touch = widgets::touch();
                 for (h, pt) in Self::handles(l, view) {
                     if h == 9 {
                         let top = pos2((c[0].x + c[1].x) / 2.0, (c[0].y + c[1].y) / 2.0);
                         painter.line_segment([top, pt], Stroke::new(1.0f32, p.accent));
-                        painter.circle_filled(pt, 6.0, Color32::WHITE);
-                        painter.circle_stroke(pt, 6.0, Stroke::new(1.5f32, p.accent));
+                        let r = if touch { 9.0 } else { 6.0 };
+                        painter.circle_filled(pt, r, Color32::WHITE);
+                        painter.circle_stroke(pt, r, Stroke::new(1.5f32, p.accent));
+                        if touch {
+                            crate::ico::text(painter, pt, Align2::CENTER_CENTER, "girar", 11.0, p.accent);
+                        }
+                    } else if touch {
+                        // no toque, bolinhas (o dedo acha melhor que quadradinhos)
+                        painter.circle_filled(pt, 7.0, Color32::WHITE);
+                        painter.circle_stroke(pt, 7.0, Stroke::new(1.5f32, p.accent));
                     } else {
                         let r = Rect::from_center_size(pt, vec2(9.0, 9.0));
                         painter.rect_filled(r, 1, Color32::WHITE);
@@ -2170,6 +2667,10 @@ impl PhotoPage {
         if picking && resp.hovered() {
             ui.ctx().set_cursor_icon(CursorIcon::Crosshair);
         }
+        // toque: segurar uma camada abre o menu dela (não serve para pintar: lá segurar é o começo do traço)
+        if widgets::touch() && !matches!(self.tool, Tool::Brush | Tool::Eraser | Tool::Retouch | Tool::Select | Tool::Gradient) && self.long_press(ui, resp, view) {
+            return;
+        }
         if self.tool == Tool::Select && self.sel_kind == SelKind::Lasso && self.lasso_kind != LassoKind::Free {
             self.poly_ui(ui, resp, view, shift, ctrl);
             return;
@@ -2182,9 +2683,21 @@ impl PhotoPage {
             }
             return;
         }
+        // o arrasto só "começa" depois que o dedo (ou o mouse) andou um pouco: ele começa onde encostou
+        let (c0, pos0) = match ui.input(|i| i.pointer.press_origin()).filter(|_| resp.drag_started()) {
+            Some(o) => (view.to_canvas(o), o),
+            None => (c, pos),
+        };
+        // toque com Texto ou Formas: arrastar a caixa (ou uma alça) move e transforma, como a ferramenta de mover
+        if widgets::touch() && matches!(self.tool, Tool::Text | Tool::Shape) && resp.drag_started_by(egui::PointerButton::Primary) && self.drag.is_none() && self.grabs_layer(c0, pos0, view) {
+            let t = self.tool;
+            self.tool = Tool::Move;
+            self.begin(ui, c0, view, pos0, shift, ctrl, false);
+            self.tool = t;
+        }
         if resp.drag_started_by(egui::PointerButton::Primary) || (resp.clicked() && !matches!(self.tool, Tool::Move)) {
             if self.drag.is_none() {
-                self.begin(ui, c, view, pos, shift, ctrl, resp.clicked());
+                self.begin(ui, c0, view, pos0, shift, ctrl, resp.clicked());
             }
         }
         if resp.double_clicked() && self.tool == Tool::Move {
@@ -2230,7 +2743,8 @@ impl PhotoPage {
                 // alça da camada selecionada?
                 if sel.len() == 1 {
                     if let Some(l) = doc.layer(sel[0]).filter(|l| !l.locked) {
-                        if let Some((h, _)) = Self::handles(l, view).into_iter().find(|(_, pt)| pt.distance(pos) < 10.0) {
+                        let reach = if widgets::touch() { 24.0 } else { 10.0 };
+                        if let Some((h, _)) = Self::handles(l, view).into_iter().find(|(_, pt)| pt.distance(pos) < reach) {
                             let l0 = l.clone();
                             self.drag = Some(if h == 9 {
                                 Drag::Rotate { l0 }
@@ -2280,6 +2794,8 @@ impl PhotoPage {
                     self.start_inline(id, Some(c), false, false);
                     return;
                 }
+                // no toque não se desenha a caixa arrastando: o toque cria o texto, e a caixa cresce com ele
+                let click = click || widgets::touch();
                 let text = tr("Texto");
                 let w = photo::text_natural_width(&text, &self.font, self.text_size, self.bold).max(40.0);
                 let id = doc.new_id();
@@ -3384,7 +3900,7 @@ impl PhotoPage {
             ui.horizontal(|ui| {
                 ui.label(tr("Mesclagem"));
                 let cur = photo::BLENDS.iter().find(|b| b.0 == l.blend).map(|b| tr(b.1)).unwrap_or_default();
-                egui::ComboBox::from_id_salt("editor_mescla").selected_text(cur).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt("editor_mescla").wrap_mode(egui::TextWrapMode::Truncate).selected_text(cur).show_ui(ui, |ui| {
                     for (b, n) in photo::BLENDS {
                         ui.selectable_value(&mut l.blend, *b, tr(n));
                     }
@@ -3805,8 +4321,18 @@ impl PhotoPage {
             let mut drop_at: Option<f32> = None;
             let mut start_drag: Option<u64> = None;
             let mut toggle_mask_edit: Option<u64> = None;
+            let touch = widgets::touch();
+            let dragging = self.layer_drag;
             egui::ScrollArea::vertical().id_salt("editor_camadas").auto_shrink([false, false]).show(ui, |ui| {
                 let Some(doc) = self.doc.as_mut() else { return };
+                // mudou de lugar na lista: a linha desliza da posição antiga até a nova
+                let top = ui.min_rect().top();
+                let actx = ui.ctx().clone();
+                let slide = |key: u64, r: Rect| -> Rect {
+                    let rel = r.min.y - top;
+                    let shown = actx.animate_value_with_time(egui::Id::new(("camada_linha", key)), rel, 0.16);
+                    r.translate(vec2(0.0, shown - rel))
+                };
                 let order: Vec<(u64, Option<u64>)> = doc.layers.iter().rev().map(|l| (l.id, l.group)).collect();
                 let mut seen_groups: Vec<u64> = Vec::new();
                 for (id, group) in order {
@@ -3819,6 +4345,7 @@ impl PhotoPage {
                             let Some(gr) = doc.groups.iter_mut().find(|x| x.id == g) else { continue };
                             let (row, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 28.0), Sense::click());
                             rows.push((None, Some(g), row));
+                            let row = slide(g | (1 << 62), row);
                             if all_sel {
                                 ui.painter().rect_filled(row, 4, p.accent_soft);
                             } else if resp.hovered() {
@@ -3873,18 +4400,38 @@ impl PhotoPage {
                     }
                     let Some(l) = doc.layer_mut(id) else { continue };
                     let selected = self.selection.contains(&id);
-                    let (row, resp) = ui.allocate_exact_size(vec2(ui.available_width(), THUMB.y + 8.0), Sense::click_and_drag());
+                    // no toque, arrastar a linha rola a lista; a camada muda de lugar pela alça (≡) da ponta
+                    let (row, resp) = ui.allocate_exact_size(vec2(ui.available_width(), THUMB.y + 8.0), if touch { Sense::click() } else { Sense::click_and_drag() });
                     rows.push((Some(id), group, row));
+                    let row = slide(id, row);
                     if selected {
                         ui.painter().rect_filled(row, 4, p.accent_soft);
-                    } else if resp.hovered() {
+                    } else if resp.hovered() && !touch {
                         ui.painter().rect_filled(row, 4, p.input);
                     }
                     if resp.drag_started() {
                         start_drag = Some(id);
                     }
+                    let grip_w = if touch { 34.0 } else { 0.0 };
+                    if touch {
+                        let grip = if widgets::rtl() { Rect::from_min_max(row.min, pos2(row.min.x + grip_w, row.max.y)) } else { Rect::from_min_max(pos2(row.max.x - grip_w, row.min.y), row.max) };
+                        let g = ui.interact(grip, egui::Id::new(("camada_alca", id)), Sense::drag());
+                        let c = grip.center();
+                        let col = if g.dragged() { p.accent } else { p.muted };
+                        for dy in [-5.0, 0.0, 5.0] {
+                            ui.painter().line_segment([pos2(c.x - 7.0, c.y + dy), pos2(c.x + 7.0, c.y + dy)], Stroke::new(1.5f32, col));
+                        }
+                        if g.drag_started() {
+                            start_drag = Some(id);
+                        }
+                    }
+                    // a que está sendo arrastada fica apagada no lugar antigo (a cópia segue o dedo)
+                    if dragging == Some(id) {
+                        ui.painter().rect_filled(row, 4, p.bg.gamma_multiply(0.6));
+                    }
                     let indent = if group.is_some() { 16.0 } else { 4.0 };
-                    let inner_row = Rect::from_min_max(row.min + vec2(if widgets::rtl() { 4.0 } else { indent }, 3.0), row.max - vec2(if widgets::rtl() { indent } else { 4.0 }, 3.0));
+                    let (lead, tail) = if widgets::rtl() { (4.0 + grip_w, indent) } else { (indent, 4.0 + grip_w) };
+                    let inner_row = Rect::from_min_max(row.min + vec2(lead, 3.0), row.max - vec2(tail, 3.0));
                     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner_row).layout(widgets::fwd(Align::Center)));
                     // o mesmo olho nos dois estados (escondida: apagado e riscado), para sempre dar para clicar de volta
                     let eye = child
@@ -3987,10 +4534,24 @@ impl PhotoPage {
                     ui.painter().rect_filled(sw, 2, c32(bg));
                 }
                 ui.painter().text(row.min + vec2(34.0, 13.0), Align2::LEFT_CENTER, tr(if doc.background.is_some() { "Fundo" } else { "Fundo transparente" }), FontId::proportional(13.0), p.muted);
-                // camada sendo arrastada: linha onde ela vai entrar
-                if self.layer_drag.is_some() {
+                // camada sendo arrastada: linha onde ela vai entrar e uma cópia da linha no dedo (ou no mouse)
+                if let Some(did) = self.layer_drag {
                     if let Some(pos) = ui.input(|i| i.pointer.hover_pos()) {
                         drop_at = Some(pos.y);
+                        if let (Some(l), Some((_, _, r0))) = (doc.layer(did), rows.iter().find(|(x, _, _)| *x == Some(did))) {
+                            let ghost = Rect::from_center_size(pos2(r0.center().x, pos.y), r0.size());
+                            let gp = ui.ctx().layer_painter(egui::LayerId::new(egui::Order::Tooltip, egui::Id::new("camada_fantasma")));
+                            gp.rect_filled(ghost.translate(vec2(0.0, 3.0)), 6, Color32::from_black_alpha(50));
+                            gp.rect_filled(ghost, 6, p.card);
+                            gp.rect_stroke(ghost, 6, Stroke::new(1.5f32, p.accent), StrokeKind::Inside);
+                            let th = Rect::from_min_size(ghost.min + vec2(10.0, (ghost.height() - THUMB.y) / 2.0), THUMB);
+                            widgets::checkerboard(&gp, th);
+                            if let Some((_, tex)) = self.thumbs.get(&did) {
+                                let size = widgets::fit((tex.size()[0] as f32, tex.size()[1] as f32), THUMB);
+                                gp.image(tex.id(), Rect::from_center_size(th.center(), size), Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+                            }
+                            gp.text(pos2(th.max.x + 10.0, ghost.center().y), Align2::LEFT_CENTER, &l.name, FontId::proportional(13.5), p.text);
+                        }
                         if let Some(y) = rows.iter().map(|(_, _, r)| if pos.y < r.center().y { r.min.y } else { r.max.y }).min_by(|a, b| (a - pos.y).abs().total_cmp(&(b - pos.y).abs())) {
                             let x = rows.first().map(|r| r.2.x_range()).unwrap_or(ui.max_rect().x_range());
                             ui.painter().line_segment([pos2(x.min, y), pos2(x.max, y)], Stroke::new(2.0f32, p.accent));
@@ -4734,6 +5295,12 @@ impl PhotoPage {
     }
 
     fn move_layer(&mut self, up: bool) {
+        self.shift_layer(up);
+        self.commit();
+    }
+
+    /// Uma posição acima ou abaixo, sem guardar no histórico.
+    fn shift_layer(&mut self, up: bool) {
         let sel = self.selection.clone();
         let Some(d) = self.doc.as_mut() else { return };
         let mut idx: Vec<usize> = sel.iter().filter_map(|id| d.index_of(*id)).collect();
@@ -4764,28 +5331,27 @@ impl PhotoPage {
             }
         }
         d.normalize_groups();
-        self.commit();
     }
 
     // ------------------------------------------------------------- salvar
 
     fn save_project(&mut self, ask: bool) {
-        self.commit();
-        let Some(doc) = self.doc.clone() else { return };
-        let path = match (&self.project_path, ask) {
-            (Some(p), false) => p.clone(),
+        match (&self.project_path, ask) {
+            (Some(p), false) => self.save_project_to(p.clone()),
             _ => {
                 let stem = self.source_path.as_ref().and_then(|s| s.file_stem()).map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| tr("imagem"));
-                let mut dlg = rfd::FileDialog::new().add_filter(tr("Projeto do Conver"), &["conver"]).set_file_name(format!("{stem}.conver"));
-                if let Some(dir) = self.source_path.as_ref().and_then(|s| s.parent()) {
-                    dlg = dlg.set_directory(dir);
-                }
-                match dlg.save_file() {
-                    Some(p) => p,
-                    None => return,
-                }
+                crate::picker::Dialog::new("foto_salvar_projeto")
+                    .filter("Projeto do Conver", &["conver"])
+                    .name(format!("{stem}.conver"))
+                    .dir(self.source_path.as_ref().and_then(|s| s.parent()))
+                    .save_file();
             }
-        };
+        }
+    }
+
+    fn save_project_to(&mut self, path: PathBuf) {
+        self.commit();
+        let Some(doc) = self.doc.clone() else { return };
         match photo::save_project(&doc, &self.assets, &path) {
             Ok(()) => {
                 clear_recovery();
@@ -4804,20 +5370,23 @@ impl PhotoPage {
         let ext = if doc.background.is_none() { "png" } else { "jpg" };
         let base = self.source_path.clone().or_else(|| self.project_path.clone());
         let start = base.as_ref().map(|s| photo::output_path(s, "_editada", ext));
-        let mut dlg = rfd::FileDialog::new().add_filter("PNG", &["png"]).add_filter("JPG", &["jpg", "jpeg"]).add_filter("WEBP", &["webp"]);
-        if doc.background.is_some() {
-            dlg = rfd::FileDialog::new().add_filter("JPG", &["jpg", "jpeg"]).add_filter("PNG", &["png"]).add_filter("WEBP", &["webp"]);
-        }
+        let mut dlg = crate::picker::Dialog::new("foto_exportar");
+        dlg = if doc.background.is_some() {
+            dlg.filter("JPG", &["jpg", "jpeg"]).filter("PNG", &["png"]).filter("WEBP", &["webp"])
+        } else {
+            dlg.filter("PNG", &["png"]).filter("JPG", &["jpg", "jpeg"]).filter("WEBP", &["webp"])
+        };
         match &start {
-            Some(s) => {
-                if let Some(d) = s.parent() {
-                    dlg = dlg.set_directory(d);
-                }
-                dlg = dlg.set_file_name(crate::tools::file_name(s));
-            }
-            None => dlg = dlg.set_file_name(format!("{}.{ext}", tr("imagem"))),
+            Some(s) => dlg = dlg.dir(s.parent()).name(crate::tools::file_name(s)),
+            None => dlg = dlg.name(format!("{}.{ext}", tr("imagem"))),
         }
-        let Some(out) = dlg.save_file() else { return };
+        dlg.save_file();
+    }
+
+    fn export_to(&mut self, out: PathBuf) {
+        self.commit();
+        let Some(doc) = self.doc.clone() else { return };
+        let base = self.source_path.clone().or_else(|| self.project_path.clone());
         let assets: Assets = doc.assets_used().into_iter().filter_map(|id| self.assets.get(&id).map(|a| (id, a.clone()))).collect();
         let slot = self.status.clone();
         *slot.lock().unwrap() = Status::Busy("Exportando…".into());
@@ -4964,13 +5533,16 @@ fn num(ui: &mut Ui, label: &str, v: &mut f32, range: std::ops::RangeInclusive<f3
 /// Todas as fontes do PC, com busca.
 fn font_combo(ui: &mut Ui, id: &str, font: &mut String) {
     let search_id = egui::Id::new((id, "busca"));
-    egui::ComboBox::from_id_salt(id).selected_text(font.as_str()).width(150.0).height(340.0).show_ui(ui, |ui| {
+    egui::ComboBox::from_id_salt(id).wrap_mode(egui::TextWrapMode::Truncate).selected_text(font.as_str()).width(150.0f32.min(ui.available_width() - 4.0)).height(340.0).show_ui(ui, |ui| {
         let mut q: String = ui.data(|d| d.get_temp(search_id)).unwrap_or_default();
         let r = ui.add(egui::TextEdit::singleline(&mut q).hint_text(tr("Buscar fonte…")).desired_width(200.0));
         if r.changed() {
             ui.data_mut(|d| d.insert_temp(search_id, q.clone()));
         }
-        r.request_focus();
+        // no toque, o teclado só abre se a pessoa tocar na busca (ela quase sempre só rola a lista)
+        if !widgets::touch() {
+            r.request_focus();
+        }
         let q = q.to_lowercase();
         let all = photo::families();
         ui.label(RichText::new(tr(&format!("{} fontes", all.len()))).size(11.5).weak());
@@ -5546,7 +6118,7 @@ impl PhotoPage {
         let mut close = false;
         let mut go = false;
         egui::Modal::new(egui::Id::new("editor_tamanhos")).show(ctx, |ui| {
-            ui.set_width(380.0);
+            ui.set_width(widgets::modal_width(ui.ctx(), 380.0));
             ui.label(RichText::new(tr("Exportar em vários tamanhos")).family(bold()).size(16.0).color(p.text));
             widgets::hint(ui, p, "Um arquivo por tamanho marcado, na mesma pasta, com o tamanho no nome.");
             ui.add_space(6.0);
@@ -5596,12 +6168,13 @@ impl PhotoPage {
             self.sizes_open = false;
         }
         if go {
+            crate::picker::Dialog::new("foto_tamanhos").dir(self.source_path.as_ref().or(self.project_path.as_ref()).and_then(|s| s.parent())).pick_folder();
+        }
+    }
+
+    fn sizes_to(&mut self, dir: PathBuf) {
+        {
             self.commit();
-            let mut dlg = rfd::FileDialog::new();
-            if let Some(dir) = self.source_path.as_ref().or(self.project_path.as_ref()).and_then(|s| s.parent()) {
-                dlg = dlg.set_directory(dir);
-            }
-            let Some(dir) = dlg.pick_folder() else { return };
             self.sizes_open = false;
             let Some(doc) = self.doc.clone() else { return };
             let assets: Assets = doc.assets_used().into_iter().filter_map(|id| self.assets.get(&id).map(|a| (id, a.clone()))).collect();
@@ -5803,7 +6376,9 @@ impl PhotoPage {
         let Some((_, Some(b))) = self.marquee_bounds else { return };
         let r = Rect::from_min_max(view.to_screen([b[0] as f32, b[1] as f32]), view.to_screen([b[2] as f32, b[3] as f32]));
         let bar_w = 500.0f32.min(area.width() - 20.0);
-        let bar_h = 34.0;
+        // estreito (celular): duas linhas em vez de cortar os nomes
+        let two = bar_w < 480.0;
+        let bar_h = if two { 72.0 } else { 34.0 };
         let x = (r.center().x - bar_w / 2.0).clamp(area.min.x + 10.0, area.max.x - bar_w - 10.0);
         let y = if r.max.y + 10.0 + bar_h < area.max.y - 50.0 { r.max.y + 10.0 } else { (r.min.y - bar_h - 10.0).max(area.min.y + 10.0) };
         let bar = Rect::from_min_size(pos2(x, y), vec2(bar_w, bar_h));
@@ -5811,27 +6386,52 @@ impl PhotoPage {
         ui.painter().rect_filled(bar, 8, p.card);
         ui.painter().rect_stroke(bar, 8, Stroke::new(1.0f32, p.border), StrokeKind::Inside);
         let mut act = 0u8;
-        ui.allocate_new_ui(egui::UiBuilder::new().max_rect(bar.shrink2(vec2(6.0, 4.0))).layout(egui::Layout::left_to_right(Align::Center)), |ui| {
-            ui.spacing_mut().item_spacing.x = 13.0;
-            for (k, label, tip) in [
-                (1, "Copiar", "Copia a área para uma camada nova (Ctrl+J)"),
-                (2, "Recortar", "Tira a área da camada e põe numa camada nova"),
-                (3, "Apagar", "Apaga a área na camada escolhida (Delete)"),
-                (4, "Preencher", "Pinta a área com a cor principal"),
-                (5, "Máscara", "A área vira a máscara da camada escolhida"),
-                (6, "Cortar aqui", "Corta a imagem inteira na caixa da seleção"),
-                (7, "Inverter", "Escolhe o contrário (Ctrl+Shift+I)"),
-                (8, "✖", "Desmarcar (Ctrl+D)"),
-            ] {
-                if matches!(k, 4 | 7) {
-                    // separa os grupos: mexer na camada | a seleção
-                    ui.add(egui::Separator::default().vertical().spacing(0.0));
-                }
-                if ui.add(egui::Button::new(RichText::new(tr(label)).size(12.5).color(p.text)).frame(false)).on_hover_text(tr(tip)).clicked() {
-                    act = k;
-                }
+        let items = [
+            (1, "Copiar", "Copia a área para uma camada nova (Ctrl+J)"),
+            (2, "Recortar", "Tira a área da camada e põe numa camada nova"),
+            (3, "Apagar", "Apaga a área na camada escolhida (Delete)"),
+            (4, "Preencher", "Pinta a área com a cor principal"),
+            (5, "Máscara", "A área vira a máscara da camada escolhida"),
+            (6, "Cortar aqui", "Corta a imagem inteira na caixa da seleção"),
+            (7, "Inverter", "Escolhe o contrário (Ctrl+Shift+I)"),
+            (8, "", "Desmarcar (Ctrl+D)"),
+        ];
+        let size = if widgets::touch() { 14.0 } else { 12.5 };
+        let inner = bar.shrink2(vec2(6.0, 4.0));
+        let mut button = |ui: &mut Ui, k: u8, label: &str, tip: &str, at: Option<Rect>| {
+            let b = if k == 8 {
+                egui::Button::image(crate::ico::img("fechar", 14.0)).frame(false)
+            } else {
+                egui::Button::new(RichText::new(tr(label)).size(size).color(p.text)).frame(false)
+            };
+            let r = match at {
+                Some(rect) => ui.put(rect, b),
+                None => ui.add(b),
+            };
+            if r.on_hover_text(tr(tip)).clicked() {
+                act = k;
             }
-        });
+        };
+        if two {
+            // duas linhas de quatro, do mesmo tamanho: mexer na camada | a seleção
+            let w = ((inner.width() - 3.0 * 4.0) / 4.0).floor();
+            for (i, (k, label, tip)) in items.iter().enumerate() {
+                let (row, col) = ((i / 4) as f32, (i % 4) as f32);
+                let rect = Rect::from_min_size(pos2(inner.min.x + col * (w + 4.0), inner.min.y + 1.0 + row * 32.0), vec2(w, 30.0));
+                button(ui, *k, label, tip, Some(widgets::mirror(rect, inner)));
+            }
+        } else {
+            ui.allocate_new_ui(egui::UiBuilder::new().max_rect(inner).layout(egui::Layout::left_to_right(Align::Center)), |ui| {
+                ui.spacing_mut().item_spacing.x = 13.0;
+                for (k, label, tip) in items {
+                    if matches!(k, 4 | 7) {
+                        // separa os grupos: mexer na camada | a seleção
+                        ui.add(egui::Separator::default().vertical().spacing(0.0));
+                    }
+                    button(ui, k, label, tip, None);
+                }
+            });
+        }
         match act {
             1 => self.selection_to_layer(),
             2 => self.cut_to_layer(),

@@ -109,7 +109,14 @@ impl Settings {
             let _ = std::fs::create_dir_all(d);
         }
         let text = serde_json::to_string_pretty(self).map_err(|e| e.to_string())?;
-        std::fs::write(&p, text).map_err(|e| format!("não foi possível salvar a configuração da IA: {e}"))
+        std::fs::write(&p, text).map_err(|e| format!("não foi possível salvar a configuração da IA: {e}"))?;
+        // Linux: só o próprio usuário lê o arquivo (a chave vai nele)
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600));
+        }
+        Ok(())
     }
 
     pub fn has_key(&self) -> bool {
@@ -292,6 +299,34 @@ fn unprotect(data: &[u8]) -> Result<Vec<u8>, String> {
     dpapi(data, false)
 }
 
+/// Linux: sem DPAPI, a chave é misturada com um segredo desta máquina (`/etc/machine-id` e o usuário) e um sal novo a
+/// cada gravação, para não ficar legível se o `ia.json` for copiado para outro lugar; o arquivo já é só do usuário (0600).
+#[cfg(not(windows))]
+fn dpapi(data: &[u8], encrypt: bool) -> Result<Vec<u8>, String> {
+    use sha2::{Digest, Sha256};
+    let machine = std::fs::read_to_string("/etc/machine-id").unwrap_or_default();
+    let user = std::env::var("USER").unwrap_or_default();
+    let (salt, body): (Vec<u8>, &[u8]) = if encrypt {
+        let seed = format!("{:?}|{}|{}", std::time::SystemTime::now(), std::process::id(), crate::tools::temp_tag());
+        (Sha256::digest(seed.as_bytes())[..16].to_vec(), data)
+    } else {
+        if data.len() < 16 {
+            return Err("a chave salva está corrompida; informe de novo.".into());
+        }
+        (data[..16].to_vec(), &data[16..])
+    };
+    let mut out = if encrypt { salt.clone() } else { Vec::new() };
+    for (i, chunk) in body.chunks(32).enumerate() {
+        let mut h = Sha256::new();
+        h.update(format!("conver|{machine}|{user}|{i}|").as_bytes());
+        h.update(&salt);
+        let pad = h.finalize();
+        out.extend(chunk.iter().zip(pad.iter()).map(|(a, b)| a ^ b));
+    }
+    Ok(out)
+}
+
+#[cfg(windows)]
 fn dpapi(data: &[u8], encrypt: bool) -> Result<Vec<u8>, String> {
     use windows::Win32::Foundation::{HLOCAL, LocalFree};
     use windows::Win32::Security::Cryptography::{CRYPT_INTEGER_BLOB, CRYPTPROTECT_UI_FORBIDDEN, CryptProtectData, CryptUnprotectData};

@@ -1,2659 +1,2953 @@
-1|✔ Model {} siap di komputer ini.
-2|Model {} diunduh sekali, saat pertama kali digunakan (tanda tangannya diperiksa).
-3|tidak dapat mengunduh {label} ({e}).
-4|Dibatalkan.
-5|unduhan terhenti ({e}).
-6|{label} yang diunduh tidak cocok dengan tanda tangan yang dipublikasikan; tidak ada yang diubah. Coba lagi.
-7|onnxruntime.dll tidak ditemukan (folder bin).
-8|tidak dapat memuat model: {e}
-9|tidak dapat menyimpan pengaturan AI: {e}
-10|kunci yang disimpan rusak; masukkan lagi.
-11|isi model AI di Pengaturan → Kecerdasan buatan.
-12|atur kunci API di Pengaturan → Kecerdasan buatan.
-13|AI menolak kunci (galat {code}): {msg}
-14|model atau alamat tidak ditemukan (galat 404): {msg}
-15|alamat ini tidak menerima permintaan AI (galat 405): pastikan ini alamat API, bukan halaman situs. {}
-16|batas penggunaan AI tercapai (galat 429): {msg}
-17|galat AI {code}: {msg}
-18|tidak dapat menghubungi AI di {url}: {e}
-19|jawaban AI tidak valid.
-20|AI tidak mengembalikan teks.
-21|galat {} saat meminta daftar model
-22|ya
-23|CLAP — suara (118 MB)
-24|CLAP — teks (127 MB)
-25|CLAP — kosakata (2 MB)
-26|kosakata tidak valid.
-27|ffmpeg tidak ditemukan.
-28|file tidak memiliki audio.
-29|kegagalan AI: {e}
-30|isi setidaknya dua opsi.
-31|suara terlalu pendek untuk punya ritme.
-32|tidak ditemukan ritme di suara ini.
-33|Gambar
-34|Hapus latar
-35|Hapus latar foto dengan AI, di PC Anda dan tanpa internet.
-36|Lihat saja
-37|Pertahankan
-38|Buang
-39|Hapus objek
-40|Isi (AI)
-41|Ukuran kuas
-42|Urungkan sapuan terakhir
-43|Hapus semua sapuan
-44|Lihat aslinya
-45|Buang yang saya tandai
-46|Latar baru
-47|Transparan
-48|Putih
-49|Hitam
-50|Warna
-51|Yang dilakukan
-52|"Hanya yang saya tandai" tidak menghapus latar: yang hilang hanya yang Anda cat dengan "Buang", "Hapus objek" atau "Isi (AI)".
-53|Hapus latar
-54|Hanya yang saya tandai
-55|Temukan objek
-56|Otomatis: latar satu warna (logo, ikon, gambar) dihapus berdasarkan warna; foto, dengan AI.
-57|Otomatis
-58|AI (foto)
-59|Warna latar
-60|Potongan
-61|Normal
-62|Rinci (lambat)
-63|Mengunduh model (224 MB) pada pemakaian pertama.
-64|Penyesuaian halus
-65|Bagian dalam objek
-66|Pada gambar garis, "Pertahankan" menyimpan bagian gelap di dalam; "Buang" membuat lubang, seperti tengah huruf O. Jika garis tepi memiliki celah, lukis "Pertahankan" di atasnya untuk menutupnya.
-67|Tepi
-68|Tegas
-69|Halus (rambut, bulu)
-70|Presisi
-71|Lebih tinggi memotong lebih banyak (hanya yang pasti subjek); lebih rendah mempertahankan lebih banyak (bayangan, helai rambut).
-72|Atur tepi
-73|Positif menebalkan potongan; negatif menipiskan.
-74| px
-75|Haluskan tepi
-76|Tepi halus, tanpa "tangga"
-77|Kembali ke bawaan
-78|"Isi (AI)" mengunduh model LaMa (208 MB) pada pemakaian pertama.
-79|"Hapus objek" mengunduh model SlimSAM pada pemakaian pertama.
-80|tidak ada tanda pada gambar ini.
-81|tidak dapat menyimpan: {e}
-82|latar dihapus • {kept:.0}% gambar dipertahankan
-83|Tambahkan gambar untuk memulai.
-84|Cat yang harus tetap ada
-85|Cat yang harus hilang
-86|Klik objek untuk menghapusnya
-87|Cat yang harus dihapus dan diisi AI
-88|Memperbarui pratinjau…
-89|model penghapus latar tidak ditemukan (folder modelos).
-90|Potongan rinci memakai model AI lain (BiRefNet, 224 MB, diunduh pada pemakaian pertama). Lebih baik untuk rambut dan tangan bergerak, tetapi jauh lebih lambat: sekitar 15 detik per foto di PC biasa, dibanding 1 sampai 2 detik untuk potongan normal.
-91|respons model tidak terduga.
-92|Reels
-93|Kotak berwarna
-94|Satu kata sekaligus
-95|Muncul
-96|Klasik
-97|Pita gelap
-98|file tidak memiliki video.
-99|tidak ada ucapan di video.
-100|tidak dapat menyimpan subtitel: {e}
-101|{} kata • {}
-102|ffmpeg gagal
-103|Video
-104|Begini tampilan subtitel di video Anda
-105|Menyiapkan…
-106|Klik kanan untuk menghapus gaya ini.
-107|Animasi:
-108|Sorot kata demi kata
-109|Efek:
-110|Kata berwarna
-111|Kotak
-112|Lompatan
-113|Warna:
-114|Teks
-115|Sorotan
-116|Garis tepi
-117|Posisi:
-118|Atas
-119|Di tengah
-120|Bawah
-121|Kata bersama:
-122|Huruf besar
-123|Pengaturan lainnya
-124|Fon:
-125|Tebal
-126|Miring
-127|Ukuran:
-128|Garis tepi:
-129|Bayangan:
-130|Pita di belakang:
-131|Horizontal:
-132|Vertikal:
-133|Simpan gaya:
-134|nama gaya
-135|Simpan
-136|Transkripsikan video
-137|Mentranskripsi…
-138|{} kata
-139|Kesalahan.
-140|Buka subtitel…
-141|✖ tidak ada kalimat di berkas.
-142|✔ {} kalimat
-143|✖ tidak dapat membaca subtitel: {e}
-144|Simpan .srt…
-145|✔ Tersimpan: {}
-146|✖ tidak dapat menyimpan: {e}
-147|Tambahkan video untuk memulai.
-148|Transkripsikan video (atau buka subtitel .srt) untuk melihat dan memperbaiki kalimat di sini.
-149|Perbaiki teks dan waktu setiap kalimat. Klik nomornya untuk melihat kalimat di pratinjau.
-150|Hapus kalimat
-151|Kalimat baru setelah ini
-152|{n} kalimat  •  {words} kata
-153|Subtitel
-154|Beri subtitel video dengan Whisper, di PC Anda dan luring: tanamkan langsung atau tinjau teksnya dulu, sebagai baris biasa atau animasi kata demi kata.
-155|✖ tidak ada ucapan di video.
-156|✔ {} kalimat. Perbaiki yang perlu lalu tanamkan ke video.
-157|Mode:
-158|Tinjau teks dulu
-159|Mentranskripsi video yang dipilih dan menampilkan kalimat untuk Anda perbaiki sebelum ditanamkan.
-160|Mentranskripsi dan menanamkan subtitel ke semua video dalam daftar, tanpa berhenti.
-161|Bahasa lisan:
-162|Model:
-163|Klik atau seret di pratinjau untuk mengubah posisi.
-164|Simpan juga subtitel (.ass)
-165|Tanamkan ke video
-166|Beri subtitel
-167|kosakata tidak valid: {e}
-168|AI tidak mengembalikan vektor yang diharapkan.
-169|tidak dapat membaca bingkai video.
-170|tidak dapat membuka gambar: {e}
-171|item tidak punya teks.
-172|Dropbox
-173|Google Drive
-174|tidak ada OneDrive, Google Drive, atau Dropbox di PC ini (pasang aplikasi layanannya lalu masuk).
-175|layanan tidak dikenal.
-176|folder {} tidak ditemukan di PC ini: pasang aplikasinya dan masuk ke akun Anda.
-177|tidak dapat membuat {}: {e}
-178|webhook membalas galat {}: {}
-179|tidak dapat memanggil webhook: {}
-180|{} item terkirim (respons {})
-181|{} file terkirim
-182|potongan {}: "{}" tidak valid (gunakan detik atau 1:30).
-183|potongan {}: diharapkan objek dengan "start" dan "end".
-184|potongan {}: kolom tidak dikenal "{}".
-185|potongan {}: "start" tidak ada.
-186|potongan {}: akhir harus setelah awal.
-187|potongan {}: "action" harus "keep" atau "remove".
-188|JSON tidak valid: {}
-189|kolom tidak dikenal "{}".
-190|daftar "cuts" tidak ada.
-191|daftar "cuts" kosong.
-192|"output" harus "together" atau "separate".
-193|"precise" harus true atau false.
-194|"mode" harus "fast", "precise", atau "smart".
-195|tidak dapat membaca {}: {}
-196|pengenalan suara tidak merespons: {e}
-197|Menyiapkan model…
-198|Mengunduh model… {:.0}%
-199|tidak ada port kosong untuk pengenalan suara.
-200|tidak dapat memulai pengenalan suara: {e}
-201|pengenalan suara tertutup saat memuat model.
-202|pengenalan suara terlalu lama untuk mulai.
-203|Mendengarkan… bicaralah dengan bebas.
-204|Berhenti: {e}
-205|Berhenti.
-206|{size} • {}
-207|lembar tidak ditemukan (seluruh foto)
-208|320 kbps
-209|192 kbps
-210|128 kbps
-211|yt-dlp tidak ditemukan (seharusnya ada di folder bin).
-212|ffmpeg tidak ditemukan (seharusnya ada di folder bin).
-213|Terbaik
-214|tidak dapat menjalankan yt-dlp: {e}
-215|Memproses dengan ffmpeg…
-216|{prefix}Mengunduh: {title}   {speed}
-217|video ini tidak punya gambar sampul.
-218|situs ini meminta login. Di "Login peramban", pilih peramban tempat Anda sudah login ke situs itu, lalu coba lagi.
-219|unduhan gagal.
-220|Edit gambar
-221|Ubah gambar dengan AI di PC Anda: minta, cat, atau buat variasi.
-222|Kuas
-223|Cara mengedit:
-224|Minta perubahan
-225|Lukis dan minta
-226|Variasikan gambar
-227|Yang diubah
-228|mis.: jadikan malam dengan langit berbintang; ganti kemeja dengan yang biru; hapus orang di latar
-229|Yang diletakkan di area lukisan
-230|mis.: topi jerami; jendela; bunga merah
-231|Seperti apa hasilnya
-232|mis.: adegan yang sama di musim gugur; gaya cat air
-233|Z-Image Turbo (terbaik)
-234|SDXL Lightning
-235|Cepat
-236|Seberapa banyak berubah:
-237|Sedikit
-238|Sedang
-239|Banyak
-240|Kualitas:
-241|Cepat
-242|Lebih baik (lebih lambat)
-243|Berapa:
-244|Bahasa:
-245|Terjemahkan permintaan ke bahasa Inggris dengan AI yang dikonfigurasi
-246|FLUX.2 klein 4B
-247|✔ Siap di komputer ini.
-248|Diunduh sekali, pada pengeditan pertama ({}).
-249|Memakai model edit {what}; hanya mengubah yang Anda minta dan mempertahankan sisanya. Beberapa menit per gambar.
-250|Hanya area yang dilukis yang berubah; sisa gambar tetap sama.
-251|Membuat gambar baru yang mirip aslinya: "Sedikit" mempertahankan hampir semuanya, "Banyak" cukup mengubahnya.
-252|Hasil
-253|Klik untuk membuka
-254|Lanjutkan mengedit yang ini
-255|Edit
-256|Menerjemahkan permintaan…
-257|Permintaan dalam bahasa Inggris: {t}
-258|Tanpa terjemahan ({e}); teks dipakai apa adanya.
-259|Mengedit…
-260|✔ {} gambar di {}
-261|Siap.
-262|AI sedang mengedit…
-263|File
-264|Ganti nama massal
-265|Ganti nama banyak file sekaligus. Periksa nama baru sebelum menerapkan; bisa dibatalkan.
-266|Nama baru
-267|Tambahkan file untuk melihat nama baru.
-268|→ {n}   ({why})
-269|Nama dasar:
-270|kosong = pertahankan nama saat ini
-271|Ganti teks:
-272|cari
-273|dengan
-274|ganti
-275|Tambahkan:
-276|sebelum (awalan)
-277|sesudah (akhiran)
-278|Penomoran:
-279|Beri nomor
-280|mulai dari
-281|digit
-282|pemisah
-283|Huruf:
-284|huruf kecil
-285|HURUF BESAR
-286|Ekstensi (.jpg, .mp4…) selalu dipertahankan. File diganti namanya di folder yang sama.
-287|{changed} file akan diganti namanya.
-288|Ganti nama
-289|✔ {} file diganti namanya.
-290|Urungkan
-291|Nama asli dipulihkan.
-292|Pembuat Kode QR
-293|Buat Kode QR dari tautan, teks, Wi-Fi, atau kontak, lalu simpan sebagai gambar PNG.
-294|Isi
-295|https://… atau teks apa pun
-296|Tempel
-297|Templat Wi-Fi
-298|Di templat Wi-Fi, ganti NomeDaRede dan SenhaDaRede dengan data jaringan Anda.
-299|Warna:
-300|Koreksi kesalahan:
-301|Rendah
-302|Sedang
-303|Tinggi
-304|Koreksi tinggi membuat kode lebih padat, tetapi tetap terbaca meski kotor atau kusut.
-305|Pratinjau
-306|Ketik sesuatu untuk membuat
-307|Simpan PNG…
-308|Kode QR
-309|✔ Disimpan di {}
-310|Salin gambar
-311|✔ Disalin; tempel dengan Ctrl+V.
-312|Riwayat
-313|Konversi dan unduhan terakhir di Conver.
-314|Ya, hapus
-315|Batal
-316|Hapus riwayat
-317|Belum ada apa-apa di sini
-318|File yang Anda konversi atau unduh muncul di daftar ini.
-319|{} → {out}
-320|file sudah tidak ada
-321|Tampilkan di folder
-322|Buka
-323|Tambahkan PDF untuk melihat halamannya.
-324|Seret halaman untuk mengubah urutan. ⟲ ⟳ memutar dan × menghapus.
-325|Batalkan semua
-326|Putar semua ⟳
-327|{}  •  hlm. {page}
-328|Putar ke kiri
-329|Putar ke kanan
-330|Hapus halaman
-331|{} halaman di PDF baru{}. Aslinya tidak diubah.
-332|, {removed} dihapus
-333|Gabungkan PDF
-334|Gabungkan beberapa PDF menjadi satu, sesuai urutan daftar.
-335|Gabungkan
-336|Pisahkan PDF
-337|Ambil halaman tertentu (mis.: 1-3, 7) atau simpan setiap halaman sebagai PDF tersendiri.
-338|Pisahkan
-339|Kompres PDF
-340|Perkecil PDF dengan mengompres ulang gambar di dalamnya (foto, halaman pindaian).
-341|Kompres
-342|PDF ke gambar
-343|Simpan halaman PDF sebagai gambar PNG atau JPG.
-344|Konversi
-345|Lindungi PDF dengan kata sandi
-346|Tetapkan kata sandi untuk membuka PDF dan pilih apakah boleh dicetak atau disalin.
-347|Lindungi
-348|Hapus kata sandi PDF
-349|Hapus kata sandi dari PDF milik Anda (Anda perlu tahu kata sandi saat ini).
-350|Hapus kata sandi
-351|PDF dapat dicari (OCR)
-352|Mengenali teks PDF pindaian dengan OCR Windows: lalu Anda bisa mencari, memilih, dan menyalinnya.
-353|Kenali teks
-354|Atur halaman
-355|Ubah urutan, putar, dan hapus halaman PDF sambil melihat gambar mininya.
-356|Simpan PDF
-357|Tabel PDF ke Excel
-358|Ambil tabel dari PDF (termasuk hasil pindai) ke lembar Excel atau CSV, dengan angka yang siap dijumlahkan.
-359|Ekstrak tabel
-360|Nama PDF:
-361|PDF akhir akan berisi {total_pages} halaman. Gunakan ↑ dan ↓ untuk mengubah urutan.
-362|Ambil halaman
-363|Satu halaman per file
-364|Halaman:
-365|"10-" = dari 10 sampai akhir
-366|Halaman disimpan di folder <nama PDF>_paginas.
-367|PDF yang dipilih berisi {n} halaman.
-368|Tingkat:
-369|Ringan
-370|Kuat
-371|Ringan = hampir tanpa kehilangan  •  Kuat = gambar hingga 1200 px, jauh lebih kecil. Teks tidak kehilangan kualitas.
-372|Format:
-373|Resolusi:
-374|96 dpi (layar)
-375|150 dpi
-376|300 dpi (cetak)
-377|kosong = semua  •  mis.: 1-3, 7
-378|Kata sandi:
-379|hanya jika PDF memilikinya
-380|Gambar disimpan di folder <nama PDF>_imagens.
-381|Ulangi kata sandi:
-382|kata sandi tidak cocok
-383|Izinkan:
-384|Mencetak
-385|Menyalin teks
-386|Kata sandi pemilik:
-387|membuka semuanya bagi yang mengetahuinya
-388|Simpan kata sandi: tanpanya PDF tidak bisa dibuka.
-389|Kata sandi saat ini:
-390|Gunakan hanya pada PDF milik Anda atau yang boleh Anda ubah.
-391|Simpan sebagai:
-392|Excel (.xlsx)
-393|Yang diambil:
-394|Hanya tabel
-395|Seluruh halaman, dalam kolom
-396|Setiap halaman dibaca oleh OCR Windows, jadi juga bekerja dengan PDF hasil pindai. Di Excel, setiap halaman menjadi satu lembar dan angka (1.234,56 atau 1,234.56) menjadi angka sungguhan.
-397|Tabel dengan sel gabungan atau teks yang terpotong ke beberapa baris mungkin perlu dirapikan di lembar kerja.
-398|Bahasa teks:
-399|Otomatis (bahasa Windows)
-400|Halaman berteks:
-401|Lewati
-402|Kenali lagi
-403|Tampilan PDF tidak berubah: teks yang dikenali ada di lapisan tak terlihat di atas halaman.
-404|Tidak dapat membaca PDF yang dipilih (mungkin rusak atau dilindungi).
-405|{} PDF
-406|{n} halaman • {}
-407|Folder pantauan
-408|Pilih folder: semua yang masuk ke sana dikonversi otomatis selama Conver terbuka.
-409|Folder:
-410|belum dipilih
-411|Pilih…
-412|Folder yang dipantau
-413|Yang dilakukan:
-414|Konversi ke:
-415|Proses juga file yang sudah ada di folder
-416|Hasil masuk ke subfolder "{}". File asli tidak diubah.
-417|Memantau…
-418|Mulai memantau
-419|Klik "Batal" untuk berhenti memantau.
-420|semua
-421|opsional
-422|Perekam audio
-423|✔ Rekaman disimpan: {}  ({info})
-424|Rekam mikrofon (atau input audio lain di PC) langsung ke MP3, WAV, atau M4A.
-425|✖ Perekaman berhenti: {e}
-426|Mikrofon:
-427|mencari mikrofon…
-428|tidak ada input audio
-429|Muat ulang daftar
-430|WAV (tanpa kehilangan)
-431|Simpan di:
-432|Folder rekaman
-433|●  Merekam
-434|Menguji mikrofon (tidak ada yang direkam)
-435|Siap merekam
-436|Trek rekaman terakhir.
-437|Gunakan "Uji mikrofon" untuk melihat level sebelum merekam.
-438|⚠ Tidak ada suara dari input ini. Hentikan dan pilih mikrofon lain dari daftar.
-439|■  Berhenti
-440|●  Rekam
-441|Hentikan uji
-442|Uji mikrofon
-443|Dengarkan
-444|Tips: jika daftar kosong, periksa di Pengaturan Windows › Privasi › Mikrofon bahwa aplikasi boleh memakai mikrofon.
-445|papan klip tidak berisi gambar.
-446|Teks dari gambar (OCR)
-447|Baca teks dari tangkapan layar, foto dokumen, dan papan nama dengan pengenalan bawaan Windows, tanpa internet.
-448|Teks yang ditemukan
-449|Simpan .txt
-450|Salin
-451|✔ Teks disalin.
-452|Klik "Baca teks" untuk mengenali teks pada gambar ini.
-453|Tidak ada teks pada gambar ini.
-454|Teks muncul di sini. Anda bisa memperbaikinya sebelum menyalin.
-455|Tangkapan layar:
-456|Tempel gambar (Ctrl+V)
-457|ambil tangkapan layar dengan Win+Shift+S lalu tempel di sini
-458|Belum ada bahasa OCR yang terpasang di Windows. Pasang di Pengaturan › Waktu & bahasa › Bahasa.
-459|Bahasa lain: Pengaturan Windows › Waktu & bahasa › Bahasa › tambahkan bahasa dengan "Pengenalan karakter optik".
-460|Baca teks
-461|[{}/{n}] Membaca {name}…
-462|✔ {name}   {lines} baris
-463|✖ {name}: {e}
-464|Selesai: {ok} dari {n} gambar.
-465|Informasi file
-466|Lihat detail gambar, video, audio, dan PDF: resolusi, durasi, codec, kamera, lokasi foto, dan lainnya.
-467|Tambahkan atau seret file untuk melihat informasinya.
-468|Salin semua
-469|✔ Informasi disalin.
-470|Lihat di peta
-471|⚠ Foto ini berisi lokasi tempat foto diambil. Gunakan "Hapus metadata" sebelum membagikannya.
-472|Audio dan video
-473|Transkripsi / subtitel
-474|Ubah ucapan di audio dan video menjadi teks dan subtitel (SRT/VTT) dengan Whisper, di PC Anda dan tanpa internet.
-475|Terjemahkan ke bahasa Inggris
-476|Teks (.txt)
-477|Subtitel (.srt)
-478|Subtitel web (.vtt)
-479|Subtitel .srt memakai nama yang sama dengan video: Tanamkan subtitel dan pemutar menemukannya sendiri.
-480|Transkripsikan
-481|Lagu
-482|Pisahkan vokal dan instrumental
-483|Hapus vokal dari lagu (karaoke) atau pisahkan vokal dengan kecerdasan buatan, di PC Anda.
-484|Simpan:
-485|MP3 320 kbps
-486|Butuh sekitar 15 hingga 30 detik per menit musik, tergantung komputer.
-487|Pisahkan
-488|Pilih jendela
-489|❚❚  DIJEDA
-490|●  REC
-491|Jendela diminimalkan atau sudah ditutup.
-492|Memuat pratinjau…
-493|Rekam layar
-494|Rekam seluruh layar, satu monitor, jendela, atau area sebagai MP4, dengan atau tanpa mikrofon.
-495|Rekam:
-496|Seluruh layar
-497|Satu monitor
-498|Satu jendela
-499|Satu area
-500|Dengan lebih dari satu monitor, "Seluruh layar" merekam semuanya bersama. Untuk merekam satu saja, pilih "Satu monitor".
-501|Monitor:
-502|tidak ada monitor
-503|Monitor
-504|Jendela:
-505|tidak ada jendela
-506|Area (px):
-507|Lebar
-508|Tinggi
-509|Ringan (berkas lebih kecil)
-510|Resolusi maksimal:
-511|Asli
-512|Bingkai per detik:
-513|Tanpa audio (mencari mikrofon…)
-514|Tanpa audio
-515|Opsi:
-516|Tampilkan kursor
-517|Minimalkan Conver saat mulai
-518|❚❚  Dijeda
-519|▶  Lanjutkan
-520|❚❚  Jeda
-521|Tonton
-522|Untuk menjeda atau berhenti, kembali ke Conver (tetap di bilah tugas). Bagian yang dijeda digabung menjadi satu MP4.
-523|Preset
-524|Pengaturan favorit Anda, siap dipakai dengan satu klik, dari baris perintah, atau oleh agen AI (MCP).
-525|Belum ada preset. Buat yang pertama di bawah.
-526|Hapus
-527|Tutup formulir
-528|+ Preset baru
-529|Pulihkan preset bawaan
-530|Nama:
-531|Deskripsi:
-532|Alat:
-533|Simpan preset
-534|✔ Preset disimpan: {}
-535|Baris perintah: conver-cli preset "{}" file…
-536|Gunakan preset
-537|Memakai: {}
-538|Selesai: {} ok, {} gagal.
-539|Disimpan di: {}
-540|utama
-541|Hapus objek
-542|Cat di atas yang ingin dihapus dan AI mengisi latarnya.
-543|✖ tidak dapat membuka gambar: {e}
-544|✔ Selesai. Warnai lagi untuk terus menghapus atau simpan gambarnya.
-545|AI sedang mengisi…
-546|Cat yang ingin dihapus. Roda mouse memperbesar; spasi atau tombol tengah menggeser gambar.
-547|Simpan gambar
-548|Kembali ke aslinya
-549|Menghapus…
-550|Teks ke suara
-551|Ubah teks dan subtitel menjadi narasi dengan suara alami, di PC Anda dan luring.
-552|Kosongkan
-553|Buka berkas…
-554|Teks dan subtitel
-555|{n} karakter  •  ~{} ucapan
-556|Ketik atau tempel teks di sini (atau seret .txt atau subtitel .srt ke jendela).
-557|Suara:
-558|{} (Kokoro)
-559|Kecepatan:
-560|Lambat
-561|Sangat cepat
-562|✔ Suara siap di komputer ini.
-563|Suara Kokoro: lebih alami. Model (92 MB) diunduh sekali, saat pertama dipakai (tanda tangan diperiksa).
-564|Suara (sekitar 63 MB) diunduh sekali, saat pertama kali dipakai (tanda tangannya diperiksa).
-565|Buat narasi
-566|Buat gambar
-567|Jelaskan sebuah gambar dan AI membuatnya di PC Anda dengan kartu grafis. Luring dan tanpa batas.
-568|Isi gambar
-569|mis.: kabin kayu di hutan bersalju saat matahari terbenam, cahaya hangat di jendela
-570|Diunduh sekali, saat membuat gambar pertama ({}).
-571|Paling paham permintaan panjang, tangan, dan wajah, serta bisa menulis teks di gambar. Paling lambat: beberapa menit per gambar (768 px pada kualitas cepat, 1024 px pada yang lebih baik).
-572|Gambar 1024 px yang detail; sekitar 2 menit per gambar di kartu grafis biasa.
-573|Gambar 512 px dalam beberapa detik, untuk kartu grafis lemah; lebih sering salah pada tangan, wajah, dan teks.
-574|{}  {state}
-575|Hindari:
-576|opsional: yang tidak boleh muncul
-577|Persegi
-578|Potret
-579|Lanskap
-580|Model lebih memahami permintaan berbahasa Inggris. Dengan AI yang diatur di Pengaturan, Conver menerjemahkan sendiri.
-581|Memakai kartu grafis (Vulkan). Sebelum gambar pertama, model butuh beberapa detik untuk dimuat; model 1024 px butuh kartu 6 GB atau lebih.
-582|Buat
-583|Membuat…
-584|Dikte langsung
-585|Bicaralah dan teks muncul di layar saat Anda berbicara, dengan Whisper di PC Anda. Untuk dikte, subtitel langsung, atau catatan.
-586|Cepat (82 MB)
-587|Seimbang (264 MB, lebih lambat)
-588|Teks muncul dengan jeda 1–2 detik; saat jeda bicara, kalimat dikonfirmasi. Tidak ada yang keluar dari komputer Anda.
-589|●  Mendengarkan
-590|Berhenti
-591|●  Mulai dikte
-592|Teks dikte muncul di sini. Anda bebas mengeditnya.
-593|… {partial}
-594|✔ Disalin.
-595|Memuat…
-596|tidak dapat membaca halaman pertama.
-597|Gambar, video, dan PDF
-598|Tanda air
-599|Logo atau teks Anda di banyak gambar, video, dan PDF sekaligus.
-600|Tambahkan berkas untuk melihat pratinjau.
-601|Tanda:
-602|Logo (gambar)
-603|Logo:
-604|Pilih gambar…
-605|PNG, JPG, WEBP
-606|PNG dengan latar transparan paling bagus.
-607|Teks:
-608|mis.: © Nama Anda 2026
-609|Diagonal, di tengah
-610|Opasitas:
-611|Margin:
-612|Gambar dan PDF tetap berkualitas sama; video dienkode ulang dengan tanda (audio disalin).
-613|Terapkan
-614|Foto dan video
-615|Buramkan wajah
-616|Temukan dan sembunyikan wajah di foto dan video, di PC Anda.
-617|Tambahkan foto atau video untuk melihat pratinjau.
-618|Sembunyikan dengan:
-619|Buram
-620|Piksel
-621|Pita hitam
-622|Sensitivitas:
-623|Lebih sensitif menemukan wajah kecil, menyamping, atau gelap, tetapi bisa menandai yang bukan wajah.
-624|{n} wajah di pratinjau
-625|Video dianalisis bingkai demi bingkai (suara disalin); video 1080p berdurasi 1 menit butuh sekitar 1–2 menit.
-626|Sembunyikan wajah
-627|Warna dan buram
-628|Buat video menjadi hitam putih, buram, atau berwarna lain dengan mengatur kecerahan, kontras, dan saturasi.
-629|Kecerahan:
-630|Kontras:
-631|Saturasi:
-632|Atur ulang
-633|Filter:
-634|Buram:
-635|Bingkai pratinjau:
-636|Suara video tetap sama. Untuk mengubah sebagian saja, potong bagian itu terlebih dahulu.
-637|Tambahkan video untuk melihat pratinjau.
-638|Terapkan penyesuaian
-639|Subtitel, video, dan audio
-640|Terjemahkan dan sulih suara
-641|Terjemahkan subtitel ke bahasa lain dan, jika mau, sulih suarakan video dengan suara alami, semuanya di PC Anda dan luring.
-642|Terjemahkan ke:
-643|Jangan terjemahkan (hanya sulih suara)
-644|Sulih suara:
-645|Buat ucapan dengan suara alami
-646|Belum ada suara untuk sulih suara dalam bahasa ini; subtitel terjemahan tetap disimpan.
-647|Suara asli:
-648|Setiap kalimat masuk pada waktu subtitelnya; jika tidak muat, dipercepat (paling banyak 1,5×). Video dengan nama yang sama dengan subtitel mendapat sulih suara; tanpa video, dibuat MP3.
-649|Video dan audio tanpa subtitel ditranskripsi dulu (Whisper). Terjemahan dibuat oleh AI lokal kecil: periksa nama dan istilah teknis.
-650|Terjemahkan
-651|Foto dokumen
-652|Pindai dokumen
-653|Foto selembar kertas menjadi dokumen lurus dan bersih, dalam PDF atau gambar.
-654|Tambahkan foto dokumen untuk melihat pratinjau.
-655|Pembersihan:
-656|Dokumen (hitam putih)
-657|Skala abu-abu
-658|Potong:
-659|Temukan lembar dan luruskan
-660|Seluruh foto
-661|PDF (semua dalam satu file)
-662|Satu halaman per foto, sesuai urutan daftar (pakai ↑ dan ↓ untuk mengubahnya).
-663|Paling bagus jika seluruh lembar ada di foto, di atas meja yang lebih gelap dari kertas.
-664|⚠ Lembar tidak ditemukan di foto ini: hanya akan dibersihkan, tanpa dipotong.
-665|Pindai
-666|{n} halaman
-667|tidak ada
-668|Vertikal otomatis
-669|Ubah video horizontal menjadi vertikal untuk Reels, Shorts, dan TikTok dengan mengikuti wajah pembicara, bukan selalu memotong bagian tengah.
-670|9:16 (Reels, Shorts, TikTok)
-671|4:5 (feed)
-672|Mengikuti:
-673|Halus
-674|Kamera diam selama wajah di tengah dan mengikuti saat wajah keluar; saat ganti adegan, langsung melompat. Tanpa wajah, tetap di tengah. Hasil selebar 1080 px, dengan audio asli.
-675|Buat vertikal
-676|Video dan audio
-677|Momen terbaik
-678|AI mendengarkan video panjang (podcast, siaran langsung, kelas) dan memilih bagian terkuat untuk dijadikan klip, masing-masing dengan judul.
-679|Berapa momen:
-680|Durasi tiap momen:
-681|AI yang memilih:
-682|Lokal (tanpa internet)
-683|Yang di Pengaturan
-684|Lalu:
-685|Sarankan saja (tinjau di Potong bagian)
-686|Langsung potong
-687|Ucapan ditranskripsi dengan Whisper dan dibaca per bagian ~10 menit. Momen disimpan ke <video>.cortes.json di samping video: buka video di Potong bagian untuk melihat dan menyesuaikan tiap momen di linimasa. AI lokal (1,3 GB) dan Whisper diunduh saat pertama dipakai.
-688|Cari momen
-689|Pulihkan foto
-690|Pulihkan wajah buram atau rusak di foto lama, dengan AI di PC Anda.
-691|Tambahkan foto untuk melihat pratinjau.
-692|Kekuatan:
-693|Bagian lain foto:
-694|Perbesar 2× (lebih tajam)
-695|Pertahankan ukuran
-696|Wajah diproses GFPGAN (340 MB) dan bagian lain foto dapat diperbesar dengan Real-ESRGAN. Paling baik untuk wajah menghadap depan. Disimpan sebagai PNG dengan akhiran _restaurada.
-697|Pulihkan
-698|Warnai foto
-699|Beri warna pada foto hitam putih dengan AI, di PC Anda dan tanpa internet.
-700|AI (DDColor, 206 MB) memilih warna; kecerahan dan detail tetap dari foto asli, dalam resolusi penuh. Juga bisa untuk foto berwarna (warnanya dibuat ulang).
-701|Warnai
-702|Ikon dan favicon
-703|Ikon .ico dengan semua ukuran, atau paket ikon untuk situs web.
-704|Tambahkan gambar untuk melihat pratinjau.
-705|Buat:
-706|Ikon .ico (Windows)
-707|Paket untuk situs
-708|Gambar tidak persegi:
-709|Muat utuh
-710|Potong bagian tengah
-711|Tampilannya:
-712|Folder berisi favicon.ico, PNG 16 sampai 512 px, ikon Apple, site.webmanifest, dan baris untuk ditempel di <head> situs.
-713|.ico berukuran 16, 24, 32, 48, 64, 128, dan 256 px untuk pintasan, folder, dan program. Gunakan gambar minimal 256 px.
-714|Buat ikon
-716|{} wajah
-717|tidak dapat menjalankan ffmpeg: {e}
-718|bingkai tidak valid
-719|ffmpeg berhenti menerima bingkai.
-720|ffmpeg gagal: {}
-721|tidak ada bingkai
-722|{n} bingkai • hingga {most} wajah per bingkai
-723|alur memiliki putaran (sebuah node kembali ke node sebelumnya).
-724|alur memerlukan nama.
-725|ada dua node dengan id {}.
-726|node {}: jenis tidak dikenal "{}" (lihat flow_node_types).
-727|tautan {} → {}: node {} tidak punya keluaran "{}" (punya: {}).
-728|tautan {} → {}: node {} tidak menerima masukan.
-729|tautan {} → {}: node tidak ada.
-730|GAMBAR
-731|VIDEO
-732|AUDIO
-733|UNDUHAN
-734|ALAT
-735|Berkas masukan
-736|Simpan ke folder
-737|AI: instruksi
-738|AI: nilai
-739|Saring berkas
-740|AI lokal: klasifikasi
-741|Ganti nama dengan pola
-742|Kondisi
-743|Panggil webhook
-744|Kirim ke cloud
-745|alur "{}" sudah ada dan memakai berkas yang sama. Pilih nama lain.
-746|tidak dapat menyimpan alur: {e}
-747|alur tidak ditemukan: {name}
-748|tidak dapat membuat folder kerja: {e}
-749|alur kosong.
-750|tidak ada yang masuk
-751|▶ {title}
-752|{n} item
-753|✔ {title}: {note}
-754|✖ {title}: {e}
-755|tidak ada berkas masukan (tambahkan berkas ke node atau kirim "files").
-756|{n} berkas
-757|teks kosong.
-758|{} ya, {} tidak
-759|isi nilai untuk dibandingkan.
-760|tulis setidaknya dua opsi.
-761|{n} disimpan di {}
-762|tidak ada yang dikirim
-763|{} file di {}
-764|isi alamat webhook.
-765|tulis instruksi untuk AI.
-766|   AI: {label}
-767|{label}: {e}
-768|{n} jawaban
-769|tulis kriteria penilaian.
-770|   {} {}: {reason}
-771|jenis tidak dikenal: {other}
-772|alat tidak dikenal: {name}
-773|tidak ada berkas yang sampai ke node ini.
-774|{} item, {failed} gagal
-775|{} item
-776|MASUKAN DAN KELUARAN
-777|Tambahkan node "Berkas masukan" untuk menerima berkas.
-778|Alur diubah dari luar (MCP atau program lain) dan dimuat ulang.
-779|Alur baru
-780|Otomatisasi
-781|Alur dengan nama itu sudah ada.
-782|+ Baru
-783|Gandakan
-784|salinan
-785|Ekspor
-786|Alur Conver
-787|✔ Diekspor: {}
-788|Impor
-789|✔ Diimpor: {name}
-790|Klik lagi untuk menghapus
-791|Hapus
-792|🔍  Cari node…
-793|seret berkas ke sini
-794|{k} berkas atau folder
-795|(kosong)
-796|tulis instruksi
-797|tulis kriteria
-798|tulis opsinya
-799|{n} opsi
-800|keyakinan minimum {min:.0}%
-801|Dokumen\Conver
-802|tempel alamatnya
-803|{what}: {}
-804|{what} {op} {v}
-805|semua lolos
-806|pengaturan bawaan
-807|Buat alur dengan "+ Baru".
-808|berjalan…
-809|Hapus
-810|Node ini tidak menerima masukan.
-811|Tautan itu akan membuat putaran.
-812|+  Tambah node
-813|Paskan
-814|Tampilkan seluruh alur
-815|Perbesar
-816|Perkecil
-817|Tambahkan node dengan tombol "+ Tambah node".
-818|Tarik dari titik di kanan sebuah node ke node lain untuk menghubungkannya.
-819|Tautan
-820|tidak
-821|tidak pasti
-822|Hapus tautan
-823|Tips: tombol Delete juga menghapus.
-824|Alur
-825|Deskripsi
-826|Jalankan sendiri
-827|Saat ada berkas baru di sebuah folder
-828|Ganti
-829|Bekerja saat Conver terbuka (boleh diminimalkan). Yang sudah ada di folder tidak dihitung.
-830|Pada jam tertentu
-831|HH:MM, misalnya 08:30
-832|Min
-833|Sen
-834|Sel
-835|Rab
-836|Kam
-837|Jum
-838|Sab
-839|Memakai Penjadwal Tugas Windows: berjalan meski Conver tertutup. Tanpa hari yang dipilih, berjalan setiap hari.
-840|Beri tahu saat selesai (notifikasi Windows)
-841|Cara kerja
-842|1. Tambahkan node dengan tombol "+ Tambah node" (alat, AI, penyaring).
-843|2. Tarik dari titik di kanan sebuah node ke node lain untuk menghubungkan: hasil yang satu masuk ke berikutnya.
-844|3. Klik node untuk mengaturnya; seret berkas ke jendela untuk memasukkannya ke masukan.
-845|4. Klik Jalankan alur.
-846|Node AI memakai API yang diatur di Pengaturan. Agen AI juga bisa membuat dan menjalankan alur lewat MCP (flow_save, flow_run).
-847|⚠ AI: {e}
-848|Atur AI
-849|Jenis tidak dikenal: {}
-850|Nama di papan
-851|Folder tujuan
-852|Dokumen\Conver\<alur>
-853|Dalam teks, {text} menjadi teks yang masuk dan {file} menjadi nama berkas.
-854|Hapus node
-855|Berkas dan folder
-856|Belum ada: seret berkas ke jendela atau pakai tombol di bawah.
-857|Hapus dari daftar
-858|+ Berkas…
-859|+ Folder…
-860|Dari baris perintah atau MCP, berkas yang dikirim ke flow_run menggantikan ini.
-861|▶  Jalankan alur
-862|Menjalankan “{}”…
-863|Selesai dengan {failed} node galat.
-864|Selesai: {n} hasil.
-865|Hasil eksekusi terakhir
-866|Node ini tidak berjalan pada eksekusi terakhir.
-867|Tidak ada yang sampai ke node ini.
-868|{name} ({})
-869|dan {} lagi
-870|Tidak ada yang keluar dari node ini.
-871|Tampilkan file
-872|Eksekusi terakhir
-873|Alur belum pernah dijalankan.
-874|{when}  •  {secs:.0} s
-875|{outs} hasil
-876|{outs} hasil, {bad_nodes} node galat
-877|{outs} hasil, {} berkas galat
-878|Folder
-879|Ulangi kegagalan
-880|(bawaan)
-881|(otomatis)
-882|satu per baris
-883|Gambar
-884|Audio
-885|Video
-886|Subtitel
-887|File potongan
-888|#ffffff
-889|Yang pertama di daftar
-890|Tanpa mikrofon
-891|file ini bukan alur Conver.
-892|Alur yang diimpor
-893|alur memakai node yang tidak dimiliki Conver ini: {} (perbarui Conver).
-894|Animasi (kata per kata)
-895|Warna kotak
-896|Opasitas kotak (%)
-897|Berapa banyak
-898|Hilangkan derau juga
-899|Sulih suara
-900|Efek
-901|Fon
-902|Ukuran teks
-903|Warna sorotan
-904|Simpan .ass
-905|Volume akhir
-906|Margin (%)
-907|Masker
-908|Hindari
-909|Opasitas (%)
-910|Urutan halaman
-911|Suara asli (%)
-912|Warna garis tepi
-913|Gaya siap pakai
-914|Area
-915|Seed
-916|Sensitivitas
-917|Bayangan
-918|Format
-919|Pilah ke folder
-920|Kecepatan
-921|Kekuatan
-922|Sembunyikan dengan
-923|Berkas subtitel
-924|Warna teks
-925|Terjemahkan ke
-926|Terjemahkan permintaan ke bahasa Inggris
-927|Suara
-928|Kata per baris
-929|Posisi horizontal (%)
-930|Posisi vertikal (%)
-931|Opsi (satu per baris)
-932|Yang diperiksa
-933|Presisi (%)
-934|Sesuaikan tepi (px)
-935|Haluskan tepi (px)
-936|Anti-aliasing
-937|Cara mengedit
-938|Orientasi
-939|Pembersihan
-940|Perbandingan
-941|Nilai
-942|Nama dasar
-943|Cari
-944|Ganti dengan
-945|Sebelum nama
-946|Sesudah nama
-947|Pemisah
-948|Huruf
-949|Koreksi kesalahan
-950|Pola nama
-951|Digit nomor
-952|Hitung terpisah per opsi
-953|Keyakinan minimum (%)
-954|Yang dilihat
-955|Kualitas
-956|Tingkat
-957|Bahasa
-958|Persen
-959|Pertahankan rasio
-960|Awal
-961|Akhir
-962|Durasi (dtk)
-963|Ukuran
-964|Putar (derajat)
-965|Potong presisi
-966|File potongan (JSON atau auto)
-967|Layanan
-968|Folder di cloud
-969|Alamat webhook
-970|Kirim
-971|Pesan
-972|Batas volume (dB)
-973|Jeda minimum (dtk)
-974|Ruang (dtk)
-975|Mengikuti
-976|Durasi minimum (dtk)
-977|Durasi maksimum (dtk)
-978|AI yang memilih
-979|Perbesar foto 2×
-980|Mode potong
-981|Bagian yang disimpan
-982|Bagian yang dibuang
-983|Halaman
-984|Bingkai per detik
-985|Balik horizontal
-986|Balik vertikal
-987|Pengodean
-988|Jendela
-989|Volume
-990|Tautan
-991|Ukuran akhir (MB)
-992|Unduh subtitel
-993|Lewati halaman yang sudah punya teks
-994|Detik
-995|Skala
-996|Saturasi
-997|Resolusi
-998|Ganti audio
-999|Area
-1000|Posisi
-1001|Seluruh daftar putar
-1002|Ukuran halaman
-1003|Kata sandi pemilik
-1004|Kata sandi
-1005|Musik
-1006|Mono
-1007|Model
-1008|Mikrofon
-1009|Kenyaringan target (LUFS)
-1010|Ulangi
-1011|Jenis
-1012|Pertahankan audio
-1013|Kbps
-1014|Simpan sebagai
-1015|Filter
-1016|Faktor
-1017|Setiap (dtk)
-1018|Resolusi (DPI)
-1019|Pangkas
-1020|Unduh sampul
-1021|Kontras
-1022|Login peramban
-1023|Bahasa subtitle
-1024|Format subtitle
-1025|Kecerahan
-1026|Latar
-1027|Audio (kbps)
-1028|Rasio aspek
-1029|Izinkan mencetak
-1030|Izinkan menyalin
-1031|Berkas keluaran
-1032|Nama
-1033|Instruksi untuk AI
-1034|Satu jawaban per berkas
-1035|Teruskan berkas
-1036|Simpan jawaban sebagai
-1037|Kriteria
-1038|Jenis yang diterima
-1039|Ekstensi yang diterima
-1040|Ukuran minimum (MB)
-1041|Ukuran maksimum (MB)
-1042|Pindahkan alih-alih menyalin
-1043|Simpan teks sebagai .txt
-1044|Rinci (lebih lambat)
-1045|Seimbang
-1046|Akurat
-1047|Vokal dan instrumental
-1048|Hanya vokal
-1049|Instrumental saja
-1050|Tidak ada
-1051|Hitam putih
-1052|Sepia
-1053|Balik warna
-1054|Kecil
-1055|Besar
-1056|Cerdas
-1057|Gabungkan jadi satu file
-1058|Data (JSON)
-1059|File itu sendiri
-1060|Ikon .ico
-1061|Hanya subtitel
-1062|Hanya sampul
-1063|Satu file per bagian
-1064|Audio
-1065|PDF
-1066|Teks
-1067|Suara
-1068|A4 tegak
-1069|A4 mendatar
-1070|Kiri atas
-1071|Kanan atas
-1072|Kiri bawah
-1073|Kanan bawah
-1074|Di tengah
-1075|Kiri
-1076|Kanan
-1077|Podcast (−16 LUFS)
-1078|Reels dan YouTube (−14 LUFS)
-1079|Lebar (px)
-1080|Tinggi (px)
-1081|Ukuran (MB)
-1082|Halaman PDF
-1083|Ada suara
-1084|Vertikal
-1085|Horizontal
-1086|Lebih dari
-1087|Kurang dari
-1088|Awal alur: file yang akan melewati node.
-1089|Teks yang Anda tulis, diteruskan ke node berikutnya.
-1090|Menyimpan semua yang masuk (file dan teks) ke sebuah folder.
-1091|Menyalin file ke folder OneDrive, Google Drive, atau Dropbox di PC; aplikasi layanannya mengunggah ke cloud.
-1092|Memberi tahu layanan lain (n8n, Zapier, Make, Discord) lewat URL webhook, dengan data atau file itu sendiri.
-1093|Meminta AI yang diatur di Pengaturan untuk melakukan sesuatu dengan yang masuk: mendeskripsikan, meringkas, menerjemahkan, menulis keterangan… Jawabannya diteruskan sebagai teks.
-1094|AI yang diatur memeriksa setiap item sesuai kriteria yang Anda tulis dan mengirimnya ke keluaran "ya" atau "tidak".
-1095|Hanya meloloskan file dengan jenis, ekstensi, atau ukuran yang dipilih.
-1096|Foto kertas dari ponsel menjadi dokumen yang lurus dan bersih: Conver menemukan lembarnya, meluruskannya, dan menghapus bayangan. Untuk PDF atau OCR.
-1097|Ubah gambar dengan AI di PC Anda: tulis apa yang diubah, lukis area dan katakan apa yang diletakkan di sana, atau buat versi serupa.
-1098|Memisahkan file menurut properti: orientasi, durasi, lebar, tinggi, ukuran, halaman PDF, atau ada tidaknya suara.
-1099|Menyalin file dengan nama baru: nama dasar, cari dan ganti, sebelum dan sesudah nama, huruf, dan penomoran.
-1100|Menyalin setiap file dengan nama baru dari opsi yang dipilih AI, tanggal, penghitung, atau nama aslinya.
-1101|AI di PC Anda sendiri melihat setiap gambar, mendengar setiap suara, atau membaca setiap teks lalu mengirimnya ke keluaran opsi yang paling cocok.
-1102|Konversi antara PNG, JPG, WEBP, BMP, GIF, TIFF, dan ICO.
-1103|Ubah dimensi satu atau beberapa gambar, dalam persen atau piksel.
-1104|Perkecil ukuran file dengan format tetap (JPG, PNG, WEBP…).
-1105|Pilih 1 sampai 100. JPG dan WEBP tetap formatnya; yang lain menjadi JPG (atau WEBP jika transparan).
-1106|Putar, cerminkan, atau potong gambar ke proporsi siap pakai (potongan di tengah).
-1107|Ubah kecerahan, kontras, dan saturasi atau terapkan filter. Periksa pratinjau sebelum menyimpan.
-1108|Menghapus informasi tersembunyi dari foto (EXIF, lokasi GPS, kamera, tanggal) tanpa kehilangan kualitas.
-1109|Hapus latar foto orang, produk, dan hewan dengan kecerdasan buatan, di PC Anda dan tanpa internet.
-1110|Perbesar gambar 2× atau 4× tanpa buram: kecerdasan buatan membuat ulang detailnya. Berjalan di PC Anda, tanpa internet.
-1111|Gabungkan beberapa gambar menjadi satu PDF, satu per halaman, sesuai urutan daftar.
-1112|Konversi antara MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF atau ambil audionya sebagai MP3.
-1113|Perkecil video dengan memilih tingkat kompresi atau ukuran akhir dalam MB.
-1114|Menghapus jeda dari video dan audio, menyisakan ucapan yang mengalir.
-1115|Membuat video vertikal (9:16) dengan mengikuti wajah pembicara.
-1116|AI memilih bagian terbaik video panjang dan menyimpan potongan yang disarankan.
-1117|Memulihkan wajah buram pada foto lama dengan AI.
-1118|Mewarnai foto hitam putih dengan AI.
-1119|Membuat ikon .ico atau paket ikon situs dari sebuah gambar.
-1120|Pilih awal dan akhir, atau beberapa bagian untuk disimpan dan dibuang (0:10-1:00; 2:00-3:30).
-1121|Gabungkan beberapa video menjadi satu, sesuai urutan daftar.
-1122|Percepat atau perlambat (0,25× sampai 4×). Audio ikut tanpa suara menjadi cempreng atau berat.
-1123|Bisukan video atau simpan gambar dari video pada interval tertentu.
-1124|Ubah sebagian video menjadi GIF animasi.
-1125|Putar video yang direkam miring atau potong ke 9:16 (Reels/TikTok), 1:1, 4:5, atau 16:9.
-1126|Tanam subtitel (.srt, .ass, atau .vtt) ke dalam video agar tampil di pemutar atau media sosial mana pun.
-1127|Tambahkan musik ke video, dicampur dengan suara asli atau menggantikannya.
-1128|Konversi antara MP3, WAV, FLAC, OGG, M4A, dan OPUS. Juga mengambil audio dari video.
-1129|Gabungkan beberapa lagu atau rekaman menjadi satu file, sesuai urutan daftar.
-1130|Samakan volume beberapa audio (atau video) tanpa pecah.
-1131|Hapus desis, kipas, bising jalan dan latar dari rekaman suara, di audio dan video.
-1132|Beri suara nuansa podcast dalam satu klik: lebih sedikit derau, lebih jelas dan dekat, tanpa puncak dan pada volume yang tepat.
-1133|Perkecil file audio dengan memilih bitrate.
-1134|Pasang logo atau teks pada banyak gambar, video, dan PDF sekaligus, dengan posisi dan transparansi.
-1135|Temukan dan sembunyikan wajah di foto dan video untuk menjaga privasi, di PC Anda dan luring.
-1136|Warnai di atas objek, orang, teks, atau tanda air dan AI mengisi latarnya. Di PC Anda, luring.
-1137|Unduh video dan musik dari ratusan situs lewat tautan.
-1138|Memakai preset tersimpan: alat beserta pengaturan yang Anda simpan.
-1139|hampir tidak ada ucapan di file ini: momen terbaik dipilih dari apa yang diucapkan.
-1140|AI tidak mengembalikan momen yang valid; coba lagi atau gunakan AI lain.
-1141|{} momen: {}
-1142|{} momen dipotong: {}
-1143|subtitel
-1144|7 ukuran (16 sampai 256 px)
-1145|gambar kurang dari 256 px: ukuran besar jadi buram
-1146|tidak dapat membuat folder: {e}
-1147|10 file untuk situs
-1148|gambar kurang dari 512 px: PNG besar jadi buram
-1149|jelaskan gambarnya.
-1150|tulis apa yang diubah pada gambar.
-1151|tidak dapat memulai pembuat gambar: {e}
-1152|pembuat gambar berhenti tanpa menyimpan gambar.
-1153|memori kartu grafis kurang; coba format persegi. ({why})
-1154|Tanpa potong
-1155|Balik warna
-1156|Masukkan lebar dan/atau tinggi.
-1157|Tanpa mempertahankan proporsi, masukkan lebar DAN tinggi.
-1158|{w}x{h} → {nw}x{nh}
-1159| • disimpan sebagai PNG
-1160|kualitas {q} • {}
-1161|diputar {rotate}°
-1162|dicerminkan ↔
-1163|dicerminkan ↕
-1164|potong {}
-1165|tanpa perubahan
-1166|{what} • {}×{}
-1167|metadata dihapus (rotasi kamera diterapkan pada gambar)
-1168|metadata dihapus ({})
-1169|tidak ada metadata
-1170|saturasi
-1171|{name} {v:+}
-1172|{w}x{h} → {}x{} (AI {scale}×)
-1173|Ukuran gambar
-1174|A4 tegak
-1175|A4 mendatar
-1176|{d} hari lalu
-1177|{} bulan lalu
-1178|{} tahun lalu
-1179|Tanggal foto
-1180|Pencahayaan
-1181|Bukaan
-1182|Jarak fokus
-1183|Perangkat lunak
-1184|Pembuat
-1185|Hak cipta
-1186|Lokasi (GPS)
-1187|{lat:.6}, {lon:.6}
-1188|Total kolom EXIF
-1189|Foto (EXIF)
-1190|Durasi
-1191|Bitrate total
-1192|Sampul
-1193|Media
-1194|Trek
-1195|Tag
-1196|{} ({} byte)
-1197|Diubah
-1198|Dibuat
-1199|File
-1200|Dimensi
-1201|{w} × {h} px ({mp:.1} megapiksel)
-1202|Warna
-1203| (dengan transparansi)
-1204|tidak dapat dibaca (rusak atau dilindungi)
-1205|masker harus seukuran gambar.
-1206|warnai yang harus dihapus.
-1207|tidak dapat menghubungi GitHub: {e}
-1208|tidak dapat mengakses GitHub: {e}
-1209|unduhan gagal: {e}
-1210|file yang diunduh tidak cocok dengan tanda tangan resmi; tidak ada yang diubah.
-1211|tidak dapat mengganti yt-dlp (sedang dipakai?): {e}
-1212|versi yang diunduh tidak berfungsi; versi sebelumnya dipertahankan.
-1213|Membatalkan…
-1214|Memulai…
-1215|Kesalahan tak terduga.
-1216|Portugis (Brasil) — Dora, wanita
-1217|Portugis (Brasil) — Alex, pria
-1218|Portugis (Brasil) — Santa, pria
-1219|Inggris (AS) — Heart, wanita
-1220|Inggris (AS) — Michael, pria
-1221|Spanyol (Spanyol) — Dora, wanita
-1222|Spanyol (Spanyol) — Alex, pria
-1223|Prancis — Siwis, wanita
-1224|Italia — Sara, wanita
-1225|Italia — Nicola, pria
-1226|Hindi — Alpha, wanita
-1227|Hindi — Omega, pria
-1228|suara ini tidak tersedia.
-1229|file suara tidak valid.
-1230|Qwen 3.5 2B (1,3 GB)
-1231|tidak dapat mengekstrak llama.cpp.
-1232|proses tertutup
-1233|AI lokal terlalu lama untuk mulai.
-1234|tidak dapat memulai AI lokal: {last}
-1235|AI lokal tidak merespons: {e}
-1236|AI lokal tidak mengembalikan teks.
-1237|AI lokal tidak memilih opsi.
-1238|AI lokal tidak mengembalikan terjemahan dalam format yang diharapkan.
-1239|terjemahan kembali dengan jumlah kalimat yang berbeda.
-1240|Unduhan
-1241|OTOMATISASI
-1242|Alur otomatisasi
-1243|Editor gambar
-1244|Ubah ukuran
-1245|Turunkan kualitas
-1246|Konversi format
-1247|Perbesar dengan AI
-1248|Putar / potong
-1249|Penyesuaian warna
-1250|Hapus metadata
-1251|Gambar → PDF
-1252|Editor video
-1253|Potong klip
-1254|Potong hening
-1255|Gabungkan video
-1256|Ubah kecepatan
-1257|Video → GIF
-1258|Tanam subtitel
-1259|Musik latar
-1260|Hapus audio / bingkai
-1261|Potong audio
-1262|Gabungkan audio
-1263|Normalkan volume
-1264|Hapus derau
-1265|Perbaiki suara
-1266|PDF → gambar
-1267|Tabel ke Excel
-1268|Lindungi dengan kata sandi
-1269|Video dan musik
-1270|Kecerdasan buatan (alur otomatisasi)
-1271|Dipakai oleh node "AI: instruksi" dan "AI: nilai". Berkas yang lewat node ini dikirim ke layanan yang dipilih; bagian lain Conver tetap luring.
-1272|Layanan:
-1273|Anthropic (Claude)
-1274|Kompatibel OpenAI
-1275|mis.: gpt-4o-mini, llama3.1 (Ollama)
-1276|Pintasan:
-1277|Alamat API:
-1278|Kunci API:
-1279|tersimpan (dilindungi Windows)
-1280|tempel kunci di sini
-1281|Simpan kunci
-1282|Uji koneksi
-1283|Menguji…
-1284|✔ AI menjawab.
-1285|Model akun ini ({}): klik untuk memakai
-1286|Model AI
-1287|Setiap alat mengunduh model yang dibutuhkan saat pertama kali dipakai. Di sini Anda bisa mengunduhnya lebih dulu atau menghapusnya untuk mengosongkan ruang.
-1288|Hapus {}?
-1289|✔ Terunduh • {}
-1290|Mengunduh… {:.0}%
-1291|Dalam antrean
-1292|Unduh
-1293|Ruang terpakai: {}
-1294|Buka folder
-1295|Batalkan unduhan
-1296|konverter universal
-1297|🔍  Cari alat…
-1298|Ctrl+F
-1299|Folder pantauan  ●
-1300|Perekam audio  ●
-1301|Rekam layar  ●
-1302|Dikte langsung  ●
-1303|Alat tidak ditemukan.
-1304|⚙  Pengaturan
-1305|🕘  Riwayat
-1306|Mengunduh model AI… {:.0}%
-1307|Pengaturan
-1308|Sesuaikan Conver.
-1309|({here})  {native}
-1310|{native}  ({here})
-1311|20 bahasa paling banyak digunakan di dunia. Nama file dan pesan dari FFmpeg serta yt-dlp tidak diterjemahkan.
-1312|Tampilan
-1313|Terang
-1314|Gelap
-1315|Antarmuka
-1316|Baru (Windows 11)
-1317|Yang baru dimulai dari file: letakkan atau tempel, dan lihat hanya alat yang cocok. Ctrl+K mencari alat apa pun, dan Antrean menampilkan semua tugas.
-1318|Pemberitahuan
-1319|Pemberitahuan Windows saat tugas panjang selesai (dengan Conver di latar belakang)
-1320|Putar suara saat selesai
-1321|Putar suara saat file dijatuhkan ke jendela
-1322|Uji pemberitahuan
-1323|Beginilah pemberitahuan muncul saat tugas selesai.
-1324|pemberitahuan muncul dengan nama "Windows PowerShell"; begitulah cara Windows untuk aplikasi tanpa penginstal.
-1325|Folder bawaan:
-1326|Ubah…
-1327|Folder unduhan bawaan
-1328|Tentang
-1329|Versi:
-1330|tidak ditemukan
-1331|memeriksa…
-1332|Proyek:
-1333|Otomatisasi (agen AI dan baris perintah)
-1334|Agen AI (Claude, Cursor, VS Code…) dapat memakai semua alat Conver lewat MCP. Tempel konfigurasi di bawah ke file MCP agen Anda.
-1335|Program:
-1336|Salin konfigurasi MCP
-1337|Salin contoh baris perintah
-1338|"{}" image_convert foto.png --format webp
-1339|Di baris perintah: conver-cli help  •  conver-cli <alat> file… --opsi nilai
-1340|Integrasi dengan Windows
-1341|Tampilkan "Buka dengan Conver" di menu klik kanan (gambar, video, audio, dan PDF)
-1342|Tidak dapat mengubah menu: {e}
-1343|Di Windows 11, opsi ini ada di "Tampilkan opsi lainnya". Jika folder Conver dipindahkan, hapus centang lalu centang lagi.
-1344|Pembaruan
-1345|Periksa versi baru Conver saat dibuka (menanyakan GitHub)
-1346|✔ Anda memakai versi terbaru ({})
-1347|versi {} tersedia
-1348|Periksa sekarang
-1349|"Perbarui sekarang" mengunduh penginstal baru, memeriksa tanda tangannya, dan menginstal tanpa pertanyaan: Conver menutup dan terbuka lagi sendiri, dengan pengaturan yang sama.
-1350|"Perbarui sekarang" mengunduh versi portabel baru, memeriksa tanda tangannya, dan mengganti file di folder ini (folder dados dipertahankan): Conver menutup dan terbuka lagi sendiri.
-1351|Salinan ini tidak dipasang dengan penginstal dan bukan versi portabel: unduh versi baru dari situs.
-1352|yt-dlp (mesin unduhan)
-1353|Situs sering berubah. Jika unduhan berhenti berfungsi, perbarui yt-dlp (mengunduh versi resmi dari GitHub dan memeriksa tanda tangannya).
-1354|Perbarui yt-dlp
-1355|Mengunduh versi terbaru yt-dlp…
-1356|Anda sudah memakai versi terbaru ({after}).
-1357|Diperbarui: {before} → {after}.
-1358|✔ {text}
-1359|Gagal memperbarui.
-1360|Mengunduh Conver {}…
-1361|Menginstal… Conver akan menutup dan terbuka lagi sendiri.
-1362|Pembaruan sudah siap dan akan menutup Conver.
-1363|Ada pekerjaan yang berjalan (ekspor, konversi…) yang akan dihentikan.
-1364|Proyek editor video punya perubahan yang belum disimpan.
-1365|Gambar di editor gambar punya perubahan yang belum disimpan.
-1366|Tetap tutup?
-1367|Perbarui sekarang
-1368|Versi baru Conver tersedia: {}
-1369|Yang baru
-1370|Nanti saja
-1371|awal ({}) melewati akhir file ({}).
-1372|akhir harus setelah awal.
-1373| ({} video, dari keyframe)
-1374|{range} • {}
-1375|tidak ada bagian yang tersisa.
-1376|tidak dapat membaca durasi file.
-1377|bagian-bagian akan mengulang cuplikan (sedikit keyframe dalam video)
-1378|{} file • {} • {}
-1379|dikerjakan dalam mode Presisi: {}
-1380|tidak ada jeda dengan pengaturan ini (coba batas volume lebih tinggi atau jeda minimum lebih pendek).
-1381|hanya hening yang tersisa: file tampak bisu dengan pengaturan ini.
-1382|{} jeda dihapus • {} → {} • {}
-1383|tambahkan setidaknya 2 video.
-1384|{} tidak memiliki video.
-1385|{} video • {}{extra} • {}
-1386|{e} — jika videonya berbeda-beda, gunakan "Kodekan ulang"
-1387|{label}×{d}
-1388|audio dihapus • {}
-1389|{n} gambar di folder {}
-1390|volume diatur ke {lufs} LUFS
-1391|derau dihapus (AI)
-1392|derau dihapus (kuat)
-1393|desis dihapus
-1394|suara diperbaiki • {lufs} LUFS
-1395|awal melewati akhir video.
-1396|{} → {} • {} fps • {}
-1397|9:16 (Reels/TikTok)
-1398|1:1 (feed)
-1399|4:5 (Instagram)
-1400|16:9 (YouTube)
-1401|pilih putar, cermin, atau potong.
-1402|tidak dapat membaca subtitel: {e}
-1403|subtitel: {}
-1404|{} tidak memiliki audio.
-1405|tidak dapat membaca durasi video.
-1406|dicampur dengan suara asli
-1407|menggantikan suara asli
-1408|{} {how} • volume {volume}%
-1409|tambahkan setidaknya 2 file.
-1410|{} file • {} • {}
-1411|buram {}
-1412|pilih setidaknya satu penyesuaian.
-1413|Konversi format video
-1414|Kompres video
-1415|Potong klip video
-1416|Tandai satu atau beberapa bagian untuk disimpan atau dibuang, bahkan satu di dalam yang lain.
-1417|Potong
-1418|Hapus audio / ambil bingkai
-1419|Konversi format audio
-1420|Tandai satu atau beberapa bagian lagu atau rekaman untuk disimpan atau dibuang.
-1421|Normalkan
-1422|Kompres audio
-1423|Video ke GIF
-1424|Buat GIF
-1425|Putar dan potong video
-1426|Hapus jeda dari video dan audio secara otomatis, menyisakan ucapan yang mengalir (jump cut).
-1427|Perbaiki
-1428|Format keluaran:
-1429|Kompres berdasarkan:
-1430|Ukuran akhir
-1431|Ukuran yang diinginkan:
-1432|setiap video akan berukuran kira-kira segini (2 tahap, lebih lambat)
-1433|Pengodean:
-1434|H.264 (kompatibel)
-1435|H.265 (lebih kecil, lebih lambat)
-1436|Audio:
-1437|64 kbps
-1438|96 kbps
-1439|Hasil disimpan sebagai MP4 dengan akhiran _comprimido.
-1440|Cepat (tanpa kehilangan)
-1441|Presisi (kodekan ulang)
-1442|Memotong tepat pada waktu yang ditentukan; lebih lama karena file dikodekan ulang.
-1443|Tepat di titiknya, hanya menulis ulang awal dan akhir tiap bagian; sisa video disalin tanpa kehilangan. Audio ditulis ulang. Untuk H.264 di MP4, MOV, dan MKV; selain itu memakai Presisi.
-1444|Instan dan tanpa kehilangan; pada video, potongan bisa jatuh beberapa detik sebelum awal.
-1445|Kodekan ulang (disarankan)
-1446|Cepat (hanya sambung)
-1447|Bisa untuk video yang berbeda: semua memakai resolusi video pertama, dengan bingkai bila perlu. Disimpan sebagai MP4.
-1448|Instan, tetapi hanya jika semua video punya format, resolusi, dan pengodean yang sama.
-1449|Gunakan ↑ dan ↓ di daftar untuk mengubah urutan.
-1450|Kustom:
-1451|Pertahankan audio (ikut dipercepat/diperlambat)
-1452|Hapus audio
-1453|Ambil bingkai
-1454|Satu gambar setiap:
-1455|PNG (tanpa kehilangan)
-1456|Gambar disimpan di folder <nama video>_frames.
-1457|Video disalin tanpa dikodekan ulang: cepat dan tanpa kehilangan kualitas.
-1458|WAV dan FLAC tanpa kehilangan: tidak ada kualitas yang perlu dipilih.
-1459|Volume target:
-1460|Keras (−14, streaming)
-1461|Standar (−16)
-1462|Lembut (−23, TV)
-1463|Pada video, gambar disalin tanpa kehilangan; hanya audio yang dikodekan ulang.
-1464|Kekuatan:
-1465|Ringan (hanya desis)
-1466|Sedang (AI)
-1467|Opsi AI (RNNoise) dilatih untuk suara: membersihkan ucapan, podcast, dan kelas dengan baik, tetapi dapat meredam musik.
-1468|Jeda minimum:
-1469|Batas volume:
-1470|Ruang:
-1471|Jeda yang lebih lama dari minimum dan lebih pelan dari batas akan dihapus. Ruang menyisakan jeda napas sebelum dan sesudah ucapan. Jika ada derau latar, naikkan batasnya (mis. −30 dB).
-1472|Volume akhir:
-1473|Derau:
-1474|Hapus juga derau latar (AI)
-1475|Memotong bas yang membuat suara keruh, menonjolkan ucapan, melembutkan bunyi "s", menahan puncak, dan mengatur volume. Di video, gambar disalin tanpa kehilangan kualitas.
-1476|MP3 (kompatibel)
-1477|OPUS (lebih kecil)
-1478|Bitrate:
-1479|160 kbps
-1480|Kanal:
-1481|Ubah ke mono (setengah ukuran; bagus untuk suara)
-1482|64–96 kbps bagus untuk suara dan podcast; 128–160 kbps untuk musik.
-1483|Awal:
-1484|video yang dipilih: {}
-1485|Durasi:
-1486|Lebar:
-1487|320 px
-1488|480 px
-1489|640 px
-1490|800 px
-1491|GIF cepat membesar: klip pendek, 480 px, dan 12 fps biasanya di bawah 5 MB.
-1492|Awal tidak valid. Gunakan format 00:01:30 (atau hanya detik).
-1493|Putar:
-1494|Jangan putar
-1495|Cerminkan:
-1496|Horizontal ↔
-1497|Potong:
-1498|Potongan berada di tengah. Audio disalin tanpa kehilangan.
-1499|Subtitel:
-1500|otomatis (nama sama dengan video)
-1501|Pilih subtitel
-1502|Otomatis
-1503|Ditemukan untuk video yang dipilih: {}
-1504|Tidak ada subtitel dengan nama sama seperti video yang dipilih. Pilih file-nya.
-1505|Setiap video memakai subtitel dengan namanya sendiri (video.srt), atau pilih satu untuk semua.
-1506|Ukuran teks:
-1507|Musik:
-1508|Semua file
-1509|Pilih musik
-1510|Campur dengan musik
-1511|Ganti dengan musik
-1512|Volume musik:
-1513|Ulangi:
-1514|Ulangi musik jika lebih pendek dari video
-1515|Untuk musik latar di bawah suara bicara, 20–40% biasanya pas. Gambar disalin tanpa kehilangan.
-1516|Gunakan ↑ dan ↓ di daftar untuk mengubah urutan. Video juga diterima (audionya dipakai).
-1517|{} file
-1518|{} video
-1519|tidak ada subtitel dengan nama sama seperti video; pilih file subtitel.
-1520|pilih musik.
-1521|⚠ ffmpeg tidak ditemukan — taruh ffmpeg.exe di folder bin.
-1522|Transkripsi (Whisper)
-1523|Pisahkan vokal dan instrumental (UVR)
-1524|Hapus objek (LaMa)
-1525|Hapus objek dengan sekali klik (SlimSAM)
-1526|Buat gambar — cepat (DreamShaper 8)
-1527|Buat gambar — SDXL Lightning
-1528|Buat gambar — Z-Image Turbo (terbaik)
-1529|Edit gambar (FLUX.2 klein)
-1530|Klasifikasi gambar (SigLIP 2)
-1531|Klasifikasi suara (CLAP)
-1532|AI bahasa (Qwen 3.5 2B)
-1533|Suara (Piper)
-1534|Suara alami (Kokoro)
-1535|Pulihkan foto (GFPGAN)
-1536|Warnai foto (DDColor)
-1537|Potongan rinci (BiRefNet)
-1538|Subtitel, Transkripsi, Dikte langsung, serta Terjemahkan dan sulih suara
-1539|Hapus latar: klik bagian gambar dan bagian itu hilang, menyisakan transparansi
-1540|Buat gambar 512 px: paling ringan, untuk kartu grafis lemah
-1541|Buat gambar 1024 px (kartu grafis 6 GB atau lebih)
-1542|Buat gambar 1024 px: hasil terbaik, paham permintaan panjang dan menulis teks di gambar
-1543|Edit gambar dengan menulis apa yang diubah ("jadikan malam", "ganti pakaian")
-1544|Node "AI lokal: klasifikasi" di alur, dengan gambar dan video
-1545|Node "AI lokal: klasifikasi" di alur, dengan audio
-1546|Menerjemahkan subtitel dan mengklasifikasi teks di alur
-1547|Teks ke suara dan sulih suara, dengan suara bahasa Conver
-1548|Suara paling alami untuk sulih suara dan narasi: Portugis, Inggris, Spanyol, Prancis, Italia, dan Hindi
-1549|Pulihkan foto: memulihkan wajah buram pada foto lama
-1550|Warnai foto: mewarnai foto hitam putih
-1551|Hapus latar dan editor gambar, opsi "Rinci": lebih baik untuk rambut dan tangan bergerak, tetapi jauh lebih lambat (sekitar 15 detik per foto, dibanding 1 sampai 2 detik untuk potongan normal)
-1552|tidak dapat menghapus {} (sedang dipakai?).
-1553|Konversi dan kompres
-1554|Video untuk media sosial
-1555|Podcast dan audio
-1556|Dokumen dan PDF
-1557|Otomatisasi dengan alur
-1558|Berkreasi dengan AI
-1559|Gambar, video, dan audio ke format lain atau lebih kecil
-1560|Subtitel, potongan, video vertikal, terjemahan
-1561|Perbaiki suara, transkripsi, pisahkan suara dan musik
-1562|Gabung dan pisah PDF, OCR, tabel ke Excel
-1563|Pilah foto, suara, dan teks per topik secara otomatis
-1564|Buat gambar, hapus objek, bacakan teks
-1565|Sudah termasuk di Conver, tanpa unduhan: hapus latar, perbesar dengan AI, hilangkan derau, samarkan wajah, dan OCR.
-1566|{} {name}…
-1567|Mengunduh
-1568|✔ {name}
-1569|✖ {name}: {}
-1570|{ok} paket terunduh.
-1571|✔ {} siap di komputer ini.
-1572|{} ({}) diunduh sekali, saat pertama dipakai, atau sekarang di Pengaturan → Model AI.
-1573|Conver — selesai
-1574|Conver — kesalahan
-1575|bahasa {lang} belum terpasang untuk OCR di Windows.
-1576|Konversi gambar
-1577|Kompres gambar
-1578|Putar dan potong
-1579|Sesuaikan warna
-1580|Gambar ke PDF
-1581|Konversi video
-1582|Subtitel di video
-1583|Konversi audio
-1584|Terjemahkan subtitel dan sulih suara
-1585|Klasifikasikan dengan AI lokal
-1586|Unduhan
-1587|Bahasa subtitle
-1588|Mikrofon dan jendela
-1589|Daftar preset
-1590|Daftar alur
-1591|Lihat alur
-1592|Jenis node
-1593|Simpan alur
-1594|Hapus alur
-1595|Riwayat alur
-1596|Jalankan alur
-1597|Susun gambar (editor)
-1598|Susun video (editor)
-1599|Lihat proyek video
-1600|Lihat proyek editor
-1601|Dibatalkan oleh pengguna.
-1602|[{}/{n}] {name}
-1603|✔ {name}   {info}
-1604|Selesai: {ok} dari {n} file.
-1605|Memproses…
-1606|✔ {}   {info}
-1607|Selesai.
-1608|Ubah ukuran gambar
-1609|Ubah ukuran banyak gambar, dalam persen atau piksel.
-1610|Pilih dari 1 sampai 100; JPG dan WEBP mempertahankan format.
-1611|Konversi format gambar
-1612|Putar, cerminkan, dan potong
-1613|Putar, cerminkan, atau pangkas ke rasio siap pakai.
-1614|Menghapus EXIF, GPS, kamera, dan tanggal, tanpa mengurangi kualitas.
-1615|Perbesar gambar 2× atau 4× tanpa buram, dengan AI di PC Anda.
-1616|Perbesar
-1617|Kecerahan, kontras, saturasi, dan filter siap pakai.
-1618|Gabungkan gambar menjadi PDF, satu per halaman, sesuai urutan daftar.
-1619|Buat PDF
-1620|Lebar dan tinggi harus bilangan bulat positif.
-1621|Masukkan lebar dan/atau tinggi dalam piksel.
-1622|tanpa pratinjau
-1623|Piksel
-1624|Pertahankan proporsi
-1625|Dengan proporsi dipertahankan, gambar muat di dalam lebar/tinggi yang diisi.
-1626|Ringan = hampir tanpa kehilangan yang terlihat  •  Kuat = file jauh lebih kecil
-1627|Ikon maksimal 256×256; gambar yang lebih besar diperkecil.
-1628|Vertikal ↕
-1629|JPG, PNG, dan WEBP: hanya metadata yang dihapus, gambar tidak dikompres ulang.
-1630|Jika foto punya rotasi kamera, rotasi itu diterapkan dulu agar gambar tidak miring.
-1631|Latar baru:
-1632|Tepi:
-1633|Transparan disimpan sebagai PNG. Gambar pertama butuh beberapa detik selagi model dimuat.
-1634|⚠ Model AI tidak ditemukan: letakkan silueta.onnx di folder modelos.
-1635|Perbesar:
-1636|Cocok untuk foto kecil, tangkapan layar, dan gambar lama. Gambar besar butuh waktu lebih lama (pratinjau juga).
-1637|⚠ Model AI tidak ditemukan: letakkan realesr-general-x4v3.onnx di folder modelos.
-1638|Ukuran halaman:
-1639|Gunakan ↑ dan ↓ di daftar untuk mengubah urutan halaman.
-1640|Halaman {}  •
-1641|Tambahkan gambar untuk melihat pratinjau
-1642|Membuat pratinjau…
-1643|Tidak dapat membuka gambar ini.
-1644|{} gambar
-1645|{pages} halaman • {}
-1646|Jangan gunakan
-1647|dari video
-1648|otomatis
-1649|terjemahan otomatis
-1650|Asli (bahasa yang diucapkan di video)
-1651|Mencari bahasa…
-1652|video ini tidak punya subtitle.
-1653|{} bahasa
-1654|Lihat bahasa
-1655|File:
-1656|SRT (dengan waktu)
-1657|TXT (teks saja)
-1658|Mengunduh satu subtitle saja, tanpa video: yang berbahasa ucapan, atau yang Anda pilih di Lihat bahasa (milik video dan terjemahan otomatis YouTube). Yang otomatis keluar tanpa baris berulang.
-1659|Unduh video dan musik
-1660|{n} tautan — akan diunduh berurutan
-1661|Tempel tautan video, lagu, atau playlist di sini (satu atau beberapa, satu per baris)
-1662|MP4 (video)
-1663|MP3 (audio)
-1664|Mengunduh hanya gambar sampul (.jpg), tanpa video.
-1665|Login peramban:
-1666|untuk situs yang meminta akun (Instagram, Facebook). Tutup peramban sebelum mengunduh.
-1667|Unduh juga:
-1668|Subtitle (.srt, dalam bahasa asli)
-1669|Gambar sampul (.jpg)
-1670|Unduh seluruh playlist (jika tautannya playlist)
-1671|Unduh hanya konten yang Anda berhak unduh.
-1672|Pilih folder keluaran yang valid.
-1673|[tautan {}/{n}]
-1674|{prefix}Mengambil informasi…
-1675| ({failed} tautan gagal)
-1676|Selesai: {total} file diunduh{errors}.
-1678|gambar tidak valid.
-1679|{}: tidak dapat membuka PDF ({e})
-1680|{} dilindungi kata sandi.
-1681|tambahkan setidaknya 2 PDF.
-1682|rentang tidak valid: "{part}". Gunakan misalnya 1-3, 7, 10-
-1683|halaman {a} tidak ada (PDF berisi {total}).
-1684|masukkan halamannya, misalnya 1-3, 7
-1685|halaman tidak valid: "{part}" (PDF memiliki {total}).
-1686|isi setidaknya satu halaman.
-1687|PDF harus tetap punya setidaknya satu halaman.
-1688|PDF tidak punya pohon halaman.
-1689|PDF tidak punya halaman {n} (ada {total}).
-1690|tidak dapat membaca halaman {n}.
-1691|{n} halaman ({removed} dihapus)
-1692|{n} halaman
-1693|{} dari {total} halaman
-1694|{total} PDF di folder {}
-1695|{} dilindungi kata sandi; hapus kata sandinya dulu.
-1696|PDF sudah dioptimalkan (tanpa pengurangan)
-1697|{changed} gambar dikompres ulang • {}
-1698|masukkan kata sandi.
-1699|{} sudah dilindungi kata sandi.
-1700|tidak dapat melindungi: {e}
-1701|dilindungi kata sandi (AES-128)
-1702|kata sandi salah.
-1703|kata sandi dihapus
-1704|PDF terlindungi: masukkan kata sandi.
-1705|tidak dapat membuka PDF ({})
-1706|{} gambar di folder {}
-1707|{done} halaman dengan teks dikenali • {words_total} kata
-1708| • {skipped} sudah berisi teks
-1709|tidak ada tabel di PDF.
-1710|tidak ada teks di PDF.
-1711|{rows} baris di {} halaman
-1712|Kalikan
-1713|Layar
-1714|Hamparan
-1715|Gelapkan
-1716|Terangkan
-1717|ukuran kanvas
-1718|miring
-1719|gambar lapisan tidak ditemukan.
-1720|proyek tidak bisa disimpan: {}
-1721|berkas ini bukan proyek Conver.
-1722|tidak bisa disimpan: {}
-1723|kualitas {q}
-1724|diperkecil ke {w} × {h}
-1725|tidak bisa muat di ukuran yang diminta.
-1726|Pindah dan ubah bentuk
-1727|Seleksi
-1728|Kotak teks
-1729|Bentuk
-1730|Penghapus
-1731|Retus (buramkan, tajamkan, terangkan, gelapkan)
-1732|Ember cat
-1733|Gradasi
-1734|Pipet
-1735|Pangkas dan ukuran kanvas
-1736|Bebas
-1737|Persegi (Instagram)
-1738|Vertikal (Stories, Reels, TikTok)
-1739|Thumbnail YouTube
-1740|Kertas A4 (300 dpi)
-1741|Buang perubahan pada gambar ini?
-1742|Panah
-1743|Elips
-1744|Sorotan
-1745|Tanpa judul
-1746|Ekspor…
-1747|Beberapa ukuran…
-1748|Simpan proyek
-1749|Simpan sebagai templat…
-1750|Ulangi
-1751|Buka…
-1752|Baru
-1753|Tindakan lain
-1754|Gambar dan proyek
-1755|Membuka…
-1756|Ada pekerjaan editor yang belum disimpan
-1757|Salinan disimpan di {}
-1758|Pulihkan
-1759|Buang
-1760|Buka gambar
-1761|Pengeditan dimulai dari gambar itu sendiri, dengan ukurannya. Aslinya tidak diubah.
-1762|atau lepaskan di sini
-1763|Ctrl+V menempel tangkapan layar
-1764|Buka proyek (.conver)…
-1765|Proyek Conver
-1766|Proyek menyimpan lapisan agar bisa dilanjutkan nanti.
-1767|Pakai frame video…
-1768|Pilih momen di video: frame itu menjadi gambar yang diedit.
-1769|Buat dari awal
-1770|Kanvas kosong dengan ukuran sesuka Anda.
-1771|Tukar lebar dan tinggi
-1772|Transparan (PNG)
-1773|Buat
-1774|Mulai dari templat
-1775|Saat gambar terbuka, "Simpan sebagai templat…" menyimpan tata letak (lapisan, teks, efek) untuk memulai yang berikutnya, cukup mengganti foto dan teks.
-1776|Mulai dari templat ini (klik kanan: hapus)
-1777|Hapus templat
-1778|Hapus templat
-1779|Simpan sebagai templat
-1780|Templat menyimpan seluruh tata letak. Ia muncul di "Mulai dari templat" saat tidak ada yang terbuka; pekerjaan sekarang tetap seperti adanya.
-1781|Nama templat
-1783|Templat dengan nama ini sudah ada. Ganti
-1784|✔ Templat disimpan: {name}
-1785|Frame video
-1786|Frame sebelumnya
-1787|Frame berikutnya
-1788|Geser bilah untuk mencari momen; panah bergerak satu frame.
-1789|Pakai frame ini
-1790|Sisipkan gambar sebagai lapisan
-1791|Sisipkan frame video sebagai lapisan
-1792|Tukar warna
-1793|Warna utama
-1794|Warna kedua
-1795|Terbaru
-1796|Kode
-1797|Perkecil (Ctrl+-)
-1798|Klik untuk mengetik zoom. Ctrl+1: ukuran asli
-1799|Perbesar (Ctrl+=)
-1800|Tampilkan seluruh gambar (Ctrl+0)
-1801|Penggaris
-1802|Kisi
-1803|Persegi panjang
-1804|Garis
-1805|Di Lapisan, pilih lapisan gambar atau lukisan.
-1806|Lukisan
-1807|Klik foto atau gambar.
-1808|lapisan baru
-1809|Properti
-1810|Klik untuk memilih (Ctrl atau Shift untuk beberapa), seret untuk memindahkan; gagang mengubah ukuran dan yang di atas memutar. Shift mengunci rasio dan sudut; Alt mengubah dari tengah dan, saat menyeret lapisan, membawa salinannya. Tahan Ctrl untuk lepas dari garis bantu.
-1811|Klik untuk menulis langsung di gambar (kotak membesar mengikuti teks), atau seret untuk membuat kotak dengan lebar pas, tempat teks berpindah baris. Klik teks untuk mengubah isinya; seret atau klik dua kali untuk memilih kata dan menyorotnya dengan warna. Esc atau klik di luar untuk selesai.
-1812|Isi dengan warna utama
-1813|Sudut membulat
-1814|Ketebalan garis tepi
-1815|Seret di gambar untuk menggambar. Shift: persegi, lingkaran, atau garis lurus.
-1816|Laso
-1817|Tongkat ajaib
-1818|Objek (AI)
-1819|Toleransi
-1820|Hanya area yang terhubung dengan titik
-1821|Klik sebuah warna: memilih area berwarna serupa di seluruh gambar.
-1822|Klik orang atau objek di foto: AI memilih garis tepinya. Klik lagi untuk menambah bagian dan Alt-klik untuk mengurangi. Enter menyelesaikan; Shift-klik mulai menambah objek lain.
-1823|{} titik tambah, {} titik kurang
-1824|Selesai
-1825|Poligon
-1826|Magnetik
-1827|Seret mengelilingi yang ingin dipilih; lepaskan untuk menutup.
-1828|Klik titik demi titik. Tutup dengan mengeklik titik pertama, klik dua kali, atau Enter; Backspace membatalkan titik terakhir, Esc membatalkan semua.
-1829|Klik tepi objek dan gerakkan mouse mengelilinginya: garis menempel sendiri di tepi. Klik untuk menancapkan titik di tempat yang salah; tutup di titik pertama, dengan klik dua kali atau Enter.
-1830|Seret untuk memilih area.
-1831|Shift menambah seleksi dan Ctrl mengurangi. Ctrl+A semua, Ctrl+D kosong, Ctrl+Shift+I membalik.
-1832|Semua
-1833|Batalkan pilihan
-1834|Tepi seleksi
-1835|Haluskan
-1836|Perluas / ciutkan
-1837|Angka positif memperbesar seleksi; negatif memperkecil.
-1838|Gelapkan yang di luar seleksi
-1839|Salin ke lapisan baru (Ctrl+J)
-1840|Hapus area (Delete)
-1841|Jadikan masker lapisan
-1842|Buramkan
-1843|Ketajaman
-1844|Sapukan kuas di lapisan gambar yang dipilih: efek hanya muncul di tempat yang dilewati (dan di dalam seleksi, jika ada).
-1845|Opasitas
-1846|Mengecat di lapisan yang dipilih jika itu lapisan gambar atau lukisan; jika tidak, membuat lapisan lukisan.
-1847|Menghapus hanya di lapisan yang dipilih (gambar atau lukisan), menjadikannya transparan.
-1848|[ dan ] mengubah ukuran; Shift+[ dan Shift+] kekerasan; 1 sampai 0 opasitas. Shift-klik membuat garis lurus dari ujung sapuan terakhir; Alt-klik mengambil warna.
-1849|Di gambar, mengecat area berwarna serupa; di teks dan bentuk, mengganti warna; di luar semuanya, mengecat latar.
-1850|Seret di lapisan: dari warna utama ke warna kedua. Di teks dan bentuk menjadi isian; tanpa lapisan terpilih, membuat lapisan baru.
-1851|Klik gambar untuk mengambil warnanya sebagai warna utama.
-1852|Terapkan pangkasan
-1853|Enter atau klik dua kali menerapkan. Lapisan tidak terpotong: bisa dipindahkan nanti.
-1854|Ukuran kanvas
-1855|Ubah ukuran kanvas
-1856|Memperbesar atau memperkecil kanvas dari tengah, tanpa meregangkan lapisan.
-1857|Gaya teks baru
-1858|Ratakan antar lapisan terpilih
-1859|Ratakan ke kanvas
-1860|Rata kiri
-1861|Tengahkan horizontal
-1862|Rata kanan
-1863|Rata atas
-1864|Tengahkan vertikal
-1865|Rata bawah
-1866|Sebarkan horizontal
-1867|Vertikal
-1868|Pilih lapisan untuk melihat dan mengubah propertinya.
-1869|{} lapisan dipilih
-1870|Putaran
-1871|Cerminkan
-1872|Balik
-1873|Pencampuran
-1874|Kunci transparansi (hanya mengecat di tempat yang sudah ada piksel)
-1875|Paskan ke lebar
-1876|Baris terpanjang memenuhi lebar kotak (pergantian baris tetap di tempatnya)
-1877|Perataan
-1878|Kiri
-1879|Tengah
-1880|Kanan
-1881|Jarak baris
-1882|Hapus warna kata
-1883|Untuk mewarnai beberapa kata saja, pilih di teks pada gambar (seret atau klik dua kali) lalu klik warna di bilah kecil yang muncul di atasnya.
-1884|Gaya teks
-1885|Simpan tampilan teks ini (font, warna, garis tepi, bayangan, dan pendar) untuk dipakai lagi dengan satu klik.
-1886|Terapkan ke teks ini (klik kanan: hapus)
-1887|Hapus gaya
-1888|Nama gaya
-1889|Simpan gaya
-1890|Bentuk
-1891|Isian
-1892|Warna garis
-1893|Ketebalan
-1894|Cahaya dan warna
-1895|Kecerdasan buatan
-1896|Menghapus latar lapisan ini, menjadikannya transparan
-1897|Hapus latar (rinci)
-1898|Seperti "Hapus latar", dengan model AI lain (BiRefNet) yang lebih baik untuk rambut dan tangan bergerak, tetapi jauh lebih lambat dan diunduh pada pemakaian pertama (224 MB)
-1899|Perbesar 2×
-1900|Lebih banyak piksel dan lebih tajam (Real-ESRGAN); ukuran lapisan di kanvas tetap sama
-1901|Pulihkan wajah
-1902|Memulihkan wajah buram atau rusak (GFPGAN)
-1903|Mewarnai foto hitam putih (DDColor)
-1904|Masker dari seleksi
-1905|Tambah masker
-1906|Cat di masker
-1907|Hapus masker
-1908|Dengan "Cat di masker" aktif, kuas warna gelap menyembunyikan dan warna terang (atau penghapus) menampilkan lagi.
-1909|Masker kliping: hanya terlihat di atas lapisan di bawahnya
-1910|Efek
-1911|Jarak
-1912|Lebar garis tepi
-1913|Pendar luar
-1914|Ukuran pendar
-1915|Buramkan lapisan
-1916|Lapisan
-1917|Tindakan lapisan lainnya
-1918|Hapus lapisan (Delete)
-1919|Gandakan lapisan (Ctrl+J)
-1920|Pisahkan grup (Ctrl+Shift+G)
-1921|Kelompokkan (Ctrl+G)
-1922|Turunkan
-1923|Naikkan
-1924|Lapisan lukisan baru
-1925|Sembunyikan
-1926|Tampilkan
-1927|Kunci
-1928|Buka atau tutup grup
-1929|Transparansi terkunci
-1930|Masker kliping
-1931|Ctrl+klik: pilih garis tepi lapisan
-1932|Latar transparan
-1933|Tidak ada sisa transparan untuk dipangkas.
-1934|Tidak ada lapisan terlihat di bawah ini untuk digabung.
-1935|Tidak ada lapisan terlihat di atas ini untuk digabung.
-1936|Buka kunci lapisan sebelum menggabungkan.
-1937|Pilih dua atau lebih lapisan terlihat untuk digabung.
-1938|Di Lapisan, pilih lapisan gambar yang akan disalin.
-1939|✔ {} lapisan disalin
-1940|Warnai huruf terpilih dengan warna utama
-1941|Warnai seluruh teks dengan warna utama
-1942|Warnai huruf terpilih dengan warna ini
-1943|Warnai seluruh teks dengan warna ini (untuk beberapa huruf saja, pilih dulu)
-1944|Huruf terpilih kembali ke warna teks
-1945|Semua huruf kembali ke warna teks
-1946|✔ Proyek disimpan: {}
-1947|Mengekspor…
-1948|✔ Diekspor: {}   {}{}
-1949|Ekspor dengan maksimal
-1950|JPG dan WEBP menurunkan kualitas dan, jika belum cukup, gambar diperkecil; PNG hanya diperkecil. Thumbnail YouTube menerima hingga 2 MB.
-1951|Kekerasan
-1952|Ganti nama (F2)
-1953|Gandakan (Ctrl+J)
-1954|Gabung dengan yang di bawah (Ctrl+E)
-1955|Gabung dengan yang di atas
-1956|Gabung yang terpilih (Ctrl+E)
-1957|Buka kunci
-1958|Buka kunci transparansi
-1959|Kunci transparansi
-1960|Pilih garis tepi
-1961|Pangkas sisa transparan
-1962|Cari font…
-1963|{} font
-1964|Area terang
-1965|Bayangan
-1966|Vibransi
-1967|Suhu
-1968|Rona
-1969|Vinyet
-1970|Kurva nada
-1971|Reset cahaya dan warna
-1972|Di Lapisan, pilih lapisan gambar tempat menghapus.
-1973|Di Lapisan, pilih lapisan yang akan diberi masker.
-1974|Grup
-1975|Menghapus latar…
-1976|Menghapus latar (rinci, lebih lama)…
-1977|Memperbesar…
-1978|Memulihkan wajah…
-1979|Mewarnai…
-1980|✔ Siap.
-1981|Ekspor dalam beberapa ukuran
-1982|Satu berkas per ukuran yang dicentang, di folder yang sama, dengan ukuran di namanya.
-1983|Potret (feed)
-1984|+ Ukuran lain
-1985|Penyesuaian
-1986|Isi (memangkas)
-1987|Utuh (dengan tepi)
-1988|Pilih folder dan ekspor
-1989|Tutup
-1990|✔ {} gambar diekspor
-1991|Mengenali objek…
-1992|Menyalin area ke lapisan baru (Ctrl+J)
-1993|Mengambil area dari lapisan dan menaruhnya di lapisan baru
-1994|Menghapus area di lapisan terpilih (Delete)
-1995|Isi
-1996|Mengecat area dengan warna utama
-1997|Area menjadi masker lapisan terpilih
-1998|Pangkas di sini
-1999|Memangkas seluruh gambar ke kotak seleksi
-2000|Memilih kebalikannya (Ctrl+Shift+I)
-2001|Batalkan pilihan (Ctrl+D)
-2002|Di Lapisan, pilih lapisan gambar yang akan dipotong.
-2005|gAMBAR
-2006|teks terlalu panjang untuk Kode QR.
-2007|perekaman berhenti.
-2008|tidak ada suara dari mikrofon ini. Pilih input lain dari daftar (mis.: "Mikrofon (…)").
-2009|mikrofon berhenti merespons.
-2010|video ini sudah vertikal (atau lebih sempit dari format yang dipilih).
-2011|wajah tidak ditemukan: tetap di tengah
-2012|mengikuti wajah
-2013|nama kosong
-2014|nama terlalu panjang
-2015|nama yang dicadangkan Windows
-2016|nama ganda
-2017|sudah ada file dengan nama ini
-2018|tidak dapat mengekstrak model DDColor.
-2019|wajah tidak ditemukan
-2020|{} wajah dipulihkan
-2021|jendela diminimalkan atau sudah ditutup.
-2022|tidak ada yang direkam.
-2023|tidak dapat membuat folder sementara: {e}
-2024|{e} — bagian rekaman disimpan di {}
-2025|{e} — bagian rekaman masih ada di {}
-2026|tidak dapat menggabungkan bagian rekaman: {e}
-2027|UVR MDX-Net (67 MB)
-2028|Hanya instrumental (karaoke)
-2029|gagal menyimpan: {}
-2030|audio terlalu pendek (kurang dari setengah detik).
-2031|{} • {dur}
-2032|hanya bekerja dengan MP4, MOV, dan MKV
-2033|file tidak memiliki video
-2034|hanya bekerja dengan video H.264
-2035|hanya bekerja dengan video 8-bit
-2036|tidak bekerja dengan video interlaced
-2037|tidak bekerja dengan video yang diputar, seperti dari ponsel
-2038|profil H.264 tidak didukung
-2039|tidak dapat membaca informasi video.
-2040|YouTube meminta jeda; mencoba lagi dalam {} dtk…
-2041|YouTube membatasi permintaan terjemahan otomatis. Coba lagi beberapa menit lagi, atau unduh yang berbahasa asli dan gunakan Terjemahkan dan sulih suara.
-2042|YouTube membatasi permintaan. Coba lagi beberapa menit lagi.
-2043|kesalahan {} saat mengunduh subtitle
-2044|unduhan subtitle gagal.
-2045|subtitle datang dalam format tak terduga.
-2046|subtitle datang kosong.
-2047|tidak dapat menyimpan subtitle: {}
-2048|Mencari subtitle…
-2049|Mengunduh subtitle: {}
-2050|tidak ada subtitle yang ditemukan.
-2051|{} → {} ({sign}{:.0}%)
-2052|Seimbang (264 MB)
-2053|Akurat (574 MB)
-2054|Whisper base (82 MB)
-2055|Whisper small (264 MB)
-2056|Whisper large-v3 turbo (574 MB)
-2057|Deteksi otomatis
-2058|Portugis
-2059|Inggris
-2060|Spanyol
-2061|Prancis
-2062|Jerman
-2063|Italia
-2064|Rusia
-2065|Tionghoa
-2066|Jepang
-2067|Korea
-2068|Arab
-2069|Hindi
-2070|Turki
-2071|Polandia
-2072|Ukraina
-2073|Belanda
-2074|Indonesia
-2075|Vietnam
-2076|Persia
-2077|tidak dapat memulai Whisper: {e}
-2078|Whisper gagal: {}
-2079|Whisper tidak membuat file apa pun.
-2080|{words} kata • {}
-2081|Whisper tidak menghasilkan hasil.
-2082|WAV tidak valid
-2083|WAV tanpa data
-2084|Piper tidak ditemukan (folder bin\piper).
-2085|suara tidak menghasilkan audio.
-2086|tidak ada kalimat untuk diterjemahkan.
-2087|bahasa tidak dikenal: {code}
-2088|tidak dapat menggabungkan sulih suara.
-2089| • {faster} kalimat dipercepat agar muat
-2090|{} kalimat disulihsuarakan{extra}
-2091|tidak ada yang dilakukan: pilih terjemahkan dan/atau sulih suara.
-2092|{} kalimat diterjemahkan
-2093|Tanpa jadwal.
-2094|jam tidak valid; gunakan HH:MM, seperti 08:30.
-2095|tidak dapat memakai Penjadwal Tugas: {e}
-2096|Penjadwal Tugas menolak: {msg}
-2097|Dijadwalkan pukul {h:02}:{m:02}.
-2098|Folder yang dipantau tidak ada.
-2099|Memantau folder.
-2100|Berjalan dengan {n} berkas baru…
-2101|{when}: {n} berkas, {outs} hasil{}
-2102|, {fails} galat
-2103|{when}: galat — {e}
-2104|Conver — alur selesai
-2105|Conver — alur dengan galat
-2106|Akhir tidak valid. Gunakan format 00:02:45 (atau hanya detik).
-2107|Akhir harus setelah awal.
-2108|Akhir:
-2109|sampai akhir
-2110|Buang bagian ini
-2111|+ Bagian disimpan
-2112|+ Bagian dibuang
-2113|Mulai di sini
-2114|Selesai di sini
-2115|Hasil: {} file • {} dari {}
-2116|Baca file potongan
-2117|Simpan file potongan
-2118|Dengan beberapa file, yang memiliki .cortes.json bernama sama di sampingnya memakai miliknya; yang lain memakai bagian di atas.
-2119|Bagian yang dibuang di dalam bagian yang disimpan membuka celah di dalamnya. Dengan satu file per bagian, satu bagian bisa berada di dalam bagian lain dan keduanya keluar utuh.
-2120|Dalam mode Cepat, sebuah potongan akan mulai {} dtk sebelum tanda, di keyframe sebelumnya. Untuk titik tepat, gunakan Cerdas.
-2121|Dalam mode Cepat, setiap sambungan jatuh pada keyframe terdekat dan sedikit yang Anda buang bisa tersisa. Untuk memotong tepat, gunakan Presisi.
-2122|Portugis (Brasil) — Faber, pria
-2123|Portugis (Brasil) — Cadu, pria
-2124|Portugis (Brasil) — Jeff, pria
-2125|Inggris (AS) — Amy, wanita
-2126|Inggris (AS) — Lessac, wanita
-2127|Spanyol (Spanyol) — Davefx, pria
-2128|Spanyol (Meksiko) — Claude, pria
-2129|Jerman — Thorsten, pria
-2130|Italia — Paola, wanita
-2131|tidak dapat membuat MP3.
-2132|tidak ada yang bisa diucapkan dalam teks ini.
-2133|tidak dapat memulai Piper: {e}
-2134|Piper tidak menghasilkan audio.
-2135|tidak dapat mengonversi ke MP3.
-2136|Sama seperti Windows
-2137|Tengah malam
-2138|Hutan
-2139|Kecubung
-2140|Pasir
-2141|Kontras tinggi
-2142|video
-2143|video
-2144|audio
-2145|audio
-2146|Lepas dari bilah samping
-2147|Sematkan ke bilah samping
-2148|Cari
-2149|Editor
-2150|Antrean
-2151|Merekam
-2152|Mendikte
-2153|Pengaturan
-2154|Cari alat
-2155|Ctrl+K
-2156|Letakkan file di sini untuk mulai
-2157|atau klik untuk memilih
-2158|Baru digunakan
-2159|+ Tambah
-2160|Hapus dari daftar
-2161|Tidak ada alat yang membuka jenis file ini.
-2162|Apa yang dilakukan dengannya
-2163|↑ ↓ untuk memilih, Enter untuk membuka dengan {} file dari layar utama, Esc untuk menutup
-2164|↑ ↓ untuk memilih, Enter untuk membuka, Esc untuk menutup
-2165|Tugas tetap berjalan saat Anda memakai alat lain.
-2166|Belum ada tugas.
-2167|Tugas
-2168|Bersihkan yang selesai
-2169|salinan Conver ini tidak dipasang dengan penginstal dan bukan versi portabel; unduh dari situs.
-2170|versi baru tidak punya file untuk salinan Conver ini; unduh dari situs.
-2171|versi baru tidak memublikasikan checksum; unduh dari situs.
-2172|file pembaruan tidak ada di daftar checksum; unduh dari situs.
-2173|tidak dapat mengekstrak pembaruan: {e}
-2174|tidak dapat mengekstrak pembaruan.
-2175|tidak dapat memulai penginstal: {e}
-2176|tidak dapat memulai pembaruan: {e}
-2177|pembaruan otomatis tidak tersedia untuk salinan ini.
-2178|Tidak dapat menyelesaikan pembaruan: {e}
-2179|model perbesaran tidak ditemukan (folder modelos).
-2180|sisi gambar akan lebih dari {MAX_SIDE} piksel; perkecil dulu atau gunakan 2×.
-2181|Hangat
-2182|Dingin
-2183|Cerah
-2184|Pudar
-2185|Sederhana
-2186|Gerakan
-2187|Cahaya dan glitch
-2188|Larut
-2189|Lewat hitam
-2190|Kilat putih
-2191|Geser ke kiri
-2192|Geser ke kanan
-2193|Dorong
-2194|Zoom
-2195|Pan kilat
-2196|Zoom dengan buram
-2197|Kilatan cahaya
-2198|Glitch
-2199|Tidak ada
-2200|Muncul
-2201|Geser
-2202|Membesar
-2203|proyek tidak valid: {e}
-2204|Judul
-2205|Sorotan kuning
-2206|Gelap
-2207|berkas klip tidak ditemukan.
-2208|gaung tidak bisa dibuat.
-2209|linimasa kosong.
-2210|gambar lapisan tidak ditemukan.
-2211|video lapisan tidak ditemukan.
-2212|ffmpeg gagal.
-2213|berkas tujuan adalah salah satu berkas proyek: pilih nama lain.
-2214|format keluaran tidak didukung: .{ext} (video: .mp4, .mov atau .mkv; suara: .mp3, .m4a atau .wav).
-2215|tidak bisa menyimpan {}: {e}
-2216|disalin tanpa enkode ulang
-2217|lapisan diterapkan
-2218|disambung tanpa enkode ulang
-2219|Suasana dan cahaya
-2220|Glitch dan retro
-2221|Ruang
-2222|Perangkat
-2223|Zoom cepat
-2224|Zoom lambat
-2225|Guncangan
-2226|Ketukan
-2227|Kamera genggam
-2228|Kaca pembesar
-2229|Gelapkan sisanya
-2230|Buramkan area
-2231|Lingkaran
-2232|Stabilo
-2233|Butiran
-2234|Kebocoran cahaya
-2235|Bilah sinema
-2236|Galat digital
-2237|Pemisahan warna
-2238|TV lama
-2239|Gema
-2240|Aula
-2241|Gua
-2242|Teredam
-2243|Di bawah air
-2244|Suara berat
-2245|Suara tinggi
-2246|Robot
-2247|Telepon
-2248|Radio lama
-2249|Megafon
-2250|Ketebalan
-2251|Nada
-2252|Bulat
-2253|Persegi
-2254|Suara video
-2255|Semua suara
-2256|Linear
-2257|Elastis
-2258|Bass
-2259|Treble
-2260|Zoom maksimum
-2261|Miringkan
-2262|Jejak
-2263|Irama
-2264|Tetap
-2265|Makin cepat
-2266|Makin lambat
-2267|Ke samping
-2268|Ke atas
-2269|Jeda
-2270|Kecepatan
-2271|Kilau
-2272|Napas
-2273|Gelapkan luar
-2274|Kelembutan
-2275|Sudut
-2276|Buramkan luar
-2277|Hilangkan warna
-2278|Mosaik
-2279|Bilah penuh
-2280|Di mana
-2281|Di dalam
-2282|Di luar
-2283|Goresan
-2284|Utuh
-2285|Putus-putus
-2286|Ujung
-2287|Lengkungkan
-2288|Berdenyut
-2289|Oval
-2290|Putaran
-2291|Tulisan tangan
-2292|Tandai
-2293|Garis bawahi
-2294|Coret
-2295|Baris
-2296|Tak rata
-2297|Bulatkan
-2298| fps
-2299|Berwarna
-2300|Mulai dari
-2301|Sebarkan
-2302|Merah muda
-2303|Biru
-2304|Campuran
-2305|Sisi
-2306|Keduanya
-2307|Arah
-2308|Atas dan bawah
-2309|Di samping
-2310|Geserkan
-2311|Pisahkan warna
-2312|Blok
-2313|Merah dan biru
-2314|Hijau dan merah muda
-2315|Hanya di tepi
-2316|Getaran
-2317|Warna luber
-2318|Semut TV
-2319|Pita derau
-2320|Abu-abu
-2321|Hijau
-2322|Kebiruan
-2323|Kelengkungan
-2324|Kedip
-2325|Warna suara
-2326|Ikut berubah
-2327|Alami
-2328|Dengung
-2329|Tinggi
-2330|Rendah
-2331|Metalik
-2332|Jarak waktu
-2333|Pengulangan
-2334|Sisi
-2335|Bergantian
-2336|Suara asli
-2337|Redam
-2338|Ruang sebelah
-2339|Riak
-2340|Kedalaman
-2341|Distorsi
-2342|Desis
-2343|Putus-putus
-2344|Ayunan
-2345|Gema jalanan
-2346|MP3 (hanya audio)
-2347|frame tidak bisa diambil dari video.
-2348|{mb} MB terlalu kecil untuk video {:.0} detik (minimal ≈ {:.1} MB).
-2349|Subtitel dan transkripsi
-2350|Transisi
-2351|berkas tidak bisa dibaca.
-2352|✔ Ditambahkan di akhir linimasa.
-2353|Teks Anda di sini
-2354|Simpan proyek video
-2355|Proyek video Conver
-2356|proyek
-2357|✔ Proyek disimpan.
-2358|{} fps
-2359|Proyek baru
-2360|Buka proyek…
-2361|Simpan sebagai…
-2362|Ada proyek video yang belum disimpan.
-2363|Format video
-2364|Shorts, Reels, TikTok (9:16)
-2365|Persegi (1:1)
-2366|Feed vertikal (4:5)
-2367|Sinema (21:9)
-2368|+ Impor video…
-2369|Belum ada video. Lepaskan berkas di jendela.
-2370|+ Impor gambar…
-2371|Belum ada gambar. Lepaskan berkas di jendela.
-2372|+ Impor suara…
-2373|Belum ada suara. Lepaskan musik dan rekaman di jendela.
-2374|Taruh di penanda putar
-2375|Taruh di akhir video
-2376|Taruh di atas video, di penanda putar
-2377|Keluarkan dari proyek (berkas tetap ada di komputer)
-2378|Keluarkan dari proyek
-2379|✔ {name} dikeluarkan dari proyek dan linimasa. Ctrl+Z membatalkan.
-2380|+ Tambah teks
-2381|Masuk di penanda putar, selama 3 detik. Seret di pratinjau untuk memindahkannya.
-2382|Gaya siap pakai
-2383|Tambah dengan gaya ini
-2384|Saat teks terpilih, klik kanan sebuah gaya untuk menerapkannya.
-2385|Klik untuk menaruh di penanda putar, atau seret ke linimasa.
-2386|Efek mengubah video: taruh klip di linimasa dulu.
-2387|Klik untuk menaruh di penanda putar dan mendengarkan, atau seret ke linimasa.
-2388|Efek mengubah suara proyek: tambahkan video atau audio dulu.
-2389|Klik transisi: ia masuk di potongan sebelum setiap klip terpilih.
-2390|Klik transisi: ia masuk di potongan terpilih dan diputar di pratinjau.
-2391|Klik transisi: ia masuk di potongan sebelum klip terpilih dan diputar di pratinjau.
-2392|Transisi ada di antara dua klip. Bagi video (S) atau taruh klip lain setelahnya.
-2393|Klip pertama tidak punya potongan sebelumnya. Klik tombol di antara dua klip di linimasa.
-2394|Klik tombol di antara dua klip di linimasa dan pilih transisinya.
-2395|Tanpa transisi
-2396|Lihat transisi
-2397|Terapkan ke semua potongan
-2398|Hapus semua
-2399|Wilayah
-2400|Penanda
-2401|Transkripsi
-2402|Transkripsikan lagi
-2403|Tidak ada ucapan ditemukan. Pilih bahasa, model yang lebih akurat, atau centang suara pelan lalu coba lagi.
-2404|Transkripsikan ucapan untuk memotong lewat teks dan membuat subtitel. Disimpan untuk lain kali.
-2405|Suara pelan: keraskan dulu
-2406|Coba lagi
-2407|Hapus pilihan
-2408|Buat subtitel
-2409|Klik kata untuk menuju ke sana; Shift+klik memilih bagian.
-2410|Mentranskripsikan
-2411|+ Subtitel
-2412|Muat…
-2413|Simpan…
-2414|Waktunya milik video yang mana?
-2415|Yang asli, sebelum dipotong
-2416|Proyek ini
-2417|Tulis di penanda putar, muat berkas .srt, .vtt, atau .ass, atau buat dari transkripsi.
-2418|Tidak ada subtitel di berkas itu.
-2419|Tidak ada subtitel yang jatuh di bagian yang tersisa di proyek.
-2420|subtitel di proyek.
-2421|Yang lama dihapus (Ctrl+Z mengembalikannya).
-2422|subtitel • klik waktu untuk menuju ke sana
-2423|Gaya
-2424|Terapkan ke semua…
-2425|Tengah
-2426|Tulis subtitel
-2427|Hapus subtitel ini
-2428|Hapus semua subtitel
-2429|Awal
-2430|Mulai di penanda putar
-2431|Akhiri di penanda putar
-2432|Membuang jeda dari trek utama; sisanya merapat.
-2433|Hening di bawah
-2434|Jeda lebih dari
-2435|Mencari jeda…
-2436|AI membaca ucapan dan menandai bagian yang bisa berdiri sendiri, sebagai wilayah.
-2437|Temukan momen terbaik
-2438|Mencari momen terbaik…
-2439|Momen
-2440|Ikuti wajah
-2441|Membingkai klip terpilih pada wajah utama, dengan titik tiap detik. Bagus untuk proyek 9:16.
-2442|Ikuti wajah di klip terpilih
-2443|Mencari wajah…
-2444|Ketukan
-2445|Atur ketukan
-2446|Taruh musik di trek audio untuk menandai ritmenya.
-2447|ritme di suara ini tidak jelas. Periksa tandanya sebelum dipakai.
-2448|✔ {name}: {n} {}, {bpm:.0} BPM.
-2449|ketukan
-2450|Transkripsi tidak menemukan ucapan di {}.
-2451|Tidak ada jeda dengan pengaturan ini.
-2452|✔ {} jeda dipotong (lebih pendek {}).
-2453|✔ {n} momen ditandai sebagai wilayah.
-2454|✔ Bingkai mengikuti wajah.
-2455|Lepaskan video, foto, dan musik di sini
-2456|Kembali ke awal (Home)
-2457|Frame sebelumnya (←)
-2458|Putar / jeda (spasi)
-2459|Frame berikutnya (→)
-2460|Pangkas tepi frame klip di penanda putar
-2461|Paskan
-2462|Zoom pratinjau (roda mouse); tidak mengubah video
-2463|Buka frame ini di editor gambar
-2464|Reset
-2465|Frame
-2466|{} dipilih
-2467|Hapus (Delete)
-2468|Gandakan (Ctrl+D)
-2469|Pindahkan, gandakan, atau hapus semuanya bersama. Untuk mengubah pengaturan, pilih hanya yang sejenis.
-2470|Yang diubah di sini berlaku untuk semua.
-2471|Potongan
-2472|Pilih transisi
-2473|Proyek
-2474|Klik klip, teks, atau audio untuk melihat pengaturannya.
-2475|Spasi
-2476|putar / jeda
-2477|mundur, jeda, putar
-2478|S  atau  Ctrl+B
-2479|bagi di penanda putar
-2480|buang sebelum, buang sesudah
-2481|nyalakan dan matikan magnet
-2482|hapus (sisanya merapat)
-2483|frame demi frame (Shift: 1 dtk)
-2484|tandai awal dan akhir
-2485|urungkan, ulangi
-2486|salin, tempel di penanda putar
-2487|Ctrl+klik
-2488|pilih satu lagi
-2489|Shift+klik
-2490|pilih sampai situ
-2491|pilih semua
-2492|Roda
-2493|Shift+roda
-2494|bergerak di linimasa
-2495|Seret area kosong
-2496|geser pratinjau yang diperbesar
-2497|Klip
-2498|Tanpa suara
-2499|Muncul perlahan
-2500|Hilang perlahan
-2501|Muncul dan hilang perlahan berlaku untuk suara dan gambar.
-2502|Pisahkan audio
-2503|Reset warna
-2504|Filter
-2505|Jarak dari tengah layar, dalam piksel. Seret atau klik untuk mengetik.
-2506|Animasikan
-2507|Ke titik sebelumnya
-2508|Hapus titik di penanda putar
-2509|Buat titik di sini: lalu gerakkan penanda putar dan ubah ukuran atau posisi
-2510|Ke titik berikutnya
-2511|Lompat
-2512|Taruh penanda putar di atas klip untuk mengubah ukuran dan posisi.
-2513|Muat utuh
-2514|Latar buram
-2515|Pangkas tepi frame, di pratinjau
-2516|Putar
-2517|Putar 90° searah jarum jam
-2518|Balik atas ke bawah
-2519|Reset semuanya
-2520|Video di atas
-2521|Kata di antara *bintang* memakai warna sorotan.
-2522|Waktu dan animasi
-2523|Masuk
-2524|Keluar
-2525|Layar penuh
-2526|Menandai ritme musik di linimasa. Magnet menempel pada tanda.
-2527|Temukan ketukan
-2528|Mencari ketukan…
-2529|Hapus ketukan
-2530|Ketukan dan setengahnya
-2531|Semua ketukan
-2532|Selang-seling
-2533|Hanya ketukan kuat
-2534|Tiap 2 birama
-2535|Tiap 4 birama
-2536|Ketukan kuat
-2537|Satu ketukan lebih awal
-2538|Satu ketukan lebih akhir
-2539|Bawa potongan ke ketukan
-2540|potongan dibawa ke ketukan.
-2541|Bagi video di ketukan
-2542|potongan di ketukan.
-2543|Potongan sudah ada di ketukan.
-2544|Kecilkan saat bicara
-2545|Kecilkan otomatis saat ada yang bicara
-2546|Seberapa
-2547|Lihat efek
-2548|Kembalikan pengaturan bawaan
-2549|Di pratinjau, klik titik yang akan diperbesar.
-2550|Di pratinjau, seret area atau gambar yang lain.
-2551|Di pratinjau, seret ujung dan ekornya, atau gambar panah lain.
-2552|Ketukan/mnt
-2553|Ikuti musik
-2554|Warna lain
-2555|Masuk dan keluar
-2556|Volume dan nada
-2557|Teks, gambar, dan video di atas: seret ke sini
-2558|Musik dan suara: seret ke sini
-2559|Efek suara: seret ke sini
-2560|Efek: seret ke sini
-2561|menyiapkan gambar mini…
-2562|Pasang transisi di potongan ini
-2563|Putar wilayah
-2564|Ekspor wilayah…
-2565|Hapus transisi
-2566|Bagi di penanda putar (S)
-2567|Buang yang sebelum penanda putar (Q)
-2568|Buang yang sesudah penanda putar (W)
-2569|Penanda di penanda putar (M)
-2570|Wilayah dari rentang bertanda (I dan O)
-2571|Lihat seluruh proyek
-2572|Urungkan (Ctrl+Z)
-2573|Ulangi (Ctrl+Y)
-2574|Hapus yang terpilih (Delete)
-2575|Perbesar (+)
-2576|Zoom linimasa (roda mouse)
-2577|Perkecil (-)
-2578|Magnet aktif: penanda putar dan klip menempel pada potongan dan penanda (N)
-2579|Magnet mati (N)
-2580|Pisahkan audio dengan kecepatan 1×.
-2581|✔ Audio dipisahkan ke trek audio.
-2582|Video (MP4)
-2583|Audio saja (MP3)
-2584|Berkas ringan
-2585|Pakai kartu grafis
-2586|Tidak ada kartu grafis yang cocok: ekspor memakai prosesor.
-2587|Sesuai proyek
-2588|Rentang
-2589|Rentang bertanda (I/O)
-2590|Ubah…
-2591|Anda bisa terus mengedit: ekspor muncul di Antrean. Bagian tanpa efek disalin tanpa enkode ulang.
-2592|Batalkan ekspor
-2593|Menyimpan proyek apa adanya (pembuka, logo, teks, gaya) untuk memulai proyek lain.
-2594|Simpan templat
-2596|Pilih nama lain untuk templat.
-2597|✔ Templat disimpan.
-2598|Proyek punya perubahan yang belum disimpan. Tetap lanjutkan?
-2599|video tidak bisa dibaca.
-2600|video
-2601|{}: tidak punya video maupun audio.
-2602|{}: durasi tidak bisa dibaca.
-2603|tanpa audio
-2604|Kompres gambar
-2605|Konversi gambar
-2606|Kompres video
-2607|Konversi video
-2608|Konversi audio
-2609|✖ tidak dapat membuat folder {OUT_FOLDER}: {e}
-2610|Memantau {} — {}
-2611|Hasil masuk ke subfolder "{OUT_FOLDER}".
-2612|Memantau folder… ({count} diproses)
-2613|Memproses {name}…
-2614|{name}: {info}
-2615|{name}: {e}
-2616|Berhenti. {count} file diproses.
-2617|tulis teks tanda air.
-2618|pilih gambar logo.
-2619|tidak dapat membaca {}: {e}
-2620|tanda air di video
-2621|tanda air
-2622|{label} • {}
-2623|teks tanda air tidak bisa digambar.
-2624|Selamat datang di Conver
-2625|Untuk apa Anda akan memakai Conver? Centang sebanyak yang Anda mau: Conver akan menyarankan model AI yang layak diunduh. Alat-alatnya tidak berubah, semuanya tetap di menu.
-2626|Jika tidak ada yang dicentang, Conver menampilkan semua model.
-2627|Lanjut
-2628|Beberapa alat memakai model yang tidak termasuk dalam unduhan Conver. Unduh sekarang yang akan Anda pakai, atau biarkan sampai alat itu pertama dibuka: ukurannya diberitahukan lebih dulu.
-2629|Unduhan berlanjut di latar belakang selagi Anda memakai Conver.
-2630|Kembali
-2631|Mulai
-2632|Unduh {} dan mulai
-2633|Mulai tanpa mengunduh
-2634|Kosongkan daftar
-2635|Keluarkan berkas ini dari daftar
-2636|Pindah ke bawah
-2637|Pindah ke atas
-2638|Tempel (Ctrl+V)
-2639|Tambah berkas
-2640|Lepaskan berkas di sini atau klik +
-2641|Pilih file
-2642|Tidak ada file
-2643|1 file
-2644|{n} file
-2645|urutan:
-2646|Seret file ke sini
-2647|atau klik untuk memilih
-2648|{w}×{h}  •  {size}
-2649|{t}  •  {size}
-2650|{}º  •  {sub}
-2651|Trek audio muncul di sini
-2652|0 dB
-2653|{d:.1} dB
-2654|Menunggu suara dari mikrofon…
-2655|⚠ Hampir tidak ada suara: bicaralah lebih dekat atau naikkan volume mikrofon di Windows.
-2656|Agak pelan: bicaralah lebih dekat ke mikrofon.
-2657|✔ Level bagus.
-2658|Folder yang sama dengan file asli
-2659|Pilih folder keluaran
-2660|Kembali ke folder berkas asli
-2661|Pilih folder
-2662|folder berkas asli
-2663|Buka di editor video
-2664|Lepaskan untuk menambahkan
-2665|Gambar dan video masuk ke alat yang tepat
+1|✔ Model {} siap di perangkat ini.
+2|✔ Model {} siap di komputer ini.
+3|Model {} diunduh sekali, saat pertama kali digunakan (tanda tangannya diperiksa).
+4|tidak dapat mengunduh {label} ({e}).
+5|Dibatalkan.
+6|unduhan terhenti ({e}).
+7|{label} yang diunduh tidak cocok dengan tanda tangan yang dipublikasikan; tidak ada yang diubah. Coba lagi.
+8|onnxruntime.dll tidak ditemukan (folder bin).
+9|tidak dapat memuat model: {e}
+10|tidak dapat menyimpan pengaturan AI: {e}
+11|kunci yang disimpan rusak; masukkan lagi.
+12|isi model AI di Pengaturan → Kecerdasan buatan.
+13|atur kunci API di Pengaturan → Kecerdasan buatan.
+14|AI menolak kunci (galat {code}): {msg}
+15|model atau alamat tidak ditemukan (galat 404): {msg}
+16|alamat ini tidak menerima permintaan AI (galat 405): pastikan ini alamat API, bukan halaman situs. {}
+17|batas penggunaan AI tercapai (galat 429): {msg}
+18|galat AI {code}: {msg}
+19|tidak dapat menghubungi AI di {url}: {e}
+20|jawaban AI tidak valid.
+21|AI tidak mengembalikan teks.
+22|galat {} saat meminta daftar model
+23|ya
+24|tidak dapat melindungi kunci: {e}
+25|CLAP — suara (118 MB)
+26|CLAP — teks (127 MB)
+27|CLAP — kosakata (2 MB)
+28|kosakata tidak valid.
+29|ffmpeg tidak ditemukan.
+30|file tidak memiliki audio.
+31|kegagalan AI: {e}
+32|isi setidaknya dua opsi.
+33|suara terlalu pendek untuk punya ritme.
+34|tidak ditemukan ritme di suara ini.
+35|Gambar
+36|Hapus latar
+37|Hapus latar foto dengan AI, di PC Anda dan tanpa internet.
+38|Lihat saja
+39|Pertahankan
+40|Buang
+41|Hapus objek
+42|Isi (AI)
+43|Ukuran kuas
+44|Urungkan sapuan terakhir
+45|Hapus semua sapuan
+46|Lihat aslinya
+47|Buang yang saya tandai
+48|Latar baru
+49|Transparan
+50|Putih
+51|Hitam
+52|Warna
+53|Yang dilakukan
+54|"Hanya yang saya tandai" tidak menghapus latar: yang hilang hanya yang Anda cat dengan "Buang", "Hapus objek" atau "Isi (AI)".
+55|Hapus latar
+56|Hanya yang saya tandai
+57|Temukan objek
+58|Otomatis: latar satu warna (logo, ikon, gambar) dihapus berdasarkan warna; foto, dengan AI.
+59|Otomatis
+60|AI (foto)
+61|Warna latar
+62|Potongan
+63|Normal
+64|Rinci (lambat)
+65|Mengunduh model (224 MB) pada pemakaian pertama.
+66|Penyesuaian halus
+67|Bagian dalam objek
+68|Pada gambar garis, "Pertahankan" menyimpan bagian gelap di dalam; "Buang" membuat lubang, seperti tengah huruf O. Jika garis tepi memiliki celah, lukis "Pertahankan" di atasnya untuk menutupnya.
+69|Tepi
+70|Tegas
+71|Halus (rambut, bulu)
+72|Presisi
+73|Lebih tinggi memotong lebih banyak (hanya yang pasti subjek); lebih rendah mempertahankan lebih banyak (bayangan, helai rambut).
+74|Atur tepi
+75|Positif menebalkan potongan; negatif menipiskan.
+76| px
+77|Haluskan tepi
+78|Tepi halus, tanpa "tangga"
+79|Kembali ke bawaan
+80|"Isi (AI)" mengunduh model LaMa (208 MB) pada pemakaian pertama.
+81|"Hapus objek" mengunduh model SlimSAM pada pemakaian pertama.
+82|tidak ada tanda pada gambar ini.
+83|tidak dapat menyimpan: {e}
+84|latar dihapus • {kept:.0}% gambar dipertahankan
+85|Tambahkan gambar untuk memulai.
+86|Cat yang harus tetap ada
+87|Cat yang harus hilang
+88|Klik objek untuk menghapusnya
+89|Cat yang harus dihapus dan diisi AI
+90|Mengunduh model potong…
+91|Memperbarui pratinjau…
+92|model penghapus latar tidak ditemukan (folder modelos).
+93|Potongan rinci memakai model AI lain (BiRefNet, 224 MB, diunduh pada pemakaian pertama). Lebih baik untuk rambut dan tangan bergerak, tetapi jauh lebih lambat: sekitar 15 detik per foto di PC biasa, dibanding 1 sampai 2 detik untuk potongan normal.
+94|respons model tidak terduga.
+95|Reels
+96|Kotak berwarna
+97|Satu kata sekaligus
+98|Muncul
+99|Klasik
+100|Pita gelap
+101|file tidak memiliki video.
+102|tidak ada ucapan di video.
+103|tidak dapat menyimpan subtitel: {e}
+104|{} kata • {}
+105|ffmpeg gagal
+106|Video
+107|Begini tampilan subtitel di video Anda
+108|Menyiapkan…
+109|Klik kanan untuk menghapus gaya ini.
+110|Animasi:
+111|Sorot kata demi kata
+112|Efek:
+113|Kata berwarna
+114|Kotak
+115|Lompatan
+116|Warna:
+117|Teks
+118|Sorotan
+119|Garis tepi
+120|Posisi:
+121|Atas
+122|Di tengah
+123|Bawah
+124|Kata bersama:
+125|Huruf besar
+126|Pengaturan lainnya
+127|Fon:
+128|Tebal
+129|Miring
+130|Ukuran:
+131|Garis tepi:
+132|Bayangan:
+133|Pita di belakang:
+134|Horizontal:
+135|Vertikal:
+136|Simpan gaya:
+137|nama gaya
+138|Simpan
+139|Transkripsikan video
+140|Mentranskripsi…
+141|{} kata
+142|Kesalahan.
+143|Buka subtitel…
+144|✖ tidak ada kalimat di berkas.
+145|✔ {} kalimat
+146|✖ tidak dapat membaca subtitel: {e}
+147|Simpan .srt…
+148|✔ Tersimpan: {}
+149|✖ tidak dapat menyimpan: {e}
+150|Tambahkan video untuk memulai.
+151|Transkripsikan video (atau buka subtitel .srt) untuk melihat dan memperbaiki kalimat di sini.
+152|Perbaiki teks dan waktu setiap kalimat. Klik nomornya untuk melihat kalimat di pratinjau.
+153|Hapus kalimat
+154|Kalimat baru setelah ini
+155|{n} kalimat  •  {words} kata
+156|Subtitel
+157|Beri subtitel video dengan Whisper, di PC Anda dan luring: tanamkan langsung atau tinjau teksnya dulu, sebagai baris biasa atau animasi kata demi kata.
+158|✖ tidak ada ucapan di video.
+159|✔ {} kalimat. Perbaiki yang perlu lalu tanamkan ke video.
+160|Mode:
+161|Tinjau teks dulu
+162|Mentranskripsi video yang dipilih dan menampilkan kalimat untuk Anda perbaiki sebelum ditanamkan.
+163|Mentranskripsi dan menanamkan subtitel ke semua video dalam daftar, tanpa berhenti.
+164|Bahasa lisan:
+165|Model:
+166|Klik atau seret di pratinjau untuk mengubah posisi.
+167|Simpan juga subtitel (.ass)
+168|Tanamkan ke video
+169|Beri subtitel
+170|kosakata tidak valid: {e}
+171|AI tidak mengembalikan vektor yang diharapkan.
+172|tidak dapat membaca bingkai video.
+173|tidak dapat membuka gambar: {e}
+174|item tidak punya teks.
+175|Layanan
+176|Tugas telemetri
+177|Latar belakang dan pramuat
+178|Program saat mulai
+179|Telemetri Windows
+180|Mengirim data penggunaan ke Microsoft.
+181|Mode demo toko
+182|Hanya dipakai di PC pajangan toko.
+183|Peta yang diunduh
+184|Memperbarui peta aplikasi Peta.
+185|Dompet dan pembayaran NFC
+186|Bayar sekali tempel, yang hampir tidak pernah ada di PC.
+187|Registri jarak jauh
+188|Membiarkan komputer lain di jaringan mengubah registri komputer ini.
+189|Faks
+190|Mengirim dan menerima faks lewat modem.
+191|Pelaporan kesalahan
+192|Mengirim ke Microsoft laporan program yang mogok.
+193|Program Windows Insider
+194|Hanya untuk yang mencoba versi pratinjau Windows.
+195|Pelacakan pintasan di jaringan
+196|Memperbaiki pintasan ke file yang dipindah di PC lain dalam jaringan.
+197|Asisten kompatibilitas
+198|Memperingatkan program lama dengan masalah yang diketahui.
+199|Kontrol orang tua
+200|Batas waktu dan filter Microsoft Family.
+201|Pencetakan
+202|Antrean cetak. "Cetak ke PDF" juga memakainya.
+203|Bluetooth
+204|Headphone, mouse, dan kontroler nirkabel lewat Bluetooth.
+205|Biometrik
+206|Masuk dengan sidik jari atau wajah (Windows Hello).
+207|Keyboard sentuh dan tulisan tangan
+208|Juga membuka panel emoji (Win + .).
+209|Xbox Live dan Game Pass
+210|Masuk ke akun Xbox dan menyimpan game di cloud.
+211|Lokasi
+212|Cuaca, peta, dan "Temukan perangkat saya" memakainya.
+213|Tidak ada cara tahu apakah Anda memakainya
+214|Memuat lebih dulu ke RAM program yang paling sering Anda buka.
+215|Membantu di HDD; di SSD hampir tidak berpengaruh
+216|Pengindeksan pencarian
+217|Membuat pencarian di Start dan Explorer cepat.
+218|Pencarian Windows jadi lambat tanpanya
+219|Pengumpulan kompatibilitas
+220|Memeriksa program yang terpasang dan mengirim hasilnya.
+221|Program peningkatan
+222|Pengumpulan penggunaan Program Peningkatan Pengalaman Pelanggan.
+223|Diagnostik disk
+224|Mengirim data diagnostik disk.
+225|Survei pendapat
+226|Menanyakan pendapat Anda tentang Windows.
+227|Pengiriman laporan kesalahan
+228|Mengirim laporan kesalahan yang tersimpan.
+229|Aplikasi toko di latar belakang
+230|Aplikasi toko yang berjalan tersembunyi. Yang ditutup berhenti memberi notifikasi.
+231|Peningkatan mulai Edge
+232|Edge tetap termuat sejak Windows menyala.
+233|Edge berjalan setelah ditutup
+234|Ekstensi dan notifikasi Edge berjalan saat Edge ditutup.
+235|Berita dan minat
+236|Cuaca dan berita di bilah tugas (Windows 10).
+237|Widget
+238|Panel widget di bilah tugas (Windows 11).
+239|Windows Update
+240|Windows Defender
+241|Jaringan dan internet
+242|Audio
+243|Hyper-V, WSL, dan emulator Android
+244|Ada printer terpasang
+245|PC ini punya Bluetooth
+246|Ada pembaca sidik jari atau kamera Hello
+247|Layarnya layar sentuh
+248|Aplikasi Xbox terpasang
+249|Tidak ada
+250|Terbuka bersama Windows.
+251|Dropbox
+252|Google Drive
+253|tidak ada OneDrive, Google Drive, atau Dropbox di PC ini (pasang aplikasi layanannya lalu masuk).
+254|layanan tidak dikenal.
+255|folder {} tidak ditemukan di PC ini: pasang aplikasinya dan masuk ke akun Anda.
+256|tidak dapat membuat {}: {e}
+257|webhook membalas galat {}: {}
+258|tidak dapat memanggil webhook: {}
+259|{} item terkirim (respons {})
+260|{} file terkirim
+261|potongan {}: "{}" tidak valid (gunakan detik atau 1:30).
+262|potongan {}: diharapkan objek dengan "start" dan "end".
+263|potongan {}: kolom tidak dikenal "{}".
+264|potongan {}: "start" tidak ada.
+265|potongan {}: akhir harus setelah awal.
+266|potongan {}: "action" harus "keep" atau "remove".
+267|JSON tidak valid: {}
+268|kolom tidak dikenal "{}".
+269|daftar "cuts" tidak ada.
+270|daftar "cuts" kosong.
+271|"output" harus "together" atau "separate".
+272|"precise" harus true atau false.
+273|"mode" harus "fast", "precise", atau "smart".
+274|tidak dapat membaca {}: {}
+275|pengenalan suara tidak merespons: {e}
+276|Menyiapkan model…
+277|Mengunduh model… {:.0}%
+278|tidak ada port kosong untuk pengenalan suara.
+279|tidak dapat memulai pengenalan suara: {e}
+280|pengenalan suara tertutup saat memuat model.
+281|pengenalan suara terlalu lama untuk mulai.
+282|Mendengarkan… bicaralah dengan bebas.
+283|Berhenti: {e}
+284|Berhenti.
+285|{size} • {}
+286|lembar tidak ditemukan (seluruh foto)
+287|320 kbps
+288|192 kbps
+289|128 kbps
+290|peluncur Python tidak ada di aplikasi.
+291|yt-dlp tidak ditemukan (seharusnya ada di folder bin).
+292|ffmpeg tidak ditemukan (seharusnya ada di folder bin).
+293|Menyiapkan unduhan (hanya pertama kali)…
+294|Terbaik
+295|tidak dapat menjalankan yt-dlp: {e}
+296|Memproses dengan ffmpeg…
+297|{prefix}Mengunduh: {title}   {speed}
+298|video ini tidak punya gambar sampul.
+299|situs ini meminta login. Di "Login peramban", pilih peramban tempat Anda sudah login ke situs itu, lalu coba lagi.
+300|unduhan gagal.
+301|Edit gambar
+302|Ubah gambar dengan AI di PC Anda: minta, cat, atau buat variasi.
+303|Kuas
+304|Cara mengedit:
+305|Minta perubahan
+306|Lukis dan minta
+307|Variasikan gambar
+308|Yang diubah
+309|mis.: jadikan malam dengan langit berbintang; ganti kemeja dengan yang biru; hapus orang di latar
+310|Yang diletakkan di area lukisan
+311|mis.: topi jerami; jendela; bunga merah
+312|Seperti apa hasilnya
+313|mis.: adegan yang sama di musim gugur; gaya cat air
+314|Z-Image Turbo (terbaik)
+315|SDXL Lightning
+316|Cepat
+317|Seberapa banyak berubah:
+318|Sedikit
+319|Sedang
+320|Banyak
+321|Kualitas:
+322|Cepat
+323|Lebih baik (lebih lambat)
+324|Berapa:
+325|Bahasa:
+326|Terjemahkan permintaan ke bahasa Inggris dengan AI yang dikonfigurasi
+327|FLUX.2 klein 4B
+328|✔ Siap di perangkat ini.
+329|✔ Siap di komputer ini.
+330|Diunduh sekali, pada pengeditan pertama ({}).
+331|Memakai model edit {what}; hanya mengubah yang Anda minta dan mempertahankan sisanya. Beberapa menit per gambar.
+332|Hanya area yang dilukis yang berubah; sisa gambar tetap sama.
+333|Membuat gambar baru yang mirip aslinya: "Sedikit" mempertahankan hampir semuanya, "Banyak" cukup mengubahnya.
+334|Hasil
+335|Klik untuk membuka
+336|Lanjutkan mengedit yang ini
+337|Edit
+338|Menerjemahkan permintaan…
+339|Permintaan dalam bahasa Inggris: {t}
+340|Tanpa terjemahan ({e}); teks dipakai apa adanya.
+341|Mengedit…
+342|✔ {} gambar di {}
+343|Siap.
+344|AI sedang mengedit…
+345|File
+346|Ganti nama massal
+347|Ganti nama banyak file sekaligus. Periksa nama baru sebelum menerapkan; bisa dibatalkan.
+348|Nama baru
+349|Tambahkan file untuk melihat nama baru.
+350|→ {n}   ({why})
+351|Nama dasar:
+352|kosong = pertahankan nama saat ini
+353|Ganti teks:
+354|cari
+355|dengan
+356|ganti
+357|Tambahkan:
+358|sebelum (awalan)
+359|sesudah (akhiran)
+360|Penomoran:
+361|Beri nomor
+362|mulai dari
+363|digit
+364|pemisah
+365|Huruf:
+366|huruf kecil
+367|HURUF BESAR
+368|Ekstensi (.jpg, .mp4…) selalu dipertahankan. File diganti namanya di folder yang sama.
+369|{changed} file akan diganti namanya.
+370|Ganti nama
+371|✔ {} file diganti namanya.
+372|Urungkan
+373|Nama asli dipulihkan.
+374|Pembuat Kode QR
+375|Buat Kode QR dari tautan, teks, Wi-Fi, atau kontak, lalu simpan sebagai gambar PNG.
+376|Isi
+377|https://… atau teks apa pun
+378|Tempel
+379|Templat Wi-Fi
+380|Di templat Wi-Fi, ganti NomeDaRede dan SenhaDaRede dengan data jaringan Anda.
+381|Warna:
+382|Koreksi kesalahan:
+383|Rendah
+384|Sedang
+385|Tinggi
+386|Koreksi tinggi membuat kode lebih padat, tetapi tetap terbaca meski kotor atau kusut.
+387|Pratinjau
+388|Ketik sesuatu untuk membuat
+389|Simpan PNG…
+390|Kode QR
+391|✔ Disimpan di {}
+392|Salin gambar
+393|✔ Disalin; tempel dengan Ctrl+V.
+394|Riwayat
+395|Konversi dan unduhan terakhir di Conver.
+396|Ya, hapus
+397|Batal
+398|Hapus riwayat
+399|Belum ada apa-apa di sini
+400|File yang Anda konversi atau unduh muncul di daftar ini.
+401|{} → {out}
+402|file sudah tidak ada
+403|Tampilkan di folder
+404|Buka
+405|Tambahkan PDF untuk melihat halamannya.
+406|Seret halaman untuk mengubah urutan. ⟲ ⟳ memutar dan × menghapus.
+407|Batalkan semua
+408|Putar semua ⟳
+409|{}  •  hlm. {page}
+410|Putar ke kiri
+411|Putar ke kanan
+412|Hapus halaman
+413|{} halaman di PDF baru{}. Aslinya tidak diubah.
+414|, {removed} dihapus
+415|Gabungkan PDF
+416|Gabungkan beberapa PDF menjadi satu, sesuai urutan daftar.
+417|Gabungkan
+418|Pisahkan PDF
+419|Ambil halaman tertentu (mis.: 1-3, 7) atau simpan setiap halaman sebagai PDF tersendiri.
+420|Pisahkan
+421|Kompres PDF
+422|Perkecil PDF dengan mengompres ulang gambar di dalamnya (foto, halaman pindaian).
+423|Kompres
+424|PDF ke gambar
+425|Simpan halaman PDF sebagai gambar PNG atau JPG.
+426|Konversi
+427|Lindungi PDF dengan kata sandi
+428|Tetapkan kata sandi untuk membuka PDF dan pilih apakah boleh dicetak atau disalin.
+429|Lindungi
+430|Hapus kata sandi PDF
+431|Hapus kata sandi dari PDF milik Anda (Anda perlu tahu kata sandi saat ini).
+432|Hapus kata sandi
+433|PDF dapat dicari (OCR)
+434|Mengenali teks PDF pindaian dengan OCR Windows: lalu Anda bisa mencari, memilih, dan menyalinnya.
+435|Mengenali teks PDF hasil pindai: lalu bisa dicari, dipilih, dan disalin.
+436|Kenali teks
+437|Atur halaman
+438|Ubah urutan, putar, dan hapus halaman PDF sambil melihat gambar mininya.
+439|Simpan PDF
+440|Tabel PDF ke Excel
+441|Ambil tabel dari PDF (termasuk hasil pindai) ke lembar Excel atau CSV, dengan angka yang siap dijumlahkan.
+442|Ekstrak tabel
+443|Nama PDF:
+444|PDF akhir akan berisi {total_pages} halaman. Gunakan ↑ dan ↓ untuk mengubah urutan.
+445|Ambil halaman
+446|Satu halaman per file
+447|Halaman:
+448|"10-" = dari 10 sampai akhir
+449|Halaman disimpan di folder <nama PDF>_paginas.
+450|PDF yang dipilih berisi {n} halaman.
+451|Tingkat:
+452|Ringan
+453|Kuat
+454|Ringan = hampir tanpa kehilangan  •  Kuat = gambar hingga 1200 px, jauh lebih kecil. Teks tidak kehilangan kualitas.
+455|Format:
+456|Resolusi:
+457|96 dpi (layar)
+458|150 dpi
+459|300 dpi (cetak)
+460|kosong = semua  •  mis.: 1-3, 7
+461|Kata sandi:
+462|hanya jika PDF memilikinya
+463|Gambar disimpan di folder <nama PDF>_imagens.
+464|Ulangi kata sandi:
+465|kata sandi tidak cocok
+466|Izinkan:
+467|Mencetak
+468|Menyalin teks
+469|Kata sandi pemilik:
+470|membuka semuanya bagi yang mengetahuinya
+471|Simpan kata sandi: tanpanya PDF tidak bisa dibuka.
+472|Kata sandi saat ini:
+473|Gunakan hanya pada PDF milik Anda atau yang boleh Anda ubah.
+474|Simpan sebagai:
+475|Excel (.xlsx)
+476|Yang diambil:
+477|Hanya tabel
+478|Seluruh halaman, dalam kolom
+479|Setiap halaman dibaca oleh OCR Windows, jadi juga bekerja dengan PDF hasil pindai. Di Excel, setiap halaman menjadi satu lembar dan angka (1.234,56 atau 1,234.56) menjadi angka sungguhan.
+480|Setiap halaman melewati pengenalan teks, jadi juga bisa untuk PDF hasil pindai. Di Excel, tiap halaman jadi satu sheet dan angka (1.234,56 atau 1,234.56) jadi angka sungguhan.
+481|Tabel dengan sel gabungan atau teks yang terpotong ke beberapa baris mungkin perlu dirapikan di lembar kerja.
+482|Bahasa teks:
+483|Otomatis (bahasa Windows)
+484|Halaman berteks:
+485|Lewati
+486|Kenali lagi
+487|Tampilan PDF tidak berubah: teks yang dikenali ada di lapisan tak terlihat di atas halaman.
+488|Tidak dapat membaca PDF yang dipilih (mungkin rusak atau dilindungi).
+489|{} PDF
+490|{n} halaman • {}
+491|Folder pantauan
+492|Pilih folder: semua yang masuk ke sana dikonversi otomatis selama Conver terbuka.
+493|Folder:
+494|belum dipilih
+495|Pilih…
+496|Folder yang dipantau
+497|Yang dilakukan:
+498|Konversi ke:
+499|Proses juga file yang sudah ada di folder
+500|Hasil masuk ke subfolder "{}". File asli tidak diubah.
+501|Memantau…
+502|Mulai memantau
+503|Klik "Batal" untuk berhenti memantau.
+504|semua
+505|opsional
+506|Perekam audio
+507|✔ Rekaman disimpan: {}  ({info})
+508|Rekam mikrofon (atau input audio lain di PC) langsung ke MP3, WAV, atau M4A.
+509|✖ Perekaman berhenti: {e}
+510|Mikrofon:
+511|mencari mikrofon…
+512|tidak ada input audio
+513|Muat ulang daftar
+514|WAV (tanpa kehilangan)
+515|Simpan di:
+516|Folder rekaman
+517|●  Merekam
+518|Menguji mikrofon (tidak ada yang direkam)
+519|Siap merekam
+520|Trek rekaman terakhir.
+521|Gunakan "Uji mikrofon" untuk melihat level sebelum merekam.
+522|⚠ Tidak ada suara dari input ini. Hentikan dan pilih mikrofon lain dari daftar.
+523|■  Berhenti
+524|●  Rekam
+525|Hentikan uji
+526|Uji mikrofon
+527|Dengarkan
+528|Tips: jika daftar kosong, periksa di Pengaturan Windows › Privasi › Mikrofon bahwa aplikasi boleh memakai mikrofon.
+529|papan klip tidak berisi gambar.
+530|Teks dari gambar (OCR)
+531|Baca teks dari tangkapan layar, foto dokumen, dan papan nama dengan pengenalan bawaan Windows, tanpa internet.
+532|Baca teks dari tangkapan layar, foto dokumen, dan papan, tanpa internet.
+533|Teks yang ditemukan
+534|Simpan .txt
+535|Salin
+536|✔ Teks disalin.
+537|Klik "Baca teks" untuk mengenali teks pada gambar ini.
+538|Tidak ada teks pada gambar ini.
+539|Teks muncul di sini. Anda bisa memperbaikinya sebelum menyalin.
+540|Tangkapan layar:
+541|Tempel gambar (Ctrl+V)
+542|ambil tangkapan layar dengan Win+Shift+S lalu tempel di sini
+543|Belum ada bahasa OCR yang terpasang di Windows. Pasang di Pengaturan › Waktu & bahasa › Bahasa.
+544|Bahasa lain: Pengaturan Windows › Waktu & bahasa › Bahasa › tambahkan bahasa dengan "Pengenalan karakter optik".
+545|Baca teks
+546|[{}/{n}] Membaca {name}…
+547|✔ {name}   {lines} baris
+548|✖ {name}: {e}
+549|Selesai: {ok} dari {n} gambar.
+550|Informasi file
+551|Lihat detail gambar, video, audio, dan PDF: resolusi, durasi, codec, kamera, lokasi foto, dan lainnya.
+552|Tambahkan atau seret file untuk melihat informasinya.
+553|Salin semua
+554|✔ Informasi disalin.
+555|Lihat di peta
+556|⚠ Foto ini berisi lokasi tempat foto diambil. Gunakan "Hapus metadata" sebelum membagikannya.
+557|Audio dan video
+558|Transkripsi / subtitel
+559|Ubah ucapan di audio dan video menjadi teks dan subtitel (SRT/VTT) dengan Whisper, di PC Anda dan tanpa internet.
+560|Terjemahkan ke bahasa Inggris
+561|Teks (.txt)
+562|Subtitel (.srt)
+563|Subtitel web (.vtt)
+564|Subtitel .srt memakai nama yang sama dengan video: Tanamkan subtitel dan pemutar menemukannya sendiri.
+565|Transkripsikan
+566|Lagu
+567|Pisahkan vokal dan instrumental
+568|Hapus vokal dari lagu (karaoke) atau pisahkan vokal dengan kecerdasan buatan, di PC Anda.
+569|Simpan:
+570|MP3 320 kbps
+571|Butuh sekitar 15 hingga 30 detik per menit musik, tergantung komputer.
+572|Pisahkan
+573|Pilih jendela
+574|❚❚  DIJEDA
+575|●  REC
+576|Jendela diminimalkan atau sudah ditutup.
+577|Memuat pratinjau…
+578|Rekam layar
+579|Rekam seluruh layar, satu monitor, jendela, atau area sebagai MP4, dengan atau tanpa mikrofon.
+580|Rekam:
+581|Layar atau jendela
+582|Satu area
+583|Pilih yang lain
+584|Seluruh layar
+585|Satu monitor
+586|Satu jendela
+587|Sistem menanyakan apa yang dibagikan: monitor atau jendela.
+588|Dengan lebih dari satu monitor, "Seluruh layar" merekam semuanya bersama. Untuk merekam satu saja, pilih "Satu monitor".
+589|Monitor:
+590|tidak ada monitor
+591|Monitor
+592|Jendela:
+593|tidak ada jendela
+594|Area (px):
+595|Lebar
+596|Tinggi
+597|Ringan (berkas lebih kecil)
+598|Resolusi maksimal:
+599|Asli
+600|Bingkai per detik:
+601|Tanpa audio (mencari mikrofon…)
+602|Tanpa audio
+603|Opsi:
+604|Tampilkan kursor
+605|Minimalkan Conver saat mulai
+606|❚❚  Dijeda
+607|▶  Lanjutkan
+608|❚❚  Jeda
+609|Tonton
+610|Untuk menjeda atau berhenti, kembali ke Conver (tetap di bilah tugas). Bagian yang dijeda digabung menjadi satu MP4.
+611|Preset
+612|Pengaturan favorit Anda, siap dipakai dengan satu klik, dari baris perintah, atau oleh agen AI (MCP).
+613|Belum ada preset. Buat yang pertama di bawah.
+614|Hapus
+615|Tutup formulir
+616|+ Preset baru
+617|Pulihkan preset bawaan
+618|Nama:
+619|Deskripsi:
+620|Alat:
+621|Simpan preset
+622|✔ Preset disimpan: {}
+623|Baris perintah: conver-cli preset "{}" file…
+624|Gunakan preset
+625|Memakai: {}
+626|Selesai: {} ok, {} gagal.
+627|Disimpan di: {}
+628|utama
+629|Hapus objek
+630|Cat di atas yang ingin dihapus dan AI mengisi latarnya.
+631|✖ tidak dapat membuka gambar: {e}
+632|✔ Selesai. Warnai lagi untuk terus menghapus atau simpan gambarnya.
+633|AI sedang mengisi…
+634|Cat yang ingin dihapus. Roda mouse memperbesar; spasi atau tombol tengah menggeser gambar.
+635|Simpan gambar
+636|Kembali ke aslinya
+637|Menghapus…
+638|Teks ke suara
+639|Ubah teks dan subtitel menjadi narasi dengan suara alami, di PC Anda dan luring.
+640|{n} karakter  •  ~{} ucapan
+641|Kosongkan
+642|Buka berkas…
+643|Teks dan subtitel
+644|Ketik atau tempel teks di sini (atau seret .txt atau subtitel .srt ke jendela).
+645|Suara:
+646|{} (Kokoro)
+647|Kecepatan:
+648|Lambat
+649|Sangat cepat
+650|✔ Suara siap di perangkat ini.
+651|✔ Suara siap di komputer ini.
+652|Suara Kokoro: lebih alami. Model (92 MB) diunduh sekali, saat pertama dipakai (tanda tangan diperiksa).
+653|Suara (sekitar 63 MB) diunduh sekali, saat pertama kali dipakai (tanda tangannya diperiksa).
+654|Buat narasi
+655|Buat gambar
+656|Jelaskan sebuah gambar dan AI membuatnya di PC Anda dengan kartu grafis. Luring dan tanpa batas.
+657|Isi gambar
+658|mis.: kabin kayu di hutan bersalju saat matahari terbenam, cahaya hangat di jendela
+659|Diunduh sekali, saat membuat gambar pertama ({}).
+660|Paling paham permintaan panjang, tangan, dan wajah, serta bisa menulis teks di gambar. Paling lambat: beberapa menit per gambar (768 px pada kualitas cepat, 1024 px pada yang lebih baik).
+661|Gambar 1024 px yang detail; sekitar 2 menit per gambar di kartu grafis biasa.
+662|Gambar 512 px dalam beberapa detik, untuk kartu grafis lemah; lebih sering salah pada tangan, wajah, dan teks.
+663|{}  {state}
+664|Hindari:
+665|opsional: yang tidak boleh muncul
+666|Persegi
+667|Potret
+668|Lanskap
+669|Model lebih memahami permintaan berbahasa Inggris. Dengan AI yang diatur di Pengaturan, Conver menerjemahkan sendiri.
+670|Memakai kartu grafis (Vulkan). Sebelum gambar pertama, model butuh beberapa detik untuk dimuat; model 1024 px butuh kartu 6 GB atau lebih.
+671|Buat
+672|Membuat…
+673|Dikte langsung
+674|Bicaralah dan teks muncul di layar saat Anda berbicara, dengan Whisper di PC Anda. Untuk dikte, subtitel langsung, atau catatan.
+675|Cepat (82 MB)
+676|Seimbang (264 MB, lebih lambat)
+677|Teks muncul dengan jeda 1–2 detik; saat jeda bicara, kalimat dikonfirmasi. Tidak ada yang keluar dari komputer Anda.
+678|●  Mendengarkan
+679|Berhenti
+680|●  Mulai dikte
+681|Teks dikte muncul di sini. Anda bebas mengeditnya.
+682|… {partial}
+683|✔ Disalin.
+684|Memuat…
+685|tidak dapat membaca halaman pertama.
+686|Gambar, video, dan PDF
+687|Tanda air
+688|Logo atau teks Anda di banyak gambar, video, dan PDF sekaligus.
+689|Tambahkan berkas untuk melihat pratinjau.
+690|Tanda:
+691|Logo (gambar)
+692|Logo:
+693|Pilih gambar…
+694|PNG, JPG, WEBP
+695|PNG dengan latar transparan paling bagus.
+696|Teks:
+697|mis.: © Nama Anda 2026
+698|Diagonal, di tengah
+699|Opasitas:
+700|Margin:
+701|Gambar dan PDF tetap berkualitas sama; video dienkode ulang dengan tanda (audio disalin).
+702|Terapkan
+703|Foto dan video
+704|Buramkan wajah
+705|Temukan dan sembunyikan wajah di foto dan video, di PC Anda.
+706|Tambahkan foto atau video untuk melihat pratinjau.
+707|Sembunyikan dengan:
+708|Buram
+709|Piksel
+710|Pita hitam
+711|Sensitivitas:
+712|Lebih sensitif menemukan wajah kecil, menyamping, atau gelap, tetapi bisa menandai yang bukan wajah.
+713|{n} wajah di pratinjau
+714|Video dianalisis bingkai demi bingkai (suara disalin); video 1080p berdurasi 1 menit butuh sekitar 1–2 menit.
+715|Sembunyikan wajah
+716|Warna dan buram
+717|Buat video menjadi hitam putih, buram, atau berwarna lain dengan mengatur kecerahan, kontras, dan saturasi.
+718|Kecerahan:
+719|Kontras:
+720|Saturasi:
+721|Atur ulang
+722|Filter:
+723|Buram:
+724|Bingkai pratinjau:
+725|Suara video tetap sama. Untuk mengubah sebagian saja, potong bagian itu terlebih dahulu.
+726|Tambahkan video untuk melihat pratinjau.
+727|Terapkan penyesuaian
+728|Subtitel, video, dan audio
+729|Terjemahkan dan sulih suara
+730|Terjemahkan subtitel ke bahasa lain dan, jika mau, sulih suarakan video dengan suara alami, semuanya di PC Anda dan luring.
+731|Terjemahkan ke:
+732|Jangan terjemahkan (hanya sulih suara)
+733|Sulih suara:
+734|Buat ucapan dengan suara alami
+735|Belum ada suara untuk sulih suara dalam bahasa ini; subtitel terjemahan tetap disimpan.
+736|Suara asli:
+737|Setiap kalimat masuk pada waktu subtitelnya; jika tidak muat, dipercepat (paling banyak 1,5×). Video dengan nama yang sama dengan subtitel mendapat sulih suara; tanpa video, dibuat MP3.
+738|Video dan audio tanpa subtitel ditranskripsi dulu (Whisper). Terjemahan dibuat oleh AI lokal kecil: periksa nama dan istilah teknis.
+739|Terjemahkan
+740|Foto dokumen
+741|Pindai dokumen
+742|Foto selembar kertas menjadi dokumen lurus dan bersih, dalam PDF atau gambar.
+743|Tambahkan foto dokumen untuk melihat pratinjau.
+744|Pembersihan:
+745|Dokumen (hitam putih)
+746|Skala abu-abu
+747|Potong:
+748|Temukan lembar dan luruskan
+749|Seluruh foto
+750|PDF (semua dalam satu file)
+751|Satu halaman per foto, sesuai urutan daftar (pakai ↑ dan ↓ untuk mengubahnya).
+752|Paling bagus jika seluruh lembar ada di foto, di atas meja yang lebih gelap dari kertas.
+753|⚠ Lembar tidak ditemukan di foto ini: hanya akan dibersihkan, tanpa dipotong.
+754|Pindai
+755|{n} halaman
+756|tidak ada
+757|Vertikal otomatis
+758|Ubah video horizontal menjadi vertikal untuk Reels, Shorts, dan TikTok dengan mengikuti wajah pembicara, bukan selalu memotong bagian tengah.
+759|9:16 (Reels, Shorts, TikTok)
+760|4:5 (feed)
+761|Mengikuti:
+762|Halus
+763|Kamera diam selama wajah di tengah dan mengikuti saat wajah keluar; saat ganti adegan, langsung melompat. Tanpa wajah, tetap di tengah. Hasil selebar 1080 px, dengan audio asli.
+764|Buat vertikal
+765|Video dan audio
+766|Momen terbaik
+767|AI mendengarkan video panjang (podcast, siaran langsung, kelas) dan memilih bagian terkuat untuk dijadikan klip, masing-masing dengan judul.
+768|Berapa momen:
+769|Durasi tiap momen:
+770|AI yang memilih:
+771|Lokal (tanpa internet)
+772|Yang di Pengaturan
+773|Lalu:
+774|Sarankan saja (tinjau di Potong bagian)
+775|Langsung potong
+776|Ucapan ditranskripsi dengan Whisper dan dibaca per bagian ~10 menit. Momen disimpan ke <video>.cortes.json di samping video: buka video di Potong bagian untuk melihat dan menyesuaikan tiap momen di linimasa. AI lokal (1,3 GB) dan Whisper diunduh saat pertama dipakai.
+777|Cari momen
+778|Pulihkan foto
+779|Pulihkan wajah buram atau rusak di foto lama, dengan AI di PC Anda.
+780|Tambahkan foto untuk melihat pratinjau.
+781|Kekuatan:
+782|Bagian lain foto:
+783|Perbesar 2× (lebih tajam)
+784|Pertahankan ukuran
+785|Wajah diproses GFPGAN (340 MB) dan bagian lain foto dapat diperbesar dengan Real-ESRGAN. Paling baik untuk wajah menghadap depan. Disimpan sebagai PNG dengan akhiran _restaurada.
+786|Pulihkan
+787|Warnai foto
+788|Beri warna pada foto hitam putih dengan AI, di PC Anda dan tanpa internet.
+789|AI (DDColor, 206 MB) memilih warna; kecerahan dan detail tetap dari foto asli, dalam resolusi penuh. Juga bisa untuk foto berwarna (warnanya dibuat ulang).
+790|Warnai
+791|Ikon dan favicon
+792|Ikon .ico dengan semua ukuran, atau paket ikon untuk situs web.
+793|Tambahkan gambar untuk melihat pratinjau.
+794|Buat:
+795|Ikon .ico (Windows)
+796|Paket untuk situs
+797|Gambar tidak persegi:
+798|Muat utuh
+799|Potong bagian tengah
+800|Tampilannya:
+801|Folder berisi favicon.ico, PNG 16 sampai 512 px, ikon Apple, site.webmanifest, dan baris untuk ditempel di <head> situs.
+802|.ico berukuran 16, 24, 32, 48, 64, 128, dan 256 px untuk pintasan, folder, dan program. Gunakan gambar minimal 256 px.
+803|Buat ikon
+804|sampai
+805|{} wajah
+806|tidak dapat menjalankan ffmpeg: {e}
+807|bingkai tidak valid
+808|ffmpeg berhenti menerima bingkai.
+809|ffmpeg gagal: {}
+810|tidak ada bingkai
+811|{n} bingkai • hingga {most} wajah per bingkai
+812|alur memiliki putaran (sebuah node kembali ke node sebelumnya).
+813|alur memerlukan nama.
+814|ada dua node dengan id {}.
+815|node {}: jenis tidak dikenal "{}" (lihat flow_node_types).
+816|tautan {} → {}: node {} tidak punya keluaran "{}" (punya: {}).
+817|tautan {} → {}: node {} tidak menerima masukan.
+818|tautan {} → {}: node tidak ada.
+819|GAMBAR
+820|VIDEO
+821|AUDIO
+822|UNDUHAN
+823|ALAT
+824|Berkas masukan
+825|Simpan ke folder
+826|AI: instruksi
+827|AI: nilai
+828|Saring berkas
+829|AI lokal: klasifikasi
+830|Ganti nama dengan pola
+831|Kondisi
+832|Panggil webhook
+833|Kirim ke cloud
+834|alur "{}" sudah ada dan memakai berkas yang sama. Pilih nama lain.
+835|tidak dapat menyimpan alur: {e}
+836|alur tidak ditemukan: {name}
+837|tidak dapat membuat folder kerja: {e}
+838|alur kosong.
+839|tidak ada yang masuk
+840|▶ {title}
+841|{n} item
+842|✔ {title}: {note}
+843|✖ {title}: {e}
+844|tidak ada berkas masukan (tambahkan berkas ke node atau kirim "files").
+845|{n} berkas
+846|teks kosong.
+847|{} ya, {} tidak
+848|isi nilai untuk dibandingkan.
+849|tulis setidaknya dua opsi.
+850|{n} disimpan di {}
+851|tidak ada yang dikirim
+852|{} file di {}
+853|isi alamat webhook.
+854|tulis instruksi untuk AI.
+855|   AI: {label}
+856|{label}: {e}
+857|{n} jawaban
+858|tulis kriteria penilaian.
+859|   {} {}: {reason}
+860|jenis tidak dikenal: {other}
+861|alat tidak dikenal: {name}
+862|tidak ada berkas yang sampai ke node ini.
+863|{} item, {failed} gagal
+864|{} item
+865|MASUKAN DAN KELUARAN
+866|Tambahkan node "Berkas masukan" untuk menerima berkas.
+867|Alur diubah dari luar (MCP atau program lain) dan dimuat ulang.
+868|Alur baru
+869|Otomatisasi
+870|Alur dengan nama itu sudah ada.
+871|+ Baru
+872|Gandakan
+873|salinan
+874|Ekspor
+875|Alur Conver
+876|✔ Diekspor: {}
+877|Impor
+878|✔ Diimpor: {name}
+879|Klik lagi untuk menghapus
+880|Hapus
+881|🔍  Cari node…
+882|seret berkas ke sini
+883|{k} berkas atau folder
+884|(kosong)
+885|tulis instruksi
+886|tulis kriteria
+887|tulis opsinya
+888|{n} opsi
+889|keyakinan minimum {min:.0}%
+890|Dokumen\Conver
+891|tempel alamatnya
+892|{what}: {}
+893|{what} {op} {v}
+894|semua lolos
+895|pengaturan bawaan
+896|Buat alur dengan "+ Baru".
+897|berjalan…
+898|Hapus
+899|Node ini tidak menerima masukan.
+900|Tautan itu akan membuat putaran.
+901|+  Tambah node
+902|Paskan
+903|Tampilkan seluruh alur
+904|Perbesar
+905|Perkecil
+906|Tambahkan node dengan tombol "+ Tambah node".
+907|Tarik dari titik di kanan sebuah node ke node lain untuk menghubungkannya.
+908|Tautan
+909|tidak
+910|tidak pasti
+911|Hapus tautan
+912|Tips: tombol Delete juga menghapus.
+913|Alur
+914|Deskripsi
+915|Jalankan sendiri
+916|Saat ada berkas baru di sebuah folder
+917|Ganti
+918|Bekerja saat Conver terbuka (boleh diminimalkan). Yang sudah ada di folder tidak dihitung.
+919|Pada jam tertentu
+920|HH:MM, misalnya 08:30
+921|Min
+922|Sen
+923|Sel
+924|Rab
+925|Kam
+926|Jum
+927|Sab
+928|Memakai Penjadwal Tugas Windows: berjalan meski Conver tertutup. Tanpa hari yang dipilih, berjalan setiap hari.
+929|Tetap berjalan walau Conver ditutup. Tanpa hari yang dicentang, berjalan setiap hari.
+930|Beri tahu saat selesai (notifikasi Windows)
+931|Beri tahu saat selesai (notifikasi)
+932|Cara kerja
+933|1. Tambahkan node dengan tombol "+ Tambah node" (alat, AI, penyaring).
+934|2. Tarik dari titik di kanan sebuah node ke node lain untuk menghubungkan: hasil yang satu masuk ke berikutnya.
+935|3. Klik node untuk mengaturnya; seret berkas ke jendela untuk memasukkannya ke masukan.
+936|4. Klik Jalankan alur.
+937|Node AI memakai API yang diatur di Pengaturan. Agen AI juga bisa membuat dan menjalankan alur lewat MCP (flow_save, flow_run).
+938|⚠ AI: {e}
+939|Atur AI
+940|Jenis tidak dikenal: {}
+941|Nama di papan
+942|Folder tujuan
+943|Dokumen\Conver\<alur>
+944|Dalam teks, {text} menjadi teks yang masuk dan {file} menjadi nama berkas.
+945|Hapus node
+946|Berkas dan folder
+947|Belum ada: seret berkas ke jendela atau pakai tombol di bawah.
+948|Hapus dari daftar
+949|+ Berkas…
+950|+ Folder…
+951|Dari baris perintah atau MCP, berkas yang dikirim ke flow_run menggantikan ini.
+952|▶  Jalankan alur
+953|Menjalankan “{}”…
+954|Selesai dengan {failed} node galat.
+955|Selesai: {n} hasil.
+956|Hasil eksekusi terakhir
+957|Node ini tidak berjalan pada eksekusi terakhir.
+958|Tidak ada yang sampai ke node ini.
+959|{name} ({})
+960|dan {} lagi
+961|Tidak ada yang keluar dari node ini.
+962|Tampilkan file
+963|Eksekusi terakhir
+964|Alur belum pernah dijalankan.
+965|{when}  •  {secs:.0} s
+966|{outs} hasil
+967|{outs} hasil, {bad_nodes} node galat
+968|{outs} hasil, {} berkas galat
+969|Folder
+970|Ulangi kegagalan
+971|(bawaan)
+972|(otomatis)
+973|satu per baris
+974|Gambar
+975|Video
+976|Subtitel
+977|File potongan
+978|#ffffff
+979|Yang pertama di daftar
+980|Tanpa mikrofon
+981|file ini bukan alur Conver.
+982|Alur yang diimpor
+983|alur memakai node yang tidak dimiliki Conver ini: {} (perbarui Conver).
+984|Animasi (kata per kata)
+985|Warna kotak
+986|Opasitas kotak (%)
+987|Berapa banyak
+988|Hilangkan derau juga
+989|Sulih suara
+990|Efek
+991|Fon
+992|Ukuran teks
+993|Warna sorotan
+994|Simpan .ass
+995|Volume akhir
+996|Margin (%)
+997|Masker
+998|Hindari
+999|Opasitas (%)
+1000|Urutan halaman
+1001|Suara asli (%)
+1002|Warna garis tepi
+1003|Gaya siap pakai
+1004|Area
+1005|Seed
+1006|Sensitivitas
+1007|Bayangan
+1008|Format
+1009|Pilah ke folder
+1010|Kecepatan
+1011|Kekuatan
+1012|Sembunyikan dengan
+1013|Berkas subtitel
+1014|Warna teks
+1015|Terjemahkan ke
+1016|Terjemahkan permintaan ke bahasa Inggris
+1017|Suara
+1018|Kata per baris
+1019|Posisi horizontal (%)
+1020|Posisi vertikal (%)
+1021|Opsi (satu per baris)
+1022|Yang diperiksa
+1023|Presisi (%)
+1024|Sesuaikan tepi (px)
+1025|Haluskan tepi (px)
+1026|Anti-aliasing
+1027|Cara mengedit
+1028|Orientasi
+1029|Pembersihan
+1030|Perbandingan
+1031|Nilai
+1032|Nama dasar
+1033|Cari
+1034|Ganti dengan
+1035|Sebelum nama
+1036|Sesudah nama
+1037|Pemisah
+1038|Huruf
+1039|Koreksi kesalahan
+1040|Pola nama
+1041|Digit nomor
+1042|Hitung terpisah per opsi
+1043|Keyakinan minimum (%)
+1044|Yang dilihat
+1045|Kualitas
+1046|Tingkat
+1047|Bahasa
+1048|Persen
+1049|Pertahankan rasio
+1050|Awal
+1051|Akhir
+1052|Durasi (dtk)
+1053|Ukuran
+1054|Putar (derajat)
+1055|Potong presisi
+1056|File potongan (JSON atau auto)
+1057|Layanan
+1058|Folder di cloud
+1059|Alamat webhook
+1060|Kirim
+1061|Pesan
+1062|Batas volume (dB)
+1063|Jeda minimum (dtk)
+1064|Ruang (dtk)
+1065|Mengikuti
+1066|Durasi minimum (dtk)
+1067|Durasi maksimum (dtk)
+1068|AI yang memilih
+1069|Perbesar foto 2×
+1070|Mode potong
+1071|Bagian yang disimpan
+1072|Bagian yang dibuang
+1073|Halaman
+1074|Bingkai per detik
+1075|Balik horizontal
+1076|Balik vertikal
+1077|Pengodean
+1078|Jendela
+1079|Volume
+1080|Tautan
+1081|Ukuran akhir (MB)
+1082|Unduh subtitel
+1083|Lewati halaman yang sudah punya teks
+1084|Detik
+1085|Skala
+1086|Saturasi
+1087|Resolusi
+1088|Ganti audio
+1089|Area
+1090|Posisi
+1091|Seluruh daftar putar
+1092|Ukuran halaman
+1093|Kata sandi pemilik
+1094|Kata sandi
+1095|Musik
+1096|Mono
+1097|Model
+1098|Mikrofon
+1099|Kenyaringan target (LUFS)
+1100|Ulangi
+1101|Jenis
+1102|Pertahankan audio
+1103|Kbps
+1104|Simpan sebagai
+1105|Filter
+1106|Faktor
+1107|Setiap (dtk)
+1108|Resolusi (DPI)
+1109|Pangkas
+1110|Unduh sampul
+1111|Kontras
+1112|Login peramban
+1113|Bahasa subtitle
+1114|Format subtitle
+1115|Kecerahan
+1116|Latar
+1117|Audio (kbps)
+1118|Rasio aspek
+1119|Izinkan mencetak
+1120|Izinkan menyalin
+1121|Berkas keluaran
+1122|Nama
+1123|Instruksi untuk AI
+1124|Satu jawaban per berkas
+1125|Teruskan berkas
+1126|Simpan jawaban sebagai
+1127|Kriteria
+1128|Jenis yang diterima
+1129|Ekstensi yang diterima
+1130|Ukuran minimum (MB)
+1131|Ukuran maksimum (MB)
+1132|Pindahkan alih-alih menyalin
+1133|Simpan teks sebagai .txt
+1134|Rinci (lebih lambat)
+1135|Seimbang
+1136|Akurat
+1137|Vokal dan instrumental
+1138|Hanya vokal
+1139|Instrumental saja
+1140|Tidak ada
+1141|Hitam putih
+1142|Sepia
+1143|Balik warna
+1144|Kecil
+1145|Besar
+1146|Cerdas
+1147|Gabungkan jadi satu file
+1148|Data (JSON)
+1149|File itu sendiri
+1150|Ikon .ico
+1151|Hanya subtitel
+1152|Hanya sampul
+1153|Satu file per bagian
+1154|Audio
+1155|PDF
+1156|Teks
+1157|Suara
+1158|A4 tegak
+1159|A4 mendatar
+1160|Kiri atas
+1161|Kanan atas
+1162|Kiri bawah
+1163|Kanan bawah
+1164|Di tengah
+1165|Kiri
+1166|Kanan
+1167|Podcast (−16 LUFS)
+1168|Reels dan YouTube (−14 LUFS)
+1169|Lebar (px)
+1170|Tinggi (px)
+1171|Ukuran (MB)
+1172|Halaman PDF
+1173|Ada suara
+1174|Vertikal
+1175|Horizontal
+1176|Lebih dari
+1177|Kurang dari
+1178|Awal alur: file yang akan melewati node.
+1179|Teks yang Anda tulis, diteruskan ke node berikutnya.
+1180|Menyimpan semua yang masuk (file dan teks) ke sebuah folder.
+1181|Menyalin file ke folder OneDrive, Google Drive, atau Dropbox di PC; aplikasi layanannya mengunggah ke cloud.
+1182|Memberi tahu layanan lain (n8n, Zapier, Make, Discord) lewat URL webhook, dengan data atau file itu sendiri.
+1183|Meminta AI yang diatur di Pengaturan untuk melakukan sesuatu dengan yang masuk: mendeskripsikan, meringkas, menerjemahkan, menulis keterangan… Jawabannya diteruskan sebagai teks.
+1184|AI yang diatur memeriksa setiap item sesuai kriteria yang Anda tulis dan mengirimnya ke keluaran "ya" atau "tidak".
+1185|Hanya meloloskan file dengan jenis, ekstensi, atau ukuran yang dipilih.
+1186|Foto kertas dari ponsel menjadi dokumen yang lurus dan bersih: Conver menemukan lembarnya, meluruskannya, dan menghapus bayangan. Untuk PDF atau OCR.
+1187|Ubah gambar dengan AI di PC Anda: tulis apa yang diubah, lukis area dan katakan apa yang diletakkan di sana, atau buat versi serupa.
+1188|Memisahkan file menurut properti: orientasi, durasi, lebar, tinggi, ukuran, halaman PDF, atau ada tidaknya suara.
+1189|Menyalin file dengan nama baru: nama dasar, cari dan ganti, sebelum dan sesudah nama, huruf, dan penomoran.
+1190|Menyalin setiap file dengan nama baru dari opsi yang dipilih AI, tanggal, penghitung, atau nama aslinya.
+1191|AI di PC Anda sendiri melihat setiap gambar, mendengar setiap suara, atau membaca setiap teks lalu mengirimnya ke keluaran opsi yang paling cocok.
+1192|Konversi antara PNG, JPG, WEBP, BMP, GIF, TIFF, dan ICO.
+1193|Ubah dimensi satu atau beberapa gambar, dalam persen atau piksel.
+1194|Perkecil ukuran file dengan format tetap (JPG, PNG, WEBP…).
+1195|Pilih 1 sampai 100. JPG dan WEBP tetap formatnya; yang lain menjadi JPG (atau WEBP jika transparan).
+1196|Putar, cerminkan, atau potong gambar ke proporsi siap pakai (potongan di tengah).
+1197|Ubah kecerahan, kontras, dan saturasi atau terapkan filter. Periksa pratinjau sebelum menyimpan.
+1198|Menghapus informasi tersembunyi dari foto (EXIF, lokasi GPS, kamera, tanggal) tanpa kehilangan kualitas.
+1199|Hapus latar foto orang, produk, dan hewan dengan kecerdasan buatan, di PC Anda dan tanpa internet.
+1200|Perbesar gambar 2× atau 4× tanpa buram: kecerdasan buatan membuat ulang detailnya. Berjalan di PC Anda, tanpa internet.
+1201|Gabungkan beberapa gambar menjadi satu PDF, satu per halaman, sesuai urutan daftar.
+1202|Konversi antara MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF atau ambil audionya sebagai MP3.
+1203|Perkecil video dengan memilih tingkat kompresi atau ukuran akhir dalam MB.
+1204|Menghapus jeda dari video dan audio, menyisakan ucapan yang mengalir.
+1205|Membuat video vertikal (9:16) dengan mengikuti wajah pembicara.
+1206|AI memilih bagian terbaik video panjang dan menyimpan potongan yang disarankan.
+1207|Memulihkan wajah buram pada foto lama dengan AI.
+1208|Mewarnai foto hitam putih dengan AI.
+1209|Membuat ikon .ico atau paket ikon situs dari sebuah gambar.
+1210|Pilih awal dan akhir, atau beberapa bagian untuk disimpan dan dibuang (0:10-1:00; 2:00-3:30).
+1211|Gabungkan beberapa video menjadi satu, sesuai urutan daftar.
+1212|Percepat atau perlambat (0,25× sampai 4×). Audio ikut tanpa suara menjadi cempreng atau berat.
+1213|Bisukan video atau simpan gambar dari video pada interval tertentu.
+1214|Ubah sebagian video menjadi GIF animasi.
+1215|Putar video yang direkam miring atau potong ke 9:16 (Reels/TikTok), 1:1, 4:5, atau 16:9.
+1216|Tanam subtitel (.srt, .ass, atau .vtt) ke dalam video agar tampil di pemutar atau media sosial mana pun.
+1217|Tambahkan musik ke video, dicampur dengan suara asli atau menggantikannya.
+1218|Konversi antara MP3, WAV, FLAC, OGG, M4A, dan OPUS. Juga mengambil audio dari video.
+1219|Gabungkan beberapa lagu atau rekaman menjadi satu file, sesuai urutan daftar.
+1220|Samakan volume beberapa audio (atau video) tanpa pecah.
+1221|Hapus desis, kipas, bising jalan dan latar dari rekaman suara, di audio dan video.
+1222|Beri suara nuansa podcast dalam satu klik: lebih sedikit derau, lebih jelas dan dekat, tanpa puncak dan pada volume yang tepat.
+1223|Perkecil file audio dengan memilih bitrate.
+1224|Pasang logo atau teks pada banyak gambar, video, dan PDF sekaligus, dengan posisi dan transparansi.
+1225|Temukan dan sembunyikan wajah di foto dan video untuk menjaga privasi, di PC Anda dan luring.
+1226|Warnai di atas objek, orang, teks, atau tanda air dan AI mengisi latarnya. Di PC Anda, luring.
+1227|Unduh video dan musik dari ratusan situs lewat tautan.
+1228|Memakai preset tersimpan: alat beserta pengaturan yang Anda simpan.
+1229|Program ditutup: {closed}
+1230|Rencana daya sudah performa tinggi
+1231|Rencana daya: performa tinggi
+1232|Tidak bisa mengganti rencana daya
+1233|Prioritas tinggi: {n} proses
+1234|Program prioritas tinggi belum terbuka (mendapatkannya saat dibuka)
+1235|Rencana daya kembali seperti sebelumnya
+1236|Prioritas normal lagi
+1237|Pengindeksan dan Windows Update kembali
+1238|hampir tidak ada ucapan di file ini: momen terbaik dipilih dari apa yang diucapkan.
+1239|AI tidak mengembalikan momen yang valid; coba lagi atau gunakan AI lain.
+1240|{} momen: {}
+1241|{} momen dipotong: {}
+1242|subtitel
+1243|7 ukuran (16 sampai 256 px)
+1244|gambar kurang dari 256 px: ukuran besar jadi buram
+1245|tidak dapat membuat folder: {e}
+1246|10 file untuk situs
+1247|gambar kurang dari 512 px: PNG besar jadi buram
+1248|jelaskan gambarnya.
+1249|tulis apa yang diubah pada gambar.
+1250|tidak dapat memulai pembuat gambar: {e}
+1251|pembuat gambar berhenti tanpa menyimpan gambar.
+1252|memori kartu grafis kurang; coba format persegi. ({why})
+1253|Tanpa potong
+1254|Balik warna
+1255|Masukkan lebar dan/atau tinggi.
+1256|Tanpa mempertahankan proporsi, masukkan lebar DAN tinggi.
+1257|{w}x{h} → {nw}x{nh}
+1258| • disimpan sebagai PNG
+1259|kualitas {q} • {}
+1260|diputar {rotate}°
+1261|dicerminkan ↔
+1262|dicerminkan ↕
+1263|potong {}
+1264|tanpa perubahan
+1265|{what} • {}×{}
+1266|metadata dihapus (rotasi kamera diterapkan pada gambar)
+1267|metadata dihapus ({})
+1268|tidak ada metadata
+1269|saturasi
+1270|{name} {v:+}
+1271|{w}x{h} → {}x{} (AI {scale}×)
+1272|Ukuran gambar
+1273|A4 tegak
+1274|A4 mendatar
+1275|{d} hari lalu
+1276|{} bulan lalu
+1277|{} tahun lalu
+1278|Tanggal foto
+1279|Pencahayaan
+1280|Bukaan
+1281|Jarak fokus
+1282|Perangkat lunak
+1283|Pembuat
+1284|Hak cipta
+1285|Lokasi (GPS)
+1286|{lat:.6}, {lon:.6}
+1287|Total kolom EXIF
+1288|Foto (EXIF)
+1289|Durasi
+1290|Bitrate total
+1291|Sampul
+1292|Media
+1293|Trek
+1294|Tag
+1295|{} ({} byte)
+1296|Diubah
+1297|Dibuat
+1298|File
+1299|Dimensi
+1300|{w} × {h} px ({mp:.1} megapiksel)
+1301|Warna
+1302| (dengan transparansi)
+1303|tidak dapat dibaca (rusak atau dilindungi)
+1304|masker harus seukuran gambar.
+1305|warnai yang harus dihapus.
+1306|folder pribadi tidak ditemukan.
+1307|tidak dapat menghubungi GitHub: {e}
+1308|tidak dapat mengakses GitHub: {e}
+1309|daftar verifikasi yt-dlp tidak memuat file untuk sistem ini.
+1310|unduhan gagal: {e}
+1311|file yang diunduh tidak cocok dengan tanda tangan resmi; tidak ada yang diubah.
+1312|tidak dapat mengganti yt-dlp (sedang dipakai?): {e}
+1313|versi yang diunduh tidak berfungsi; versi sebelumnya dipertahankan.
+1314|Membatalkan…
+1315|Memulai…
+1316|Kesalahan tak terduga.
+1317|Portugis (Brasil) — Dora, wanita
+1318|Portugis (Brasil) — Alex, pria
+1319|Portugis (Brasil) — Santa, pria
+1320|Inggris (AS) — Heart, wanita
+1321|Inggris (AS) — Michael, pria
+1322|Spanyol (Spanyol) — Dora, wanita
+1323|Spanyol (Spanyol) — Alex, pria
+1324|Prancis — Siwis, wanita
+1325|Italia — Sara, wanita
+1326|Italia — Nicola, pria
+1327|Hindi — Alpha, wanita
+1328|Hindi — Omega, pria
+1329|suara ini tidak tersedia.
+1330|file suara tidak valid.
+1331|Qwen 3.5 2B (1,3 GB)
+1332|tidak dapat mengekstrak llama.cpp.
+1333|proses tertutup
+1334|AI lokal terlalu lama untuk mulai.
+1335|tidak dapat memulai AI lokal: {last}
+1336|AI lokal tidak merespons: {e}
+1337|AI lokal tidak mengembalikan teks.
+1338|AI lokal tidak memilih opsi.
+1339|AI lokal tidak mengembalikan terjemahan dalam format yang diharapkan.
+1340|terjemahan kembali dengan jumlah kalimat yang berbeda.
+1341|Unduhan
+1342|OTOMATISASI
+1343|Alur otomatisasi
+1344|Editor gambar
+1345|Ubah ukuran
+1346|Turunkan kualitas
+1347|Konversi format
+1348|Perbesar dengan AI
+1349|Putar / potong
+1350|Penyesuaian warna
+1351|Hapus metadata
+1352|Gambar → PDF
+1353|Editor video
+1354|Potong klip
+1355|Potong hening
+1356|Gabungkan video
+1357|Ubah kecepatan
+1358|Video → GIF
+1359|Tanam subtitel
+1360|Musik latar
+1361|Hapus audio / bingkai
+1362|Potong audio
+1363|Gabungkan audio
+1364|Normalkan volume
+1365|Hapus derau
+1366|Perbaiki suara
+1367|PDF → gambar
+1368|Tabel ke Excel
+1369|Lindungi dengan kata sandi
+1370|Video dan musik
+1371|Optimalkan PC
+1372|Pilih file
+1373|Kecerdasan buatan (alur otomatisasi)
+1374|Dipakai oleh node "AI: instruksi" dan "AI: nilai". Berkas yang lewat node ini dikirim ke layanan yang dipilih; bagian lain Conver tetap luring.
+1375|Layanan:
+1376|Anthropic (Claude)
+1377|Kompatibel OpenAI
+1378|mis.: gpt-4o-mini, llama3.1 (Ollama)
+1379|Pintasan:
+1380|Alamat API:
+1381|Kunci API:
+1382|tersimpan (dilindungi Windows)
+1383|tersimpan (terlindungi)
+1384|tempel kunci di sini
+1385|Simpan kunci
+1386|Uji koneksi
+1387|Menguji…
+1388|✔ AI menjawab.
+1389|Model akun ini ({}): klik untuk memakai
+1390|Model AI
+1391|Setiap alat mengunduh model yang dibutuhkan saat pertama kali dipakai. Di sini Anda bisa mengunduhnya lebih dulu atau menghapusnya untuk mengosongkan ruang.
+1392|Hapus {}?
+1393|✔ Terunduh • {}
+1394|Mengunduh… {:.0}%
+1395|Dalam antrean
+1396|Unduh
+1397|Ruang terpakai: {}
+1398|Buka folder
+1399|Batalkan unduhan
+1400|konverter universal
+1401|🔍  Cari alat…
+1402|Ctrl+F
+1403|Folder pantauan  ●
+1404|Perekam audio  ●
+1405|Rekam layar  ●
+1406|Dikte langsung  ●
+1407|Alat tidak ditemukan.
+1408|⚙  Pengaturan
+1409|🕘  Riwayat
+1410|Mengunduh model AI… {:.0}%
+1411|Pengaturan
+1412|Sesuaikan Conver.
+1413|({here})  {native}
+1414|{native}  ({here})
+1415|20 bahasa paling banyak digunakan di dunia. Nama file dan pesan dari FFmpeg serta yt-dlp tidak diterjemahkan.
+1416|Tampilan
+1417|Sama dengan sistem
+1418|Terang
+1419|Gelap
+1420|Antarmuka
+1421|Baru (Windows 11)
+1422|Yang baru dimulai dari file: letakkan atau tempel, dan lihat hanya alat yang cocok. Ctrl+K mencari alat apa pun, dan Antrean menampilkan semua tugas.
+1423|Pemberitahuan
+1424|Pemberitahuan Windows saat tugas panjang selesai (dengan Conver di latar belakang)
+1425|Putar suara saat selesai
+1426|Putar suara saat file dijatuhkan ke jendela
+1427|Uji pemberitahuan
+1428|Beginilah pemberitahuan muncul saat tugas selesai.
+1429|pemberitahuan muncul dengan nama "Windows PowerShell"; begitulah cara Windows untuk aplikasi tanpa penginstal.
+1430|Folder bawaan:
+1431|Ubah…
+1432|Folder unduhan bawaan
+1433|Tentang
+1434|Versi:
+1435|disertakan
+1436|tidak ditemukan
+1437|diunduh saat unduhan pertama
+1438|memeriksa…
+1439|Proyek:
+1440|Otomatisasi (agen AI dan baris perintah)
+1441|Agen AI (Claude, Cursor, VS Code…) dapat memakai semua alat Conver lewat MCP. Tempel konfigurasi di bawah ke file MCP agen Anda.
+1442|Program:
+1443|Salin konfigurasi MCP
+1444|Salin contoh baris perintah
+1445|"{}" image_convert foto.png --format webp
+1446|Di baris perintah: conver-cli help  •  conver-cli <alat> file… --opsi nilai
+1447|Integrasi dengan Windows
+1448|Tampilkan "Buka dengan Conver" di menu klik kanan (gambar, video, audio, dan PDF)
+1449|Tidak dapat mengubah menu: {e}
+1450|Di Windows 11, opsi ini ada di "Tampilkan opsi lainnya". Jika folder Conver dipindahkan, hapus centang lalu centang lagi.
+1451|Pembaruan
+1452|Periksa versi baru Conver saat dibuka (menanyakan GitHub)
+1453|✔ Anda memakai versi terbaru ({})
+1454|versi {} tersedia
+1455|Periksa sekarang
+1456|"Unduh" membuka halaman versi baru: unduh APK lalu pasang di atas yang ini. Pengaturan dan model yang diunduh tetap ada.
+1457|"Perbarui sekarang" mengunduh penginstal baru, memeriksa tanda tangannya, dan menginstal tanpa pertanyaan: Conver menutup dan terbuka lagi sendiri, dengan pengaturan yang sama.
+1458|"Perbarui sekarang" mengunduh versi portabel baru, memeriksa tanda tangannya, dan mengganti file di folder ini (folder dados dipertahankan): Conver menutup dan terbuka lagi sendiri.
+1459|Salinan ini tidak dipasang dengan penginstal dan bukan versi portabel: unduh versi baru dari situs.
+1460|yt-dlp (mesin unduhan)
+1461|Situs sering berubah. Jika unduhan berhenti berfungsi, perbarui yt-dlp (mengunduh versi resmi dari GitHub dan memeriksa tanda tangannya).
+1462|Perbarui yt-dlp
+1463|Mengunduh versi terbaru yt-dlp…
+1464|Anda sudah memakai versi terbaru ({after}).
+1465|Diperbarui: {before} → {after}.
+1466|✔ {text}
+1467|Gagal memperbarui.
+1468|Mengunduh Conver {}…
+1469|Menginstal… Conver akan menutup dan terbuka lagi sendiri.
+1470|Pembaruan sudah siap dan akan menutup Conver.
+1471|Ada pekerjaan yang berjalan (ekspor, konversi…) yang akan dihentikan.
+1472|Proyek editor video punya perubahan yang belum disimpan.
+1473|Gambar di editor gambar punya perubahan yang belum disimpan.
+1474|Tetap tutup?
+1475|Perbarui sekarang
+1476|Versi baru Conver tersedia: {}
+1477|Yang baru
+1478|Nanti saja
+1479|awal ({}) melewati akhir file ({}).
+1480|akhir harus setelah awal.
+1481| ({} video, dari keyframe)
+1482|{range} • {}
+1483|tidak ada bagian yang tersisa.
+1484|tidak dapat membaca durasi file.
+1485|bagian-bagian akan mengulang cuplikan (sedikit keyframe dalam video)
+1486|{} file • {} • {}
+1487|dikerjakan dalam mode Presisi: {}
+1488|tidak ada jeda dengan pengaturan ini (coba batas volume lebih tinggi atau jeda minimum lebih pendek).
+1489|hanya hening yang tersisa: file tampak bisu dengan pengaturan ini.
+1490|{} jeda dihapus • {} → {} • {}
+1491|tambahkan setidaknya 2 video.
+1492|{} tidak memiliki video.
+1493|{} video • {}{extra} • {}
+1494|{e} — jika videonya berbeda-beda, gunakan "Kodekan ulang"
+1495|{label}×{d}
+1496|audio dihapus • {}
+1497|{n} gambar di folder {}
+1498|volume diatur ke {lufs} LUFS
+1499|derau dihapus (AI)
+1500|derau dihapus (kuat)
+1501|desis dihapus
+1502|suara diperbaiki • {lufs} LUFS
+1503|awal melewati akhir video.
+1504|{} → {} • {} fps • {}
+1505|9:16 (Reels/TikTok)
+1506|1:1 (feed)
+1507|4:5 (Instagram)
+1508|16:9 (YouTube)
+1509|pilih putar, cermin, atau potong.
+1510|tidak dapat membaca subtitel: {e}
+1511|subtitel: {}
+1512|{} tidak memiliki audio.
+1513|tidak dapat membaca durasi video.
+1514|dicampur dengan suara asli
+1515|menggantikan suara asli
+1516|{} {how} • volume {volume}%
+1517|tambahkan setidaknya 2 file.
+1518|{} file • {} • {}
+1519|buram {}
+1520|pilih setidaknya satu penyesuaian.
+1521|Konversi format video
+1522|Kompres video
+1523|Potong klip video
+1524|Tandai satu atau beberapa bagian untuk disimpan atau dibuang, bahkan satu di dalam yang lain.
+1525|Potong
+1526|Hapus audio / ambil bingkai
+1527|Konversi format audio
+1528|Tandai satu atau beberapa bagian lagu atau rekaman untuk disimpan atau dibuang.
+1529|Normalkan
+1530|Kompres audio
+1531|Video ke GIF
+1532|Buat GIF
+1533|Putar dan potong video
+1534|Hapus jeda dari video dan audio secara otomatis, menyisakan ucapan yang mengalir (jump cut).
+1535|Perbaiki
+1536|Format keluaran:
+1537|Kompres berdasarkan:
+1538|Ukuran akhir
+1539|Ukuran yang diinginkan:
+1540|setiap video akan berukuran kira-kira segini (2 tahap, lebih lambat)
+1541|Pengodean:
+1542|H.264 (kompatibel)
+1543|H.265 (lebih kecil, lebih lambat)
+1544|Audio:
+1545|64 kbps
+1546|96 kbps
+1547|Hasil disimpan sebagai MP4 dengan akhiran _comprimido.
+1548|Cepat (tanpa kehilangan)
+1549|Presisi (kodekan ulang)
+1550|Memotong tepat pada waktu yang ditentukan; lebih lama karena file dikodekan ulang.
+1551|Tepat di titiknya, hanya menulis ulang awal dan akhir tiap bagian; sisa video disalin tanpa kehilangan. Audio ditulis ulang. Untuk H.264 di MP4, MOV, dan MKV; selain itu memakai Presisi.
+1552|Instan dan tanpa kehilangan; pada video, potongan bisa jatuh beberapa detik sebelum awal.
+1553|Kodekan ulang (disarankan)
+1554|Cepat (hanya sambung)
+1555|Bisa untuk video yang berbeda: semua memakai resolusi video pertama, dengan bingkai bila perlu. Disimpan sebagai MP4.
+1556|Instan, tetapi hanya jika semua video punya format, resolusi, dan pengodean yang sama.
+1557|Gunakan ↑ dan ↓ di daftar untuk mengubah urutan.
+1558|Kustom:
+1559|Pertahankan audio (ikut dipercepat/diperlambat)
+1560|Hapus audio
+1561|Ambil bingkai
+1562|Satu gambar setiap:
+1563|PNG (tanpa kehilangan)
+1564|Gambar disimpan di folder <nama video>_frames.
+1565|Video disalin tanpa dikodekan ulang: cepat dan tanpa kehilangan kualitas.
+1566|WAV dan FLAC tanpa kehilangan: tidak ada kualitas yang perlu dipilih.
+1567|Volume target:
+1568|Keras (−14, streaming)
+1569|Standar (−16)
+1570|Lembut (−23, TV)
+1571|Pada video, gambar disalin tanpa kehilangan; hanya audio yang dikodekan ulang.
+1572|Kekuatan:
+1573|Ringan (hanya desis)
+1574|Sedang (AI)
+1575|Opsi AI (RNNoise) dilatih untuk suara: membersihkan ucapan, podcast, dan kelas dengan baik, tetapi dapat meredam musik.
+1576|Jeda minimum:
+1577|Batas volume:
+1578|Ruang:
+1579|Jeda yang lebih lama dari minimum dan lebih pelan dari batas akan dihapus. Ruang menyisakan jeda napas sebelum dan sesudah ucapan. Jika ada derau latar, naikkan batasnya (mis. −30 dB).
+1580|Volume akhir:
+1581|Derau:
+1582|Hapus juga derau latar (AI)
+1583|Memotong bas yang membuat suara keruh, menonjolkan ucapan, melembutkan bunyi "s", menahan puncak, dan mengatur volume. Di video, gambar disalin tanpa kehilangan kualitas.
+1584|MP3 (kompatibel)
+1585|OPUS (lebih kecil)
+1586|Bitrate:
+1587|160 kbps
+1588|Kanal:
+1589|Ubah ke mono (setengah ukuran; bagus untuk suara)
+1590|64–96 kbps bagus untuk suara dan podcast; 128–160 kbps untuk musik.
+1591|Awal:
+1592|video yang dipilih: {}
+1593|Durasi:
+1594|Lebar:
+1595|320 px
+1596|480 px
+1597|640 px
+1598|800 px
+1599|GIF cepat membesar: klip pendek, 480 px, dan 12 fps biasanya di bawah 5 MB.
+1600|Awal tidak valid. Gunakan format 00:01:30 (atau hanya detik).
+1601|Putar:
+1602|Jangan putar
+1603|Cerminkan:
+1604|Horizontal ↔
+1605|Potong:
+1606|Potongan berada di tengah. Audio disalin tanpa kehilangan.
+1607|Subtitel:
+1608|otomatis (nama sama dengan video)
+1609|Pilih subtitel
+1610|Otomatis
+1611|Ditemukan untuk video yang dipilih: {}
+1612|Tidak ada subtitel dengan nama sama seperti video yang dipilih. Pilih file-nya.
+1613|Setiap video memakai subtitel dengan namanya sendiri (video.srt), atau pilih satu untuk semua.
+1614|Ukuran teks:
+1615|Musik:
+1616|Pilih musik
+1617|Semua file
+1618|Campur dengan musik
+1619|Ganti dengan musik
+1620|Volume musik:
+1621|Ulangi:
+1622|Ulangi musik jika lebih pendek dari video
+1623|Untuk musik latar di bawah suara bicara, 20–40% biasanya pas. Gambar disalin tanpa kehilangan.
+1624|Gunakan ↑ dan ↓ di daftar untuk mengubah urutan. Video juga diterima (audionya dipakai).
+1625|{} file
+1626|{} video
+1627|tidak ada subtitel dengan nama sama seperti video; pilih file subtitel.
+1628|pilih musik.
+1629|⚠ ffmpeg tidak ditemukan — taruh ffmpeg.exe di folder bin.
+1630|izinkan penggunaan mikrofon lalu coba lagi.
+1631|mikrofon tidak ditemukan.
+1632|tidak dapat menyiapkan mikrofon ({})
+1633|format suara mikrofon tidak didukung ({f:?}).
+1634|tidak dapat membuka mikrofon ({e})
+1635|mikrofon tidak terbuka.
+1636|Transkripsi (Whisper)
+1637|Pisahkan vokal dan instrumental (UVR)
+1638|Hapus objek (LaMa)
+1639|Hapus objek dengan sekali klik (SlimSAM)
+1640|Buat gambar — cepat (DreamShaper 8)
+1641|Buat gambar — SDXL Lightning
+1642|Buat gambar — Z-Image Turbo (terbaik)
+1643|Edit gambar (FLUX.2 klein)
+1644|Klasifikasi gambar (SigLIP 2)
+1645|Klasifikasi suara (CLAP)
+1646|AI bahasa (Qwen 3.5 2B)
+1647|Suara (Piper)
+1648|Suara alami (Kokoro)
+1649|Pulihkan foto (GFPGAN)
+1650|Warnai foto (DDColor)
+1651|Potongan rinci (BiRefNet)
+1652|Subtitel, Transkripsi, Dikte langsung, serta Terjemahkan dan sulih suara
+1653|Hapus latar: klik bagian gambar dan bagian itu hilang, menyisakan transparansi
+1654|Buat gambar 512 px: paling ringan, untuk kartu grafis lemah
+1655|Buat gambar 1024 px (kartu grafis 6 GB atau lebih)
+1656|Buat gambar 1024 px: hasil terbaik, paham permintaan panjang dan menulis teks di gambar
+1657|Edit gambar dengan menulis apa yang diubah ("jadikan malam", "ganti pakaian")
+1658|Node "AI lokal: klasifikasi" di alur, dengan gambar dan video
+1659|Node "AI lokal: klasifikasi" di alur, dengan audio
+1660|Menerjemahkan subtitel dan mengklasifikasi teks di alur
+1661|Teks ke suara dan sulih suara, dengan suara bahasa Conver
+1662|Suara paling alami untuk sulih suara dan narasi: Portugis, Inggris, Spanyol, Prancis, Italia, dan Hindi
+1663|Pulihkan foto: memulihkan wajah buram pada foto lama
+1664|Warnai foto: mewarnai foto hitam putih
+1665|Hapus latar dan editor gambar, opsi "Rinci": lebih baik untuk rambut dan tangan bergerak, tetapi jauh lebih lambat (sekitar 15 detik per foto, dibanding 1 sampai 2 detik untuk potongan normal)
+1666|tidak dapat menghapus {} (sedang dipakai?).
+1667|Konversi dan kompres
+1668|Video untuk media sosial
+1669|Podcast dan audio
+1670|Dokumen dan PDF
+1671|Otomatisasi dengan alur
+1672|Berkreasi dengan AI
+1673|Gambar, video, dan audio ke format lain atau lebih kecil
+1674|Subtitel, potongan, video vertikal, terjemahan
+1675|Perbaiki suara, transkripsi, pisahkan suara dan musik
+1676|Gabung dan pisah PDF, OCR, tabel ke Excel
+1677|Pilah foto, suara, dan teks per topik secara otomatis
+1678|Buat gambar, hapus objek, bacakan teks
+1679|Sudah termasuk di Conver, tanpa unduhan: hapus latar, perbesar dengan AI, hilangkan derau, samarkan wajah, dan OCR.
+1680|{} {name}…
+1681|Mengunduh
+1682|✔ {name}
+1683|✖ {name}: {}
+1684|{ok} paket terunduh.
+1685|✔ {} siap di perangkat ini.
+1686|✔ {} siap di komputer ini.
+1687|{} ({}) diunduh sekali, saat pertama dipakai, atau sekarang di Pengaturan → Model AI.
+1688|Conver — selesai
+1689|Conver — kesalahan
+1690|bahasa {lang} belum terpasang untuk OCR di Windows.
+1691|Tesseract belum terpasang (di Ubuntu: sudo apt install tesseract-ocr tesseract-ocr-ind).
+1692|bahasa {code} tidak tersedia untuk OCR.
+1693|bahasa {lang} belum terpasang untuk Tesseract.
+1694|tidak ada bahasa terpasang untuk Tesseract (di Ubuntu: sudo apt install tesseract-ocr-ind).
+1695|OCR gagal: {}
+1696|Konversi gambar
+1697|Kompres gambar
+1698|Putar dan potong
+1699|Sesuaikan warna
+1700|Gambar ke PDF
+1701|Konversi video
+1702|Subtitel di video
+1703|Konversi audio
+1704|Terjemahkan subtitel dan sulih suara
+1705|Klasifikasikan dengan AI lokal
+1706|Unduhan
+1707|Bahasa subtitle
+1708|Mikrofon dan jendela
+1709|Daftar preset
+1710|Daftar alur
+1711|Lihat alur
+1712|Jenis node
+1713|Simpan alur
+1714|Hapus alur
+1715|Riwayat alur
+1716|Jalankan alur
+1717|Susun gambar (editor)
+1718|Susun video (editor)
+1719|Lihat proyek video
+1720|Lihat proyek editor
+1721|Pembaruan Windows menyalakan lagi {n} item Clean Windows.
+1722|Matikan lagi
+1723|Pantau penggunaan PC, kosongkan memori sebelum bekerja, hapus cache, dan matikan yang dijalankan Windows dengan sia-sia.
+1724|Mode fokus
+1725|Kosongkan ruang
+1726|Clean Windows
+1727|RAM habis: Windows memakai disk sebagai memori, dan semuanya jadi lambat.
+1728|Tutup monitor mini
+1729|Monitor mini
+1730|Hentikan dan simpan ({})
+1731|Rekam sesi
+1732|Rekam sesi menyimpan penggunaan PC setiap detik (saat kompilasi atau uji game, misalnya) dan menampilkan puncak serta program yang paling berat.
+1733|Program
+1734|Sesi terekam
+1735|RAM sampai {:.0}%
+1736|VRAM sampai {:.0}%
+1737|Lihat
+1738|Kembali
+1739|Sesi {}
+1740|Puncak RAM
+1741|{} dari {}
+1742|Puncak VRAM
+1743|Puncak CPU
+1744|Puncak GPU
+1745|Disk sebagai memori
+1746|Disk
+1747|Program paling berat (puncak)
+1748|Mode fokus aktif
+1749|Mode fokus mati
+1750|Matikan
+1751|Nyalakan
+1752|Tidak tertutup: {} (mungkin sedang bertanya apakah mau menyimpan).
+1753|Paksa tutup
+1754|Mematikan mengembalikan rencana daya, pengindeksan, Windows Update, dan prioritas. Program yang ditutup tidak terbuka lagi sendiri.
+1755|Tutup saat menyalakan
+1756|Setiap program diminta menutup (seperti tombol X jendela). Yang tidak tertutup dalam 8 dtk Anda yang memutuskan.
+1757|Prioritas tinggi untuk
+1758|Editor, kompiler, atau game Anda. Yang dibuka saat fokus aktif juga mendapatkannya.
+1759|Juga
+1760|Rencana daya performa tinggi
+1761|Jeda pengindeksan dan Windows Update
+1762|Kosongkan memori siaga
+1763|Menjeda dan mengosongkan butuh administrator: Windows bertanya saat menyalakan.
+1764|Program yang terbuka
+1765|Cari
+1766|Selesai
+1767|{d} {} bebas dari {}
+1768|Folder proyek
+1769|Tempat mencari hasil kompilasi (Rust, Node, CMake, Unity, Unreal, Godot, .NET, Gradle). Akan muncul lagi saat dikompilasi ulang.
+1770|Hapus dari daftar
+1771|+ Folder
+1772|Folder proyek
+1773|Cari lagi
+1774|Ringkas
+1775|diubah {a} hari lalu
+1776|Disk WSL hanya bertambah besar. Meringkas menutup WSL dan mengembalikan ke Windows ruang yang tidak dipakai lagi.
+1777|Hapus yang ditandai ({})
+1778|Ringkas disk {}? WSL akan ditutup.
+1779|Mencari…
+1780|Mengosongkan {}
+1781|Mengosongkan {} ({} item yang sedang dipakai tersisa)
+1782|Meringkas disk WSL (bisa beberapa menit)…
+1783|Memeriksa…
+1784|Mematikan yang hampir tidak dipakai siapa pun. Semua kembali lewat "Pulihkan semua", dan titik pemulihan Windows dibuat lebih dulu.
+1785|Tidak pernah menyentuh: {}.
+1786|Program tetap terpasang; hanya berhenti terbuka sendiri.
+1787|Terapkan ({} item, ≈ {} RAM)
+1788|Terapkan ({} item)
+1789|Menerapkan…
+1790|Pulihkan semua
+1791|Pulihkan semua yang dimatikan Clean Windows?
+1792|Periksa lagi
+1793|Memulihkan…
+1794|dimatikan oleh Conver
+1795|sudah mati
+1796|tergantung pemakaian
+1797|+ Tambah
+1798|yang paling sibuk
+1799|Mengukur…
+1800|Tutup
+1801|Hentikan dan simpan
+1802|RAM penuh: memakai disk
+1803|tidak pernah
+1804|aman
+1805|Dibatalkan oleh pengguna.
+1806|[{}/{n}] {name}
+1807|✔ {name}   {info}
+1808|Selesai: {ok} dari {n} file.
+1809|Memproses…
+1810|✔ {}   {info}
+1811|Selesai.
+1812|Ubah ukuran gambar
+1813|Ubah ukuran banyak gambar, dalam persen atau piksel.
+1814|Pilih dari 1 sampai 100; JPG dan WEBP mempertahankan format.
+1815|Konversi format gambar
+1816|Putar, cerminkan, dan potong
+1817|Putar, cerminkan, atau pangkas ke rasio siap pakai.
+1818|Menghapus EXIF, GPS, kamera, dan tanggal, tanpa mengurangi kualitas.
+1819|Perbesar gambar 2× atau 4× tanpa buram, dengan AI di PC Anda.
+1820|Perbesar
+1821|Kecerahan, kontras, saturasi, dan filter siap pakai.
+1822|Gabungkan gambar menjadi PDF, satu per halaman, sesuai urutan daftar.
+1823|Buat PDF
+1824|Lebar dan tinggi harus bilangan bulat positif.
+1825|Masukkan lebar dan/atau tinggi dalam piksel.
+1826|tanpa pratinjau
+1827|Piksel
+1828|Pertahankan proporsi
+1829|Dengan proporsi dipertahankan, gambar muat di dalam lebar/tinggi yang diisi.
+1830|Ringan = hampir tanpa kehilangan yang terlihat  •  Kuat = file jauh lebih kecil
+1831|Ikon maksimal 256×256; gambar yang lebih besar diperkecil.
+1832|Vertikal ↕
+1833|JPG, PNG, dan WEBP: hanya metadata yang dihapus, gambar tidak dikompres ulang.
+1834|Jika foto punya rotasi kamera, rotasi itu diterapkan dulu agar gambar tidak miring.
+1835|Latar baru:
+1836|Tepi:
+1837|Transparan disimpan sebagai PNG. Gambar pertama butuh beberapa detik selagi model dimuat.
+1838|⚠ Model AI tidak ditemukan: letakkan silueta.onnx di folder modelos.
+1839|Perbesar:
+1840|Cocok untuk foto kecil, tangkapan layar, dan gambar lama. Gambar besar butuh waktu lebih lama (pratinjau juga).
+1841|⚠ Model AI tidak ditemukan: letakkan realesr-general-x4v3.onnx di folder modelos.
+1842|Ukuran halaman:
+1843|Gunakan ↑ dan ↓ di daftar untuk mengubah urutan halaman.
+1844|Halaman {}  •
+1845|Tambahkan gambar untuk melihat pratinjau
+1846|Membuat pratinjau…
+1847|Tidak dapat membuka gambar ini.
+1848|{} gambar
+1849|{pages} halaman • {}
+1850|Jangan gunakan
+1851|dari video
+1852|otomatis
+1853|terjemahan otomatis
+1854|Asli (bahasa yang diucapkan di video)
+1855|Mencari bahasa…
+1856|video ini tidak punya subtitle.
+1857|{} bahasa
+1858|Lihat bahasa
+1859|File:
+1860|SRT (dengan waktu)
+1861|TXT (teks saja)
+1862|Mengunduh satu subtitle saja, tanpa video: yang berbahasa ucapan, atau yang Anda pilih di Lihat bahasa (milik video dan terjemahan otomatis YouTube). Yang otomatis keluar tanpa baris berulang.
+1863|Unduh video dan musik
+1864|{n} tautan — akan diunduh berurutan
+1865|Tempel tautan video, lagu, atau playlist di sini (satu atau beberapa, satu per baris)
+1866|MP4 (video)
+1867|MP3 (audio)
+1868|Mengunduh hanya gambar sampul (.jpg), tanpa video.
+1869|Login peramban:
+1870|untuk situs yang meminta akun (Instagram, Facebook). Tutup peramban sebelum mengunduh.
+1871|Unduh juga:
+1872|Subtitle (.srt, dalam bahasa asli)
+1873|Gambar sampul (.jpg)
+1874|Unduh seluruh playlist (jika tautannya playlist)
+1875|Unduh hanya konten yang Anda berhak unduh.
+1876|Pilih folder keluaran yang valid.
+1877|[tautan {}/{n}]
+1878|{prefix}Mengambil informasi…
+1879| ({failed} tautan gagal)
+1880|Selesai: {total} file diunduh{errors}.
+1881|px
+1882|gambar tidak valid.
+1883|{}: tidak dapat membuka PDF ({e})
+1884|{} dilindungi kata sandi.
+1885|tambahkan setidaknya 2 PDF.
+1886|rentang tidak valid: "{part}". Gunakan misalnya 1-3, 7, 10-
+1887|halaman {a} tidak ada (PDF berisi {total}).
+1888|masukkan halamannya, misalnya 1-3, 7
+1889|halaman tidak valid: "{part}" (PDF memiliki {total}).
+1890|isi setidaknya satu halaman.
+1891|PDF harus tetap punya setidaknya satu halaman.
+1892|PDF tidak punya pohon halaman.
+1893|PDF tidak punya halaman {n} (ada {total}).
+1894|tidak dapat membaca halaman {n}.
+1895|{n} halaman ({removed} dihapus)
+1896|{n} halaman
+1897|{} dari {total} halaman
+1898|{total} PDF di folder {}
+1899|{} dilindungi kata sandi; hapus kata sandinya dulu.
+1900|PDF sudah dioptimalkan (tanpa pengurangan)
+1901|{changed} gambar dikompres ulang • {}
+1902|masukkan kata sandi.
+1903|{} sudah dilindungi kata sandi.
+1904|tidak dapat melindungi: {e}
+1905|dilindungi kata sandi (AES-128)
+1906|kata sandi salah.
+1907|kata sandi dihapus
+1908|PDF terlindungi: masukkan kata sandi.
+1909|tidak dapat membuka PDF ({})
+1910|{name} belum terpasang (di Ubuntu: sudo apt install poppler-utils).
+1911|halaman tidak ada.
+1912|halaman kosong.
+1913|tidak dapat menggambar halaman {n} ({})
+1914|{} gambar di folder {}
+1915|{done} halaman dengan teks dikenali • {words_total} kata
+1916| • {skipped} sudah berisi teks
+1917|tidak ada tabel di PDF.
+1918|tidak ada teks di PDF.
+1919|{rows} baris di {} halaman
+1920|Kalikan
+1921|Layar
+1922|Hamparan
+1923|Gelapkan
+1924|Terangkan
+1925|ukuran kanvas
+1926|miring
+1927|gambar lapisan tidak ditemukan.
+1928|proyek tidak bisa disimpan: {}
+1929|berkas ini bukan proyek Conver.
+1930|tidak bisa disimpan: {}
+1931|kualitas {q}
+1932|diperkecil ke {w} × {h}
+1933|tidak bisa muat di ukuran yang diminta.
+1934|Pindah dan ubah bentuk
+1935|Seleksi
+1936|Kotak teks
+1937|Bentuk
+1938|Penghapus
+1939|Retus (buramkan, tajamkan, terangkan, gelapkan)
+1940|Ember cat
+1941|Gradasi
+1942|Pipet
+1943|Pangkas dan ukuran kanvas
+1944|Bebas
+1945|Persegi (Instagram)
+1946|Vertikal (Stories, Reels, TikTok)
+1947|Thumbnail YouTube
+1948|Kertas A4 (300 dpi)
+1949|Buang perubahan pada gambar ini?
+1950|Panah
+1951|Elips
+1952|Sorotan
+1953|Gaya
+1954|Pindah
+1955|Retus
+1956|Ember
+1957|Sisipkan gambar sebagai lapisan
+1958|Bingkai
+1959|Sisipkan frame video sebagai lapisan
+1960|Properti
+1961|Pengaturan
+1962|Lapisan
+1963|Ulangi
+1964|Ekspor…
+1965|Baru
+1966|Buka…
+1967|Simpan proyek
+1968|Simpan sebagai templat…
+1969|Beberapa ukuran…
+1970|Gambar dan proyek
+1971|Tanpa judul
+1972|Tindakan lain
+1973|Membuka…
+1974|Ada pekerjaan editor yang belum disimpan
+1975|Salinan disimpan di {}
+1976|Pulihkan
+1977|Buang
+1978|Buka gambar
+1979|Pengeditan dimulai dari gambar itu sendiri, dengan ukurannya. Aslinya tidak diubah.
+1980|atau lepaskan di sini
+1981|Ctrl+V menempel tangkapan layar
+1982|Buka proyek (.conver)…
+1983|Proyek Conver
+1984|Proyek menyimpan lapisan agar bisa dilanjutkan nanti.
+1985|Pakai frame video…
+1986|Pilih momen di video: frame itu menjadi gambar yang diedit.
+1987|Buat dari awal
+1988|Kanvas kosong dengan ukuran sesuka Anda.
+1989|Tukar lebar dan tinggi
+1990|Transparan (PNG)
+1991|Buat
+1992|Mulai dari templat
+1993|Saat gambar terbuka, "Simpan sebagai templat…" menyimpan tata letak (lapisan, teks, efek) untuk memulai yang berikutnya, cukup mengganti foto dan teks.
+1994|Mulai dari templat ini (klik kanan: hapus)
+1995|Hapus templat
+1996|Hapus templat
+1997|Simpan sebagai templat
+1998|Templat menyimpan seluruh tata letak. Ia muncul di "Mulai dari templat" saat tidak ada yang terbuka; pekerjaan sekarang tetap seperti adanya.
+1999|Nama templat
+2000|{} "{name}"?
+2001|Templat dengan nama ini sudah ada. Ganti
+2002|✔ Templat disimpan: {name}
+2003|Frame video
+2004|Frame sebelumnya
+2005|Frame berikutnya
+2006|Geser bilah untuk mencari momen; panah bergerak satu frame.
+2007|Pakai frame ini
+2008|Tukar warna
+2009|Warna utama
+2010|Warna kedua
+2011|Terbaru
+2012|Kode
+2013|Tampilkan seluruh gambar (Ctrl+0)
+2014|Perkecil (Ctrl+-)
+2015|Klik untuk mengetik zoom. Ctrl+1: ukuran asli
+2016|Perbesar (Ctrl+=)
+2017|Penggaris
+2018|Kisi
+2019|Edit teks
+2020|Bawa ke depan
+2021|Kirim ke belakang
+2022|Buka kunci
+2023|Kunci
+2024|Persegi panjang
+2025|Garis
+2026|Di Lapisan, pilih lapisan gambar atau lukisan.
+2027|Lukisan
+2028|Klik foto atau gambar.
+2029|lapisan baru
+2030|Klik untuk memilih (Ctrl atau Shift untuk beberapa), seret untuk memindahkan; gagang mengubah ukuran dan yang di atas memutar. Shift mengunci rasio dan sudut; Alt mengubah dari tengah dan, saat menyeret lapisan, membawa salinannya. Tahan Ctrl untuk lepas dari garis bantu.
+2031|Klik untuk menulis langsung di gambar (kotak membesar mengikuti teks), atau seret untuk membuat kotak dengan lebar pas, tempat teks berpindah baris. Klik teks untuk mengubah isinya; seret atau klik dua kali untuk memilih kata dan menyorotnya dengan warna. Esc atau klik di luar untuk selesai.
+2032|Isi dengan warna utama
+2033|Sudut membulat
+2034|Ketebalan garis tepi
+2035|Seret di gambar untuk menggambar. Shift: persegi, lingkaran, atau garis lurus.
+2036|Laso
+2037|Tongkat ajaib
+2038|Objek (AI)
+2039|Toleransi
+2040|Hanya area yang terhubung dengan titik
+2041|Klik sebuah warna: memilih area berwarna serupa di seluruh gambar.
+2042|Klik orang atau objek di foto: AI memilih garis tepinya. Klik lagi untuk menambah bagian dan Alt-klik untuk mengurangi. Enter menyelesaikan; Shift-klik mulai menambah objek lain.
+2043|{} titik tambah, {} titik kurang
+2044|Selesai
+2045|Poligon
+2046|Magnetik
+2047|Seret mengelilingi yang ingin dipilih; lepaskan untuk menutup.
+2048|Klik titik demi titik. Tutup dengan mengeklik titik pertama, klik dua kali, atau Enter; Backspace membatalkan titik terakhir, Esc membatalkan semua.
+2049|Klik tepi objek dan gerakkan mouse mengelilinginya: garis menempel sendiri di tepi. Klik untuk menancapkan titik di tempat yang salah; tutup di titik pertama, dengan klik dua kali atau Enter.
+2050|Seret untuk memilih area.
+2051|Shift menambah seleksi dan Ctrl mengurangi. Ctrl+A semua, Ctrl+D kosong, Ctrl+Shift+I membalik.
+2052|Semua
+2053|Batalkan pilihan
+2054|Tepi seleksi
+2055|Haluskan
+2056|Perluas / ciutkan
+2057|Angka positif memperbesar seleksi; negatif memperkecil.
+2058|Gelapkan yang di luar seleksi
+2059|Salin ke lapisan baru (Ctrl+J)
+2060|Hapus area (Delete)
+2061|Jadikan masker lapisan
+2062|Buramkan
+2063|Ketajaman
+2064|Sapukan kuas di lapisan gambar yang dipilih: efek hanya muncul di tempat yang dilewati (dan di dalam seleksi, jika ada).
+2065|Opasitas
+2066|Mengecat di lapisan yang dipilih jika itu lapisan gambar atau lukisan; jika tidak, membuat lapisan lukisan.
+2067|Menghapus hanya di lapisan yang dipilih (gambar atau lukisan), menjadikannya transparan.
+2068|[ dan ] mengubah ukuran; Shift+[ dan Shift+] kekerasan; 1 sampai 0 opasitas. Shift-klik membuat garis lurus dari ujung sapuan terakhir; Alt-klik mengambil warna.
+2069|Di gambar, mengecat area berwarna serupa; di teks dan bentuk, mengganti warna; di luar semuanya, mengecat latar.
+2070|Seret di lapisan: dari warna utama ke warna kedua. Di teks dan bentuk menjadi isian; tanpa lapisan terpilih, membuat lapisan baru.
+2071|Klik gambar untuk mengambil warnanya sebagai warna utama.
+2072|Terapkan pangkasan
+2073|Enter atau klik dua kali menerapkan. Lapisan tidak terpotong: bisa dipindahkan nanti.
+2074|Ukuran kanvas
+2075|Ubah ukuran kanvas
+2076|Memperbesar atau memperkecil kanvas dari tengah, tanpa meregangkan lapisan.
+2077|Gaya teks baru
+2078|Ratakan antar lapisan terpilih
+2079|Ratakan ke kanvas
+2080|Rata kiri
+2081|Tengahkan horizontal
+2082|Rata kanan
+2083|Rata atas
+2084|Tengahkan vertikal
+2085|Rata bawah
+2086|Sebarkan horizontal
+2087|Vertikal
+2088|Pilih lapisan untuk melihat dan mengubah propertinya.
+2089|{} lapisan dipilih
+2090|Putaran
+2091|Cerminkan
+2092|Balik
+2093|Pencampuran
+2094|Kunci transparansi (hanya mengecat di tempat yang sudah ada piksel)
+2095|Paskan ke lebar
+2096|Baris terpanjang memenuhi lebar kotak (pergantian baris tetap di tempatnya)
+2097|Perataan
+2098|Kiri
+2099|Tengah
+2100|Kanan
+2101|Jarak baris
+2102|Hapus warna kata
+2103|Untuk mewarnai beberapa kata saja, pilih di teks pada gambar (seret atau klik dua kali) lalu klik warna di bilah kecil yang muncul di atasnya.
+2104|Gaya teks
+2105|Simpan tampilan teks ini (font, warna, garis tepi, bayangan, dan pendar) untuk dipakai lagi dengan satu klik.
+2106|Terapkan ke teks ini (klik kanan: hapus)
+2107|Hapus gaya
+2108|Nama gaya
+2109|Simpan gaya
+2110|Bentuk
+2111|Isian
+2112|Warna garis
+2113|Ketebalan
+2114|Cahaya dan warna
+2115|Kecerdasan buatan
+2116|Menghapus latar lapisan ini, menjadikannya transparan
+2117|Hapus latar (rinci)
+2118|Seperti "Hapus latar", dengan model AI lain (BiRefNet) yang lebih baik untuk rambut dan tangan bergerak, tetapi jauh lebih lambat dan diunduh pada pemakaian pertama (224 MB)
+2119|Perbesar 2×
+2120|Lebih banyak piksel dan lebih tajam (Real-ESRGAN); ukuran lapisan di kanvas tetap sama
+2121|Pulihkan wajah
+2122|Memulihkan wajah buram atau rusak (GFPGAN)
+2123|Mewarnai foto hitam putih (DDColor)
+2124|Masker dari seleksi
+2125|Tambah masker
+2126|Cat di masker
+2127|Hapus masker
+2128|Dengan "Cat di masker" aktif, kuas warna gelap menyembunyikan dan warna terang (atau penghapus) menampilkan lagi.
+2129|Masker kliping: hanya terlihat di atas lapisan di bawahnya
+2130|Efek
+2131|Jarak
+2132|Lebar garis tepi
+2133|Pendar luar
+2134|Ukuran pendar
+2135|Buramkan lapisan
+2136|Tindakan lapisan lainnya
+2137|Hapus lapisan (Delete)
+2138|Gandakan lapisan (Ctrl+J)
+2139|Pisahkan grup (Ctrl+Shift+G)
+2140|Kelompokkan (Ctrl+G)
+2141|Turunkan
+2142|Naikkan
+2143|Lapisan lukisan baru
+2144|Sembunyikan
+2145|Tampilkan
+2146|Buka atau tutup grup
+2147|Transparansi terkunci
+2148|Masker kliping
+2149|Ctrl+klik: pilih garis tepi lapisan
+2150|Latar transparan
+2151|Tidak ada sisa transparan untuk dipangkas.
+2152|Tidak ada lapisan terlihat di bawah ini untuk digabung.
+2153|Tidak ada lapisan terlihat di atas ini untuk digabung.
+2154|Buka kunci lapisan sebelum menggabungkan.
+2155|Pilih dua atau lebih lapisan terlihat untuk digabung.
+2156|Di Lapisan, pilih lapisan gambar yang akan disalin.
+2157|✔ {} lapisan disalin
+2158|Warnai huruf terpilih dengan warna utama
+2159|Warnai seluruh teks dengan warna utama
+2160|Warnai huruf terpilih dengan warna ini
+2161|Warnai seluruh teks dengan warna ini (untuk beberapa huruf saja, pilih dulu)
+2162|Huruf terpilih kembali ke warna teks
+2163|Semua huruf kembali ke warna teks
+2164|✔ Proyek disimpan: {}
+2165|Mengekspor…
+2166|✔ Diekspor: {}   {}{}
+2167|Ekspor dengan maksimal
+2168|JPG dan WEBP menurunkan kualitas dan, jika belum cukup, gambar diperkecil; PNG hanya diperkecil. Thumbnail YouTube menerima hingga 2 MB.
+2169|Kekerasan
+2170|Ganti nama (F2)
+2171|Gandakan (Ctrl+J)
+2172|Gabung dengan yang di bawah (Ctrl+E)
+2173|Gabung dengan yang di atas
+2174|Gabung yang terpilih (Ctrl+E)
+2175|Buka kunci transparansi
+2176|Kunci transparansi
+2177|Pilih garis tepi
+2178|Pangkas sisa transparan
+2179|Cari font…
+2180|{} font
+2181|Area terang
+2182|Bayangan
+2183|Vibransi
+2184|Suhu
+2185|Rona
+2186|Vinyet
+2187|Kurva nada
+2188|Reset cahaya dan warna
+2189|Di Lapisan, pilih lapisan gambar tempat menghapus.
+2190|Di Lapisan, pilih lapisan yang akan diberi masker.
+2191|Grup
+2192|Menghapus latar…
+2193|Menghapus latar (rinci, lebih lama)…
+2194|Memperbesar…
+2195|Memulihkan wajah…
+2196|Mewarnai…
+2197|✔ Siap.
+2198|Ekspor dalam beberapa ukuran
+2199|Satu berkas per ukuran yang dicentang, di folder yang sama, dengan ukuran di namanya.
+2200|Potret (feed)
+2201|+ Ukuran lain
+2202|Penyesuaian
+2203|Isi (memangkas)
+2204|Utuh (dengan tepi)
+2205|Pilih folder dan ekspor
+2206|✔ {} gambar diekspor
+2207|Mengenali objek…
+2208|Menyalin area ke lapisan baru (Ctrl+J)
+2209|Mengambil area dari lapisan dan menaruhnya di lapisan baru
+2210|Menghapus area di lapisan terpilih (Delete)
+2211|Isi
+2212|Mengecat area dengan warna utama
+2213|Area menjadi masker lapisan terpilih
+2214|Pangkas di sini
+2215|Memangkas seluruh gambar ke kotak seleksi
+2216|Memilih kebalikannya (Ctrl+Shift+I)
+2217|Batalkan pilihan (Ctrl+D)
+2218|Di Lapisan, pilih lapisan gambar yang akan dipotong.
+2219|L
+2220|A
+2221|gAMBAR
+2222|Pilih file
+2223|Pilih folder
+2224|Kamera
+2225|Dokumen
+2226|Conver perlu akses ke file
+2227|Untuk membuka foto, video, dan dokumen di perangkat serta menyimpan hasilnya di sebelahnya. Di layar yang terbuka, aktifkan opsi untuk Conver lalu kembali.
+2228|Izinkan akses
+2229|Perangkat
+2230|Folder pribadi
+2231|Tidak ada file terbaru jenis ini.
+2232|Folder kosong
+2233|Nama file
+2234|Sudah ada file dengan nama ini: file itu akan diganti.
+2235|Buka {n} file
+2236|Gunakan folder ini
+2237|Ya
+2238|Tidak
+2239|pengaturan suara tidak valid.
+2240|GStreamer berhenti (di Ubuntu: sudo apt install gstreamer1.0-tools gstreamer1.0-pipewire).
+2241|layar yang dibagikan tidak mengirim gambar.
+2242|portal tangkapan layar: {e}
+2243|tidak ada nama di D-Bus
+2244|tidak ada balasan
+2245|perekaman layar ditolak (pilih layar atau jendela lalu klik Bagikan).
+2246|permintaan ditutup
+2247|tidak ada sesi
+2248|tidak ada layar yang dipilih
+2249|GStreamer belum terpasang (di Ubuntu: sudo apt install gstreamer1.0-tools gstreamer1.0-pipewire).
+2250|tidak dapat menjalankan GStreamer: {e}
+2251|tidak dapat mengekstrak Python.
+2252|teks terlalu panjang untuk Kode QR.
+2253|perekaman berhenti.
+2254|tidak ada suara dari mikrofon ini. Pilih input lain dari daftar (mis.: "Mikrofon (…)").
+2255|mikrofon berhenti merespons.
+2256|video ini sudah vertikal (atau lebih sempit dari format yang dipilih).
+2257|wajah tidak ditemukan: tetap di tengah
+2258|mengikuti wajah
+2259|nama kosong
+2260|nama terlalu panjang
+2261|nama yang dicadangkan Windows
+2262|nama ganda
+2263|sudah ada file dengan nama ini
+2264|tidak dapat mengekstrak model DDColor.
+2265|wajah tidak ditemukan
+2266|{} wajah dipulihkan
+2267|tidak ada yang direkam.
+2268|jendela diminimalkan atau sudah ditutup.
+2269|tidak dapat membuat folder sementara: {e}
+2270|{e} — bagian rekaman disimpan di {}
+2271|{e} — bagian rekaman masih ada di {}
+2272|tidak dapat menggabungkan bagian rekaman: {e}
+2273|UVR MDX-Net (67 MB)
+2274|Hanya instrumental (karaoke)
+2275|gagal menyimpan: {}
+2276|audio terlalu pendek (kurang dari setengah detik).
+2277|{} • {dur}
+2278|hanya bekerja dengan MP4, MOV, dan MKV
+2279|file tidak memiliki video
+2280|hanya bekerja dengan video H.264
+2281|hanya bekerja dengan video 8-bit
+2282|tidak bekerja dengan video interlaced
+2283|tidak bekerja dengan video yang diputar, seperti dari ponsel
+2284|profil H.264 tidak didukung
+2285|Cache Windows, GPU, dan alat
+2286|Hasil kompilasi di proyek
+2287|Emulator Android
+2288|Disk WSL
+2289|File sementara
+2290|Shader DirectX
+2291|Shader AMD (DirectX)
+2292|Shader AMD (DirectX 12)
+2293|Shader AMD (Vulkan)
+2294|Shader AMD (OpenGL)
+2295|Shader NVIDIA (DirectX)
+2296|Shader NVIDIA (OpenGL)
+2297|Shader Intel
+2298|Dump kerusakan
+2299|Laporan kesalahan
+2300|Unduhan cargo (Rust)
+2301|Repositori cargo (Rust)
+2302|Cache npm
+2303|Cache pip
+2304|Cache Gradle
+2305|Tempat Sampah
+2306|Snapshot {name}
+2307|tidak dapat membaca informasi video.
+2308|YouTube meminta jeda; mencoba lagi dalam {} dtk…
+2309|YouTube membatasi permintaan terjemahan otomatis. Coba lagi beberapa menit lagi, atau unduh yang berbahasa asli dan gunakan Terjemahkan dan sulih suara.
+2310|YouTube membatasi permintaan. Coba lagi beberapa menit lagi.
+2311|kesalahan {} saat mengunduh subtitle
+2312|unduhan subtitle gagal.
+2313|subtitle datang dalam format tak terduga.
+2314|subtitle datang kosong.
+2315|tidak dapat menyimpan subtitle: {}
+2316|Mencari subtitle…
+2317|Mengunduh subtitle: {}
+2318|tidak ada subtitle yang ditemukan.
+2319|{} → {} ({sign}{:.0}%)
+2320|Seimbang (264 MB)
+2321|Akurat (574 MB)
+2322|Whisper base (82 MB)
+2323|Whisper small (264 MB)
+2324|Whisper large-v3 turbo (574 MB)
+2325|Deteksi otomatis
+2326|Portugis
+2327|Inggris
+2328|Spanyol
+2329|Prancis
+2330|Jerman
+2331|Italia
+2332|Rusia
+2333|Tionghoa
+2334|Jepang
+2335|Korea
+2336|Arab
+2337|Hindi
+2338|Turki
+2339|Polandia
+2340|Ukraina
+2341|Belanda
+2342|Indonesia
+2343|Vietnam
+2344|Persia
+2345|tidak dapat memulai Whisper: {e}
+2346|Whisper gagal: {}
+2347|Whisper tidak membuat file apa pun.
+2348|{words} kata • {}
+2349|Whisper tidak menghasilkan hasil.
+2350|WAV tidak valid
+2351|WAV tanpa data
+2352|Piper tidak ditemukan (folder bin\piper).
+2353|suara tidak menghasilkan audio.
+2354|tidak ada kalimat untuk diterjemahkan.
+2355|bahasa tidak dikenal: {code}
+2356|tidak dapat menggabungkan sulih suara.
+2357| • {faster} kalimat dipercepat agar muat
+2358|{} kalimat disulihsuarakan{extra}
+2359|tidak ada yang dilakukan: pilih terjemahkan dan/atau sulih suara.
+2360|{} kalimat diterjemahkan
+2361|Tanpa jadwal.
+2362|jam tidak valid; gunakan HH:MM, seperti 08:30.
+2363|tidak dapat memakai Penjadwal Tugas: {e}
+2364|Penjadwal Tugas menolak: {msg}
+2365|Dijadwalkan pukul {h:02}:{m:02}.
+2366|tidak dapat memakai cron: {e}
+2367|cron tanpa masukan.
+2368|cron menolak: {}
+2369|Folder yang dipantau tidak ada.
+2370|Memantau folder.
+2371|Berjalan dengan {n} berkas baru…
+2372|{when}: {n} berkas, {outs} hasil{}
+2373|, {fails} galat
+2374|{when}: galat — {e}
+2375|Conver — alur selesai
+2376|Conver — alur dengan galat
+2377|Akhir tidak valid. Gunakan format 00:02:45 (atau hanya detik).
+2378|Akhir harus setelah awal.
+2379|Akhir:
+2380|sampai akhir
+2381|Buang bagian ini
+2382|+ Bagian disimpan
+2383|+ Bagian dibuang
+2384|Mulai di sini
+2385|Selesai di sini
+2386|Hasil: {} file • {} dari {}
+2387|Baca file potongan
+2388|Simpan file potongan
+2389|Dengan beberapa file, yang memiliki .cortes.json bernama sama di sampingnya memakai miliknya; yang lain memakai bagian di atas.
+2390|Bagian yang dibuang di dalam bagian yang disimpan membuka celah di dalamnya. Dengan satu file per bagian, satu bagian bisa berada di dalam bagian lain dan keduanya keluar utuh.
+2391|Dalam mode Cepat, sebuah potongan akan mulai {} dtk sebelum tanda, di keyframe sebelumnya. Untuk titik tepat, gunakan Cerdas.
+2392|Dalam mode Cepat, setiap sambungan jatuh pada keyframe terdekat dan sedikit yang Anda buang bisa tersisa. Untuk memotong tepat, gunakan Presisi.
+2393|Portugis (Brasil) — Faber, pria
+2394|Portugis (Brasil) — Cadu, pria
+2395|Portugis (Brasil) — Jeff, pria
+2396|Inggris (AS) — Amy, wanita
+2397|Inggris (AS) — Lessac, wanita
+2398|Spanyol (Spanyol) — Davefx, pria
+2399|Spanyol (Meksiko) — Claude, pria
+2400|Jerman — Thorsten, pria
+2401|Italia — Paola, wanita
+2402|tidak dapat membuat MP3.
+2403|tidak ada yang bisa diucapkan dalam teks ini.
+2404|tidak dapat memulai Piper: {e}
+2405|Piper tidak menghasilkan audio.
+2406|tidak dapat mengonversi ke MP3.
+2407|Sama seperti Windows
+2408|Tengah malam
+2409|Hutan
+2410|Kecubung
+2411|Pasir
+2412|Kontras tinggi
+2413|video
+2414|video
+2415|audio
+2416|audio
+2417|Lepas dari bilah samping
+2418|Sematkan ke bilah samping
+2419|Editor
+2420|Antrean
+2421|Merekam
+2422|Mendikte
+2423|Lainnya
+2424|Cari alat
+2425|Disematkan
+2426|Ctrl+K
+2427|Ketuk untuk memilih file
+2428|atau bagikan ke Conver dari aplikasi lain
+2429|Letakkan file di sini untuk mulai
+2430|atau klik untuk memilih
+2431|Baru digunakan
+2432|Tidak ada alat yang membuka jenis file ini.
+2433|Apa yang dilakukan dengannya
+2434|↑ ↓ untuk memilih, Enter untuk membuka dengan {} file dari layar utama, Esc untuk menutup
+2435|↑ ↓ untuk memilih, Enter untuk membuka, Esc untuk menutup
+2436|Tugas tetap berjalan saat Anda memakai alat lain.
+2437|Belum ada tugas.
+2438|Tugas
+2439|Bersihkan yang selesai
+2440|salinan Conver ini tidak dipasang dengan penginstal dan bukan versi portabel; unduh dari situs.
+2441|versi baru tidak punya file untuk salinan Conver ini; unduh dari situs.
+2442|versi baru tidak memublikasikan checksum; unduh dari situs.
+2443|file pembaruan tidak ada di daftar checksum; unduh dari situs.
+2444|tidak dapat mengekstrak pembaruan: {e}
+2445|tidak dapat mengekstrak pembaruan.
+2446|tidak dapat memulai penginstal: {e}
+2447|tidak dapat memulai pembaruan: {e}
+2448|pembaruan otomatis tidak tersedia untuk salinan ini.
+2449|Tidak dapat menyelesaikan pembaruan: {e}
+2450|model perbesaran tidak ditemukan (folder modelos).
+2451|sisi gambar akan lebih dari {MAX_SIDE} piksel; perkecil dulu atau gunakan 2×.
+2452|Hangat
+2453|Dingin
+2454|Cerah
+2455|Pudar
+2456|Sederhana
+2457|Gerakan
+2458|Cahaya dan glitch
+2459|Larut
+2460|Lewat hitam
+2461|Kilat putih
+2462|Geser ke kiri
+2463|Geser ke kanan
+2464|Dorong
+2465|Zoom
+2466|Pan kilat
+2467|Zoom dengan buram
+2468|Kilatan cahaya
+2469|Glitch
+2470|Tidak ada
+2471|Muncul
+2472|Geser
+2473|Membesar
+2474|proyek tidak valid: {e}
+2475|Judul
+2476|Sorotan kuning
+2477|Gelap
+2478|berkas klip tidak ditemukan.
+2479|gaung tidak bisa dibuat.
+2480|linimasa kosong.
+2481|gambar lapisan tidak ditemukan.
+2482|video lapisan tidak ditemukan.
+2483|ffmpeg gagal.
+2484|berkas tujuan adalah salah satu berkas proyek: pilih nama lain.
+2485|format keluaran tidak didukung: .{ext} (video: .mp4, .mov atau .mkv; suara: .mp3, .m4a atau .wav).
+2486|tidak bisa menyimpan {}: {e}
+2487|disalin tanpa enkode ulang
+2488|lapisan diterapkan
+2489|disambung tanpa enkode ulang
+2490|Suasana dan cahaya
+2491|Glitch dan retro
+2492|Ruang
+2493|Zoom cepat
+2494|Zoom lambat
+2495|Guncangan
+2496|Ketukan
+2497|Kamera genggam
+2498|Kaca pembesar
+2499|Gelapkan sisanya
+2500|Buramkan area
+2501|Lingkaran
+2502|Stabilo
+2503|Butiran
+2504|Kebocoran cahaya
+2505|Bilah sinema
+2506|Galat digital
+2507|Pemisahan warna
+2508|TV lama
+2509|Gema
+2510|Aula
+2511|Gua
+2512|Teredam
+2513|Di bawah air
+2514|Suara berat
+2515|Suara tinggi
+2516|Robot
+2517|Telepon
+2518|Radio lama
+2519|Megafon
+2520|Ketebalan
+2521|Nada
+2522|Bulat
+2523|Persegi
+2524|Suara video
+2525|Semua suara
+2526|Linear
+2527|Elastis
+2528|Bass
+2529|Treble
+2530|Zoom maksimum
+2531|Miringkan
+2532|Jejak
+2533|Irama
+2534|Tetap
+2535|Makin cepat
+2536|Makin lambat
+2537|Ke samping
+2538|Ke atas
+2539|Jeda
+2540|Kecepatan
+2541|Kilau
+2542|Napas
+2543|Gelapkan luar
+2544|Kelembutan
+2545|Sudut
+2546|Buramkan luar
+2547|Hilangkan warna
+2548|Mosaik
+2549|Bilah penuh
+2550|Di mana
+2551|Di dalam
+2552|Di luar
+2553|Goresan
+2554|Utuh
+2555|Putus-putus
+2556|Ujung
+2557|Lengkungkan
+2558|Berdenyut
+2559|Oval
+2560|Putaran
+2561|Tulisan tangan
+2562|Tandai
+2563|Garis bawahi
+2564|Coret
+2565|Baris
+2566|Tak rata
+2567|Bulatkan
+2568| fps
+2569|Berwarna
+2570|Mulai dari
+2571|Sebarkan
+2572|Merah muda
+2573|Biru
+2574|Campuran
+2575|Sisi
+2576|Keduanya
+2577|Arah
+2578|Atas dan bawah
+2579|Di samping
+2580|Geserkan
+2581|Pisahkan warna
+2582|Blok
+2583|Merah dan biru
+2584|Hijau dan merah muda
+2585|Hanya di tepi
+2586|Getaran
+2587|Warna luber
+2588|Semut TV
+2589|Pita derau
+2590|Abu-abu
+2591|Hijau
+2592|Kebiruan
+2593|Kelengkungan
+2594|Kedip
+2595|Warna suara
+2596|Ikut berubah
+2597|Alami
+2598|Dengung
+2599|Tinggi
+2600|Rendah
+2601|Metalik
+2602|Jarak waktu
+2603|Pengulangan
+2604|Sisi
+2605|Bergantian
+2606|Suara asli
+2607|Redam
+2608|Ruang sebelah
+2609|Riak
+2610|Kedalaman
+2611|Distorsi
+2612|Desis
+2613|Putus-putus
+2614|Ayunan
+2615|Gema jalanan
+2616|MP3 (hanya audio)
+2617|frame tidak bisa diambil dari video.
+2618|{mb} MB terlalu kecil untuk video {:.0} detik (minimal ≈ {:.1} MB).
+2619|Subtitel dan transkripsi
+2620|Transisi
+2621|berkas tidak bisa dibaca.
+2622|✔ Ditambahkan di akhir linimasa.
+2623|Teks Anda di sini
+2624|Proyek punya perubahan yang belum disimpan. Tetap lanjutkan?
+2625|✔ Templat disimpan.
+2626|Simpan proyek video
+2627|Proyek video Conver
+2628|proyek
+2629|✔ Proyek disimpan.
+2630|{} fps
+2631|Proyek baru
+2632|Buka proyek…
+2633|Simpan sebagai…
+2634|Ada proyek video yang belum disimpan.
+2635|Format video
+2636|Shorts, Reels, TikTok (9:16)
+2637|Persegi (1:1)
+2638|Feed vertikal (4:5)
+2639|Sinema (21:9)
+2640|+ Impor video…
+2641|Belum ada video.
+2642|Belum ada video. Lepaskan berkas di jendela.
+2643|+ Impor gambar…
+2644|Belum ada gambar.
+2645|Belum ada gambar. Lepaskan berkas di jendela.
+2646|+ Impor suara…
+2647|Belum ada suara.
+2648|Belum ada suara. Lepaskan musik dan rekaman di jendela.
+2649|Taruh di penanda putar
+2650|Taruh di akhir video
+2651|Taruh di atas video, di penanda putar
+2652|Keluarkan dari proyek (berkas tetap ada di komputer)
+2653|Keluarkan dari proyek
+2654|✔ {name} dikeluarkan dari proyek dan linimasa. Ctrl+Z membatalkan.
+2655|+ Tambah teks
+2656|Masuk di penanda putar, selama 3 detik. Seret di pratinjau untuk memindahkannya.
+2657|Gaya siap pakai
+2658|Tambah dengan gaya ini
+2659|Saat teks terpilih, klik kanan sebuah gaya untuk menerapkannya.
+2660|Ketuk untuk menaruh di playhead.
+2661|Klik untuk menaruh di penanda putar, atau seret ke linimasa.
+2662|Efek mengubah video: taruh klip di linimasa dulu.
+2663|Ketuk untuk menaruh di playhead dan mendengarkan.
+2664|Klik untuk menaruh di penanda putar dan mendengarkan, atau seret ke linimasa.
+2665|Efek mengubah suara proyek: tambahkan video atau audio dulu.
+2666|Klik transisi: ia masuk di potongan sebelum setiap klip terpilih.
+2667|Klik transisi: ia masuk di potongan terpilih dan diputar di pratinjau.
+2668|Klik transisi: ia masuk di potongan sebelum klip terpilih dan diputar di pratinjau.
+2669|Transisi ada di antara dua klip. Bagi video (S) atau taruh klip lain setelahnya.
+2670|Klip pertama tidak punya potongan sebelumnya. Klik tombol di antara dua klip di linimasa.
+2671|Klik tombol di antara dua klip di linimasa dan pilih transisinya.
+2672|Tanpa transisi
+2673|Lihat transisi
+2674|Terapkan ke semua potongan
+2675|Hapus semua
+2676|Wilayah
+2677|Penanda
+2678|Transkripsi
+2679|Transkripsikan lagi
+2680|Tidak ada ucapan ditemukan. Pilih bahasa, model yang lebih akurat, atau centang suara pelan lalu coba lagi.
+2681|Transkripsikan ucapan untuk memotong lewat teks dan membuat subtitel. Disimpan untuk lain kali.
+2682|Suara pelan: keraskan dulu
+2683|Coba lagi
+2684|Hapus pilihan
+2685|Buat subtitel
+2686|Klik kata untuk menuju ke sana; Shift+klik memilih bagian.
+2687|Mentranskripsikan
+2688|+ Subtitel
+2689|Muat…
+2690|Simpan…
+2691|Waktunya milik video yang mana?
+2692|Yang asli, sebelum dipotong
+2693|Proyek ini
+2694|Tulis di penanda putar, muat berkas .srt, .vtt, atau .ass, atau buat dari transkripsi.
+2695|Tidak ada subtitel di berkas itu.
+2696|Tidak ada subtitel yang jatuh di bagian yang tersisa di proyek.
+2697|subtitel di proyek.
+2698|Yang lama dihapus (Ctrl+Z mengembalikannya).
+2699|subtitel • klik waktu untuk menuju ke sana
+2700|Terapkan ke semua…
+2701|Tengah
+2702|Tulis subtitel
+2703|Hapus subtitel ini
+2704|Hapus semua subtitel
+2705|Awal
+2706|Mulai di penanda putar
+2707|Akhiri di penanda putar
+2708|Membuang jeda dari trek utama; sisanya merapat.
+2709|Hening di bawah
+2710|Jeda lebih dari
+2711|Mencari jeda…
+2712|AI membaca ucapan dan menandai bagian yang bisa berdiri sendiri, sebagai wilayah.
+2713|Temukan momen terbaik
+2714|Mencari momen terbaik…
+2715|Momen
+2716|Ikuti wajah
+2717|Membingkai klip terpilih pada wajah utama, dengan titik tiap detik. Bagus untuk proyek 9:16.
+2718|Ikuti wajah di klip terpilih
+2719|Mencari wajah…
+2720|Ketukan
+2721|Atur ketukan
+2722|Taruh musik di trek audio untuk menandai ritmenya.
+2723|ritme di suara ini tidak jelas. Periksa tandanya sebelum dipakai.
+2724|✔ {name}: {n} {}, {bpm:.0} BPM.
+2725|ketukan
+2726|Transkripsi tidak menemukan ucapan di {}.
+2727|Tidak ada jeda dengan pengaturan ini.
+2728|✔ {} jeda dipotong (lebih pendek {}).
+2729|✔ {n} momen ditandai sebagai wilayah.
+2730|✔ Bingkai mengikuti wajah.
+2731|Ketuk Media untuk menambahkan video, foto, dan musik
+2732|Lepaskan video, foto, dan musik di sini
+2733|Kembali ke awal (Home)
+2734|Frame sebelumnya (←)
+2735|Putar / jeda (spasi)
+2736|Frame berikutnya (→)
+2737|Pangkas tepi frame klip di penanda putar
+2738|Paskan
+2739|Zoom pratinjau (roda mouse); tidak mengubah video
+2740|Buka frame ini di editor gambar
+2741|Reset
+2742|Frame
+2743|{} dipilih
+2744|Hapus (Delete)
+2745|Gandakan (Ctrl+D)
+2746|Pindahkan, gandakan, atau hapus semuanya bersama. Untuk mengubah pengaturan, pilih hanya yang sejenis.
+2747|Yang diubah di sini berlaku untuk semua.
+2748|Potongan
+2749|Pilih transisi
+2750|Proyek
+2751|Klik klip, teks, atau audio untuk melihat pengaturannya.
+2752|Spasi
+2753|putar / jeda
+2754|mundur, jeda, putar
+2755|S  atau  Ctrl+B
+2756|bagi di penanda putar
+2757|buang sebelum, buang sesudah
+2758|nyalakan dan matikan magnet
+2759|hapus (sisanya merapat)
+2760|frame demi frame (Shift: 1 dtk)
+2761|tandai awal dan akhir
+2762|urungkan, ulangi
+2763|salin, tempel di penanda putar
+2764|Ctrl+klik
+2765|pilih satu lagi
+2766|Shift+klik
+2767|pilih sampai situ
+2768|pilih semua
+2769|Roda
+2770|Shift+roda
+2771|bergerak di linimasa
+2772|Seret area kosong
+2773|geser pratinjau yang diperbesar
+2774|Klip
+2775|Tanpa suara
+2776|Muncul perlahan
+2777|Hilang perlahan
+2778|Muncul dan hilang perlahan berlaku untuk suara dan gambar.
+2779|Pisahkan audio
+2780|Reset warna
+2781|Filter
+2782|Jarak dari tengah layar, dalam piksel. Seret atau klik untuk mengetik.
+2783|Animasikan
+2784|Ke titik sebelumnya
+2785|Hapus titik di penanda putar
+2786|Buat titik di sini: lalu gerakkan penanda putar dan ubah ukuran atau posisi
+2787|Ke titik berikutnya
+2788|Lompat
+2789|Taruh penanda putar di atas klip untuk mengubah ukuran dan posisi.
+2790|Muat utuh
+2791|Latar buram
+2792|Pangkas tepi frame, di pratinjau
+2793|Putar
+2794|Putar 90° searah jarum jam
+2795|Balik atas ke bawah
+2796|Reset semuanya
+2797|Video di atas
+2798|Kata di antara *bintang* memakai warna sorotan.
+2799|Waktu dan animasi
+2800|Masuk
+2801|Keluar
+2802|Layar penuh
+2803|Menandai ritme musik di linimasa. Magnet menempel pada tanda.
+2804|Temukan ketukan
+2805|Mencari ketukan…
+2806|Hapus ketukan
+2807|Ketukan dan setengahnya
+2808|Semua ketukan
+2809|Selang-seling
+2810|Hanya ketukan kuat
+2811|Tiap 2 birama
+2812|Tiap 4 birama
+2813|Ketukan kuat
+2814|Satu ketukan lebih awal
+2815|Satu ketukan lebih akhir
+2816|Bawa potongan ke ketukan
+2817|potongan dibawa ke ketukan.
+2818|Bagi video di ketukan
+2819|potongan di ketukan.
+2820|Potongan sudah ada di ketukan.
+2821|Kecilkan saat bicara
+2822|Kecilkan otomatis saat ada yang bicara
+2823|Seberapa
+2824|Lihat efek
+2825|Kembalikan pengaturan bawaan
+2826|Di pratinjau, klik titik yang akan diperbesar.
+2827|Di pratinjau, seret area atau gambar yang lain.
+2828|Di pratinjau, seret ujung dan ekornya, atau gambar panah lain.
+2829|Ketukan/mnt
+2830|Ikuti musik
+2831|Warna lain
+2832|Masuk dan keluar
+2833|Volume dan nada
+2834|Teks, gambar, dan video di atas: seret ke sini
+2835|Musik dan suara: seret ke sini
+2836|Efek suara: seret ke sini
+2837|Efek: seret ke sini
+2838|menyiapkan gambar mini…
+2839|Pasang transisi di potongan ini
+2840|Putar wilayah
+2841|Ekspor wilayah…
+2842|Hapus transisi
+2843|Bagi di penanda putar (S)
+2844|Buang yang sebelum penanda putar (Q)
+2845|Buang yang sesudah penanda putar (W)
+2846|Penanda di penanda putar (M)
+2847|Wilayah dari rentang bertanda (I dan O)
+2848|Lihat seluruh proyek
+2849|Urungkan (Ctrl+Z)
+2850|Ulangi (Ctrl+Y)
+2851|Hapus yang terpilih (Delete)
+2852|Magnet aktif: penanda putar dan klip menempel pada potongan dan penanda (N)
+2853|Magnet mati (N)
+2854|Perbesar (+)
+2855|Zoom linimasa (roda mouse)
+2856|Perkecil (-)
+2857|Pisahkan audio dengan kecepatan 1×.
+2858|✔ Audio dipisahkan ke trek audio.
+2859|Video (MP4)
+2860|Audio saja (MP3)
+2861|Berkas ringan
+2862|Pakai kartu grafis
+2863|Tidak ada kartu grafis yang cocok: ekspor memakai prosesor.
+2864|Sesuai proyek
+2865|Rentang
+2866|Rentang bertanda (I/O)
+2867|Ubah…
+2868|Anda bisa terus mengedit: ekspor muncul di Antrean. Bagian tanpa efek disalin tanpa enkode ulang.
+2869|Batalkan ekspor
+2870|Menyimpan proyek apa adanya (pembuka, logo, teks, gaya) untuk memulai proyek lain.
+2871|Simpan templat
+2872|{} "{clean}"?
+2873|video tidak bisa dibaca.
+2874|video
+2875|{}: tidak punya video maupun audio.
+2876|{}: durasi tidak bisa dibaca.
+2877|tanpa audio
+2878|Kompres gambar
+2879|Konversi gambar
+2880|Kompres video
+2881|Konversi video
+2882|Konversi audio
+2883|✖ tidak dapat membuat folder {OUT_FOLDER}: {e}
+2884|Memantau {} — {}
+2885|Hasil masuk ke subfolder "{OUT_FOLDER}".
+2886|Memantau folder… ({count} diproses)
+2887|Memproses {name}…
+2888|{name}: {info}
+2889|{name}: {e}
+2890|Berhenti. {count} file diproses.
+2891|tulis teks tanda air.
+2892|pilih gambar logo.
+2893|tidak dapat membaca {}: {e}
+2894|tanda air di video
+2895|tanda air
+2896|{label} • {}
+2897|teks tanda air tidak bisa digambar.
+2898|Selamat datang di Conver
+2899|Untuk apa Anda akan memakai Conver? Centang sebanyak yang Anda mau: Conver akan menyarankan model AI yang layak diunduh. Alat-alatnya tidak berubah, semuanya tetap di menu.
+2900|Jika tidak ada yang dicentang, Conver menampilkan semua model.
+2901|Lanjut
+2902|Beberapa alat memakai model yang tidak termasuk dalam unduhan Conver. Unduh sekarang yang akan Anda pakai, atau biarkan sampai alat itu pertama dibuka: ukurannya diberitahukan lebih dulu.
+2903|Unduhan berlanjut di latar belakang selagi Anda memakai Conver.
+2904|Mulai
+2905|Unduh {} dan mulai
+2906|Mulai tanpa mengunduh
+2907|Kosongkan daftar
+2908|Keluarkan berkas ini dari daftar
+2909|Pindah ke bawah
+2910|Pindah ke atas
+2911|Tempel (Ctrl+V)
+2912|Tambah berkas
+2913|Ketuk + untuk memilih file
+2914|Lepaskan berkas di sini atau klik +
+2915|Pilih file
+2916|Tidak ada file
+2917|1 file
+2918|{n} file
+2919|urutan:
+2920|Seret file ke sini
+2921|atau klik untuk memilih
+2922|{w}×{h}  •  {size}
+2923|{t}  •  {size}
+2924|{}º  •  {sub}
+2925|Trek audio muncul di sini
+2926|0 dB
+2927|{d:.1} dB
+2928|Menunggu suara dari mikrofon…
+2929|⚠ Hampir tidak ada suara: bicaralah lebih dekat atau naikkan volume mikrofon di Windows.
+2930|⚠ Hampir tidak ada suara: bicaralah lebih dekat ke mikrofon.
+2931|Agak pelan: bicaralah lebih dekat ke mikrofon.
+2932|✔ Level bagus.
+2933|Folder yang sama dengan file asli
+2934|Pilih folder keluaran
+2935|Kembali ke folder berkas asli
+2936|Pilih folder
+2937|folder berkas asli
+2938|Buka di editor video
+2939|Lepaskan untuk menambahkan
+2940|Gambar dan video masuk ke alat yang tepat
+2941|Pembantu administrator tidak merespons.
+2942|Izin administrator ditolak.
+2943|Hentikan layanan {s}
+2944|Mulai layanan {s}
+2945|Layanan {s}: {}
+2946|Titik pemulihan
+2947|Nyalakan tugas
+2948|Matikan tugas
+2949|Registri: {n}
+2950|Ringkas {}
+2951|otomatis
+2952|tidak ditemukan
+2953|tidak ada

@@ -245,7 +245,11 @@ impl PdfPage {
             PdfTool::Unlock => ("Tirar senha do PDF", "Remova a senha de um PDF seu (é preciso saber a senha atual).", "Tirar senha"),
             PdfTool::Ocr => (
                 "PDF pesquisável (OCR)",
-                "Reconhece o texto de PDFs escaneados com o OCR do Windows: depois dá para pesquisar, selecionar e copiar.",
+                if cfg!(windows) {
+                    "Reconhece o texto de PDFs escaneados com o OCR do Windows: depois dá para pesquisar, selecionar e copiar."
+                } else {
+                    "Reconhece o texto de PDFs escaneados: depois dá para pesquisar, selecionar e copiar."
+                },
                 "Reconhecer texto",
             ),
             PdfTool::Organize => ("Organizar páginas", "Mude a ordem, gire e apague páginas de um PDF vendo as miniaturas.", "Salvar PDF"),
@@ -349,7 +353,7 @@ impl PdfPage {
                 row(ui, p, "O que tirar:", |ui| {
                     segmented(ui, p, &mut self.only_tables, &[(true, "Só as tabelas"), (false, "A página toda, em colunas")]);
                 });
-                hint(ui, p, "Cada página é lida pelo OCR do Windows, então funciona também com PDFs escaneados. No Excel, cada página vira uma aba e os números (1.234,56 ou 1,234.56) viram números de verdade.");
+                hint(ui, p, if cfg!(windows) { "Cada página é lida pelo OCR do Windows, então funciona também com PDFs escaneados. No Excel, cada página vira uma aba e os números (1.234,56 ou 1,234.56) viram números de verdade." } else { "Cada página passa pelo reconhecimento de texto, então funciona também com PDFs escaneados. No Excel, cada página vira uma aba e os números (1.234,56 ou 1,234.56) viram números de verdade." });
                 hint(ui, p, "Tabelas com células mescladas ou texto quebrado em várias linhas podem precisar de um ajuste na planilha.");
             }
             PdfTool::Ocr => {
@@ -358,9 +362,9 @@ impl PdfPage {
                 }
                 let langs = self.ocr_langs.clone().unwrap_or_default();
                 row(ui, p, "Idioma do texto:", |ui| {
-                    let auto = crate::i18n::tr("Automático (idiomas do Windows)");
+                    let auto = crate::i18n::tr(if cfg!(windows) { "Automático (idiomas do Windows)" } else { "Automático" });
                     let current = if self.ocr_lang == 0 { auto.clone() } else { langs.get(self.ocr_lang - 1).map(|l| l.1.clone()).unwrap_or_default() };
-                    egui::ComboBox::from_id_salt("pdf_ocr_lang").selected_text(current).width(260.0).show_ui(ui, |ui| {
+                    egui::ComboBox::from_id_salt("pdf_ocr_lang").wrap_mode(egui::TextWrapMode::Truncate).selected_text(current).width(260.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                         ui.selectable_value(&mut self.ocr_lang, 0, auto);
                         for (i, (_, name)) in langs.iter().enumerate() {
                             ui.selectable_value(&mut self.ocr_lang, i + 1, name);
@@ -521,9 +525,10 @@ impl WatchPage {
                     let text = self.folder.as_ref().map(|f| f.display().to_string()).unwrap_or_else(|| "nenhuma escolhida".into());
                     ui.label(RichText::new(crate::i18n::tr(text)).color(if self.folder.is_some() { p.text } else { p.accent }));
                     if widgets::secondary(ui, p, "Escolher…", true) {
-                        if let Some(d) = rfd::FileDialog::new().set_title(crate::i18n::tr("Pasta para vigiar")).pick_folder() {
-                            self.folder = Some(d);
-                        }
+                        crate::picker::Dialog::new("vigiar_pasta").title("Pasta para vigiar").pick_folder();
+                    }
+                    if let Some(d) = crate::picker::got_one("vigiar_pasta") {
+                        self.folder = Some(d);
                     }
                 });
                 let o = &mut self.options;

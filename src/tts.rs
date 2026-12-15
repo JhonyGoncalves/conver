@@ -224,10 +224,10 @@ pub enum OutFmt {
 }
 
 /// Salva amostras de −1 a 1 (Kokoro) como WAV de 16 bits, ou MP3 pelo ffmpeg.
-fn save_samples(samples: &[f32], fmt: OutFmt, dst: &Path) -> Result<(), String> {
+fn save_samples(samples: &[f32], rate: u32, fmt: OutFmt, dst: &Path) -> Result<(), String> {
     let pcm: Vec<i16> = samples.iter().map(|x| (x.clamp(-1.0, 1.0) * 32767.0) as i16).collect();
     let wav = if fmt == OutFmt::Wav { dst.to_path_buf() } else { dst.with_extension("kokoro.wav") };
-    crate::translate::write_wav(&wav, &pcm, crate::kokoro::RATE)?;
+    crate::translate::write_wav(&wav, &pcm, rate)?;
     if fmt == OutFmt::Mp3 {
         let ff = tools::find_tool("ffmpeg").ok_or("ffmpeg não encontrado.")?;
         let st = tools::command(&ff).args(["-hide_banner", "-loglevel", "error", "-y", "-i"]).arg(&wav).args(["-c:a", "libmp3lame", "-b:a", "160k"]).arg(dst).status().map_err(|e| e.to_string())?;
@@ -253,7 +253,7 @@ pub fn speak_any(text: &str, voice: AnyVoice, speed: f32, fmt: OutFmt, dst: &Pat
                 return Err("não há o que falar nesse texto.".into());
             }
             on_progress(0.9);
-            save_samples(&samples, fmt, dst)?;
+            save_samples(&samples, crate::kokoro::RATE, fmt, dst)?;
             on_progress(1.0);
             let secs = samples.len() as f64 / crate::kokoro::RATE as f64;
             Ok((format!("{} • {}", crate::video::fmt_time(secs), tools::human_size(tools::file_size(dst))), dst.to_path_buf()))
@@ -267,6 +267,32 @@ pub fn speak(text: &str, voice: &Voice, speed: f32, fmt: OutFmt, dst: &Path, on_
     if text.is_empty() {
         return Err("o texto está vazio.".into());
     }
+    // Android: sem o programa do Piper, o mesmo modelo no ONNX Runtime do Conver
+    #[cfg(target_os = "android")]
+    {
+        crate::kokoro::ensure_espeak(&|p| on_progress(p * 0.1), cancelled)?;
+        let model = ai::ensure_model(&voice.onnx, &|p| on_progress(0.1 + p * 0.2), cancelled)?;
+        let json = ai::ensure_model(&voice.json, &|_| {}, cancelled)?;
+        let lines: Vec<&str> = text.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
+        let n = lines.len().max(1) as f32;
+        let (rate, parts) = crate::piper::speak_lines(&model, &json, &lines, speed, 0.25, &|i| on_progress(0.3 + 0.6 * (i + 1) as f32 / n), cancelled)?;
+        let gap = vec![0.0f32; rate as usize / 4];
+        let mut samples = Vec::new();
+        for p in parts.iter().filter(|p| !p.is_empty()) {
+            if !samples.is_empty() {
+                samples.extend_from_slice(&gap);
+            }
+            samples.extend_from_slice(p);
+        }
+        if samples.is_empty() {
+            return Err("não há o que falar nesse texto.".into());
+        }
+        save_samples(&samples, rate, fmt, dst)?;
+        on_progress(1.0);
+        let secs = samples.len() as f64 / rate as f64;
+        return Ok((format!("{} • {}", crate::video::fmt_time(secs), tools::human_size(tools::file_size(dst))), dst.to_path_buf()));
+    }
+    #[allow(unreachable_code)]
     let exe = piper()?;
     // 0–30%: baixar a voz (só na primeira vez)
     let model = ai::ensure_model(&voice.onnx, &|p| on_progress(p * 0.3), cancelled)?;

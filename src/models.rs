@@ -111,6 +111,8 @@ impl Pack {
             Pack::EditImage => crate::imagegen::edit_files(),
             Pack::ClassifyImage => crate::classify::MODELS.iter().map(|m| **m).collect(),
             Pack::ClassifySound => crate::audioclass::MODELS.iter().map(|m| **m).collect(),
+            // no Android o llama.cpp vem no APK: só o modelo é baixado
+            Pack::Language if cfg!(target_os = "android") => vec![crate::llm::MODEL],
             Pack::Language => vec![crate::llm::RUNTIME, crate::llm::MODEL],
             Pack::Voice => {
                 let v = self.voice();
@@ -346,7 +348,7 @@ impl Downloads {
 /// Dica sob uma ferramenta: o pacote já está no computador ou será baixado no primeiro uso.
 pub fn hint(ui: &mut Ui, p: &Palette, pack: Pack) {
     if pack.installed() {
-        ui.label(RichText::new(crate::i18n::tr(format!("✔ {} pronto neste computador.", crate::i18n::tr(pack.title())))).size(12.5).color(p.muted));
+        ui.label(RichText::new(if crate::widgets::touch() { crate::i18n::tr(format!("✔ {} pronto neste aparelho.", crate::i18n::tr(pack.title()))) } else { crate::i18n::tr(format!("✔ {} pronto neste computador.", crate::i18n::tr(pack.title()))) }).size(12.5).color(p.muted));
     } else {
         crate::widgets::hint(
             ui,

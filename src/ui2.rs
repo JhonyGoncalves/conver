@@ -31,6 +31,8 @@ pub fn decide(interface: u8) -> bool {
         _ => interface != 1,
     };
     // i18n: dentro
+    // no celular só existe a 2.0 (a clássica não foi feita para o toque)
+    let on = on || cfg!(target_os = "android");
     set_enabled(on);
     on
 }
@@ -48,6 +50,10 @@ pub struct State {
     /// Busca central aberta: texto e item escolhido.
     pub palette: Option<(String, usize)>,
     pub queue_open: bool,
+    /// Navegador de arquivos do Conver aberto pela tela inicial (toque): a resposta chega depois.
+    pub asking: Option<u64>,
+    /// Celular: a folha do "Mais" (Histórico, Ajustes, fixadas) aberta.
+    pub more_open: bool,
     /// Ferramentas usadas por último (a mais recente primeiro).
     pub recent: Vec<Page>,
 }
@@ -70,13 +76,50 @@ pub mod icon {
     pub const SECTIONS: [&str; 7] = ["conversao", "imagem", "video", "audio", "documento", "baixar", "ferramentas"];
 }
 
+#[cfg(windows)]
 fn reg_dword(path: &str, name: &str) -> Option<u32> {
     winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER).open_subkey(path).ok()?.get_value::<u32, _>(name).ok()
 }
 
+/// Linux: não há cor de destaque comum a todos os ambientes; fica o azul padrão.
+#[cfg(not(windows))]
+fn reg_dword(_path: &str, _name: &str) -> Option<u32> {
+    None
+}
+
 /// Tema escuro do Windows ("modo dos aplicativos").
+#[cfg(windows)]
 pub fn system_dark() -> bool {
     reg_dword(r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme") == Some(0)
+}
+
+/// Tema escuro do Android (lido de novo a cada 2 s: o usuário pode trocar com o app aberto).
+#[cfg(target_os = "android")]
+pub fn system_dark() -> bool {
+    use std::sync::Mutex;
+    static LAST: Mutex<Option<(std::time::Instant, bool)>> = Mutex::new(None);
+    let mut g = LAST.lock().unwrap();
+    if let Some((t, d)) = *g {
+        if t.elapsed().as_secs_f32() < 2.0 {
+            return d;
+        }
+    }
+    let d = crate::android::night_mode();
+    *g = Some((std::time::Instant::now(), d));
+    d
+}
+
+/// Tema escuro do sistema no Linux (GNOME e os que seguem a preferência do freedesktop).
+#[cfg(all(not(windows), not(target_os = "android")))]
+pub fn system_dark() -> bool {
+    use std::sync::OnceLock;
+    static DARK: OnceLock<bool> = OnceLock::new();
+    *DARK.get_or_init(|| {
+        let get = |key: &str| {
+            std::process::Command::new("gsettings").args(["get", "org.gnome.desktop.interface", key]).output().map(|o| String::from_utf8_lossy(&o.stdout).to_lowercase()).unwrap_or_default()
+        };
+        get("color-scheme").contains("dark") || get("gtk-theme").contains("dark")
+    })
 }
 
 /// Cor de destaque escolhida no Windows (azul padrão se não houver).
@@ -188,9 +231,14 @@ pub fn theme_palette(id: &str) -> Palette {
 
 // ------------------------------------------------------------------ ferramentas
 
+/// A ferramenta existe neste sistema (no Android não há gravação de tela: ela precisaria de uma Activity em Java).
+pub fn offered(page: Page) -> bool {
+    !(cfg!(target_os = "android") && page == Page::Screen) && (cfg!(windows) || page != Page::Optimize)
+}
+
 /// Todas as ferramentas do menu: página, nome e seção (índice em `NAV`).
 fn all_tools() -> impl Iterator<Item = (Page, &'static str, usize)> {
-    NAV.iter().enumerate().flat_map(|(s, (_, items))| items.iter().map(move |(p, l)| (*p, *l, s)))
+    NAV.iter().enumerate().flat_map(|(s, (_, items))| items.iter().map(move |(p, l)| (*p, *l, s))).filter(|(p, _, _)| offered(*p))
 }
 
 fn label_of(page: Page) -> &'static str {
@@ -261,6 +309,7 @@ pub fn tool_icon(page: Page) -> &'static str {
         "rename" => "renomear",
         "watermark" => "carimbo",
         "qr" => "qr",
+        "optimize" => "otimizar",
         "flows" => "fluxos",
         "img_restore" => "restaurar",
         "img_colorize" => "colorir",
@@ -328,6 +377,40 @@ fn rail_item(ui: &mut Ui, p: &Palette, glyph: impl crate::ico::IconId + Copy, la
     resp.on_hover_cursor(CursorIcon::PointingHand).clicked()
 }
 
+/// Destino da navegação de baixo do celular (Material 3): ícone com a pílula de destaque atrás e o nome embaixo.
+fn nav_item(ui: &mut Ui, p: &Palette, rect: egui::Rect, glyph: impl crate::ico::IconId + Copy, label: &str, selected: bool, badge: usize) -> bool {
+    let resp = ui.interact(rect, egui::Id::new(("nav_baixo", label)), Sense::click());
+    let painter = ui.painter();
+    let icon_at = rect.center_top() + vec2(0.0, 24.0);
+    if selected || resp.is_pointer_button_down_on() {
+        painter.rect_filled(egui::Rect::from_center_size(icon_at, vec2(56.0, 30.0)), 15, if selected { p.accent_soft } else { mix(p.sidebar, p.card, 0.7) });
+    }
+    crate::ico::text(&painter, icon_at, Align2::CENTER_CENTER, glyph, 22.0, if selected { p.accent } else { p.text });
+    let mut job = egui::text::LayoutJob::simple_singleline(crate::i18n::tr(label), FontId::new(12.0, if selected { bold() } else { egui::FontFamily::Proportional }), if selected { p.text } else { p.muted });
+    job.wrap = egui::text::TextWrapping { max_width: rect.width() - 4.0, max_rows: 1, break_anywhere: true, overflow_character: Some('…') };
+    let galley = ui.fonts(|f| f.layout_job(job));
+    painter.galley(egui::pos2(rect.center().x - galley.size().x / 2.0, icon_at.y + 20.0), galley, p.text);
+    if badge > 0 {
+        let c = icon_at + vec2(14.0, -10.0);
+        painter.circle_filled(c, 8.0, p.action);
+        painter.text(c, Align2::CENTER_CENTER, badge.to_string(), FontId::new(10.5, bold()), p.on_accent);
+    }
+    resp.clicked()
+}
+
+/// Linha da folha do "Mais": ícone, nome e, se tiver, um texto apagado no fim.
+fn sheet_row(ui: &mut Ui, p: &Palette, glyph: impl crate::ico::IconId + Copy, label: &str, color: Color32) -> bool {
+    let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 52.0), Sense::click());
+    let painter = ui.painter();
+    if resp.is_pointer_button_down_on() || resp.hovered() {
+        painter.rect_filled(rect, 8, p.input);
+    }
+    let (icon_x, text_x, align) = if widgets::rtl() { (rect.right() - 24.0, rect.right() - 52.0, Align2::RIGHT_CENTER) } else { (rect.left() + 24.0, rect.left() + 52.0, Align2::LEFT_CENTER) };
+    crate::ico::text(&painter, egui::pos2(icon_x, rect.center().y), Align2::CENTER_CENTER, glyph, 20.0, color);
+    painter.text(egui::pos2(text_x, rect.center().y), align, label, FontId::proportional(15.5), if color == p.action { p.action } else { p.text });
+    resp.clicked()
+}
+
 /// Cartão de ferramenta: ícone da seção e nome.
 /// O que foi feito num cartão de ferramenta.
 #[derive(Clone, Copy)]
@@ -386,6 +469,11 @@ fn section_title(ui: &mut Ui, p: &Palette, text: &str) {
     ui.add_space(10.0);
     ui.label(RichText::new(crate::i18n::tr(text)).family(bold()).size(15.0).color(p.text));
     ui.add_space(2.0);
+}
+
+/// Posição da esquerda para a direita do destino `i` de cinco, nos idiomas espelhados.
+fn items_len_rev(i: usize) -> usize {
+    4 - i
 }
 
 /// Cartões em grade, com a largura certa para preencher a linha.
@@ -621,12 +709,152 @@ impl ConverApp {
         });
     }
 
+    /// Celular: navegação embaixo com cinco destinos (Início, Editor, Vídeo, Fila e Mais). Uma gravação rodando
+    /// com a tela dela fechada aparece numa faixa vermelha em cima, que leva de volta.
+    pub(super) fn bottom_nav(&mut self, ui: &mut Ui) {
+        let p = self.pal;
+        let live = [
+            (self.screen.recording(), Page::Screen, "Gravando"),
+            (self.recorder.recording(), Page::Recorder, "Gravando"),
+            (self.dictation.listening(), Page::Dictation, "Ditando"),
+        ];
+        for (on, page, label) in live {
+            if on && self.page != page {
+                let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 40.0), Sense::click());
+                let painter = ui.painter();
+                painter.rect_filled(rect.shrink2(vec2(10.0, 4.0)), 8, mix(p.sidebar, p.action, 0.16));
+                let blink = (ui.input(|i| i.time) * 2.0).floor() as i64 % 2 == 0;
+                let text = format!("{}  •  {}", crate::i18n::tr(label), crate::i18n::tr(label_of(page)));
+                let start = if widgets::rtl() { rect.right_center() - vec2(24.0, 0.0) } else { rect.left_center() + vec2(24.0, 0.0) };
+                if blink {
+                    painter.circle_filled(start, 4.5, p.action);
+                }
+                let dir = if widgets::rtl() { -1.0 } else { 1.0 };
+                painter.text(start + vec2(14.0 * dir, 0.0), if widgets::rtl() { Align2::RIGHT_CENTER } else { Align2::LEFT_CENTER }, text, FontId::new(14.0, bold()), p.action);
+                ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
+                if resp.clicked() {
+                    self.open_tool(page);
+                }
+            }
+        }
+        let running = crate::job::all().iter().filter(|(_, j)| j.state().running).count();
+        let (queue, more) = self.v2.as_ref().map_or((false, false), |s| (s.queue_open, s.more_open));
+        let overlay = queue || more;
+        let row = ui.allocate_exact_size(vec2(ui.available_width(), 68.0), Sense::hover()).0;
+        let items: [(&str, &str, bool, usize); 5] = [
+            (icon::HOME, "Início", !overlay && self.page == Page::Home, 0),
+            ("editor", "Editor", !overlay && self.page == Page::Photo, 0),
+            ("video", "Vídeo", !overlay && self.page == Page::Video, 0),
+            (icon::QUEUE, "Fila", queue, running),
+            ("reticencias", "Mais", more || (!overlay && matches!(self.page, Page::History | Page::Settings)), 0),
+        ];
+        let w = row.width() / items.len() as f32;
+        for (i, (glyph, label, selected, badge)) in items.into_iter().enumerate() {
+            // em árabe, urdu e persa o primeiro destino fica à direita
+            let k = if widgets::rtl() { items_len_rev(i) } else { i };
+            let rect = egui::Rect::from_min_size(row.min + vec2(w * k as f32, 0.0), vec2(w, row.height()));
+            if nav_item(ui, &p, rect, glyph, label, selected, badge) {
+                let s = self.v2();
+                s.queue_open = false;
+                s.more_open = false;
+                match i {
+                    0 => self.open_tool(Page::Home),
+                    1 => self.open_tool(Page::Photo),
+                    2 => self.open_tool(Page::Video),
+                    3 => self.v2().queue_open = !queue,
+                    _ => self.v2().more_open = !more,
+                }
+            }
+        }
+    }
+
+    /// Celular: folha que sobe de baixo com o que não coube na navegação (Buscar, Histórico, Ajustes e as fixadas).
+    pub(super) fn more_sheet(&mut self, ctx: &egui::Context) {
+        if !self.v2.as_ref().is_some_and(|s| s.more_open) {
+            return;
+        }
+        let p = self.pal;
+        let id = egui::Id::new("folha_mais");
+        let screen = widgets::safe_rect(ctx);
+        // sobe de baixo, logo acima da navegação
+        let area = egui::Modal::default_area(id).anchor(Align2::CENTER_BOTTOM, vec2(0.0, -(ctx.screen_rect().bottom() - screen.bottom()) - 84.0)).default_width(screen.width().min(560.0));
+        let favs: Vec<Page> = self.cfg.favorites.iter().filter_map(|id| page_by_id(id)).filter(|pg| can_pin(*pg)).collect();
+        let mut go = None;
+        let mut search = false;
+        let modal = egui::Modal::new(id)
+            .area(area)
+            .frame(Frame::default().fill(p.card).stroke(Stroke::new(1.0f32, p.border)).corner_radius(16).inner_margin(Margin::symmetric(10, 12)))
+            .show(ctx, |ui| {
+                ui.set_width(screen.width().min(560.0) - 20.0);
+                ui.with_layout(widgets::down(), |ui| {
+                    if sheet_row(ui, &p, icon::SEARCH, &crate::i18n::tr("Buscar ferramenta"), p.text) {
+                        search = true;
+                    }
+                    if sheet_row(ui, &p, icon::HISTORY, &crate::i18n::tr("Histórico"), p.text) {
+                        go = Some(Page::History);
+                    }
+                    if sheet_row(ui, &p, icon::SETTINGS, &crate::i18n::tr("Ajustes"), p.text) {
+                        go = Some(Page::Settings);
+                    }
+                    if !favs.is_empty() {
+                        ui.add_space(4.0);
+                        let y = ui.cursor().top();
+                        ui.painter().hline(ui.max_rect().x_range().shrink(12.0), y, Stroke::new(1.0f32, p.border));
+                        ui.add_space(6.0);
+                        ui.label(RichText::new(crate::i18n::tr("Fixadas")).size(12.5).color(p.muted));
+                        egui::ScrollArea::vertical().max_height(screen.height() * 0.4).show(ui, |ui| {
+                            for pg in &favs {
+                                if sheet_row(ui, &p, tool_icon(*pg), &pinned_name(*pg), p.text) {
+                                    go = Some(*pg);
+                                }
+                            }
+                        });
+                    }
+                });
+            });
+        let s = self.v2();
+        if modal.backdrop_response.clicked() || go.is_some() || search {
+            s.more_open = false;
+        }
+        if search {
+            s.palette = Some((String::new(), 0));
+        }
+        if let Some(pg) = go {
+            self.open_tool(pg);
+        }
+    }
+
+    /// Voltar do Android (e Esc no celular): fecha o que estiver por cima e, sem nada, volta ao Início.
+    /// Devolve `true` se usou o toque; no Início sem nada aberto, o sistema faz o de sempre.
+    pub(super) fn go_back(&mut self) -> bool {
+        let Some(s) = self.v2.as_mut() else { return false };
+        if crate::picker::close() {
+            return true;
+        }
+        if s.palette.is_some() {
+            s.palette = None;
+        } else if s.more_open {
+            s.more_open = false;
+        } else if s.queue_open {
+            s.queue_open = false;
+        } else if self.page != Page::Home {
+            self.open_tool(Page::Home);
+        } else {
+            return false;
+        }
+        true
+    }
+
     /// Tela inicial: soltar ou colar arquivos e ver só as ferramentas que servem para eles.
     pub(super) fn home_ui(&mut self, ui: &mut Ui) {
         let p = self.pal;
+        if let Some(list) = crate::picker::poll(&mut self.v2().asking) {
+            self.add_paths(list);
+        }
         let files = self.v2().files.clone();
         // busca no topo, que abre a busca central
-        let (bar, resp) = ui.allocate_exact_size(vec2(ui.available_width().min(560.0), 38.0), Sense::click());
+        let touch = widgets::touch();
+        let (bar, resp) = ui.allocate_exact_size(vec2(ui.available_width().min(560.0), if touch { 46.0 } else { 38.0 }), Sense::click());
         let painter = ui.painter();
         painter.rect_filled(bar, 6, p.input);
         painter.rect_stroke(bar, 6, Stroke::new(1.0f32, if resp.hovered() { p.accent } else { p.border }), StrokeKind::Inside);
@@ -639,7 +867,9 @@ impl ConverApp {
         };
         crate::ico::text(&painter, start + vec2(16.0 * dir, 0.0), a_start, icon::SEARCH, 14.0, p.muted);
         painter.text(start + vec2(40.0 * dir, 0.0), a_start, crate::i18n::tr("Buscar ferramenta"), FontId::proportional(14.0), p.muted);
-        painter.text(end - vec2(12.0 * dir, 0.0), a_end, "Ctrl+K", FontId::proportional(12.0), p.muted);
+        if !touch {
+            painter.text(end - vec2(12.0 * dir, 0.0), a_end, "Ctrl+K", FontId::proportional(12.0), p.muted);
+        }
         if resp.on_hover_cursor(CursorIcon::Text).clicked() {
             self.v2().palette = Some((String::new(), 0));
         }
@@ -653,10 +883,16 @@ impl ConverApp {
             painter.rect_filled(rect, 8, if hover { mix(p.card, p.accent_soft, 0.5) } else { p.card });
             painter.rect_stroke(rect, 8, Stroke::new(1.0f32, if hover { p.accent } else { p.border }), StrokeKind::Inside);
             crate::ico::text(&painter, rect.center() - vec2(0.0, 34.0), Align2::CENTER_CENTER, icon::UPLOAD, 30.0, p.accent);
-            painter.text(rect.center() + vec2(0.0, 8.0), Align2::CENTER_CENTER, crate::i18n::tr("Solte arquivos aqui para começar"), FontId::new(18.0, bold()), p.text);
-            painter.text(rect.center() + vec2(0.0, 36.0), Align2::CENTER_CENTER, format!("{}   •   {}", crate::i18n::tr("ou clique para escolher"), crate::i18n::tr("Ctrl+V cola um print")), FontId::proportional(13.0), p.muted);
+            if touch {
+                // celular: não há o que soltar; o caminho é tocar ou compartilhar de outro app
+                painter.text(rect.center() + vec2(0.0, 8.0), Align2::CENTER_CENTER, crate::i18n::tr("Toque para escolher arquivos"), FontId::new(18.0, bold()), p.text);
+                painter.text(rect.center() + vec2(0.0, 36.0), Align2::CENTER_CENTER, crate::i18n::tr("ou compartilhe com o Conver de outro app"), FontId::proportional(13.5), p.muted);
+            } else {
+                painter.text(rect.center() + vec2(0.0, 8.0), Align2::CENTER_CENTER, crate::i18n::tr("Solte arquivos aqui para começar"), FontId::new(18.0, bold()), p.text);
+                painter.text(rect.center() + vec2(0.0, 36.0), Align2::CENTER_CENTER, format!("{}   •   {}", crate::i18n::tr("ou clique para escolher"), crate::i18n::tr("Ctrl+V cola um print")), FontId::proportional(13.0), p.muted);
+            }
             if resp.on_hover_cursor(CursorIcon::PointingHand).clicked() {
-                if let Some(list) = rfd::FileDialog::new().pick_files() {
+                if let Some(list) = crate::picker::files(&mut self.v2().asking, "Escolher arquivos", &[], || rfd::FileDialog::new().pick_files()) {
                     self.add_paths(list);
                 }
             }
@@ -672,7 +908,7 @@ impl ConverApp {
                 let title = crate::i18n::tr(*section);
                 let cap = crate::widgets::capitalize(&title);
                 section_title(ui, &p, &cap);
-                let list: Vec<(Page, &str)> = items.iter().map(|(pg, l)| (*pg, *l)).collect();
+                let list: Vec<(Page, &str)> = items.iter().filter(|(pg, _)| offered(*pg)).map(|(pg, l)| (*pg, *l)).collect();
                 if let Some(c) = grid(ui, &p, &list, &self.cfg.favorites) {
                     self.on_card(c);
                 }
@@ -691,7 +927,7 @@ impl ConverApp {
                         self.v2().files.clear();
                     }
                     if widgets::secondary(ui, &p, "+ Adicionar", true) {
-                        if let Some(list) = rfd::FileDialog::new().pick_files() {
+                        if let Some(list) = crate::picker::files(&mut self.v2().asking, "Escolher arquivos", &[], || rfd::FileDialog::new().pick_files()) {
                             self.add_paths(list);
                         }
                     }
@@ -776,10 +1012,17 @@ impl ConverApp {
         let mut open = None;
         let mut pin = None;
         let mut close = esc;
-        let modal = egui::Modal::new(egui::Id::new("busca_central"))
+        let modal_id = egui::Id::new("busca_central");
+        // celular: presa no alto, para o teclado não cobrir os resultados
+        let mut area = egui::Modal::default_area(modal_id);
+        if widgets::compact() {
+            area = area.anchor(Align2::CENTER_TOP, vec2(0.0, widgets::safe_rect(ctx).top() + 8.0));
+        }
+        let modal = egui::Modal::new(modal_id)
+            .area(area)
             .frame(Frame::default().fill(p.card).stroke(Stroke::new(1.0f32, p.border)).corner_radius(8).inner_margin(Margin::same(10)))
             .show(ctx, |ui| {
-                ui.set_width(560.0);
+                ui.set_width((ctx.screen_rect().width() - 44.0).min(560.0));
                 let id = egui::Id::new("busca_central_texto");
                 let r = ui.add(egui::TextEdit::singleline(&mut query).id(id).margin(widgets::field_margin()).hint_text(crate::i18n::tr("Buscar ferramenta")).desired_width(f32::INFINITY).font(FontId::proportional(16.0)));
                 r.request_focus();
@@ -789,7 +1032,7 @@ impl ConverApp {
                 ui.add_space(6.0);
                 let files = self.v2.as_ref().map_or(0, |s| s.files.len());
                 for (i, (pg, label, s)) in hits.iter().enumerate() {
-                    let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 34.0), Sense::click());
+                    let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), if widgets::touch() { 46.0 } else { 34.0 }), Sense::click());
                     if i == sel || resp.hovered() {
                         ui.painter().rect_filled(rect, 4, if i == sel { p.accent_soft } else { p.input });
                     }
@@ -815,6 +1058,9 @@ impl ConverApp {
                     ui.label(RichText::new(crate::i18n::tr("Nenhuma ferramenta encontrada.")).color(p.muted));
                 }
                 ui.add_space(4.0);
+                if widgets::touch() {
+                    return;
+                }
                 let tip = if files > 0 { format!("↑ ↓ para escolher, Enter para abrir com os {} arquivo(s) da tela inicial, Esc para fechar", files) } else { "↑ ↓ para escolher, Enter para abrir, Esc para fechar".to_string() };
                 ui.label(RichText::new(crate::i18n::tr(tip)).size(11.5).color(p.muted));
             });

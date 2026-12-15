@@ -29,10 +29,13 @@ fn ocr_reads_text() {
     println!("idiomas de OCR: {langs:?}");
     assert!(!langs.is_empty(), "nenhum idioma de OCR no Windows");
     // imagem com texto desenhado pelo ffmpeg (a fonte é lida da pasta de fontes do Windows)
-    let fonts = PathBuf::from(std::env::var("WINDIR").unwrap()).join("Fonts");
+    // a fonte do sistema vai para a pasta do teste como arial.ttf (o ffmpeg a acha pelo nome relativo)
+    let fonts = d.to_path_buf();
+    let (font, _) = tools::system_font("arial.ttf", "sans-serif").expect("fonte do sistema");
+    std::fs::copy(font, fonts.join("arial.ttf")).unwrap();
     let out = d.join("texto.png");
     ffmpeg(
-        &["-f", "lavfi", "-i", "color=white:s=900x220", "-vf",
+        &["-f", "lavfi", "-i", "color=white:s=1100x220", "-vf",
           "drawtext=fontfile=arial.ttf:text='Conver converte tudo 2026':fontsize=64:fontcolor=black:x=30:y=80",
           "-frames:v", "1", &out.to_string_lossy()],
         Some(&fonts),

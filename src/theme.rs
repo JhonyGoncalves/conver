@@ -69,10 +69,20 @@ pub fn install_fonts(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
     let mut proportional = fonts.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
     let mut bold = proportional.clone();
-    let windir = std::env::var("WINDIR").unwrap_or_else(|_| "C:\\Windows".into());
-    for (name, file, target) in [("segoe", "segoeui.ttf", 0), ("segoe-sb", "seguisb.ttf", 1)] {
-        if let Ok(bytes) = std::fs::read(format!("{windir}\\Fonts\\{file}")) {
-            fonts.font_data.insert(name.into(), std::sync::Arc::new(egui::FontData::from_owned(bytes)));
+    // no Linux: a fonte padrão do sistema (fontconfig), normal e negrito
+    let read = |win: &str, pattern: &str| {
+        let (path, index) = crate::tools::system_font(win, pattern)?;
+        let mut data = egui::FontData::from_owned(std::fs::read(&path).ok()?);
+        data.index = index;
+        // Linux: a Noto CJK (a do Ubuntu) desenha os ideogramas um pouco abaixo das letras latinas
+        if !cfg!(windows) && path.to_string_lossy().contains("CJK") {
+            data.tweak.y_offset_factor = -0.075;
+        }
+        Some(data)
+    };
+    for (name, file, pattern, target) in [("segoe", "segoeui.ttf", "sans-serif", 0), ("segoe-sb", "seguisb.ttf", "sans-serif:semibold", 1)] {
+        if let Some(data) = read(file, pattern) {
+            fonts.font_data.insert(name.into(), std::sync::Arc::new(data));
             if target == 0 {
                 proportional.insert(0, name.into());
             } else {
@@ -86,18 +96,17 @@ pub fn install_fonts(ctx: &egui::Context) {
     // escritas de outros idiomas: chinês (YaHei), japonês (Yu Gothic), coreano (Malgun) e formas árabes (Arial).
     // A fonte do idioma escolhido vem antes das outras: os ideogramas existem nas três, e misturar fontes deixa
     // kanji e kana desalinhados no japonês. (Cada uma entra na posição 2, então a última da lista fica primeiro.)
-    let mut cjk = vec![("yahei", "msyh.ttc"), ("yugothic", "YuGothM.ttc"), ("malgun", "malgun.ttf")];
+    let mut cjk = vec![("yahei", "msyh.ttc", "sans-serif:lang=zh-cn"), ("yugothic", "YuGothM.ttc", "sans-serif:lang=ja"), ("malgun", "malgun.ttf", "sans-serif:lang=ko")];
     let first = match crate::i18n::current().code {
         "ja" => "yugothic",
         "ko" => "malgun",
         _ => "yahei",
     };
-    cjk.sort_by_key(|(name, _)| *name == first);
-    cjk.push(("arial", "arial.ttf"));
-    for (name, file) in cjk {
-        if let Ok(bytes) = std::fs::read(format!("{windir}\\Fonts\\{file}")) {
-            let mut data = egui::FontData::from_owned(bytes);
-            if name == "yugothic" {
+    cjk.sort_by_key(|(name, _, _)| *name == first);
+    cjk.push(("arial", "arial.ttf", "sans-serif:lang=ar"));
+    for (name, file, pattern) in cjk {
+        if let Some(mut data) = read(file, pattern) {
+            if name == "yugothic" && cfg!(windows) {
                 // a linha de base dela é outra: sem isto o japonês fica um terço da altura acima das letras latinas
                 data.tweak.y_offset_factor = 0.33;
             }
@@ -106,6 +115,14 @@ pub fn install_fonts(ctx: &egui::Context) {
             proportional.insert(at, name.into());
             let at = bold.len().min(2);
             bold.insert(at, name.into());
+        }
+    }
+    // Android: setas e outros símbolos que a Roboto não tem
+    if cfg!(target_os = "android") {
+        if let Some(data) = read("", "symbols") {
+            fonts.font_data.insert("simbolos".into(), std::sync::Arc::new(data));
+            proportional.push("simbolos".into());
+            bold.push("simbolos".into());
         }
     }
     fonts.families.insert(FontFamily::Proportional, proportional);
@@ -264,5 +281,24 @@ fn apply_fluent(ctx: &egui::Context, p: &Palette) {
             (TextStyle::Monospace, FontId::monospace(12.5)),
         ]
         .into();
+        // toque: alvos de 36 dp (o tamanho dos botões do Material), um pouco mais de espaço e texto um pouco maior (sem
+        // mudar as cores nem os cantos). Com 44 os editores ficavam com botões grandes demais.
+        if crate::widgets::touch() {
+            s.spacing.item_spacing = egui::vec2(8.0, 6.0);
+            s.spacing.button_padding = egui::vec2(12.0, 6.0);
+            s.spacing.interact_size = egui::vec2(40.0, 36.0);
+            s.spacing.icon_width = 22.0;
+            s.spacing.icon_width_inner = 12.0;
+            s.spacing.icon_spacing = 8.0;
+            s.spacing.slider_rail_height = 6.0;
+            s.spacing.scroll = egui::style::ScrollStyle::floating();
+            for (style, size) in [(TextStyle::Body, 14.5), (TextStyle::Button, 14.5), (TextStyle::Small, 12.0)] {
+                if let Some(f) = s.text_styles.get_mut(&style) {
+                    f.size = size;
+                }
+            }
+            // arrastar rola a página, como em todo app de celular
+            s.interaction.selectable_labels = false;
+        }
     });
 }

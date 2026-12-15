@@ -21,6 +21,7 @@ unsafe extern "system" {
     fn MessageBeep(kind: u32) -> i32;
 }
 
+#[cfg_attr(not(windows), allow(unused_variables))]
 fn beep(ok: bool) {
     #[cfg(windows)]
     // SAFETY: MessageBeep só toca o som do sistema.
@@ -47,6 +48,14 @@ pub fn toast(title: &str, text: &str) {
         let (title, text) = (title.to_string(), text.to_string());
         std::thread::spawn(move || {
             let _ = Toast::new(Toast::POWERSHELL_APP_ID).title(&title).text1(&text).sound(None).show();
+        });
+    }
+    // Linux: pelo notify-send (libnotify), que todo ambiente de área de trabalho entende
+    #[cfg(not(windows))]
+    {
+        let (title, text) = (title.to_string(), text.to_string());
+        std::thread::spawn(move || {
+            let _ = std::process::Command::new("notify-send").args(["--app-name=Conver", &title, &text]).status();
         });
     }
 }

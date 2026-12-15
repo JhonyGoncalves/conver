@@ -75,7 +75,7 @@ impl egui::Widget for Slider<'_> {
             s.spacing.interact_size.y = 22.0;
             // ocupa a linha (até um limite), deixando lugar para o número; a não ser que a tela tenha escolhido a largura
             if s.spacing.slider_width == 220.0 {
-                s.spacing.slider_width = (avail - 64.0).clamp(80.0, 300.0);
+                s.spacing.slider_width = (avail - 84.0).clamp(60.0, 300.0);
             }
         }
         let r = ui.add(self.0);
@@ -215,6 +215,89 @@ pub fn fluent() -> bool {
     crate::ui2::enabled()
 }
 
+/// Tela de toque (Android, ou `CONVER_TOQUE=1` nas capturas): controles e alvos do tamanho do dedo, sem dicas de teclado.
+pub fn touch() -> bool {
+    cfg!(target_os = "android") || (crate::captura::active() && std::env::var_os("CONVER_TOQUE").is_some())
+}
+
+/// Faixa que rola de lado (ferramentas dos editores): a ponta com mais conteúdo esmaece de leve, e o item cortado nela
+/// mostra que há mais. Chame depois de desenhar a `ScrollArea`, com o que ela devolveu.
+pub fn scroll_edges(ui: &egui::Ui, out: &egui::scroll_area::ScrollAreaOutput<()>, bg: egui::Color32) {
+    let rect = out.inner_rect;
+    let offset = out.state.offset.x;
+    let max = (out.content_size.x - rect.width()).max(0.0);
+    let painter = ui.painter_at(rect);
+    for side in [-1.0f32, 1.0] {
+        let show = if side < 0.0 { offset > 1.0 } else { offset < max - 1.0 };
+        if !show {
+            continue;
+        }
+        let w = 28.0f32.min(rect.width() / 4.0);
+        let r = if side < 0.0 { egui::Rect::from_min_size(rect.min, egui::vec2(w, rect.height())) } else { egui::Rect::from_min_size(egui::pos2(rect.max.x - w, rect.min.y), egui::vec2(w, rect.height())) };
+        let (a, b) = if side < 0.0 { (bg, egui::Color32::TRANSPARENT) } else { (egui::Color32::TRANSPARENT, bg) };
+        let mut mesh = egui::Mesh::default();
+        mesh.colored_vertex(r.left_top(), a);
+        mesh.colored_vertex(r.right_top(), b);
+        mesh.colored_vertex(r.right_bottom(), b);
+        mesh.colored_vertex(r.left_bottom(), a);
+        mesh.add_triangle(0, 1, 2);
+        mesh.add_triangle(0, 2, 3);
+        painter.add(mesh);
+    }
+}
+
+thread_local! {
+    /// Janela estreita (celular em pé): uma coluna e a navegação embaixo.
+    static COMPACT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Largura abaixo da qual a casca vira a de celular (a "compact" do Material: 600 dp).
+pub const COMPACT_WIDTH: f32 = 600.0;
+
+/// Janela estreita (celular em pé): decidido a cada quadro pela largura, não pelo aparelho.
+/// Cartões que no PC se arrastam para a linha do tempo: no toque só o toque vale (arrastar o dedo rola a lista).
+pub fn drag_or_click() -> Sense {
+    if touch() { Sense::click() } else { Sense::click_and_drag() }
+}
+
+pub fn compact() -> bool {
+    COMPACT.with(|c| c.get())
+}
+
+pub fn set_compact(on: bool) {
+    COMPACT.with(|c| c.set(on));
+}
+
+thread_local! {
+    /// Parte da tela fora das barras do sistema (Android); `None` = a tela toda.
+    static SAFE: std::cell::Cell<Option<Rect>> = const { std::cell::Cell::new(None) };
+}
+
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+pub fn set_safe(r: Option<Rect>) {
+    SAFE.with(|c| c.set(r));
+}
+
+/// Onde desenhar o que cobre a tela (navegador de arquivos, folhas): fora da barra de status e da de gestos.
+/// Largura de uma janela de diálogo (`egui::Modal`): a pedida, ou menos numa tela estreita (celular).
+pub fn modal_width(ctx: &egui::Context, want: f32) -> f32 {
+    want.min(safe_rect(ctx).width() - 48.0).max(200.0)
+}
+
+pub fn safe_rect(ctx: &egui::Context) -> Rect {
+    SAFE.with(|c| c.get()).unwrap_or_else(|| ctx.screen_rect())
+}
+
+/// Duas colunas lado a lado; no celular, uma embaixo da outra.
+pub fn side_by_side<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> R {
+    if compact() { ui.with_layout(down(), add).inner } else { ui.horizontal_top(add).inner }
+}
+
+/// Largura da primeira coluna de `side_by_side`: a fração da linha, com um mínimo; no celular, a linha toda.
+pub fn col_width(ui: &Ui, frac: f32, min: f32) -> f32 {
+    if compact() { ui.available_width() } else { (ui.available_width() * frac).max(min) }
+}
+
 thread_local! {
     /// Seção da ferramenta aberta, para o caminho no cabeçalho ("Início › Imagem").
     static CRUMB: std::cell::Cell<Option<&'static str>> = const { std::cell::Cell::new(None) };
@@ -312,7 +395,14 @@ pub fn header(ui: &mut Ui, p: &Palette, title: &str, subtitle: &str) {
 
 /// Título da página (Fluent): a descrição fica no ⓘ ao lado, não num parágrafo embaixo.
 fn title_label(ui: &mut Ui, p: &Palette, title: &str, subtitle: &str) {
-    ui.label(RichText::new(crate::i18n::tr(title)).family(bold()).size(22.0).color(p.text));
+    // no celular o título é menor e encurta (com "…") em vez de alargar a página e empurrar tudo para fora da tela
+    let size = if compact() { 19.0 } else { 22.0 };
+    let max = ui.available_width() - if subtitle.is_empty() { 34.0 } else { 62.0 };
+    let text = RichText::new(crate::i18n::tr(title)).family(bold()).size(size).color(p.text);
+    ui.scope(|ui| {
+        ui.set_max_width(max.max(80.0));
+        ui.add(egui::Label::new(text).truncate());
+    });
     if !subtitle.is_empty() {
         info(ui, p, subtitle);
     }
@@ -392,7 +482,7 @@ pub fn segmented<T: PartialEq + Copy>(ui: &mut Ui, p: &Palette, value: &mut T, o
     if needed > ui.available_width() {
         let current = opts.iter().position(|(v, _)| *v == *value).map(|i| labels[i].clone()).unwrap_or_default();
         let id = ui.id().with(("segmentado", opts.first().map(|o| o.1).unwrap_or_default()));
-        egui::ComboBox::from_id_salt(id).selected_text(current).width(ui.available_width().clamp(120.0, 300.0)).show_ui(ui, |ui| {
+        egui::ComboBox::from_id_salt(id).wrap_mode(egui::TextWrapMode::Truncate).selected_text(current).width(ui.available_width().min(300.0) - 4.0).show_ui(ui, |ui| {
             for ((v, _), label) in opts.iter().zip(&labels) {
                 if ui.selectable_label(*value == *v, label).clicked() && *value != *v {
                     *value = *v;
@@ -451,14 +541,15 @@ pub fn row<R>(ui: &mut Ui, p: &Palette, label: &str, add: impl FnOnce(&mut Ui) -
         let text = crate::i18n::tr(label).trim_end_matches(':').to_string();
         let lw = 96.0;
         let fits = ui.fonts(|f| f.layout_no_wrap(text.clone(), egui::TextStyle::Body.resolve(ui.style()), p.text).size().x) <= lw - 4.0;
-        if fits && ui.available_width() >= 260.0 {
+        if fits && ui.available_width() >= 260.0 && !(compact() && rtl()) {
             return ui
                 .horizontal(|ui| {
                     ui.allocate_ui_with_layout(vec2(lw, 26.0), fwd(Align::Center), |ui| {
                         ui.set_min_size(vec2(lw, 26.0));
                         ui.label(RichText::new(text).color(p.muted));
                     });
-                    add(ui)
+                    // os controles quebram linha na própria coluna (vários seletores ou caixas não passam da borda)
+                    ui.horizontal_wrapped(add).inner
                 })
                 .inner;
         }
@@ -490,6 +581,18 @@ pub fn row<R>(ui: &mut Ui, p: &Palette, label: &str, add: impl FnOnce(&mut Ui) -
 /// Dica curta embaixo de um ajuste. Fica numa linha só: a explicação inteira aparece ao passar o mouse (texto
 /// demais deixava as telas pesadas).
 pub fn hint(ui: &mut Ui, p: &Palette, text: &str) {
+    // no toque não há "passar o mouse": a dica quebra linha; e as que só falam de teclado e mouse não aparecem
+    if touch() {
+        // i18n: fora
+        const PC: [&str; 9] = ["Ctrl", "Shift", "Alt-", "Alt+", "[ e ]", "mouse", "botão direito", "Enter ", "Delete"];
+        // i18n: dentro
+        if PC.iter().any(|k| text.contains(k)) {
+            return;
+        }
+        let t = crate::i18n::tr(text);
+        ui.add(egui::Label::new(RichText::new(t).size(12.0).color(p.muted)).wrap());
+        return;
+    }
     let t = crate::i18n::tr(text);
     let r = ui.add(egui::Label::new(RichText::new(&t).size(if fluent() { 12.0 } else { 12.5 }).color(p.muted)).truncate());
     if r.intrinsic_size.is_some_and(|s| s.x > r.rect.width() + 1.0) {
@@ -526,6 +629,15 @@ pub fn field<R>(ui: &mut Ui, p: &Palette, label: &str, tip: Option<&str>, add: i
 /// Devolve (arquivos, prévia, ajustes), já espelhados em árabe, urdu e persa.
 pub fn workspace(area: Rect, panel_w: f32) -> (Rect, Rect, Rect) {
     let gap = 12.0;
+    // celular em pé: tudo em coluna — arquivos numa faixa, a prévia embaixo dela e os ajustes no resto, na largura toda
+    if compact() {
+        let fh = FILE_BAR_H;
+        let files = Rect::from_min_max(area.min, egui::pos2(area.max.x, area.min.y + fh));
+        let ph = ((area.height() - fh) * 0.33).clamp(140.0, 420.0);
+        let preview = Rect::from_min_max(egui::pos2(area.min.x, files.max.y + gap), egui::pos2(area.max.x, files.max.y + gap + ph));
+        let panel = Rect::from_min_max(egui::pos2(area.min.x, preview.max.y + gap), area.max);
+        return (files, preview, panel);
+    }
     let panel = Rect::from_min_max(egui::pos2(area.max.x - panel_w, area.min.y), area.max);
     let rest = Rect::from_min_max(area.min, egui::pos2(panel.min.x - gap, area.max.y));
     // a coluna de arquivos só quando sobra bastante prévia; senão, uma barra fina em cima (`file_bar`)
@@ -607,6 +719,7 @@ pub fn files_in(ui: &mut Ui, p: &Palette, rect: Rect, q: &mut FileQueue, thumbs:
 
 /// Os arquivos numa linha só (janela estreita): o escolhido num menu, e ícones para adicionar, colar, tirar e limpar.
 pub fn file_bar(ui: &mut Ui, p: &Palette, rect: Rect, q: &mut FileQueue) {
+    q.poll();
     ui.painter().rect_filled(rect, 8, p.card);
     ui.painter().rect_stroke(rect, 8, Stroke::new(1.0f32, p.border), StrokeKind::Inside);
     let inner = rect.shrink2(vec2(8.0, 5.0));
@@ -645,7 +758,8 @@ pub fn file_bar(ui: &mut Ui, p: &Palette, rect: Rect, q: &mut FileQueue) {
                 }
                 ui.with_layout(fwd(Align::Center), |ui| {
                     if n == 0 {
-                        ui.add(egui::Label::new(RichText::new(crate::i18n::tr("Solte arquivos aqui ou clique em +")).size(13.0).color(p.muted)).truncate());
+                        let empty = if touch() { "Toque em + para escolher arquivos" } else { "Solte arquivos aqui ou clique em +" };
+                        ui.add(egui::Label::new(RichText::new(crate::i18n::tr(empty)).size(13.0).color(p.muted)).truncate());
                         return;
                     }
                     let name = |f: &PathBuf| f.file_name().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
@@ -913,11 +1027,13 @@ pub struct FileQueue {
     pub reorder: bool,
     /// Aviso do botão Colar (área de transferência vazia, erro).
     note: Option<String>,
+    /// Navegador de arquivos do Conver aberto por "Adicionar" (toque): a resposta chega depois (`picker`).
+    asking: Option<u64>,
 }
 
 impl FileQueue {
     pub fn new(exts: &'static [&'static str], kind: &'static str) -> Self {
-        Self { files: Vec::new(), selected: 0, exts, kind, reorder: false, note: None }
+        Self { files: Vec::new(), selected: 0, exts, kind, reorder: false, note: None, asking: None }
     }
 
     pub fn ordered(mut self) -> Self {
@@ -961,15 +1077,30 @@ impl FileQueue {
     }
 
     pub fn pick(&mut self) {
-        let mut dialog = rfd::FileDialog::new().set_title(crate::i18n::tr("Selecione os arquivos"));
-        if !self.exts.is_empty() {
-            dialog = dialog.add_filter(crate::i18n::tr(self.kind), self.exts);
-        }
-        if let Some(paths) = dialog.add_filter(crate::i18n::tr("Todos os arquivos"), &["*"]).pick_files() {
-            let first_new = self.files.len();
-            if self.add(paths) > 0 {
-                self.selected = first_new;
+        let (exts, kind) = (self.exts, self.kind);
+        let got = crate::picker::files(&mut self.asking, "Selecione os arquivos", exts, || {
+            let mut dialog = rfd::FileDialog::new().set_title(crate::i18n::tr("Selecione os arquivos"));
+            if !exts.is_empty() {
+                dialog = dialog.add_filter(crate::i18n::tr(kind), exts);
             }
+            dialog.add_filter(crate::i18n::tr("Todos os arquivos"), &["*"]).pick_files()
+        });
+        if let Some(paths) = got {
+            self.take_picked(paths);
+        }
+    }
+
+    fn take_picked(&mut self, paths: Vec<PathBuf>) {
+        let first_new = self.files.len();
+        if self.add(paths) > 0 {
+            self.selected = first_new;
+        }
+    }
+
+    /// Recebe o que foi escolhido no navegador de arquivos do Conver (chamado por quem desenha a lista).
+    pub fn poll(&mut self) {
+        if let Some(paths) = crate::picker::poll(&mut self.asking) {
+            self.take_picked(paths);
         }
     }
 
@@ -988,6 +1119,7 @@ pub fn file_list(
     durs: Option<&Durations>,
     height: f32,
 ) {
+    q.poll();
     card(ui, p, |ui| {
         let narrow = ui.available_width() < 340.0;
         if narrow {
@@ -1073,7 +1205,7 @@ pub fn file_list(
             painter.rect_filled(rect, radius(10, 6), if hovered { p.accent_soft } else { p.input });
             dashed_border(painter, rect.shrink(1.0), if hovered { p.accent } else { p.border });
             // a dica do Ctrl+V tem linha própria, só onde cabe
-            let print_tip = q.takes_images() && height >= 150.0;
+            let print_tip = q.takes_images() && height >= 150.0 && !touch();
             let up = if print_tip { 10.0 } else { 0.0 };
             if fluent() {
                 crate::ico::text(&painter, rect.center() - vec2(0.0, 22.0 + up), Align2::CENTER_CENTER, crate::ui2::icon::UPLOAD, 26.0, p.accent);
@@ -1083,17 +1215,19 @@ pub fn file_list(
             painter.text(
                 rect.center() + vec2(0.0, 14.0 - up),
                 Align2::CENTER_CENTER,
-                crate::i18n::tr("Arraste arquivos para cá"),
+                crate::i18n::tr(if touch() { "Toque para escolher arquivos" } else { "Arraste arquivos para cá" }),
                 FontId::new(16.0, bold()),
                 p.text,
             );
-            painter.text(
-                rect.center() + vec2(0.0, 38.0 - up),
-                Align2::CENTER_CENTER,
-                crate::i18n::tr("ou clique para selecionar"),
-                FontId::proportional(13.0),
-                p.muted,
-            );
+            if !touch() {
+                painter.text(
+                    rect.center() + vec2(0.0, 38.0 - up),
+                    Align2::CENTER_CENTER,
+                    crate::i18n::tr("ou clique para selecionar"),
+                    FontId::proportional(13.0),
+                    p.muted,
+                );
+            }
             if print_tip {
                 painter.text(rect.center() + vec2(0.0, 48.0), Align2::CENTER_CENTER, crate::i18n::tr("Ctrl+V cola um print"), FontId::proportional(13.0), p.muted);
             }
@@ -1313,7 +1447,7 @@ pub fn level_advice(lv: &crate::recorder::Levels) -> (Option<bool>, &'static str
     }
     let recent = db(lv.recent_peak(2500));
     if recent < -45.0 {
-        (Some(true), "⚠ Quase nenhum som: fale mais perto ou aumente o volume do microfone no Windows.")
+        (Some(true), if cfg!(windows) { "⚠ Quase nenhum som: fale mais perto ou aumente o volume do microfone no Windows." } else { "⚠ Quase nenhum som: fale mais perto do microfone." })
     } else if recent > -3.0 {
         // alto ou estourado: o vermelho da faixa e do medidor já avisa
         (None, "")
@@ -1329,18 +1463,31 @@ pub fn level_advice(lv: &crate::recorder::Levels) -> (Option<bool>, &'static str
 pub struct OutDir {
     pub path: Option<PathBuf>,
     allow_same: bool,
+    /// Navegador de arquivos do Conver aberto (toque): a pasta chega depois (`picker`).
+    asking: Option<u64>,
 }
 
 impl OutDir {
+    /// Pasta escolhida no navegador de arquivos do Conver (toque).
+    fn poll(&mut self) {
+        if let Some(d) = crate::picker::poll(&mut self.asking).and_then(|l| l.into_iter().next()) {
+            self.path = Some(d);
+        }
+    }
+
     pub fn same_as_source() -> Self {
-        Self { path: None, allow_same: true }
+        Self { path: None, allow_same: true, asking: None }
     }
 
     pub fn fixed(path: PathBuf) -> Self {
-        Self { path: Some(path), allow_same: false }
+        Self { path: Some(path), allow_same: false, asking: None }
     }
 
     pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
+        self.poll();
+        if compact() {
+            return self.ui_compact(ui, p);
+        }
         ui.horizontal(|ui| {
             ui.label(RichText::new(crate::i18n::tr("Salvar em:")).color(p.text));
             let text = match &self.path {
@@ -1358,7 +1505,7 @@ impl OutDir {
                     ui.add(egui::Label::new(text).truncate());
                 });
             if secondary(ui, p, "Escolher…", true) {
-                if let Some(d) = rfd::FileDialog::new().set_title(crate::i18n::tr("Escolha a pasta de saída")).pick_folder() {
+                if let Some(d) = crate::picker::folder(&mut self.asking, "Escolha a pasta de saída", || rfd::FileDialog::new().set_title(crate::i18n::tr("Escolha a pasta de saída")).pick_folder()) {
                     self.path = Some(d);
                 }
             }
@@ -1372,6 +1519,7 @@ impl OutDir {
 impl OutDir {
     /// Versão de uma linha para painéis estreitos: o caminho encurtado e ícones para escolher e voltar à original.
     pub fn ui_compact(&mut self, ui: &mut Ui, p: &Palette) {
+        self.poll();
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 4.0;
             ui.label(RichText::new(crate::i18n::tr("Salvar em:")).size(13.0).color(p.muted));
@@ -1381,7 +1529,7 @@ impl OutDir {
                     self.path = None;
                 }
                 if ui.add(icon('\u{E838}')).on_hover_text(crate::i18n::tr("Escolher a pasta")).clicked() {
-                    if let Some(d) = rfd::FileDialog::new().set_title(crate::i18n::tr("Escolha a pasta de saída")).pick_folder() {
+                    if let Some(d) = crate::picker::folder(&mut self.asking, "Escolha a pasta de saída", || rfd::FileDialog::new().set_title(crate::i18n::tr("Escolha a pasta de saída")).pick_folder()) {
                         self.path = Some(d);
                     }
                 }
@@ -1534,12 +1682,38 @@ pub fn action_bar(ui: &mut Ui, p: &Palette, job: &Job, label: &str, can_start: b
 
 /// Barra de ação do Fluent: um cartão com o andamento à esquerda e os botões à direita; o registro vem embaixo, como
 /// uma lista de avisos.
+/// Situação do trabalho (com ✔ ou ✖ quando acabou), numa linha que corta o que não couber.
+fn status_line(ui: &mut Ui, p: &Palette, st: &crate::job::JobState) {
+    // altura de uma linha: `with_layout` sozinho ocuparia toda a altura que sobra (no celular, a caixa ficava enorme)
+    ui.allocate_ui_with_layout(vec2(ui.available_width(), 22.0), fwd(Align::Center), |ui| {
+        let (glyph, color) = if st.running {
+            (None, p.muted)
+        } else if st.log.iter().any(|(k, _)| *k == LogKind::Err) {
+            (Some(crate::ui2::icon::ERROR), p.accent)
+        } else if st.done_folder.is_some() {
+            (Some(crate::ui2::icon::CHECK), p.ok)
+        } else {
+            (None, p.muted)
+        };
+        if let Some(g) = glyph {
+            ui.add(crate::ico::img_c(g, 14.0, color));
+        }
+        ui.add(egui::Label::new(RichText::new(crate::i18n::tr(&st.status)).color(if glyph.is_some() { p.text } else { p.muted })).truncate());
+    });
+}
+
 fn action_bar_fluent(ui: &mut Ui, p: &Palette, job: &Job, label: &str, can_start: bool) -> Act {
     let mut act = Act::None;
     let st = job.state();
     let running = st.running;
     ui.add_space(6.0);
     card(ui, p, |ui| {
+        // celular: a situação numa linha só e os botões embaixo, para nada passar da borda
+        let narrow = compact();
+        if narrow {
+            status_line(ui, p, &st);
+            ui.add_space(4.0);
+        }
         ui.horizontal(|ui| {
             ui.with_layout(back(Align::Center), |ui| {
                 if primary(ui, p, label, can_start && !running) {
@@ -1558,21 +1732,9 @@ fn action_bar_fluent(ui: &mut Ui, p: &Palette, job: &Job, label: &str, can_start
                         tools::open_folder(done);
                     }
                 }
-                ui.with_layout(fwd(Align::Center), |ui| {
-                    let (glyph, color) = if running {
-                        (None, p.muted)
-                    } else if st.log.iter().any(|(k, _)| *k == LogKind::Err) {
-                        (Some(crate::ui2::icon::ERROR), p.accent)
-                    } else if st.done_folder.is_some() {
-                        (Some(crate::ui2::icon::CHECK), p.ok)
-                    } else {
-                        (None, p.muted)
-                    };
-                    if let Some(g) = glyph {
-                        ui.add(crate::ico::img_c(g, 14.0, color));
-                    }
-                    ui.add(egui::Label::new(RichText::new(crate::i18n::tr(&st.status)).color(if glyph.is_some() { p.text } else { p.muted })).truncate());
-                });
+                if !narrow {
+                    status_line(ui, p, &st);
+                }
             });
         });
         if running || st.progress > 0.0 {

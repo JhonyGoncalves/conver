@@ -266,7 +266,7 @@ impl TtsPage {
     pub fn new() -> Self {
         let lang = crate::i18n::current().code;
         let voice = crate::tts::all_voices().iter().position(|v| v.lang() == lang).unwrap_or(0);
-        let music = std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Music")).filter(|p| p.is_dir());
+        let music = Some(crate::tools::user_dir("Music")).filter(|p| p.is_dir());
         Self {
             text: String::new(),
             voice,
@@ -293,6 +293,10 @@ impl TtsPage {
         let title = "Texto para voz";
         widgets::header(ui, p, title, "Transforme textos e legendas em narração com uma voz natural, no seu PC e sem internet.");
         card(ui, p, |ui| {
+            // estreita (celular): a contagem vai para baixo do texto
+            let narrow = ui.available_width() < 520.0;
+            let n = self.text.chars().count();
+            let count = crate::i18n::tr(format!("{n} caracteres  •  ~{} de fala", crate::video::fmt_time(n as f64 / 14.0)));
             ui.horizontal(|ui| {
                 ui.label(RichText::new(crate::i18n::tr("Texto")).family(bold()).color(p.text));
                 ui.with_layout(crate::widgets::back(egui::Align::Center), |ui| {
@@ -300,12 +304,14 @@ impl TtsPage {
                         self.text.clear();
                     }
                     if widgets::secondary(ui, p, "Abrir arquivo…", true) {
-                        if let Some(f) = rfd::FileDialog::new().add_filter(crate::i18n::tr("Texto e legendas"), &["txt", "md", "srt", "vtt"]).pick_file() {
-                            self.load_file(&f);
-                        }
+                        crate::picker::Dialog::new("voz_texto").filter("Texto e legendas", &["txt", "md", "srt", "vtt"]).pick_file();
                     }
-                    let n = self.text.chars().count();
-                    ui.label(RichText::new(crate::i18n::tr(format!("{n} caracteres  •  ~{} de fala", crate::video::fmt_time(n as f64 / 14.0)))).size(12.0).color(p.muted));
+                    if let Some(f) = crate::picker::got_one("voz_texto") {
+                        self.load_file(&f);
+                    }
+                    if !narrow {
+                        ui.label(RichText::new(&count).size(12.0).color(p.muted));
+                    }
                 });
             });
             ui.add(
@@ -314,6 +320,9 @@ impl TtsPage {
                     .desired_rows(9)
                     .desired_width(f32::INFINITY),
             );
+            if narrow {
+                ui.label(RichText::new(&count).size(12.0).color(p.muted));
+            }
         });
         ui.add_space(4.0);
         card(ui, p, |ui| {
@@ -321,7 +330,7 @@ impl TtsPage {
                 let voices = crate::tts::all_voices();
                 self.voice = self.voice.min(voices.len() - 1);
                 let name = |v: &crate::tts::AnyVoice| if v.is_kokoro() { format!("{} (Kokoro)", crate::i18n::tr(v.label())) } else { crate::i18n::tr(v.label()) };
-                egui::ComboBox::from_id_salt("tts_voice").selected_text(name(&voices[self.voice])).width(340.0).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt("tts_voice").wrap_mode(egui::TextWrapMode::Truncate).selected_text(name(&voices[self.voice])).width(340.0f32.min(ui.available_width() - 8.0)).show_ui(ui, |ui| {
                     for (i, v) in voices.iter().enumerate() {
                         let mark = if v.installed() { "✔ " } else { "" };
                         ui.selectable_value(&mut self.voice, i, format!("{mark}{}", name(v)));
@@ -336,7 +345,11 @@ impl TtsPage {
             });
             let v = crate::tts::all_voices()[self.voice];
             if v.installed() {
+                if crate::widgets::touch() {
+                hint(ui, p, "✔ Voz pronta neste aparelho.");
+            } else {
                 hint(ui, p, "✔ Voz pronta neste computador.");
+            }
             } else if v.is_kokoro() {
                 hint(ui, p, "Voz Kokoro: mais natural. O modelo (92 MB) é baixado uma vez, na primeira vez que você usar (a assinatura é conferida).");
             } else {
@@ -437,7 +450,7 @@ impl ImageGenPage {
             });
             let e = self.engine;
             let state = if e.installed() {
-                crate::i18n::tr("✔ Pronto neste computador.")
+                if crate::widgets::touch() { crate::i18n::tr("✔ Pronto neste aparelho.") } else { crate::i18n::tr("✔ Pronto neste computador.") }
             } else {
                 crate::i18n::tr(format!("Baixado uma vez, ao gerar a primeira imagem ({}).", crate::tools::human_size(e.size())))
             };
@@ -605,7 +618,7 @@ impl DictationPage {
                         ui.label(RichText::new(crate::i18n::tr("nenhuma entrada de áudio encontrada")).color(p.accent));
                     } else {
                         self.device = self.device.min(devices.len() - 1);
-                        egui::ComboBox::from_id_salt("dict_mic").selected_text(crate::i18n::tr(&devices[self.device])).width(320.0).show_ui(ui, |ui| {
+                        egui::ComboBox::from_id_salt("dict_mic").wrap_mode(egui::TextWrapMode::Truncate).selected_text(crate::i18n::tr(&devices[self.device])).width(320.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                             for (i, d) in devices.iter().enumerate() {
                                 ui.selectable_value(&mut self.device, i, crate::i18n::tr(d));
                             }
@@ -618,7 +631,7 @@ impl DictationPage {
                 });
                 row(ui, p, "Idioma falado:", |ui| {
                     let name = transcribe::LANGS[self.lang].1;
-                    egui::ComboBox::from_id_salt("dict_lang").selected_text(crate::i18n::tr(name)).width(240.0).show_ui(ui, |ui| {
+                    egui::ComboBox::from_id_salt("dict_lang").wrap_mode(egui::TextWrapMode::Truncate).selected_text(crate::i18n::tr(name)).width(240.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                         for (i, (_, n)) in transcribe::LANGS.iter().enumerate() {
                             ui.selectable_value(&mut self.lang, i, crate::i18n::tr(*n));
                         }
@@ -668,12 +681,13 @@ impl DictationPage {
                     self.msg = Some((true, "✔ Copiado.".into()));
                 }
                 if widgets::secondary(ui, p, "Salvar .txt", !self.text.is_empty()) {
-                    if let Some(f) = rfd::FileDialog::new().set_file_name("ditado.txt").add_filter("TXT", &["txt"]).save_file() {
-                        self.msg = Some(match std::fs::write(&f, &self.text) {
-                            Ok(()) => (true, format!("✔ Salvo: {}", crate::tools::file_name(&f))),
-                            Err(e) => (false, format!("✖ {e}")),
-                        });
-                    }
+                    crate::picker::Dialog::new("ditado_salvar").name("ditado.txt").filter("TXT", &["txt"]).save_file();
+                }
+                if let Some(f) = crate::picker::got_one("ditado_salvar") {
+                    self.msg = Some(match std::fs::write(&f, &self.text) {
+                        Ok(()) => (true, format!("✔ Salvo: {}", crate::tools::file_name(&f))),
+                        Err(e) => (false, format!("✖ {e}")),
+                    });
                 }
                 if widgets::secondary(ui, p, "Limpar", !self.text.is_empty()) {
                     self.text.clear();

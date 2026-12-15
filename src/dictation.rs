@@ -125,16 +125,30 @@ impl Drop for Server {
 impl Dictation {
     /// Começa a ouvir `device` (o modelo é baixado/carregado antes; o estado conta o que está acontecendo).
     pub fn start(device: &str, model: WModel, lang: &str, ctx: &eframe::egui::Context) -> Self {
-        Self::start_input(crate::recorder::dshow_input(device), model, lang, ctx)
+        match crate::recorder::open_input(device) {
+            Ok((source, input)) => Self::launch(source, input, model, lang, ctx),
+            Err(e) => {
+                let state: Arc<Mutex<State>> = Arc::default();
+                state.lock().unwrap().error = Some(e);
+                Self { state, meter: None, stop: Arc::default(), meter_slot: Arc::default(), thread: None }
+            }
+        }
     }
 
     /// Com qualquer entrada do ffmpeg (os testes tocam uma fala gravada como se fosse o microfone).
+    #[allow(dead_code)]
     pub fn start_input(input: Vec<String>, model: WModel, lang: &str, ctx: &eframe::egui::Context) -> Self {
+        Self::launch(Default::default(), input, model, lang, ctx)
+    }
+
+    /// `source` fica aberto enquanto a thread ouve (o microfone do Android).
+    fn launch(source: crate::recorder::Source, input: Vec<String>, model: WModel, lang: &str, ctx: &eframe::egui::Context) -> Self {
         let state: Arc<Mutex<State>> = Arc::default();
         let stop = Arc::new(AtomicBool::new(false));
         let meter_slot: Arc<Mutex<Option<Meter>>> = Arc::default();
         let (st, stp, slot, lang, ctx) = (state.clone(), stop.clone(), meter_slot.clone(), if lang.trim().is_empty() { "auto".to_string() } else { lang.to_string() }, ctx.clone());
         let thread = std::thread::spawn(move || {
+            let _source = source;
             let set = |f: &dyn Fn(&mut State)| {
                 f(&mut st.lock().unwrap());
                 ctx.request_repaint();

@@ -1,5 +1,13 @@
 # Lista de mudanças
 
+## 2.5.1
+
+- **Otimizar o PC:** aba nova em Ferramentas, feita para quem trabalha com o PC no limite.
+  - **Monitor:** RAM, VRAM, CPU, GPU e disco ao vivo, e quanto cada programa usa. Avisa quando a RAM acaba e o Windows passa a usar o disco como memória. O minimonitor fica por cima das outras janelas, e "Gravar sessão" guarda o uso durante uma compilação ou um teste de jogo e mostra os picos.
+  - **Modo foco:** fecha os programas que você escolher, usa o plano de energia de alto desempenho, pausa a indexação e o Windows Update, dá prioridade alta ao seu editor ou jogo e esvazia a memória em espera. Ao desligar, os ajustes do Windows voltam ao que eram.
+  - **Liberar espaço:** caches do Windows, da placa de vídeo e de ferramentas, compilações de projetos (Rust, Node, CMake, Unity, Unreal, Godot, .NET, Gradle), instantâneos do emulador Android e o disco do WSL. Nada é apagado sem confirmar.
+  - **Clean Windows:** desliga serviços, tarefas de telemetria, apps em segundo plano e programas que abrem com o Windows e que quase ninguém usa. Cria um ponto de restauração antes, "Restaurar tudo" desfaz, e o Conver avisa se uma atualização do Windows religar algo.
+
 ## 2.5.0
 
 - **Editor de vídeo:** monte vídeos inteiros no Conver. Linha do tempo magnética com vários clipes, imagens, textos e músicas; dividir, aparar, mudar velocidade, volume e cor de cada clipe; zoom e enquadramento animados por quadros-chave; marcadores; desfazer e refazer. A prévia toca em tempo real, com som, e a exportação usa a placa de vídeo quando dá. Projetos em `.cvid`, com salvamento automático e recuperação.

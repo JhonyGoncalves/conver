@@ -16,6 +16,17 @@
   <a href="#apoie-o-projeto">💚 Apoiar com Pix</a>
 </p>
 
+## Novo na 2.5.1: otimizar o PC
+
+Para quem trabalha com o PC no limite (jogos, compilações, vídeo):
+
+- **Monitor** de RAM, VRAM, CPU, GPU e disco, com o uso de cada programa, um minimonitor por cima das janelas e gravação de sessão
+  com os picos.
+- **Modo foco:** fecha os programas que você escolher, usa o plano de alto desempenho, pausa a indexação e o Windows Update e dá
+  prioridade alta ao seu editor ou jogo. Ao desligar, os ajustes do Windows voltam ao que eram.
+- **Liberar espaço:** caches, compilações antigas de projetos, instantâneos do emulador Android e o disco do WSL.
+- **Clean Windows:** desliga serviços e telemetria que quase ninguém usa, com ponto de restauração e "Restaurar tudo".
+
 ## Novo na 2.5: editor de vídeo
 
 ![Editor de vídeo com quatro clipes, transições, música com as batidas marcadas e um texto animado](docs/editor-video.jpg)

@@ -11,20 +11,61 @@ use ort::value::Tensor;
 const SIZE: usize = 320;
 pub const MODEL_FILE: &str = "silueta.onnx";
 
-static MODEL: OnceLock<Result<Mutex<Session>, String>> = OnceLock::new();
+static MODEL: OnceLock<Mutex<Session>> = OnceLock::new();
+/// Um carregamento por vez; um erro (sem internet no download, por exemplo) não fica guardado: a próxima vez tenta de novo.
+static LOADING: Mutex<()> = Mutex::new(());
 
 /// Onde o modelo pode estar: `modelos\` ao lado do Conver.exe (ou, durante o desenvolvimento, na pasta do projeto).
 pub fn model_path() -> Option<PathBuf> {
     crate::ai::find_model(MODEL_FILE)
 }
 
+// i18n: fora
+/// No Android o modelo não vem no APK (44 MB): é baixado no primeiro uso, do mesmo lugar de onde veio o do PC.
+#[cfg(target_os = "android")]
+pub const SILUETA: crate::ai::ModelSpec = crate::ai::ModelSpec {
+    file: MODEL_FILE,
+    url: "https://github.com/danielgatis/rembg/releases/download/v0.0.0/silueta.onnx",
+    sha256: "75da6c8d2f8096ec743d071951be73b4a8bc7b3e51d9a6625d63644f90ffeedb",
+    size: 44_173_029,
+    label: "silueta (44 MB)",
+};
+// i18n: dentro
+
+/// Quanto do modelo já foi baixado (0 a 1000; 0 = não está baixando), para a prévia mostrar.
+static FETCHING: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+/// O modelo está sendo baixado (Android, no primeiro uso): a fração que já veio.
+pub fn downloading() -> Option<f32> {
+    let v = FETCHING.load(std::sync::atomic::Ordering::Relaxed);
+    (v > 0).then(|| (v - 1) as f32 / 999.0)
+}
+
 fn load() -> Result<Mutex<Session>, String> {
-    let path = model_path().ok_or("o modelo de remoção de fundo não foi encontrado (pasta modelos).")?;
+    #[cfg(target_os = "android")]
+    let path = {
+        use std::sync::atomic::Ordering;
+        FETCHING.store(1, Ordering::Relaxed);
+        let r = crate::ai::ensure_model(&SILUETA, &|x| FETCHING.store(1 + (x.clamp(0.0, 1.0) * 999.0) as u32, Ordering::Relaxed), &|| false);
+        FETCHING.store(0, Ordering::Relaxed);
+        Some(r?)
+    };
+    #[cfg(not(target_os = "android"))]
+    let path = model_path();
+    let path = path.ok_or("o modelo de remoção de fundo não foi encontrado (pasta modelos).")?;
     Ok(Mutex::new(crate::ai::session(&path)?))
 }
 
 fn model() -> Result<&'static Mutex<Session>, String> {
-    MODEL.get_or_init(load).as_ref().map_err(Clone::clone)
+    if let Some(m) = MODEL.get() {
+        return Ok(m);
+    }
+    let _one = LOADING.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(m) = MODEL.get() {
+        return Ok(m);
+    }
+    let m = load()?;
+    Ok(MODEL.get_or_init(|| m))
 }
 
 /// Recorte detalhado: BiRefNet lite (MIT), em 1024×1024. Pega fios de cabelo e mãos borradas que o normal perde,

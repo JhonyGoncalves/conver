@@ -40,6 +40,7 @@ pub fn parse_time(t: &str) -> Option<(u32, u32)> {
 }
 
 // i18n: fora
+#[cfg(windows)]
 const DAYS: [&str; 7] = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
 /// Nome da tarefa no Agendador (pasta "Conver").
@@ -48,6 +49,7 @@ fn task_name(flow_name: &str) -> String {
     format!("Conver\\Fluxo - {}", clean.trim())
 }
 
+#[cfg(windows)]
 fn schtasks() -> std::process::Command {
     tools::command(Path::new("schtasks.exe"))
 }
@@ -62,13 +64,15 @@ fn conver_exe() -> Result<PathBuf, String> {
         return Ok(me);
     }
     let dir = me.parent().map(Path::to_path_buf).unwrap_or_default();
-    [dir.join("conver.exe"), dir.parent().map(|p| p.join("conver.exe")).unwrap_or_default()]
+    let file = tools::exe("conver");
+    [dir.join(&file), dir.parent().map(|p| p.join(&file)).unwrap_or_default()]
         .into_iter()
         .find(|p| p.is_file())
         .ok_or_else(|| "não foi possível achar o Conver.exe.".to_string())
 }
 
 /// Cria, troca ou remove a tarefa agendada do fluxo conforme o gatilho. Devolve uma frase para a tela.
+#[cfg(windows)]
 pub fn sync_schedule(flow_name: &str, t: &Trigger) -> Result<String, String> {
     let name = task_name(flow_name);
     if t.time.trim().is_empty() {
@@ -104,9 +108,76 @@ pub fn sync_schedule(flow_name: &str, t: &Trigger) -> Result<String, String> {
 }
 
 /// Se o fluxo tem uma tarefa no Agendador.
-#[cfg(test)]
+#[cfg(all(test, windows))]
 pub fn is_scheduled(flow_name: &str) -> bool {
     schtasks().args(["/Query", "/TN", &task_name(flow_name)]).output().is_ok_and(|o| o.status.success())
+}
+
+// ------------------------------------------------------------------ Linux: crontab do usuário
+// Cada fluxo é uma linha marcada com o nome da tarefa no fim ("# Conver\Fluxo - <nome>").
+
+#[cfg(not(windows))]
+fn crontab_lines() -> Vec<String> {
+    let out = std::process::Command::new("crontab").arg("-l").output();
+    out.map(|o| String::from_utf8_lossy(&o.stdout).lines().map(str::to_string).collect()).unwrap_or_default()
+}
+
+#[cfg(not(windows))]
+fn crontab_write(lines: &[String]) -> Result<(), String> {
+    use std::io::Write;
+    let mut child = std::process::Command::new("crontab")
+        .arg("-")
+        .stdin(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("não foi possível usar o cron: {e}"))?;
+    let mut text = lines.join("\n");
+    text.push('\n');
+    child.stdin.take().ok_or("cron sem entrada.")?.write_all(text.as_bytes()).map_err(|e| e.to_string())?;
+    let out = child.wait_with_output().map_err(|e| e.to_string())?;
+    if !out.status.success() {
+        return Err(format!("o cron recusou: {}", String::from_utf8_lossy(&out.stderr).trim()));
+    }
+    Ok(())
+}
+
+/// Aspas simples do shell.
+#[cfg(not(windows))]
+fn sh_quote(s: &str) -> String {
+    format!("'{}'", s.replace('\'', "'\\''"))
+}
+
+/// Cria, troca ou remove a linha do fluxo no crontab conforme o gatilho. Devolve uma frase para a tela.
+#[cfg(not(windows))]
+pub fn sync_schedule(flow_name: &str, t: &Trigger) -> Result<String, String> {
+    let tag = format!("# {}", task_name(flow_name));
+    let mut lines: Vec<String> = crontab_lines().into_iter().filter(|l| !l.ends_with(&tag)).collect();
+    if t.time.trim().is_empty() {
+        crontab_write(&lines)?;
+        return Ok("Sem agendamento.".into());
+    }
+    let (h, m) = parse_time(&t.time).ok_or("horário inválido; use HH:MM, como 08:30.")?;
+    let exe = conver_exe()?;
+    let mut days: Vec<u8> = t.days.iter().copied().filter(|d| *d < 7).collect();
+    days.sort();
+    days.dedup();
+    let dow = if days.is_empty() || days.len() == 7 { "*".to_string() } else { days.iter().map(|d| d.to_string()).collect::<Vec<_>>().join(",") };
+    // i18n: fora
+    let mut run = format!("{} --cli flow_run --name {}", sh_quote(&exe.display().to_string()), sh_quote(flow_name));
+    if t.notify {
+        // o cron não tem a sessão gráfica: a notificação precisa do barramento do usuário
+        run = format!("DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus {run} --notify true");
+    }
+    // i18n: dentro
+    lines.push(format!("{m} {h} * * {dow} {run} {tag}"));
+    crontab_write(&lines)?;
+    Ok(format!("Agendado para {h:02}:{m:02}."))
+}
+
+#[cfg(all(test, not(windows)))]
+pub fn is_scheduled(flow_name: &str) -> bool {
+    let tag = format!("# {}", task_name(flow_name));
+    crontab_lines().iter().any(|l| l.ends_with(&tag))
 }
 
 pub fn unschedule(flow_name: &str) {

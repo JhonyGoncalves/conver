@@ -62,7 +62,7 @@ fn ddcolor(on_progress: &dyn Fn(f32), cancelled: &dyn Fn() -> bool) -> Result<&'
     if !onnx.is_file() {
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
         // i18n: fora
-        let tar = std::env::var("WINDIR").map(|w| PathBuf::from(w).join("System32").join("tar.exe")).unwrap_or_else(|_| PathBuf::from("tar.exe"));
+        let tar = tools::tar();
         // i18n: dentro
         let ok = tools::command(&tar).arg("-xf").arg(&zip).arg("-C").arg(&dir).status().map_err(|e| e.to_string())?;
         if !ok.success() || !onnx.is_file() {

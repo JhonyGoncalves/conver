@@ -267,7 +267,7 @@ pub fn process_video(src: &Path, out_dir: Option<&Path>, style: Style, min_score
     let mut enc = tools::command(&ff)
         .args(["-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", &format!("{w}x{h}"), "-r", &format!("{fps:.3}"), "-i", "-", "-i"])
         .arg(src)
-        .args(["-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest"])
+        .args(["-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest"])
         .arg(&dst)
         .stdin(Stdio::piped())
         .stdout(Stdio::null())

@@ -84,8 +84,9 @@ pub fn confirm(text: &str) -> bool {
         == rfd::MessageDialogResult::Yes
 }
 
+/// Aviso com OK (no toque, a caixa do Conver: veja `picker::alert`).
 pub fn alert(text: impl Into<String>) {
-    rfd::MessageDialog::new().set_title(crate::i18n::tr("Conver")).set_description(crate::i18n::tr(text.into())).show();
+    crate::picker::alert(text);
 }
 
 // ================================================================ imagem
@@ -694,7 +695,7 @@ impl DownloadPage {
         row(ui, p, "Idioma:", |ui| {
             let label = |t: &crate::subdl::Track| format!("{} — {}", t.name, tr(source_label(t.source)));
             let selected = tracks.iter().find(|t| t.id() == self.sub_choice).map(label).unwrap_or_else(|| original.clone());
-            egui::ComboBox::from_id_salt("sub_lang").selected_text(selected).width(300.0).height(360.0).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("sub_lang").wrap_mode(egui::TextWrapMode::Truncate).selected_text(selected).width(300.0f32.min(ui.available_width() - 4.0)).height(360.0).show_ui(ui, |ui| {
                 ui.selectable_value(&mut self.sub_choice, String::new(), original.clone());
                 let mut last = None;
                 for t in &tracks {
@@ -752,7 +753,20 @@ impl DownloadPage {
         );
     }
 
-    pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
+/// Links recebidos de outro app (Compartilhar no celular): entram na caixa, um por linha, sem repetir.
+    #[cfg_attr(not(target_os = "android"), allow(dead_code))]
+    pub fn add_links(&mut self, links: &[String]) {
+        for l in links {
+            if !self.url.lines().any(|x| x.trim() == l) {
+                if !self.url.trim().is_empty() && !self.url.ends_with('\n') {
+                    self.url.push('\n');
+                }
+                self.url.push_str(l);
+            }
+        }
+    }
+
+        pub fn ui(&mut self, ui: &mut Ui, p: &Palette) {
         widgets::header(
             ui,
             p,
@@ -805,17 +819,20 @@ impl DownloadPage {
             } else {
                 hint(ui, p, "Baixa só a imagem de capa (.jpg), sem o vídeo.");
             }
-            row(ui, p, "Login do navegador:", |ui| {
-                egui::ComboBox::from_id_salt("cookies").selected_text(crate::i18n::tr(BROWSERS[self.browser].0)).width(140.0).show_ui(
-                    ui,
-                    |ui| {
-                        for (i, (name, _)) in BROWSERS.iter().enumerate() {
-                            ui.selectable_value(&mut self.browser, i, crate::i18n::tr(*name));
-                        }
-                    },
-                );
-                hint(ui, p, "para sites que pedem conta (Instagram, Facebook). Feche o navegador antes de baixar.");
-            });
+            // Android: não há navegador de onde ler o login
+            if !cfg!(target_os = "android") {
+                row(ui, p, "Login do navegador:", |ui| {
+                    egui::ComboBox::from_id_salt("cookies").wrap_mode(egui::TextWrapMode::Truncate).selected_text(crate::i18n::tr(BROWSERS[self.browser].0)).width(140.0f32.min(ui.available_width() - 4.0)).show_ui(
+                        ui,
+                        |ui| {
+                            for (i, (name, _)) in BROWSERS.iter().enumerate() {
+                                ui.selectable_value(&mut self.browser, i, crate::i18n::tr(*name));
+                            }
+                        },
+                    );
+                    hint(ui, p, "para sites que pedem conta (Instagram, Facebook). Feche o navegador antes de baixar.");
+                });
+            }
             if !self.kind.only_extra() {
                 row(ui, p, "Baixar junto:", |ui| {
                     crate::widgets::check(ui, &mut self.subtitles, crate::i18n::tr("Legenda (.srt, no idioma original)"));

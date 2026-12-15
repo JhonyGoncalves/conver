@@ -50,6 +50,7 @@ pub fn from_clipboard() -> Result<Vec<PathBuf>, String> {
 
 /// Tecla V apertada agora nesta janela. O egui só avisa de um Ctrl+V quando há texto para colar, então com um print
 /// na área de transferência ele não diz nada: é preciso olhar a tecla direto.
+#[cfg(windows)]
 pub fn v_key_down() -> bool {
     use windows::Win32::UI::Input::KeyboardAndMouse::GetKeyState;
     unsafe { (GetKeyState(0x56) as u16) & 0x8000 != 0 }

@@ -5,15 +5,19 @@ use std::path::{Path, PathBuf};
 
 use image::{DynamicImage, ImageFormat, imageops::FilterType};
 use lopdf::{Dictionary, Document, Object, ObjectId, Stream};
+#[cfg(windows)]
 use windows::Data::Pdf::{PdfDocument, PdfPageRenderOptions};
-use windows::Graphics::Imaging::BitmapDecoder;
+#[cfg(windows)]
 use windows::Storage::StorageFile;
+#[cfg(windows)]
 use windows::Storage::Streams::{DataReader, InMemoryRandomAccessStream};
+#[cfg(windows)]
 use windows::core::HSTRING;
 
 use crate::imaging::Level;
 use crate::tools;
 
+#[cfg(windows)]
 fn werr(e: windows::core::Error) -> String {
     e.message().to_string()
 }
@@ -207,9 +211,24 @@ pub fn unlock(src: &Path, out_dir: Option<&Path>, password: &str) -> Result<(Str
     Ok(("senha removida".into(), dst))
 }
 
-// ================================================================ páginas como imagens (Windows.Data.Pdf)
+// ================================================================ páginas como imagens
+// Windows: o leitor de PDF do sistema (Windows.Data.Pdf). Linux: o poppler (`pdfinfo` e `pdftoppm`, pacote poppler-utils).
 
-fn open_winrt(path: &Path, password: &str) -> Result<PdfDocument, String> {
+/// Um PDF aberto para desenhar as páginas.
+struct Pdf {
+    #[cfg(windows)]
+    doc: PdfDocument,
+    #[cfg(not(windows))]
+    path: PathBuf,
+    #[cfg(not(windows))]
+    password: String,
+    /// Tamanho de cada página em pontos (1/72 de polegada).
+    #[cfg(not(windows))]
+    sizes: Vec<(f32, f32)>,
+}
+
+#[cfg(windows)]
+fn open_pdf(path: &Path, password: &str) -> Result<Pdf, String> {
     crate::ocr::init();
     let file = StorageFile::GetFileFromPathAsync(&HSTRING::from(path.as_os_str())).and_then(|f| f.join()).map_err(werr)?;
     let r = if password.is_empty() {
@@ -217,7 +236,7 @@ fn open_winrt(path: &Path, password: &str) -> Result<PdfDocument, String> {
     } else {
         PdfDocument::LoadFromFileWithPasswordAsync(&file, &HSTRING::from(password)).and_then(|a| a.join())
     };
-    r.map_err(|e| {
+    r.map(|doc| Pdf { doc }).map_err(|e| {
         if e.code().0 as u32 == 0x8007052B || e.message().to_lowercase().contains("password") {
             "PDF protegido: informe a senha.".to_string()
         } else {
@@ -226,32 +245,112 @@ fn open_winrt(path: &Path, password: &str) -> Result<PdfDocument, String> {
     })
 }
 
-/// Desenha a página (começando em 0) com `dpi` e devolve a imagem em PNG (bytes) e o tamanho da página em pontos.
-fn render_page(doc: &PdfDocument, index: u32, dpi: f32) -> Result<(Vec<u8>, (f32, f32)), String> {
-    (|| -> windows::core::Result<(Vec<u8>, (f32, f32))> {
-        let page = doc.GetPage(index)?;
-        let size = page.Size()?; // em DIPs (1/96 de polegada)
-        let opts = PdfPageRenderOptions::new()?;
-        opts.SetDestinationWidth((size.Width * dpi / 96.0).round().max(1.0) as u32)?;
-        opts.SetDestinationHeight((size.Height * dpi / 96.0).round().max(1.0) as u32)?;
-        let stream = InMemoryRandomAccessStream::new()?;
-        page.RenderWithOptionsToStreamAsync(&stream, &opts)?.join()?;
-        let len = stream.Size()? as u32;
-        let reader = DataReader::CreateDataReader(&stream.GetInputStreamAt(0)?)?;
-        reader.LoadAsync(len)?.join()?;
-        let mut buf = vec![0u8; len as usize];
-        reader.ReadBytes(&mut buf)?;
-        Ok((buf, (size.Width * 72.0 / 96.0, size.Height * 72.0 / 96.0)))
-    })()
-    .map_err(werr)
+#[cfg(all(not(windows), not(target_os = "android")))]
+fn poppler(name: &str) -> Result<PathBuf, String> {
+    tools::find_tool(name).ok_or_else(|| format!("o {name} não está instalado (no Ubuntu: sudo apt install poppler-utils)."))
+}
+
+#[cfg(target_os = "android")]
+fn open_pdf(path: &Path, password: &str) -> Result<Pdf, String> {
+    let sizes = crate::android::pdf_pages(path)?;
+    Ok(Pdf { path: path.to_path_buf(), password: password.to_string(), sizes })
+}
+
+#[cfg(all(not(windows), not(target_os = "android")))]
+fn open_pdf(path: &Path, password: &str) -> Result<Pdf, String> {
+    let mut c = tools::command(&poppler("pdfinfo")?);
+    if !password.is_empty() {
+        c.args(["-upw", password]);
+    }
+    let out = c.args(["-f", "1", "-l", "100000"]).arg(path).output().map_err(|e| e.to_string())?;
+    let err = String::from_utf8_lossy(&out.stderr).to_lowercase();
+    if !out.status.success() {
+        return Err(if err.contains("password") || err.contains("incorrect") { "PDF protegido: informe a senha.".into() } else { format!("não foi possível abrir o PDF ({})", err.trim()) });
+    }
+    // "Page    1 size: 595.276 x 841.89 pts (A4)"
+    let sizes = String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .filter(|l| l.starts_with("Page") && l.contains(" size: "))
+        .filter_map(|l| {
+            let mut n = l.split(" size: ").nth(1)?.split_whitespace();
+            let w: f32 = n.next()?.parse().ok()?;
+            n.next();
+            let h: f32 = n.next()?.parse().ok()?;
+            Some((w, h))
+        })
+        .collect();
+    Ok(Pdf { path: path.to_path_buf(), password: password.to_string(), sizes })
+}
+
+impl Pdf {
+    fn count(&self) -> Result<u32, String> {
+        #[cfg(windows)]
+        return self.doc.PageCount().map_err(werr);
+        #[cfg(not(windows))]
+        return Ok(self.sizes.len() as u32);
+    }
+
+    /// Tamanho da página (começando em 0) em pontos.
+    fn size_pt(&self, index: u32) -> Result<(f32, f32), String> {
+        #[cfg(windows)]
+        return self.doc.GetPage(index).and_then(|p| p.Size()).map(|s| (s.Width * 72.0 / 96.0, s.Height * 72.0 / 96.0)).map_err(werr);
+        #[cfg(not(windows))]
+        return self.sizes.get(index as usize).copied().ok_or_else(|| "página inexistente.".to_string());
+    }
+
+    /// Desenha a página (começando em 0) com `dpi` e devolve a imagem em PNG (bytes).
+    #[cfg(windows)]
+    fn render(&self, index: u32, dpi: f32) -> Result<Vec<u8>, String> {
+        (|| -> windows::core::Result<Vec<u8>> {
+            let page = self.doc.GetPage(index)?;
+            let size = page.Size()?; // em DIPs (1/96 de polegada)
+            let opts = PdfPageRenderOptions::new()?;
+            opts.SetDestinationWidth((size.Width * dpi / 96.0).round().max(1.0) as u32)?;
+            opts.SetDestinationHeight((size.Height * dpi / 96.0).round().max(1.0) as u32)?;
+            let stream = InMemoryRandomAccessStream::new()?;
+            page.RenderWithOptionsToStreamAsync(&stream, &opts)?.join()?;
+            let len = stream.Size()? as u32;
+            let reader = DataReader::CreateDataReader(&stream.GetInputStreamAt(0)?)?;
+            reader.LoadAsync(len)?.join()?;
+            let mut buf = vec![0u8; len as usize];
+            reader.ReadBytes(&mut buf)?;
+            Ok(buf)
+        })()
+        .map_err(werr)
+    }
+
+    #[cfg(target_os = "android")]
+    fn render(&self, index: u32, dpi: f32) -> Result<Vec<u8>, String> {
+        let _ = &self.password;
+        let (w, h, rgba) = crate::android::pdf_render(&self.path, index, dpi)?;
+        let img = image::RgbaImage::from_raw(w, h, rgba).ok_or("página vazia.")?;
+        let mut png = Vec::new();
+        image::DynamicImage::ImageRgba8(img).to_rgb8().write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).map_err(|e| e.to_string())?;
+        Ok(png)
+    }
+
+    #[cfg(all(not(windows), not(target_os = "android")))]
+    fn render(&self, index: u32, dpi: f32) -> Result<Vec<u8>, String> {
+        let root = std::env::temp_dir().join(format!("conver_pdf_{}", tools::temp_tag()));
+        let n = (index + 1).to_string();
+        let mut c = tools::command(&poppler("pdftoppm")?);
+        if !self.password.is_empty() {
+            c.args(["-upw", &self.password]);
+        }
+        let out = c.args(["-f", &n, "-l", &n, "-r", &format!("{dpi:.0}"), "-png", "-singlefile"]).arg(&self.path).arg(&root).output().map_err(|e| e.to_string())?;
+        let png = root.with_extension("png");
+        let data = std::fs::read(&png).map_err(|_| format!("não foi possível desenhar a página {n} ({})", String::from_utf8_lossy(&out.stderr).trim()));
+        let _ = std::fs::remove_file(&png);
+        data
+    }
 }
 
 /// Miniaturas das páginas (para organizar): chama `each(página, PNG)` para cada uma, da primeira à última.
 pub fn thumbnails(src: &Path, dpi: f32, mut each: impl FnMut(u32, Vec<u8>) -> bool) -> Result<u32, String> {
-    let doc = open_winrt(src, "")?;
-    let total = doc.PageCount().map_err(werr)?;
+    let doc = open_pdf(src, "")?;
+    let total = doc.count()?;
     for i in 0..total {
-        let (png, _) = render_page(&doc, i, dpi)?;
+        let png = doc.render(i, dpi)?;
         if !each(i + 1, png) {
             break;
         }
@@ -268,32 +367,19 @@ pub fn ocr_words(
     cancelled: &dyn Fn() -> bool,
 ) -> Result<u32, String> {
     let engine = crate::ocr::engine(lang)?;
-    let doc = open_winrt(src, "")?;
-    let total = doc.PageCount().map_err(werr)?;
+    let doc = open_pdf(src, "")?;
+    let total = doc.count()?;
     let max_dim = crate::ocr::max_dimension() as f32;
     for i in 0..total {
         if cancelled() {
             return Err("Cancelado.".into());
         }
         // ~300 dpi deixa números miúdos legíveis; o tamanho fica no limite do OCR
-        let size = doc.GetPage(i).and_then(|p| p.Size()).map_err(werr)?;
-        let longest = size.Width.max(size.Height) / 96.0;
+        let size = doc.size_pt(i)?;
+        let longest = size.0.max(size.1) / 72.0;
         let dpi = (300.0f32).min(max_dim / longest.max(0.1)).max(72.0);
-        let (png, _) = render_page(&doc, i, dpi)?;
-        let (lines, dims) = (|| -> windows::core::Result<_> {
-            let stream = InMemoryRandomAccessStream::new()?;
-            let writer = windows::Storage::Streams::DataWriter::CreateDataWriter(&stream)?;
-            writer.WriteBytes(&png)?;
-            writer.StoreAsync()?.join()?;
-            writer.FlushAsync()?.join()?;
-            writer.DetachStream()?;
-            stream.Seek(0)?;
-            let decoder = BitmapDecoder::CreateAsync(&stream)?.join()?;
-            let bmp = decoder.GetSoftwareBitmapAsync()?.join()?;
-            Ok((bmp, (decoder.PixelWidth()?, decoder.PixelHeight()?)))
-        })()
-        .map_err(werr)
-        .and_then(|(bmp, dims)| Ok((crate::ocr::words(&engine, &bmp)?, dims)))?;
+        let png = doc.render(i, dpi)?;
+        let (lines, dims) = crate::ocr::words_png(&engine, &png)?;
         if !each(i + 1, lines, dims) {
             break;
         }
@@ -318,8 +404,8 @@ pub fn to_images(
     on_progress: &dyn Fn(f32),
     cancelled: &dyn Fn() -> bool,
 ) -> Result<(String, PathBuf), String> {
-    let doc = open_winrt(src, password)?;
-    let total = doc.PageCount().map_err(werr)?;
+    let doc = open_pdf(src, password)?;
+    let total = doc.count()?;
     let pages: Vec<u32> = match ranges.map(str::trim).filter(|r| !r.is_empty()) {
         Some(r) => crate::pdf::parse_ranges(r, total)?,
         None => (1..=total).collect(),
@@ -335,7 +421,7 @@ pub fn to_images(
         if cancelled() {
             return Err("Cancelado.".into());
         }
-        let (png, _) = render_page(&doc, p - 1, dpi)?;
+        let png = doc.render(p - 1, dpi)?;
         let (ext, bytes) = match fmt {
             PageFmt::Png => ("png", png),
             PageFmt::Jpg => {
@@ -452,7 +538,7 @@ pub fn make_searchable(
         return Err(format!("{} está protegido por senha; tire a senha antes.", tools::file_name(src)));
     }
     let engine = crate::ocr::engine(lang)?;
-    let wdoc = open_winrt(src, "")?;
+    let wdoc = open_pdf(src, "")?;
     let pages: Vec<(u32, ObjectId)> = doc.get_pages().into_iter().collect();
     let max_dim = crate::ocr::max_dimension() as f32;
 
@@ -478,22 +564,8 @@ pub fn make_searchable(
         let (pw, ph) = (bx[2] - bx[0], bx[3] - bx[1]);
         let (dw, dh) = if rot == 90 || rot == 270 { (ph, pw) } else { (pw, ph) };
         let dpi = (250.0f32).min(max_dim / (dw.max(dh) / 72.0)).max(72.0);
-        let (png, _) = render_page(&wdoc, num - 1, dpi)?;
-        let lines = (|| -> windows::core::Result<_> {
-            let stream = InMemoryRandomAccessStream::new()?;
-            let writer = windows::Storage::Streams::DataWriter::CreateDataWriter(&stream)?;
-            writer.WriteBytes(&png)?;
-            writer.StoreAsync()?.join()?;
-            writer.FlushAsync()?.join()?;
-            writer.DetachStream()?;
-            stream.Seek(0)?;
-            let decoder = BitmapDecoder::CreateAsync(&stream)?.join()?;
-            let bmp = decoder.GetSoftwareBitmapAsync()?.join()?;
-            Ok((bmp, decoder.PixelWidth()?))
-        })()
-        .map_err(werr)
-        .and_then(|(bmp, px_w)| Ok((crate::ocr::words(&engine, &bmp)?, px_w)));
-        let (lines, px_w) = lines?;
+        let png = wdoc.render(num - 1, dpi)?;
+        let (lines, (px_w, _)) = crate::ocr::words_png(&engine, &png)?;
         // pixels da imagem → pontos da página
         let k = dw / px_w.max(1) as f32;
         let mut content = String::from("q\nBT\n3 Tr\n");

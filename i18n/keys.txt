@@ -1,3 +1,4 @@
+✔ Modelo {} pronto neste aparelho.
 ✔ Modelo {} pronto neste computador.
 O modelo {} é baixado uma vez, na primeira vez que você usar (a assinatura é conferida).
 não foi possível baixar {label} ({e}).
@@ -20,6 +21,7 @@ resposta inválida da IA.
 a IA não devolveu texto.
 erro {} ao pedir a lista de modelos
 sim
+não foi possível proteger a chave: {e}
 CLAP — sons (118 MB)
 CLAP — textos (127 MB)
 CLAP — vocabulário (2 MB)
@@ -85,6 +87,7 @@ Pinte o que deve ficar
 Pinte o que deve sair
 Clique num objeto para tirá-lo
 Pinte o que a IA deve apagar e preencher
+Baixando o modelo de recorte…
 Atualizando a prévia…
 o modelo de remoção de fundo não foi encontrado (pasta modelos).
 O recorte detalhado usa outro modelo de IA (BiRefNet, 224 MB, baixado na primeira vez). Ele acerta melhor cabelo e mãos em movimento, mas é bem mais lento: cerca de 15 s por foto num PC comum, contra 1 a 2 s do recorte normal.
@@ -169,6 +172,82 @@ a IA não devolveu o vetor esperado.
 não foi possível ler um quadro do vídeo.
 não foi possível abrir a imagem: {e}
 o item não tem texto.
+Serviços
+Tarefas de telemetria
+Segundo plano e pré-carregamento
+Programas ao iniciar
+Telemetria do Windows
+Envia dados de uso para a Microsoft.
+Modo de demonstração de loja
+Só usado nos PCs de vitrine das lojas.
+Mapas baixados
+Atualiza os mapas do app Mapas.
+Carteira e pagamentos por NFC
+Pagamento por aproximação, que PC quase nunca tem.
+Registro remoto
+Deixa outro computador da rede mexer no registro deste.
+Fax
+Enviar e receber fax pelo modem.
+Relatório de erros
+Envia à Microsoft os relatórios de programas que travaram.
+Programa Windows Insider
+Só para quem testa versões prévias do Windows.
+Rastreio de atalhos na rede
+Corrige atalhos para arquivos movidos em outros PCs da rede.
+Assistente de compatibilidade
+Avisa sobre programas antigos com problemas conhecidos.
+Controle dos pais
+Limites de tempo e filtros da Família Microsoft.
+Impressão
+Fila de impressão. O "Imprimir em PDF" também usa.
+Bluetooth
+Fones, mouses e controles sem fio por Bluetooth.
+Biometria
+Entrar com a digital ou o rosto (Windows Hello).
+Teclado de toque e escrita à mão
+Também abre o painel de emojis (Win + .).
+Xbox Live e Game Pass
+Entrar na conta Xbox e salvar jogos na nuvem.
+Localização
+Clima, mapas e "Localizar meu dispositivo" usam.
+Sem como saber se você usa
+Pré-carrega na RAM os programas que você mais abre.
+Ajuda em HD; em SSD quase não muda
+Indexação da busca
+Deixa a busca do Iniciar e do Explorer rápida.
+A busca do Windows fica lenta sem ela
+Coleta de compatibilidade
+Examina os programas instalados e envia o resultado.
+Programa de aperfeiçoamento
+Coleta de uso do Programa de Aperfeiçoamento da Experiência.
+Diagnóstico de disco
+Envia dados de diagnóstico do disco.
+Pesquisas de opinião
+Pede sua opinião sobre o Windows.
+Envio de relatórios de erro
+Envia os relatórios de erro guardados.
+Apps da loja em segundo plano
+Apps da loja rodando escondidos. Os fechados deixam de avisar.
+Inicialização rápida do Edge
+O Edge fica carregado desde que o Windows liga.
+Edge aberto depois de fechado
+Extensões e avisos do Edge rodando com ele fechado.
+Notícias e interesses
+O clima e as notícias da barra de tarefas (Windows 10).
+Widgets
+O painel de widgets da barra de tarefas (Windows 11).
+Windows Update
+Windows Defender
+Rede e internet
+Áudio
+Hyper-V, WSL e emulador Android
+Há impressora instalada
+Há Bluetooth neste PC
+Há leitor de digital ou câmera do Hello
+A tela é de toque
+O app do Xbox está instalado
+Não existe
+Abre junto com o Windows.
 Dropbox
 Google Drive
 nenhum OneDrive, Google Drive ou Dropbox encontrado neste PC (instale e entre no aplicativo do serviço).
@@ -208,8 +287,10 @@ folha não encontrada (foto inteira)
 320 kbps
 192 kbps
 128 kbps
+o lançador do Python não está no aplicativo.
 yt-dlp não encontrado (deveria estar na pasta bin).
 ffmpeg não encontrado (deveria estar na pasta bin).
+Preparando o download (só na primeira vez)…
 Melhor
 não foi possível iniciar o yt-dlp: {e}
 Processando com o ffmpeg…
@@ -244,6 +325,7 @@ Quantas:
 Idioma:
 Traduzir o pedido para o inglês com a IA configurada
 FLUX.2 klein 4B
+✔ Pronto neste aparelho.
 ✔ Pronto neste computador.
 Baixado uma vez, na primeira edição ({}).
 Usa o modelo de edição {what}; muda só o que você pedir e mantém o resto. Alguns minutos por imagem.
@@ -350,6 +432,7 @@ Remova a senha de um PDF seu (é preciso saber a senha atual).
 Tirar senha
 PDF pesquisável (OCR)
 Reconhece o texto de PDFs escaneados com o OCR do Windows: depois dá para pesquisar, selecionar e copiar.
+Reconhece o texto de PDFs escaneados: depois dá para pesquisar, selecionar e copiar.
 Reconhecer texto
 Organizar páginas
 Mude a ordem, gire e apague páginas de um PDF vendo as miniaturas.
@@ -394,6 +477,7 @@ O que tirar:
 Só as tabelas
 A página toda, em colunas
 Cada página é lida pelo OCR do Windows, então funciona também com PDFs escaneados. No Excel, cada página vira uma aba e os números (1.234,56 ou 1,234.56) viram números de verdade.
+Cada página passa pelo reconhecimento de texto, então funciona também com PDFs escaneados. No Excel, cada página vira uma aba e os números (1.234,56 ou 1,234.56) viram números de verdade.
 Tabelas com células mescladas ou texto quebrado em várias linhas podem precisar de um ajuste na planilha.
 Idioma do texto:
 Automático (idiomas do Windows)
@@ -445,6 +529,7 @@ Dica: se a lista estiver vazia, confira em Configurações do Windows › Privac
 a área de transferência não tem imagem.
 Texto de imagem (OCR)
 Leia o texto de prints, fotos de documentos e placas usando o reconhecimento do próprio Windows, sem internet.
+Leia o texto de prints, fotos de documentos e placas, sem internet.
 Texto encontrado
 Salvar .txt
 Copiar
@@ -493,10 +578,13 @@ Carregando a prévia…
 Gravar a tela
 Grave a tela inteira, um monitor, uma janela ou uma área em MP4, com ou sem o microfone.
 Gravar:
+Tela ou janela
+Uma área
+Escolher outra
 Tela inteira
 Um monitor
 Uma janela
-Uma área
+O sistema pergunta o que compartilhar: um monitor ou uma janela.
 Com mais de um monitor, "Tela inteira" grava todos juntos. Para gravar só um, escolha "Um monitor".
 Monitor:
 nenhum monitor encontrado
@@ -549,16 +637,17 @@ Voltar ao original
 Apagando…
 Texto para voz
 Transforme textos e legendas em narração com uma voz natural, no seu PC e sem internet.
+{n} caracteres  •  ~{} de fala
 Limpar
 Abrir arquivo…
 Texto e legendas
-{n} caracteres  •  ~{} de fala
 Escreva ou cole o texto aqui (ou arraste um .txt ou uma legenda .srt para a janela).
 Voz:
 {} (Kokoro)
 Velocidade:
 Devagar
 Bem rápida
+✔ Voz pronta neste aparelho.
 ✔ Voz pronta neste computador.
 Voz Kokoro: mais natural. O modelo (92 MB) é baixado uma vez, na primeira vez que você usar (a assinatura é conferida).
 A voz (cerca de 63 MB) é baixada uma vez, na primeira vez que você usar (a assinatura é conferida).
@@ -837,7 +926,9 @@ Qui
 Sex
 Sáb
 Usa o Agendador de Tarefas do Windows: roda mesmo com o Conver fechado. Sem dias marcados, roda todo dia.
+Roda mesmo com o Conver fechado. Sem dias marcados, roda todo dia.
 Avisar quando terminar (notificação do Windows)
+Avisar quando terminar (notificação)
 Como funciona
 1. Adicione nodes pelo botão "+ Adicionar node" (ferramentas, IA, filtros).
 2. Puxe da bolinha à direita de um node até outro para ligar: o resultado de um vai para o próximo.
@@ -881,7 +972,6 @@ Repetir falhas
 (automático)
 um por linha
 Imagem
-Áudio
 Vídeo
 Legenda
 Arquivo de cortes
@@ -1136,6 +1226,15 @@ Ache e esconda os rostos de fotos e vídeos para preservar a privacidade, no seu
 Pinte por cima de um objeto, pessoa, texto ou marca d'água e a IA preenche o fundo. No seu PC, sem internet.
 Baixe vídeos e músicas de centenas de sites pelo link.
 Usa uma predefinição salva: a ferramenta com os ajustes que você guardou.
+Programas fechados: {closed}
+O plano de energia já era de alto desempenho
+Plano de energia: alto desempenho
+Não deu para trocar o plano de energia
+Prioridade alta: {n} processos
+Os programas da prioridade alta ainda não estão abertos (ganham quando abrirem)
+Plano de energia de volta ao de antes
+Prioridade normal de novo
+Indexação e Windows Update de volta
 quase não há fala neste arquivo: os melhores momentos são escolhidos pelo que é dito.
 a IA não devolveu nenhum momento válido; tente de novo ou use outra IA.
 {} momento(s): {}
@@ -1204,8 +1303,10 @@ Cores
 não foi possível ler (danificado ou protegido)
 a máscara precisa ter o tamanho da imagem.
 pinte o que deve ser apagado.
+pasta pessoal não encontrada.
 não foi possível consultar o GitHub: {e}
 não foi possível acessar o GitHub: {e}
+lista de verificação do yt-dlp sem o arquivo deste sistema.
 falha no download: {e}
 o arquivo baixado não confere com a assinatura publicada; nada foi alterado.
 não foi possível substituir o yt-dlp (está em uso?): {e}
@@ -1267,6 +1368,8 @@ PDF → imagens
 Tabelas para Excel
 Proteger com senha
 Vídeos e músicas
+Otimizar o PC
+Escolher arquivos
 Inteligência artificial (fluxos de automação)
 Usada pelos nodes "IA: instrução" e "IA: avaliar". Os arquivos que passam por esses nodes são enviados ao serviço escolhido; o resto do Conver continua sem internet.
 Serviço:
@@ -1277,6 +1380,7 @@ Atalhos:
 Endereço da API:
 Chave da API:
 salva (protegida pelo Windows)
+salva (protegida)
 cole a chave aqui
 Salvar chave
 Testar conexão
@@ -1310,6 +1414,7 @@ Personalize o Conver.
 {native}  ({here})
 Os 20 idiomas mais falados do mundo. Nomes de arquivos e mensagens do FFmpeg e do yt-dlp não são traduzidos.
 Aparência
+Igual ao sistema
 Clara
 Escura
 Interface
@@ -1327,7 +1432,9 @@ Alterar…
 Pasta padrão dos downloads
 Sobre
 Versão:
+incluído
 não encontrado
+baixado no primeiro download
 verificando…
 Projeto:
 Automação (agentes de IA e linha de comando)
@@ -1346,6 +1453,7 @@ Verificar se há uma versão nova do Conver ao abrir (consulta o GitHub)
 ✔ você está na versão mais nova ({})
 versão {} disponível
 Verificar agora
+"Baixar" abre a página da versão nova: baixe o APK e instale por cima deste. As configurações e os modelos baixados ficam.
 "Atualizar agora" baixa o instalador novo, confere a assinatura e instala sem perguntas: o Conver fecha e abre de novo sozinho, com as mesmas configurações.
 "Atualizar agora" baixa a versão portátil nova, confere a assinatura e troca os arquivos desta pasta (a pasta dados é mantida): o Conver fecha e abre de novo sozinho.
 Esta cópia não foi instalada pelo instalador nem é a versão portátil: baixe a versão nova pelo site.
@@ -1505,8 +1613,8 @@ Nenhuma legenda com o mesmo nome do vídeo selecionado. Escolha o arquivo.
 Cada vídeo usa a legenda com o mesmo nome dele (video.srt), ou escolha uma para todos.
 Tamanho do texto:
 Música:
-Todos os arquivos
 Escolha a música
+Todos os arquivos
 Misturar com a música
 Substituir pela música
 Volume da música:
@@ -1519,6 +1627,12 @@ Use ↑ e ↓ na lista para mudar a ordem. Também aceita vídeos (usa o som del
 nenhuma legenda com o mesmo nome do vídeo; escolha o arquivo de legenda.
 escolha a música.
 ⚠ ffmpeg não encontrado — coloque o ffmpeg.exe na pasta bin.
+permita o uso do microfone e tente de novo.
+nenhum microfone encontrado.
+não foi possível preparar o microfone ({})
+formato de som do microfone não suportado ({f:?}).
+não foi possível abrir o microfone ({e})
+o microfone não abriu.
 Transcrição (Whisper)
 Separar voz e instrumental (UVR)
 Apagar objeto (LaMa)
@@ -1568,11 +1682,17 @@ Baixando
 ✔ {name}
 ✖ {name}: {}
 {ok} pacote(s) baixado(s).
+✔ {} pronto neste aparelho.
 ✔ {} pronto neste computador.
 {} ({}) é baixado uma vez, na primeira vez que você usar, ou agora em Configurações → Modelos de IA.
 Conver — pronto
 Conver — erro
 o idioma {lang} não está instalado para OCR no Windows.
+o Tesseract não está instalado (no Ubuntu: sudo apt install tesseract-ocr tesseract-ocr-por).
+o idioma {code} não está disponível para o OCR.
+o idioma {lang} não está instalado para o Tesseract.
+nenhum idioma instalado para o Tesseract (no Ubuntu: sudo apt install tesseract-ocr-por).
+falha no OCR: {}
 Converter imagem
 Comprimir imagem
 Girar e recortar
@@ -1598,6 +1718,90 @@ Montar imagem (editor)
 Montar vídeo (editor)
 Ver projeto de vídeo
 Ver projeto do editor
+Uma atualização do Windows religou {n} itens do Clean Windows.
+Desligar de novo
+Acompanhe o uso do PC, libere memória antes de trabalhar, apague caches e desligue o que o Windows roda à toa.
+Modo foco
+Liberar espaço
+Clean Windows
+A RAM acabou: o Windows está usando o disco como memória, e tudo fica lento.
+Fechar o mini monitor
+Mini monitor
+Parar e salvar ({})
+Gravar sessão
+Gravar sessão guarda o uso do PC a cada segundo (de uma compilação ou de um teste do jogo, por exemplo) e mostra os picos e os programas que mais pesaram.
+Programas
+Sessões gravadas
+RAM até {:.0}%
+VRAM até {:.0}%
+Ver
+Voltar
+Sessão de {}
+Pico de RAM
+{} de {}
+Pico de VRAM
+Pico de CPU
+Pico de GPU
+Disco como memória
+Disco
+Programas que mais pesaram (picos)
+Modo foco ligado
+Modo foco desligado
+Desligar
+Ligar
+Não fecharam: {} (podem estar perguntando se quer salvar).
+Fechar à força
+Desligar devolve o plano de energia, a indexação, o Windows Update e a prioridade. Os programas fechados não reabrem sozinhos.
+Fechar ao ligar
+Cada programa recebe o pedido de fechar (como o X da janela). O que não fechar em 8 s fica para você decidir.
+Prioridade alta para
+O seu editor, compilador ou jogo. Os que abrirem com o foco ligado também ganham.
+Também
+Plano de energia de alto desempenho
+Pausar a indexação e o Windows Update
+Esvaziar a memória em espera
+Pausar e esvaziar precisam de administrador: o Windows pergunta ao ligar.
+Programas abertos
+Buscar
+Pronto
+{d} {} livres de {}
+Pastas de projetos
+Onde procurar compilações (Rust, Node, CMake, Unity, Unreal, Godot, .NET, Gradle). Elas voltam ao compilar de novo.
+Tirar da lista
++ Pasta
+Pasta de projetos
+Procurar de novo
+Compactar
+mexida há {a} dias
+O disco do WSL só cresce. Compactar fecha o WSL e devolve ao Windows o espaço que ele não usa mais.
+Apagar marcados ({})
+Compactar o disco de {}? O WSL vai ser fechado.
+Procurando…
+Liberou {}
+Liberou {} ({} itens em uso ficaram)
+Compactando o disco do WSL (pode levar minutos)…
+Verificando…
+Desliga o que quase ninguém usa. Tudo volta em "Restaurar tudo", e um ponto de restauração do Windows é criado antes.
+Nunca mexe em: {}.
+O programa continua instalado; só deixa de abrir sozinho.
+Aplicar ({} itens, ≈ {} de RAM)
+Aplicar ({} itens)
+Aplicando…
+Restaurar tudo
+Voltar tudo o que o Clean Windows desligou?
+Verificar de novo
+Restaurando…
+desligado pelo Conver
+já desligado
+depende do uso
++ Adicionar
+o mais ocupado
+Medindo…
+Fechar
+Parar e salvar
+RAM cheia: usando o disco
+nunca
+seguro
 Cancelado pelo usuário.
 [{}/{n}] {name}
 ✔ {name}   {info}
@@ -1703,6 +1907,10 @@ senha incorreta.
 senha removida
 PDF protegido: informe a senha.
 não foi possível abrir o PDF ({})
+o {name} não está instalado (no Ubuntu: sudo apt install poppler-utils).
+página inexistente.
+página vazia.
+não foi possível desenhar a página {n} ({})
 {} imagem(ns) na pasta {}
 {done} página(s) com texto reconhecido • {words_total} palavras
  • {skipped} já tinham texto
@@ -1742,16 +1950,26 @@ Descartar as alterações desta imagem?
 Seta
 Elipse
 Destaques
-Sem título
+Estilo
+Mover
+Retoque
+Balde
+Inserir imagem como camada
+Quadro
+Inserir um quadro de vídeo como camada
+Propriedades
+Ajustes
+Camadas
+Refazer
 Exportar…
-Vários tamanhos…
+Novo
+Abrir…
 Salvar projeto
 Salvar como modelo…
-Refazer
-Abrir…
-Novo
-Mais ações
+Vários tamanhos…
 Imagens e projetos
+Sem título
+Mais ações
 Abrindo…
 Um trabalho do editor não foi salvo
 Cópia guardada em {}
@@ -1787,26 +2005,28 @@ Quadro anterior
 Próximo quadro
 Arraste a barra para achar o momento; as setas andam um quadro.
 Usar este quadro
-Inserir imagem como camada
-Inserir um quadro de vídeo como camada
 Trocar as cores
 Cor principal
 Cor secundária
 Recentes
 Código
+Mostrar a imagem inteira (Ctrl+0)
 Afastar (Ctrl+-)
 Clique para digitar o zoom. Ctrl+1: tamanho real
 Aproximar (Ctrl+=)
-Mostrar a imagem inteira (Ctrl+0)
 Réguas
 Grade
+Editar texto
+Trazer para frente
+Enviar para trás
+Destravar
+Travar
 Retângulo
 Linha
 Escolha em Camadas uma camada de imagem ou de pintura.
 Pintura
 Clique em cima de uma foto ou imagem.
 camada nova
-Propriedades
 Clique para escolher (Ctrl ou Shift para várias), arraste para mover; as alças mudam o tamanho e a de cima gira. Shift trava a proporção e o ângulo; Alt muda a partir do centro e, arrastando a camada, leva uma cópia. Segure Ctrl para soltar das guias.
 Clique para escrever direto na imagem (a caixa cresce com o texto), ou arraste para fazer uma caixa da largura certa, onde o texto quebra. Clique num texto para mudar o que está escrito; arraste ou dê dois cliques para escolher palavras e destacar com uma cor. Esc ou clicar fora termina.
 Preencher com a cor principal
@@ -1913,7 +2133,6 @@ Largura do contorno
 Brilho externo
 Tamanho do brilho
 Desfocar a camada
-Camadas
 Mais ações da camada
 Apagar camada (Delete)
 Duplicar camada (Ctrl+J)
@@ -1924,7 +2143,6 @@ Subir
 Nova camada de pintura
 Esconder
 Mostrar
-Travar
 Abrir ou fechar o grupo
 Transparência travada
 Máscara de recorte
@@ -1954,7 +2172,6 @@ Duplicar (Ctrl+J)
 Mesclar com a de baixo (Ctrl+E)
 Mesclar com a de cima
 Mesclar as escolhidas (Ctrl+E)
-Destravar
 Destravar a transparência
 Travar a transparência
 Selecionar o contorno
@@ -1986,7 +2203,6 @@ Encaixe
 Preencher (corta)
 Inteira (com bordas)
 Escolher a pasta e exportar
-Fechar
 ✔ {} imagens exportadas
 Reconhecendo o objeto…
 Copia a área para uma camada nova (Ctrl+J)
@@ -2003,6 +2219,36 @@ Escolha em Camadas a camada de imagem de onde recortar.
 L
 A
 imagem
+Escolher arquivo
+Escolher pasta
+Câmera
+Documentos
+O Conver precisa de acesso aos arquivos
+Para abrir fotos, vídeos e documentos do aparelho e salvar os resultados ao lado deles. Na tela que abrir, ligue a opção do Conver e volte.
+Permitir acesso
+Aparelho
+Pasta pessoal
+Nenhum arquivo recente deste tipo.
+Pasta vazia
+Nome do arquivo
+Já existe um arquivo com esse nome: ele será substituído.
+Abrir {n} arquivos
+Usar esta pasta
+Sim
+Não
+configuração da voz inválida.
+o GStreamer parou (no Ubuntu: sudo apt install gstreamer1.0-tools gstreamer1.0-pipewire).
+a tela compartilhada não mandou nenhuma imagem.
+portal de captura de tela: {e}
+sem nome no D-Bus
+sem resposta
+a gravação da tela foi recusada (escolha a tela ou a janela e clique em Compartilhar).
+a pergunta foi fechada
+sem sessão
+nenhuma tela escolhida
+o GStreamer não está instalado (no Ubuntu: sudo apt install gstreamer1.0-tools gstreamer1.0-pipewire).
+não foi possível iniciar o GStreamer: {e}
+não foi possível extrair o Python.
 texto grande demais para um QR Code.
 a gravação parou.
 nenhum som chegou deste microfone. Escolha outra entrada na lista (ex.: "Microfone (…)").
@@ -2018,8 +2264,8 @@ já existe um arquivo com esse nome
 não foi possível extrair o modelo DDColor.
 nenhum rosto encontrado
 {} rosto(s) restaurado(s)
-a janela está minimizada ou foi fechada.
 nada foi gravado.
+a janela está minimizada ou foi fechada.
 não foi possível criar a pasta temporária: {e}
 {e} — os trechos gravados foram guardados em {}
 {e} — os trechos gravados continuam em {}
@@ -2036,6 +2282,28 @@ só funciona com vídeo de 8 bits
 não funciona com vídeo entrelaçado
 não funciona com vídeo girado, como os de celular
 perfil de H.264 não aceito
+Caches do Windows, da GPU e de ferramentas
+Compilações nos projetos
+Emuladores Android
+Discos do WSL
+Arquivos temporários
+Shaders do DirectX
+Shaders da AMD (DirectX)
+Shaders da AMD (DirectX 12)
+Shaders da AMD (Vulkan)
+Shaders da AMD (OpenGL)
+Shaders da NVIDIA (DirectX)
+Shaders da NVIDIA (OpenGL)
+Shaders da Intel
+Despejos de falhas
+Relatórios de erro
+Downloads do cargo (Rust)
+Repositórios do cargo (Rust)
+Cache do npm
+Cache do pip
+Cache do Gradle
+Lixeira
+Instantâneos do {name}
 não foi possível ler as informações do vídeo.
 O YouTube pediu uma pausa; tentando de novo em {} s…
 o YouTube limitou os pedidos de tradução automática. Tente de novo em alguns minutos, ou baixe a do idioma original e use Traduzir e dublar.
@@ -2095,6 +2363,9 @@ horário inválido; use HH:MM, como 08:30.
 não foi possível usar o Agendador de Tarefas: {e}
 o Agendador de Tarefas recusou: {msg}
 Agendado para {h:02}:{m:02}.
+não foi possível usar o cron: {e}
+cron sem entrada.
+o cron recusou: {}
 A pasta vigiada não existe.
 Vigiando a pasta.
 Rodando com {n} arquivo(s) novo(s)…
@@ -2145,19 +2416,19 @@ vídeos
 áudios
 Tirar da barra lateral
 Fixar na barra lateral
-Buscar
 Editor
 Fila
 Gravando
 Ditando
-Ajustes
+Mais
 Buscar ferramenta
+Fixadas
 Ctrl+K
+Toque para escolher arquivos
+ou compartilhe com o Conver de outro app
 Solte arquivos aqui para começar
 ou clique para escolher
 Usadas por último
-+ Adicionar
-Tirar da lista
 Nenhuma ferramenta abre esse tipo de arquivo.
 O que fazer com eles
 ↑ ↓ para escolher, Enter para abrir com os {} arquivo(s) da tela inicial, Esc para fechar
@@ -2219,7 +2490,6 @@ emendado sem recodificar
 Clima e luz
 Glitch e retrô
 Ambiente
-Aparelho
 Zoom rápido
 Zoom lento
 Tremida
@@ -2351,6 +2621,8 @@ Transições
 não foi possível ler o arquivo.
 ✔ Adicionado no fim da linha do tempo.
 Seu texto aqui
+O projeto tem mudanças que não foram salvas. Continuar mesmo assim?
+✔ Modelo salvo.
 Salvar projeto de vídeo
 Projeto de vídeo do Conver
 projeto
@@ -2366,10 +2638,13 @@ Quadrado (1:1)
 Feed vertical (4:5)
 Cinema (21:9)
 + Importar vídeo…
+Nenhum vídeo ainda.
 Nenhum vídeo ainda. Solte arquivos na janela.
 + Importar imagem…
+Nenhuma imagem ainda.
 Nenhuma imagem ainda. Solte arquivos na janela.
 + Importar som…
+Nenhum som ainda.
 Nenhum som ainda. Solte músicas e gravações na janela.
 Pôr na agulha
 Pôr no fim do vídeo
@@ -2382,8 +2657,10 @@ Entra na agulha, por 3 segundos. Arraste na prévia para mudar de lugar.
 Estilos prontos
 Adicionar com este estilo
 Com um texto escolhido, clique com o botão direito num estilo para aplicar nele.
+Toque para pôr na agulha.
 Clique para pôr na agulha, ou arraste para a linha do tempo.
 Os efeitos mudam o vídeo: ponha um clipe na linha do tempo primeiro.
+Toque para pôr na agulha e ouvir.
 Clique para pôr na agulha e ouvir, ou arraste para a linha do tempo.
 Os efeitos mudam o som do projeto: ponha um vídeo ou um áudio primeiro.
 Clique numa transição: ela entra no corte antes de cada clipe escolhido.
@@ -2420,7 +2697,6 @@ Nenhuma legenda cai nos trechos que ficaram no projeto.
 legendas no projeto.
 As antigas saíram (Ctrl+Z traz de volta).
 legendas • clique no tempo para ir até ela
-Estilo
 Aplicar em todas…
 Meio
 Escreva a legenda
@@ -2452,6 +2728,7 @@ Nenhuma pausa encontrada com esses ajustes.
 ✔ {} pausas cortadas ({} a menos).
 ✔ {n} momentos marcados como regiões.
 ✔ Enquadramento seguindo o rosto.
+Toque em Mídia para trazer vídeos, fotos e músicas
 Solte vídeos, fotos e músicas aqui
 Voltar ao começo (Home)
 Quadro anterior (←)
@@ -2572,11 +2849,11 @@ Ver o projeto inteiro
 Desfazer (Ctrl+Z)
 Refazer (Ctrl+Y)
 Apagar o escolhido (Delete)
+Ímã ligado: a agulha e os clipes grudam em cortes e marcadores (N)
+Ímã desligado (N)
 Aproximar (+)
 Zoom da linha do tempo (roda do mouse)
 Afastar (-)
-Ímã ligado: a agulha e os clipes grudam em cortes e marcadores (N)
-Ímã desligado (N)
 Separe o áudio com a velocidade em 1×.
 ✔ Áudio separado numa faixa de áudio.
 Vídeo (MP4)
@@ -2593,9 +2870,6 @@ Cancelar exportação
 Guarda o projeto como está (abertura, logo, textos, estilo) para começar outros a partir dele.
 Salvar modelo
 {} "{clean}"?
-Escolha outro nome para o modelo.
-✔ Modelo salvo.
-O projeto tem mudanças que não foram salvas. Continuar mesmo assim?
 não foi possível ler o vídeo.
 video
 {}: não tem vídeo nem áudio.
@@ -2627,7 +2901,6 @@ Sem nada marcado, o Conver mostra todos os modelos.
 Continuar
 Algumas ferramentas usam modelos que não vêm no download do Conver. Baixe agora o que vai usar, ou deixe para a primeira vez que abrir a ferramenta: ela avisa o tamanho antes.
 O download continua em segundo plano enquanto você usa o Conver.
-Voltar
 Começar
 Baixar {} e começar
 Começar sem baixar
@@ -2637,6 +2910,7 @@ Mover para baixo
 Mover para cima
 Colar (Ctrl+V)
 Adicionar arquivos
+Toque em + para escolher arquivos
 Solte arquivos aqui ou clique em +
 Selecione os arquivos
 Nenhum arquivo
@@ -2653,6 +2927,7 @@ A faixa de áudio aparece aqui
 {d:.1} dB
 Aguardando o som do microfone…
 ⚠ Quase nenhum som: fale mais perto ou aumente o volume do microfone no Windows.
+⚠ Quase nenhum som: fale mais perto do microfone.
 Um pouco baixo: fale mais perto do microfone.
 ✔ Nível bom.
 Mesma pasta do arquivo original
@@ -2663,3 +2938,16 @@ pasta do arquivo original
 Abrir no editor de vídeo
 Solte para adicionar
 Imagens e vídeos vão para a ferramenta certa
+O ajudante de administrador não respondeu.
+A permissão de administrador foi recusada.
+Parar o serviço {s}
+Ligar o serviço {s}
+Serviço {s}: {}
+Ponto de restauração
+Ligar a tarefa
+Desligar a tarefa
+Registro: {n}
+Compactar {}
+automático
+não encontrada
+não existe

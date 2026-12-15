@@ -14,7 +14,9 @@ TECH = re.compile(
     r"lib(x26|vpx|mp3|opus|vorbis)|scale=|fps=|palettegen|atempo|loudnorm|anullsrc|aresample|crop=|subtitles=|concat=|"
     r"amix|transpose|lutrgb|colorchannelmixer|setsar|overlay=|aformat|dynaudnorm|format=|setparams|:eval|:formant|color=c|volume=0|"
     r"rotation of|rotate  |pts_time|from_le|to_le_bytes|^ tbr|force_style|setpts|PROG\||DONE\||%\(|application/|Software\\\\|SystemFileAssociations|CONVER/|"
-    r"^[A-Z][a-z]+[A-Z]|User Account|kernel32|user32|\.ttc|\.ttf|serde|MultiSelectModel"
+    r"^[A-Z][a-z]+[A-Z]|User Account|kernel32|user32|\.ttc|\.ttf|serde|MultiSelectModel|"
+    # Linux: tipos de arquivo, D-Bus, fontconfig, GStreamer, cron e o .desktop
+    r"^(image|audio|video)/|org\.freedesktop|sans-serif|Desktop Entry|^:style=|^[a-z-]+=(true|false|\d+)$|^\{m\} \{h\}|\)\.replace\(|^\{day:|^DCIM/|^(Movies|Download|Pictures|Music|Documents|Videos)$"
 )
 
 
@@ -57,9 +59,14 @@ INTERNAL = {
     "{}, {BASE_NEGATIVE}", "&H0000E1FF&", "&H00FFB238&", "highpass=f=70,afftdn=nr=18:nf=-30:tn=1", "incrível",
     "blurry, low quality, deformed, bad anatomy, watermark, text, signature", "multipart/form-data; boundary={boundary}",
     "Translate the user's image description to English for an image generator. Reply with only the translation.",
+    "List of", "Page", " size: ", "Regular", "bold italic", "bold oblique", "Response", "Start", "Name: ", "Description: ",
+    "System32", "Desktop", "string:",
+    # aba Otimizar: nomes de serviços, chaves do registro e pastas
+    "SEMgrSvc", "Spooler", "BTAGService", "WSearch", "send to", "Packages", "Run", "Run32", "Bypass", "Temp", "D3DSCache", "Assets",
+    "CMakeCache.txt", "_Total", "memory compression", "Windows", "{name} ({count})", "{project} · {kind}",
 }
 # arquivos que não têm texto de tela: linha de comando/MCP (respondem em JSON e no terminal) e dados
-SKIP_FILES = {"cli.rs", "presets.rs", "search.rs", "captura.rs", "vcompose.rs"}
+SKIP_FILES = {"cli.rs", "presets.rs", "search.rs", "captura.rs", "vcompose.rs", "android.rs"}
 CODE = re.compile(
     r"\bfn |\blet |=>|&\[|\|c\||format!\(|\.push\(|\)\?|<<|/Type|endstream|xref|startxref|%%EOF|\bcm /Im0|starts_with|"
     r"to_string|\{page_id\}|%1|\.\./|^file '|:charenc|log-level|^pt\.\*|^res,|^WIFI:|^\{v:\.|^\{stem\}|"

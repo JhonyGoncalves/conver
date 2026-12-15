@@ -472,7 +472,12 @@ impl BgPage {
             Brush::Objeto => Some("Pinte o que a IA deve apagar e preencher"),
         };
         let mut y = rect.min.y + 10.0;
-        for t in tip.into_iter().map(tr).chain(waiting.then(|| tr("Atualizando a prévia…"))) {
+        // no celular, o modelo é baixado no primeiro uso: a prévia espera por ele
+        let waiting_text = match crate::bgremove::downloading() {
+            Some(f) => format!("{} {:.0}%", tr("Baixando o modelo de recorte…"), f * 100.0),
+            None => tr("Atualizando a prévia…"),
+        };
+        for t in tip.into_iter().map(tr).chain(waiting.then_some(waiting_text)) {
             let g = painter.layout_no_wrap(t, FontId::new(12.0, bold()), Color32::WHITE);
             let b = egui::Rect::from_min_size(egui::pos2(rect.min.x + 10.0, y), g.size() + vec2(16.0, 8.0));
             let b = if widgets::rtl() { widgets::mirror(b, rect) } else { b };

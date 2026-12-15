@@ -6,6 +6,8 @@
 //!    - instalado: o instalador novo roda em modo silencioso (mesma pasta, mesmas opções) e reabre o Conver;
 //!    - portátil: o Conver.exe novo, ainda na pasta temporária, espera este fechar, copia os arquivos por cima
 //!      (sem mexer em `dados\`) e abre o Conver atualizado.
+//!    - Linux: como a portátil, com o `-linux.tar.gz` (o `instalar.sh` põe o Conver em `~/.local/lib/conver`, com
+//!      o `linux.txt` ao lado, e por isso ele pode se trocar sem pedir senha).
 
 use std::path::{Path, PathBuf};
 
@@ -26,7 +28,23 @@ pub fn mode() -> Mode {
     mode_of(&tools::exe_dir())
 }
 
+/// O executável do Conver dentro da pasta dele.
+const APP_EXE: &str = if cfg!(windows) { "Conver.exe" } else { "conver" };
+
+/// O arquivo da release para esta cópia.
+fn asset_suffix(mode: Mode) -> Option<&'static str> {
+    match mode {
+        Mode::Manual => None,
+        _ if !cfg!(windows) => Some("-linux.tar.gz"),
+        Mode::Instalado => Some("-instalador.exe"),
+        Mode::Portatil => Some("-portatil.zip"),
+    }
+}
+
 fn mode_of(dir: &Path) -> Mode {
+    if !cfg!(windows) {
+        return if dir.join("linux.txt").is_file() { Mode::Portatil } else { Mode::Manual };
+    }
     if dir.join("portatil.txt").is_file() {
         Mode::Portatil
     } else if dir.join("unins000.exe").is_file() {
@@ -58,10 +76,8 @@ fn work_dir(version: &str) -> PathBuf {
 
 /// Baixa e confere a atualização (0..1 em `on_progress`).
 pub fn prepare(rel: &Release, mode: Mode, on_progress: &dyn Fn(f32), cancelled: &dyn Fn() -> bool) -> Result<Prepared, String> {
-    let suffix = match mode {
-        Mode::Instalado => "-instalador.exe",
-        Mode::Portatil => "-portatil.zip",
-        Mode::Manual => return Err("esta cópia do Conver não foi instalada pelo instalador nem é a portátil; baixe pelo site.".into()),
+    let Some(suffix) = asset_suffix(mode) else {
+        return Err("esta cópia do Conver não foi instalada pelo instalador nem é a portátil; baixe pelo site.".into());
     };
     let asset = rel.asset(suffix).ok_or("a versão nova não tem o arquivo para esta cópia do Conver; baixe pelo site.")?;
     let sums_asset = rel.asset("-SHA256.txt").ok_or("a versão nova não publicou as somas de verificação; baixe pelo site.")?;
@@ -86,10 +102,10 @@ pub fn prepare(rel: &Release, mode: Mode, on_progress: &dyn Fn(f32), cancelled: 
             // o tar do Windows (10 1803 ou mais novo) abre .zip
             let out = dir.join("extraido");
             std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
-            let tar = PathBuf::from(std::env::var("WINDIR").unwrap_or_else(|_| r"C:\Windows".into())).join(r"System32\tar.exe");
+            let tar = tools::tar();
             let st = tools::command(&tar).arg("-xf").arg(&file).arg("-C").arg(&out).status().map_err(|e| format!("não foi possível extrair a atualização: {e}"))?;
             let folder = out.join("Conver");
-            if !st.success() || !folder.join("Conver.exe").is_file() {
+            if !st.success() || !folder.join(APP_EXE).is_file() {
                 return Err("não foi possível extrair a atualização.".into());
             }
             let _ = std::fs::remove_file(&file);
@@ -111,7 +127,7 @@ pub fn apply(p: &Prepared) -> Result<(), String> {
                 .map_err(|e| format!("não foi possível iniciar o instalador: {e}"))?;
         }
         Mode::Portatil => {
-            tools::spawn_free(std::process::Command::new(p.path.join("Conver.exe")).arg("--aplicar-atualizacao").arg(&p.path).arg(tools::exe_dir()).arg(pid))
+            tools::spawn_free(std::process::Command::new(p.path.join(APP_EXE)).arg("--aplicar-atualizacao").arg(&p.path).arg(tools::exe_dir()).arg(pid))
                 .map_err(|e| format!("não foi possível iniciar a atualização: {e}"))?;
         }
         Mode::Manual => return Err("atualização automática indisponível nesta cópia.".into()),
@@ -120,6 +136,18 @@ pub fn apply(p: &Prepared) -> Result<(), String> {
 }
 
 /// Espera o processo `pid` terminar (no máximo `secs` segundos).
+#[cfg(not(windows))]
+fn wait_pid(pid: u32, secs: u32) {
+    // Linux: o processo existe enquanto houver /proc/<pid>
+    for _ in 0..secs * 10 {
+        if pid == 0 || !std::path::Path::new(&format!("/proc/{pid}")).exists() {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+}
+
+#[cfg(windows)]
 fn wait_pid(pid: u32, secs: u32) {
     use windows::Win32::Foundation::CloseHandle;
     use windows::Win32::System::Threading::{OpenProcess, PROCESS_SYNCHRONIZE, WaitForSingleObject};
@@ -149,6 +177,9 @@ fn copy_over(src: &Path, dst: &Path) -> Result<usize, String> {
             n += copy_over(&s, &d)?;
         } else {
             let mut tries = 0;
+            // Linux: um executável em uso não pode ser reescrito, mas pode ser trocado (o antigo some quando fechar)
+            #[cfg(not(windows))]
+            let _ = std::fs::remove_file(&d);
             loop {
                 match std::fs::copy(&s, &d) {
                     Ok(_) => break,
@@ -176,7 +207,7 @@ pub fn run_apply(args: &[String]) -> i32 {
     match result {
         Ok(_) => {
             if reopen {
-                let _ = std::process::Command::new(dst.join("Conver.exe")).current_dir(&dst).spawn();
+                let _ = std::process::Command::new(dst.join(APP_EXE)).current_dir(&dst).spawn();
             }
             0
         }
@@ -187,7 +218,7 @@ pub fn run_apply(args: &[String]) -> i32 {
                 .set_description(crate::i18n::tr(format!("Não foi possível terminar a atualização: {e}")))
                 .show();
             if reopen {
-                let _ = std::process::Command::new(dst.join("Conver.exe")).current_dir(&dst).spawn();
+                let _ = std::process::Command::new(dst.join(APP_EXE)).current_dir(&dst).spawn();
             }
             1
         }

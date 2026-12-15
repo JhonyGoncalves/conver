@@ -162,7 +162,7 @@ impl EditPage {
             };
             let installed = files.iter().all(crate::ai::is_installed);
             let size: u64 = files.iter().filter(|f| !crate::ai::is_installed(f)).map(|f| f.size).sum();
-            let state = if installed { tr("✔ Pronto neste computador.") } else { tr(format!("Baixado uma vez, na primeira edição ({}).", crate::tools::human_size(size))) };
+            let state = if installed { if crate::widgets::touch() { tr("✔ Pronto neste aparelho.") } else { tr("✔ Pronto neste computador.") } } else { tr(format!("Baixado uma vez, na primeira edição ({}).", crate::tools::human_size(size))) };
             let info = match self.mode {
                 Mode::Instrucao => tr(format!("Usa o modelo de edição {what}; muda só o que você pedir e mantém o resto. Alguns minutos por imagem."))
                     + "  "

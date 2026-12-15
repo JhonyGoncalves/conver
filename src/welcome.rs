@@ -70,8 +70,10 @@ impl Welcome {
         widgets::header(ui, p, "Boas-vindas ao Conver", "Para que você vai usar o Conver? Marque quantas quiser: com isso o Conver sugere os modelos de IA que valem a pena baixar. Nada muda nas ferramentas, todas continuam no menu.");
         ui.add_space(6.0);
         let gap = 10.0;
-        let w = (ui.available_width() - gap) / 2.0;
-        for pair in Purpose::ALL.chunks(2) {
+        // celular em pé: um cartão por linha
+        let cols = if ui.available_width() < 520.0 { 1 } else { 2 };
+        let w = (ui.available_width() - gap * (cols - 1) as f32) / cols as f32;
+        for pair in Purpose::ALL.chunks(cols) {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = gap;
                 // os dois cartões da linha com a mesma altura
@@ -173,23 +175,33 @@ pub fn pack_row(ui: &mut Ui, p: &Palette, pack: Pack, chosen: &mut HashSet<Pack>
                 unpicked.insert(pack);
             }
         }
+        let status = if installed {
+            RichText::new(tr(format!("✔ Baixado • {}", crate::tools::human_size(pack.disk().max(pack.size()))))).color(p.ok)
+        } else if downloads.current() == Some(pack) {
+            RichText::new(tr(format!("Baixando… {:.0}%", downloads.progress() * 100.0))).color(p.text)
+        } else if downloads.queued(pack) {
+            RichText::new(tr("Na fila")).color(p.muted)
+        } else {
+            RichText::new(crate::tools::human_size(pack.size())).color(p.muted)
+        };
+        // numa tela estreita o tamanho vai embaixo da descrição (ao lado, ele passava por cima do texto)
+        let narrow = ui.available_width() < 520.0;
+        let text_w = if narrow { ui.available_width() } else { ui.available_width() - 160.0 };
         widgets::vt(ui, |ui| {
+            ui.set_max_width(text_w.max(120.0));
             ui.spacing_mut().item_spacing.y = 0.0;
-            ui.label(RichText::new(tr(pack.title())).family(bold()).color(p.text));
-            ui.label(RichText::new(tr(pack.used_by())).size(12.5).color(p.muted));
+            ui.add(egui::Label::new(RichText::new(tr(pack.title())).family(bold()).color(p.text)).wrap());
+            ui.add(egui::Label::new(RichText::new(tr(pack.used_by())).size(12.5).color(p.muted)).wrap());
+            if narrow {
+                ui.add_space(2.0);
+                ui.label(status.clone().size(12.5));
+            }
         });
-        ui.with_layout(widgets::back(egui::Align::Center), |ui| {
-            let status = if installed {
-                RichText::new(tr(format!("✔ Baixado • {}", crate::tools::human_size(pack.disk().max(pack.size()))))).color(p.ok)
-            } else if downloads.current() == Some(pack) {
-                RichText::new(tr(format!("Baixando… {:.0}%", downloads.progress() * 100.0))).color(p.text)
-            } else if downloads.queued(pack) {
-                RichText::new(tr("Na fila")).color(p.muted)
-            } else {
-                RichText::new(crate::tools::human_size(pack.size())).color(p.muted)
-            };
-            ui.label(status);
-        });
+        if !narrow {
+            ui.with_layout(widgets::back(egui::Align::Center), |ui| {
+                ui.label(status);
+            });
+        }
     });
 }
 

@@ -138,6 +138,7 @@ pub fn keywords(id: &str) -> &'static str {
         "watch" => "pasta vigiada automatico automatizar monitorar converter automaticamente watch folder auto",
         "rename" => "renomear em lote mudar nome nomes arquivos sequencia rename batch",
         "flows" => "automacao automatizar fluxo fluxos node nodes workflow pipeline encadear sequencia etapas ia inteligencia artificial agente chatgpt claude gpt zapier n8n make lote automation flow",
+        "optimize" => "otimizar otimizacao desempenho performance lento travando ram memoria vram gpu cpu disco monitor gerenciador de tarefas modo foco jogo game limpar espaco cache temporarios shader clean windows servicos telemetria inicializacao debloat",
         "qr" => "qr code qrcode codigo gerador pix wifi link barcode",
         _ => "",
     }

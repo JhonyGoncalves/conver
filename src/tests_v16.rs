@@ -331,6 +331,26 @@ Um teste de legenda narrada.
 }
 
 #[test]
+#[ignore] // usa a voz pt-BR (63 MB, baixada na primeira vez)
+fn piper_native_matches_piper() {
+    // o Piper do Android (o modelo no ONNX Runtime do Conver) contra o piper.exe: mesma voz, mesma duração
+    let v = crate::tts::voice("pt_BR-faber-medium").unwrap();
+    let model = crate::ai::ensure_model(&v.onnx, &|_| {}, &|| false).unwrap();
+    let json = crate::ai::ensure_model(&v.json, &|_| {}, &|| false).unwrap();
+    let text = "Olá! Este é o Conver lendo um texto em voz alta, direto no seu celular. Tudo certo?";
+    println!("{:?}", crate::kokoro::piper_phonemes("pt-br", text).unwrap());
+    let (rate, parts) = crate::piper::speak_lines(&model, &json, &[text], 1.0, 0.25, &|_| {}, &|| false).unwrap();
+    let native = parts[0].len() as f64 / rate as f64;
+    let d = tmp("piper_nativo");
+    let pcm: Vec<i16> = parts[0].iter().map(|x| (x.clamp(-1.0, 1.0) * 32767.0) as i16).collect();
+    crate::translate::write_wav(&d.join("nativo.wav"), &pcm, rate).unwrap();
+    let (_, out) = crate::tts::speak(text, v, 1.0, crate::tts::OutFmt::Wav, &d.join("piper.wav"), &|_| {}, &|| false).unwrap();
+    let exe = crate::video::duration(&out).unwrap();
+    println!("nativo {native:.2}s, piper.exe {exe:.2}s ({})", d.display());
+    assert!((native - exe).abs() < exe * 0.15, "nativo {native:.2}s, piper.exe {exe:.2}s");
+}
+
+#[test]
 #[ignore] // usa o gerador (sd.exe na placa de vídeo) e o modelo de 2,1 GB
 fn image_generate() {
     let d = tmp("gerar_imagem");

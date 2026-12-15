@@ -32,13 +32,21 @@ fn model_dirs() -> Vec<PathBuf> {
 }
 
 pub fn find_model(file: &str) -> Option<PathBuf> {
-    model_dirs().into_iter().map(|d| d.join(file)).find(|p| p.is_file())
+    let found = model_dirs().into_iter().map(|d| d.join(file)).find(|p| p.is_file());
+    // Android: os modelos pequenos que no PC vão na pasta `modelos` vêm dentro do APK e são copiados no primeiro uso
+    #[cfg(target_os = "android")]
+    let found = found.or_else(|| {
+        let dst = tools::app_dir().join("modelos").join(file);
+        let _ = std::fs::create_dir_all(dst.parent()?);
+        crate::android::asset_to(&format!("modelos/{file}"), &dst).then_some(dst)
+    });
+    found
 }
 
 /// Dica sob a ferramenta: o modelo já está no PC ou vai ser baixado no primeiro uso.
 pub fn model_hint(ui: &mut eframe::egui::Ui, p: &crate::theme::Palette, spec: &ModelSpec) {
     if is_installed(spec) {
-        crate::widgets::hint(ui, p, &format!("✔ Modelo {} pronto neste computador.", spec.label));
+        crate::widgets::hint(ui, p, &if crate::widgets::touch() { format!("✔ Modelo {} pronto neste aparelho.", spec.label) } else { format!("✔ Modelo {} pronto neste computador.", spec.label) });
     } else {
         crate::widgets::hint(ui, p, &format!("O modelo {} é baixado uma vez, na primeira vez que você usar (a assinatura é conferida).", spec.label));
     }

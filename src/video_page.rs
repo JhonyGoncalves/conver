@@ -140,7 +140,10 @@ fn parse_clock(s: &str) -> Option<f64> {
 
 
 fn ib(ui: &mut Ui, g: char, tip: &str, on: bool) -> bool {
-    ui.add_enabled(on, egui::Button::image(crate::ico::img(g, 15.0)).min_size(vec2(30.0, 28.0))).on_hover_text(tr(tip)).clicked()
+    // no toque, sem moldura (com a moldura dos botões de toque, a barra virava uma fila de quadrados grandes)
+    let b = egui::Button::image(crate::ico::img(g, if widgets::touch() { 17.0 } else { 15.0 }));
+    let b = if widgets::touch() { b.frame(false).min_size(vec2(34.0, 32.0)) } else { b.min_size(vec2(30.0, 28.0)) };
+    ui.add_enabled(on, b).on_hover_text(tr(tip)).clicked()
 }
 
 fn fmt(t: f64) -> String {
@@ -161,6 +164,13 @@ enum Sel {
     Fx(u64),
     /// O corte antes deste clipe (o botão entre dois clipes).
     Cut(u64),
+}
+
+/// Depois de aceitar descartar as mudanças.
+enum VThen {
+    New(Option<Project>),
+    Open(Vec<PathBuf>),
+    Recover,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -210,6 +220,8 @@ enum Drag {
     Box { t: f64, y: f32 },
     /// Começou num botão: não faz nada.
     Nada,
+    /// Toque: um dedo no vazio da linha do tempo rola (no PC, ali começa o quadro de escolher).
+    Scroll,
 }
 
 /// Palavras de uma mídia (transcrição), guardadas em disco.
@@ -290,6 +302,12 @@ pub struct VideoPage {
     player: Player,
     sel: Sel,
     drawer: Option<Drawer>,
+    /// Celular: o painel de baixo mostra os ajustes do escolhido (em vez da gaveta).
+    phone_insp: bool,
+    /// Toque: o projeto quando o dedo encostou na linha do tempo (um segundo dedo desfaz o que o primeiro começou).
+    touch_start: Option<Project>,
+    /// Pedido de "descartar as mudanças?" esperando a resposta.
+    after_discard: Option<VThen>,
     pps: f64,
     scroll: f64,
     tl_h: f32,
@@ -341,6 +359,8 @@ pub struct VideoPage {
     cap_focus: Option<u64>,
     export: Option<ExportDlg>,
     template_name: Option<String>,
+    /// Modelo esperando a resposta de "substituir?".
+    template_pending: Option<PathBuf>,
     msg: Option<(bool, String)>,
     last_save: std::time::Instant,
     recovery: Option<bool>,
@@ -402,7 +422,11 @@ impl Default for VideoPage {
             saved: Some(Project::default()),
             player: Player::default(),
             sel: Sel::Nada,
-            drawer: Some(Drawer::Midia),
+            drawer: if widgets::compact() { None } else { Some(Drawer::Midia) },
+            phone_insp: false,
+            template_pending: None,
+            touch_start: None,
+            after_discard: None,
             pps: 40.0,
             scroll: 0.0,
             tl_h: 340.0,
@@ -538,7 +562,8 @@ impl VideoPage {
         self.fit = true;
         if let Some(f) = paths.iter().find(|f| crate::tools::ext_lower(f) == EXT) {
             // trocar o projeto com mudanças não salvas só com a confirmação da pessoa
-            if self.dirty() && !ask_discard() {
+            if self.dirty() {
+                self.discard_then(VThen::Open(paths.clone()));
                 return;
             }
             match Project::load(f) {
@@ -710,12 +735,73 @@ impl VideoPage {
         }
     }
 
+    /// Pergunta se pode descartar as mudanças (sem mudanças, não pergunta) e faz `then` no "sim" (`answers`).
+    fn discard_then(&mut self, then: VThen) {
+        self.after_discard = Some(then);
+        crate::picker::confirm_unless(!self.dirty(), "video_descartar", "O projeto tem mudanças que não foram salvas. Continuar mesmo assim?");
+    }
+
+    /// Respostas do seletor de arquivos e das perguntas (no toque, chegam num quadro depois do pedido).
+    fn answers(&mut self) {
+        use crate::picker::{confirmed, got, got_one};
+        if confirmed("video_descartar") {
+            match self.after_discard.take() {
+                Some(VThen::New(from)) => self.new_project(from),
+                Some(VThen::Open(paths)) => {
+                    // a pessoa aceitou perder as mudanças
+                    self.saved = Some(self.p.clone());
+                    self.open(paths);
+                }
+                Some(VThen::Recover) => {
+                    if let Ok(pr) = Project::load(&pending_path()) {
+                        self.new_project(Some(pr));
+                        self.saved = None;
+                        let _ = std::fs::remove_file(pending_path());
+                    }
+                    self.recovery = Some(false);
+                }
+                None => {}
+            }
+        }
+        if let Some(f) = got_one("video_abrir_projeto") {
+            self.discard_then(VThen::Open(vec![f]));
+        }
+        if let Some(files) = got("video_importar") {
+            self.open(files);
+        }
+        if let Some(f) = got_one("video_legendas") {
+            self.load_subs(&f);
+        }
+        if let Some(f) = got_one("video_salvar_legendas") {
+            self.save_subs_to(f);
+        }
+        if let Some(f) = got_one("video_salvar") {
+            self.save_to(f);
+        }
+        if let Some(f) = got_one("video_destino") {
+            if let Some(d) = self.export.as_mut() {
+                d.out = f;
+                d.chosen = true;
+            }
+        }
+        if confirmed("video_substituir_modelo") {
+            if let Some(file) = self.template_pending.take() {
+                match self.p.save(&file) {
+                    Ok(()) => self.say(true, "✔ Modelo salvo."),
+                    Err(e) => self.say(false, format!("✖ {e}")),
+                }
+            }
+        }
+    }
+
     fn save(&mut self, ask: bool) {
-        let path = match (&self.path, ask) {
-            (Some(p), false) => Some(p.clone()),
-            _ => rfd::FileDialog::new().set_title(tr("Salvar projeto de vídeo")).add_filter(tr("Projeto de vídeo do Conver"), &[EXT]).set_file_name(format!("{}.{EXT}", tr("projeto"))).save_file(),
-        };
-        let Some(path) = path else { return };
+        match (&self.path, ask) {
+            (Some(p), false) => self.save_to(p.clone()),
+            _ => crate::picker::Dialog::new("video_salvar").title("Salvar projeto de vídeo").filter("Projeto de vídeo do Conver", &[EXT]).name(format!("{}.{EXT}", tr("projeto"))).save_file(),
+        }
+    }
+
+    fn save_to(&mut self, path: PathBuf) {
         match self.p.save(&path) {
             Ok(()) => {
                 self.path = Some(path);
@@ -775,10 +861,115 @@ impl VideoPage {
         if vmedia::pending() > 0 {
             ctx.request_repaint_after(std::time::Duration::from_millis(300));
         }
+        self.answers();
         self.top_bar(ui, p);
         ui.add_space(6.0);
         let area = ui.available_rect_before_wrap();
         ui.allocate_rect(area, Sense::hover());
+        if widgets::compact() {
+            self.phone_layout(ui, p, area);
+        } else {
+            self.desktop_layout(ui, p, area);
+        }
+        // tocando e mudou a agulha: volta a tocar dali (depois de soltar, se estava arrastando)
+        if self.drag.is_none() && self.player.take_restart() {
+            self.player.play(&self.p);
+        }
+        self.export_modal(&ctx, p);
+        self.template_modal(&ctx, p);
+        if self.player.playing {
+            self.player.gc();
+        }
+    }
+
+    /// Celular: prévia em cima, linha do tempo no meio e a faixa das gavetas embaixo; uma gaveta (ou os ajustes) aberta
+    /// toma o lugar da linha do tempo.
+    fn phone_layout(&mut self, ui: &mut Ui, p: &Palette, area: Rect) {
+        let strip_h = 56.0;
+        let (pw, ph) = (self.p.width.max(1) as f32, self.p.height.max(1) as f32);
+        // a prévia fica com o que sobra depois de uma linha do tempo usável (vídeo vertical ganha mais altura); com uma
+        // gaveta ou os ajustes abertos, ela divide a tela
+        let browsing = self.phone_insp || self.drawer.is_some();
+        let share = if browsing { 0.42 } else if ph > pw { 0.62 } else { 0.5 };
+        let room = (area.height() - strip_h - 12.0 - if browsing { 220.0 } else { 190.0 }).max(160.0);
+        let prev_h = (area.width() * ph / pw + 40.0).min(area.height() * share).min(room).max(160.0);
+        let preview = Rect::from_min_size(area.min, vec2(area.width(), prev_h));
+        let strip = Rect::from_min_max(pos2(area.min.x, area.max.y - strip_h), area.max);
+        let mid = Rect::from_min_max(pos2(area.min.x, preview.max.y + 6.0), pos2(area.max.x, strip.min.y - 6.0));
+        self.preview(ui, p, preview);
+        if self.phone_insp {
+            panel(ui, p, mid);
+            widgets::ws_at(ui, mid.shrink(10.0), |ui| {
+                egui::ScrollArea::vertical().id_salt("video_ajustes").auto_shrink([false, false]).show(ui, |ui| {
+                    ui.set_width(ui.available_width() - 6.0);
+                    self.inspector(ui, p);
+                });
+            });
+        } else if self.drawer.is_some() {
+            panel(ui, p, mid);
+            widgets::ws_at(ui, mid.shrink(10.0), |ui| self.drawer_ui(ui, p));
+        } else {
+            self.timeline(ui, p, mid);
+        }
+        self.phone_strip(ui, p, strip);
+    }
+
+    /// As gavetas numa faixa que rola, e os ajustes fixos na ponta. Tocar no que está aberto volta à linha do tempo.
+    fn phone_strip(&mut self, ui: &mut Ui, p: &Palette, rect: Rect) {
+        panel(ui, p, rect);
+        let rtl = widgets::rtl();
+        let fixed_w = 64.0;
+        let (scroll_r, fixed_r) = if rtl {
+            (Rect::from_min_max(pos2(rect.min.x + fixed_w, rect.min.y), rect.max), Rect::from_min_max(rect.min, pos2(rect.min.x + fixed_w, rect.max.y)))
+        } else {
+            (Rect::from_min_max(rect.min, pos2(rect.max.x - fixed_w, rect.max.y)), Rect::from_min_max(pos2(rect.max.x - fixed_w, rect.min.y), rect.max))
+        };
+        let cell = |ui: &mut Ui, r: Rect, icon: &'static str, name: &str, on: bool| -> bool {
+            if on {
+                ui.painter().rect_filled(r.shrink(3.0), 8, p.accent_soft);
+            }
+            let col = if on { p.accent } else { p.text };
+            crate::ico::text(ui.painter(), r.center() - vec2(0.0, 8.0), Align2::CENTER_CENTER, icon, 18.0, col);
+            let name = tr(name);
+            let wide = ui.painter().layout_no_wrap(name.clone(), FontId::proportional(10.5), p.muted).size().x;
+            let size = (10.5 * (r.width() - 4.0) / wide.max(1.0)).clamp(8.0, 10.5);
+            ui.painter().text(r.center() + vec2(0.0, 13.0), Align2::CENTER_CENTER, name, FontId::proportional(size), if on { p.accent } else { p.muted });
+            ui.interact(r, ui.id().with(("faixa_video", icon)), Sense::click()).clicked()
+        };
+        let mut pick: Option<Drawer> = None;
+        ui.allocate_new_ui(egui::UiBuilder::new().max_rect(scroll_r.shrink2(vec2(4.0, 3.0))), |ui| {
+            let area = egui::ScrollArea::horizontal().id_salt("video_faixa").scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden);
+            let out = area.show(ui, |ui| {
+                ui.with_layout(widgets::fwd(Align::Center), |ui| {
+                    ui.spacing_mut().item_spacing.x = 2.0;
+                    for (d, g, _, short) in DRAWERS {
+                        let (r, _) = ui.allocate_exact_size(vec2(60.0, 50.0), Sense::hover());
+                        if cell(ui, r, g, short, self.drawer == Some(d) && !self.phone_insp) {
+                            pick = Some(d);
+                        }
+                    }
+                });
+            });
+            widgets::scroll_edges(ui, &out, p.card);
+        });
+        let x = if rtl { fixed_r.max.x } else { fixed_r.min.x };
+        ui.painter().line_segment([pos2(x, rect.min.y + 10.0), pos2(x, rect.max.y - 10.0)], Stroke::new(1.0f32, p.border));
+        let r = Rect::from_center_size(fixed_r.center(), vec2(58.0, 50.0));
+        if cell(ui, r, "ajustes", "Ajustes", self.phone_insp) {
+            self.phone_insp = !self.phone_insp;
+        }
+        if let Some(d) = pick {
+            if self.drawer == Some(d) && !self.phone_insp {
+                self.drawer = None;
+            } else {
+                self.drawer = Some(d);
+            }
+            self.phone_insp = false;
+        }
+    }
+
+    fn desktop_layout(&mut self, ui: &mut Ui, p: &Palette, area: Rect) {
+        let ctx = ui.ctx().clone();
         let tl_h = self.tl_h.min(self.tl_content_h).clamp(190.0, (area.height() - 200.0).max(190.0));
         let top = Rect::from_min_max(area.min, pos2(area.max.x, area.max.y - tl_h - 8.0));
         let tl = Rect::from_min_max(pos2(area.min.x, area.max.y - tl_h), area.max);
@@ -821,27 +1012,24 @@ impl VideoPage {
             });
         });
         self.timeline(ui, p, tl);
-        // tocando e mudou a agulha: volta a tocar dali (depois de soltar, se estava arrastando)
-        if self.drag.is_none() && self.player.take_restart() {
-            self.player.play(&self.p);
-        }
-        self.export_modal(&ctx, p);
-        self.template_modal(&ctx, p);
-        if self.player.playing {
-            self.player.gc();
-        }
     }
 
     fn top_bar(&mut self, ui: &mut Ui, p: &Palette) {
+        let phone = widgets::compact();
         ui.horizontal(|ui| {
-            widgets::vt(ui, |ui| {
-                ui.spacing_mut().item_spacing.y = 0.0;
-                ui.label(RichText::new(tr("Editor de vídeo")).family(bold()).size(22.0).color(p.text));
-                let name = self.path.as_ref().map(|f| crate::tools::file_name(f)).unwrap_or_else(|| tr("Sem título"));
-                let mark = if self.dirty() { " •" } else { "" };
-                let info = format!("{name}{mark}   {}×{} • {} • {}", self.p.width, self.p.height, tr(&format!("{} qps", trim_num(self.p.fps))), fmt(self.p.duration()));
-                ui.add(egui::Label::new(RichText::new(info).size(12.5).color(p.muted)).truncate());
-            });
+            if !phone {
+                widgets::vt(ui, |ui| {
+                    ui.spacing_mut().item_spacing.y = 0.0;
+                    ui.label(RichText::new(tr("Editor de vídeo")).family(bold()).size(22.0).color(p.text));
+                    let name = self.path.as_ref().map(|f| crate::tools::file_name(f)).unwrap_or_else(|| tr("Sem título"));
+                    let mark = if self.dirty() { " •" } else { "" };
+                    let info = format!("{name}{mark}   {}×{} • {} • {}", self.p.width, self.p.height, tr(&format!("{} qps", trim_num(self.p.fps))), fmt(self.p.duration()));
+                    ui.add(egui::Label::new(RichText::new(info).size(12.5).color(p.muted)).truncate());
+                });
+            } else {
+                // celular: o formato na ponta (o nome do editor já está na barra de baixo)
+                self.format_menu(ui, p);
+            }
             let mut act = 0u8;
             ui.with_layout(widgets::back(Align::Center), |ui| {
                 let running = self.job.state().running;
@@ -873,43 +1061,36 @@ impl VideoPage {
                 })
                 .response
                 .on_hover_text(tr("Mais ações"));
-                self.format_menu(ui, p);
-                if let Some((ok, text)) = &self.msg {
-                    ui.add(egui::Label::new(RichText::new(tr(text)).size(12.5).color(if *ok { p.ok } else { p.action })).truncate());
+                if !phone {
+                    self.format_menu(ui, p);
+                    if let Some((ok, text)) = &self.msg {
+                        ui.add(egui::Label::new(RichText::new(tr(text)).size(12.5).color(if *ok { p.ok } else { p.action })).truncate());
+                    }
                 }
             });
             match act {
                 1 => self.open_export(),
-                2 => {
-                    if !self.dirty() || ask_discard() {
-                        self.new_project(None);
-                    }
-                }
-                3 => {
-                    if let Some(f) = rfd::FileDialog::new().add_filter(tr("Projeto de vídeo do Conver"), &[EXT]).pick_file() {
-                        if !self.dirty() || ask_discard() {
-                            self.open(vec![f]);
-                        }
-                    }
-                }
+                2 => self.discard_then(VThen::New(None)),
+                3 => crate::picker::Dialog::new("video_abrir_projeto").filter("Projeto de vídeo do Conver", &[EXT]).pick_file(),
                 4 => self.save(false),
                 5 => self.save(true),
                 6 => self.template_name = Some(String::new()),
                 _ => {}
             }
         });
+        if phone {
+            if let Some((ok, text)) = &self.msg {
+                ui.add(egui::Label::new(RichText::new(tr(text)).size(12.5).color(if *ok { p.ok } else { p.action })).truncate());
+            }
+        }
         // trabalho do editor salvo sozinho que não chegou a ser salvo (fica à parte até a pessoa decidir)
         self.take_recovery();
         if self.recovery == Some(true) {
-            ui.horizontal(|ui| {
+            // quebra linha numa tela estreita (numa linha só, passava da borda e empurrava a tela)
+            ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(tr("Há um projeto de vídeo que não foi salvo.")).size(13.0).color(p.text));
-                if ui.link(tr("Recuperar")).clicked() && (!self.dirty() || ask_discard()) {
-                    if let Ok(pr) = Project::load(&pending_path()) {
-                        self.new_project(Some(pr));
-                        self.saved = None;
-                        let _ = std::fs::remove_file(pending_path());
-                    }
-                    self.recovery = Some(false);
+                if ui.link(tr("Recuperar")).clicked() {
+                    self.discard_then(VThen::Recover);
                 }
                 if ui.link(tr("Descartar")).clicked() {
                     let _ = std::fs::remove_file(pending_path());
@@ -1014,14 +1195,12 @@ impl VideoPage {
         self.media_tab = tab;
         ui.add_space(4.0);
         let (label, filter, exts, empty) = match tab {
-            MediaKind::Video => ("+ Importar vídeo…", "Vídeo", vmedia::VIDEO_EXTS, "Nenhum vídeo ainda. Solte arquivos na janela."),
-            MediaKind::Image => ("+ Importar imagem…", "Imagem", vmedia::IMAGE_EXTS, "Nenhuma imagem ainda. Solte arquivos na janela."),
-            MediaKind::Audio => ("+ Importar som…", "Som", vmedia::AUDIO_EXTS, "Nenhum som ainda. Solte músicas e gravações na janela."),
+            MediaKind::Video => ("+ Importar vídeo…", "Vídeo", vmedia::VIDEO_EXTS, if widgets::touch() { "Nenhum vídeo ainda." } else { "Nenhum vídeo ainda. Solte arquivos na janela." }),
+            MediaKind::Image => ("+ Importar imagem…", "Imagem", vmedia::IMAGE_EXTS, if widgets::touch() { "Nenhuma imagem ainda." } else { "Nenhuma imagem ainda. Solte arquivos na janela." }),
+            MediaKind::Audio => ("+ Importar som…", "Som", vmedia::AUDIO_EXTS, if widgets::touch() { "Nenhum som ainda." } else { "Nenhum som ainda. Solte músicas e gravações na janela." }),
         };
         if widgets::secondary(ui, p, label, true) {
-            if let Some(files) = rfd::FileDialog::new().add_filter(tr(filter), exts).pick_files() {
-                self.open(files);
-            }
+            crate::picker::Dialog::new("video_importar").filter(filter, exts).pick_files();
         }
         ui.add_space(6.0);
         let list: Vec<Media> = self.p.media.iter().filter(|m| m.kind == tab).cloned().collect();
@@ -1045,11 +1224,12 @@ impl VideoPage {
     /// vídeo, e os botões aparecem com o mouse em cima.
     fn media_card(&mut self, ui: &mut Ui, p: &Palette, m: &Media, w: f32) {
         let ih = (w * 0.5625).round();
-        let (r, resp) = ui.allocate_exact_size(vec2(w, ih + 20.0), Sense::click_and_drag());
+        let (r, resp) = ui.allocate_exact_size(vec2(w, ih + 20.0), widgets::drag_or_click());
         #[cfg(test)]
         self.cards.insert(m.id, r);
         let img = Rect::from_min_size(r.min, vec2(w, ih));
-        let hot = ui.rect_contains_pointer(r) && !ui.ctx().dragged_id().is_some_and(|d| d != resp.id);
+        // no toque não há "mouse em cima": os botões ficam sempre à vista
+        let hot = widgets::touch() || (ui.rect_contains_pointer(r) && !ui.ctx().dragged_id().is_some_and(|d| d != resp.id));
         // CONVER_VIDEO_BOTOES=1 (captura): o primeiro cartão como se o mouse estivesse nele
         let hot = hot || cfg!(debug_assertions) && std::env::var_os("CONVER_VIDEO_BOTOES").is_some() && self.p.media.first().is_some_and(|x| x.id == m.id);
         let pt = ui.painter_at(r);
@@ -1090,7 +1270,9 @@ impl VideoPage {
         let audio = m.kind == MediaKind::Audio;
         let mut act = 0u8;
         if hot {
-            pt.rect_filled(img, 5, Color32::from_black_alpha(70));
+            if !widgets::touch() {
+                pt.rect_filled(img, 5, Color32::from_black_alpha(70));
+            }
             let mut all = vec![(1u8, "mais", if audio { "Pôr na agulha" } else { "Pôr no fim do vídeo" }), (2, "camada", "Pôr por cima do vídeo, na agulha"), (3, "apagar", "Tirar do projeto (o arquivo continua no computador)")];
             if audio {
                 all.remove(1);
@@ -1328,7 +1510,7 @@ impl VideoPage {
         }
         let ctx = ui.ctx().clone();
         let ready = !self.p.main.is_empty();
-        let hint = if ready { "Clique para pôr na agulha, ou arraste para a linha do tempo." } else { "Os efeitos mudam o vídeo: ponha um clipe na linha do tempo primeiro." };
+        let hint = if ready && widgets::touch() { "Toque para pôr na agulha." } else if ready { "Clique para pôr na agulha, ou arraste para a linha do tempo." } else { "Os efeitos mudam o vídeo: ponha um clipe na linha do tempo primeiro." };
         ui.add(egui::Label::new(RichText::new(tr(hint)).size(12.0).color(p.muted)).wrap());
         // o quadro da agulha; tocando, fica o de antes (as miniaturas não mudam o tempo todo)
         if self.fx_cards.is_none() || !self.player.playing {
@@ -1366,13 +1548,13 @@ impl VideoPage {
                     ui.spacing_mut().item_spacing.x = gap;
                     for &k in row {
                         let tex = texs.entry(k).or_insert_with(|| paint(&ctx, k, None, None)).clone();
-                        let r = ui.add_enabled_ui(ready, |ui| Self::card(ui, p, w, &tex, k.label(), false, Sense::click_and_drag())).inner;
+                        let r = ui.add_enabled_ui(ready, |ui| Self::card(ui, p, w, &tex, k.label(), false, widgets::drag_or_click())).inner;
                         #[cfg(test)]
                         self.fx_rects.insert(k, r.rect);
                         // com o mouse em cima, o efeito anda
                         let id = r.id.with("anda");
                         let since: Option<f64> = ui.data(|d| d.get_temp(id)).flatten();
-                        if r.hovered() {
+                        if r.hovered() && !widgets::touch() {
                             let t0 = since.unwrap_or(time);
                             ui.data_mut(|d| d.insert_temp(id, Some(t0)));
                             let _ = paint(&ctx, k, Some(time - t0), Some(tex));
@@ -1398,7 +1580,7 @@ impl VideoPage {
     /// Efeitos na voz e no áudio: um cartão com ícone para cada um.
     fn sounds_drawer(&mut self, ui: &mut Ui, p: &Palette) {
         let ready = !self.p.main.is_empty() || !self.p.audio.is_empty();
-        let hint = if ready { "Clique para pôr na agulha e ouvir, ou arraste para a linha do tempo." } else { "Os efeitos mudam o som do projeto: ponha um vídeo ou um áudio primeiro." };
+        let hint = if ready && widgets::touch() { "Toque para pôr na agulha e ouvir." } else if ready { "Clique para pôr na agulha e ouvir, ou arraste para a linha do tempo." } else { "Os efeitos mudam o som do projeto: ponha um vídeo ou um áudio primeiro." };
         ui.add(egui::Label::new(RichText::new(tr(hint)).size(12.0).color(p.muted)).wrap());
         let gap = 8.0;
         let w = ((ui.available_width() - gap) / 2.0).floor().max(40.0);
@@ -1410,7 +1592,7 @@ impl VideoPage {
                     ui.spacing_mut().item_spacing.x = gap;
                     for &k in row {
                         let resp = ui.add_enabled_ui(ready, |ui| {
-                            let (r, resp) = ui.allocate_exact_size(vec2(w, 58.0), Sense::click_and_drag());
+                            let (r, resp) = ui.allocate_exact_size(vec2(w, 58.0), widgets::drag_or_click());
                             let hot = resp.hovered();
                             ui.painter().rect_filled(r, 5, p.input);
                             ui.painter().rect_stroke(r, 5, Stroke::new(1.0f32, if hot { p.muted } else { p.border }), StrokeKind::Inside);
@@ -1555,7 +1737,7 @@ impl VideoPage {
                         let r = Self::card(ui, p, w, &tex, k.label(), on, Sense::click());
                         let id = r.id.with("anda");
                         let since: Option<f64> = ui.data(|d| d.get_temp(id)).flatten();
-                        if r.hovered() {
+                        if r.hovered() && !widgets::touch() {
                             let t0 = since.unwrap_or(time);
                             ui.data_mut(|d| d.insert_temp(id, Some(t0)));
                             // para um pouco em cada clipe antes de repetir
@@ -1721,12 +1903,12 @@ impl VideoPage {
             ui.add(egui::Label::new(RichText::new(tr(hint)).size(12.0).color(if tried { p.text } else { p.muted })).wrap());
             ui.add_space(4.0);
             let w = ui.available_width() - 8.0;
-            egui::ComboBox::from_id_salt("modelo_whisper").width(w).selected_text(tr(self.wmodel.label())).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("modelo_whisper").wrap_mode(egui::TextWrapMode::Truncate).width(w).selected_text(tr(self.wmodel.label())).show_ui(ui, |ui| {
                 for m in crate::transcribe::WModel::ALL {
                     ui.selectable_value(&mut self.wmodel, m, tr(m.label()));
                 }
             });
-            egui::ComboBox::from_id_salt("idioma_whisper").width(w).selected_text(tr(crate::transcribe::LANGS[self.wlang].1)).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("idioma_whisper").wrap_mode(egui::TextWrapMode::Truncate).width(w).selected_text(tr(crate::transcribe::LANGS[self.wlang].1)).show_ui(ui, |ui| {
                 for (i, (_, n)) in crate::transcribe::LANGS.iter().enumerate() {
                     ui.selectable_value(&mut self.wlang, i, tr(n));
                 }
@@ -1849,9 +2031,7 @@ impl VideoPage {
                 self.add_caption();
             }
             if widgets::secondary(ui, p, "Carregar…", true) {
-                if let Some(f) = rfd::FileDialog::new().add_filter(tr("Legendas"), &SUBS).pick_file() {
-                    self.load_subs(&f);
-                }
+                crate::picker::Dialog::new("video_legendas").filter("Legendas", &SUBS).pick_file();
             }
             if any && widgets::secondary(ui, p, "Salvar…", true) {
                 self.save_subs();
@@ -1927,14 +2107,16 @@ impl VideoPage {
     }
 
     fn save_subs(&mut self) {
+        let name = self.path.as_ref().and_then(|f| f.file_stem()).map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| tr("Legendas"));
+        crate::picker::Dialog::new("video_salvar_legendas").filter("SRT", &["srt"]).name(format!("{name}.srt")).save_file();
+    }
+
+    fn save_subs_to(&mut self, f: PathBuf) {
         let mut cues: Vec<crate::captions::Cue> = self.p.items.iter().filter(|i| i.name == CAPTION).filter_map(|i| caption_text(i).map(|t| crate::captions::Cue { start: i.start, end: i.end(), text: t.replace('*', ""), words: Vec::new() })).collect();
         cues.sort_by(|a, b| a.start.total_cmp(&b.start));
-        let name = self.path.as_ref().and_then(|f| f.file_stem()).map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| tr("Legendas"));
-        if let Some(f) = rfd::FileDialog::new().add_filter("SRT", &["srt"]).set_file_name(format!("{name}.srt")).save_file() {
-            match std::fs::write(&f, crate::captions::to_srt(&cues)) {
-                Ok(()) => self.say(true, format!("✔ {}", crate::tools::file_name(&f))),
-                Err(e) => self.say(false, format!("✖ {e}")),
-            }
+        match std::fs::write(&f, crate::captions::to_srt(&cues)) {
+            Ok(()) => self.say(true, format!("✔ {}", crate::tools::file_name(&f))),
+            Err(e) => self.say(false, format!("✖ {e}")),
         }
     }
 
@@ -2012,7 +2194,7 @@ impl VideoPage {
         let mut chosen = None;
         ui.horizontal(|ui| {
             ui.label(RichText::new(tr("Estilo")).size(12.0).color(p.muted));
-            egui::ComboBox::from_id_salt("estilo_legendas").selected_text(tr("Aplicar em todas…")).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("estilo_legendas").wrap_mode(egui::TextWrapMode::Truncate).selected_text(tr("Aplicar em todas…")).show_ui(ui, |ui| {
                 for (name, st) in text_presets() {
                     if ui.selectable_label(false, tr(name)).clicked() {
                         chosen = Some(st);
@@ -2711,7 +2893,14 @@ impl VideoPage {
         let resp = ui.interact(area, ui.id().with("previa_video"), Sense::click_and_drag());
         // zoom da vista: roda, em volta do ponteiro; botão do meio ou espaço+arrastar
         // movem a vista; dois cliques num lugar vazio voltam a caber
-        if resp.hovered() {
+        // dois dedos: a pinça vale para onde o gesto começou (a prévia ou a linha do tempo, nunca as duas)
+        let mt = ui.input(|i| i.multi_touch());
+        let mine = mt.is_none_or(|m| area.contains(m.start_pos));
+        if mine && let Some(m) = mt.filter(|_| self.pv_zoom > 1.0) {
+            // com zoom, dois dedos também arrastam a vista
+            self.pv_pan += m.translation_delta;
+        }
+        if resp.hovered() && mine {
             let (scroll, pinch) = ui.input(|i| (i.smooth_scroll_delta.y, i.zoom_delta()));
             let mut f = pinch;
             if scroll.abs() > 0.1 {
@@ -2918,21 +3107,30 @@ impl VideoPage {
             self.crop_bar(ui, p, area);
         }
         if self.p.main.is_empty() && self.p.items.is_empty() {
-            painter.text(fr.center(), Align2::CENTER_CENTER, tr("Solte vídeos, fotos e músicas aqui"), FontId::proportional(16.0), Color32::from_gray(200));
+            let hint = if widgets::touch() { "Toque em Mídia para trazer vídeos, fotos e músicas" } else { "Solte vídeos, fotos e músicas aqui" };
+            // quebra a linha numa prévia estreita (celular)
+            let mut job = egui::text::LayoutJob::simple(tr(hint), FontId::proportional(16.0), Color32::from_gray(200), (fr.width() - 32.0).max(80.0));
+            job.halign = Align::Center;
+            let galley = ui.fonts(|f| f.layout_job(job));
+            painter.galley(pos2(fr.center().x, fr.center().y - galley.size().y / 2.0), galley, Color32::from_gray(200));
         }
         // barra de transporte
         let bar = Rect::from_min_max(pos2(r.min.x, r.max.y - bar_h + 4.0), r.max);
         widgets::ws_at(ui, bar, |ui| {
             ui.horizontal(|ui| {
                 let playing = self.player.playing;
-                if ib(ui, '\u{E892}', "Voltar ao começo (Home)", true) {
+                // celular: sem o "voltar ao começo" e sem o zoom da vista (a pinça faz)
+                let tiny = bar.width() < 440.0;
+                if !tiny && ib(ui, '\u{E892}', "Voltar ao começo (Home)", true) {
                     self.player.seek(0.0);
                 }
                 if ib(ui, '\u{E76B}', "Quadro anterior (←)", true) {
                     self.player.seek(t - 1.0 / self.p.fps as f64);
                 }
                 let g = if playing { '\u{E769}' } else { '\u{E768}' };
-                if ui.add(egui::Button::image(crate::ico::img_c(g, 18.0, p.on_accent)).fill(p.action).min_size(vec2(40.0, 30.0))).on_hover_text(tr("Tocar / pausar (espaço)")).clicked() {
+                let play = egui::Button::image(crate::ico::img_c(g, 18.0, p.on_accent)).fill(p.action);
+                let play = if widgets::touch() { play.corner_radius(16).min_size(vec2(40.0, 32.0)) } else { play.min_size(vec2(40.0, 30.0)) };
+                if ui.add(play).on_hover_text(tr("Tocar / pausar (espaço)")).clicked() {
                     self.toggle_play();
                 }
                 if ib(ui, '\u{E76C}', "Próximo quadro (→)", true) {
@@ -2949,19 +3147,21 @@ impl VideoPage {
                     }
                     // zoom da vista (não muda o vídeo)
                     let z = if self.pv_zoom <= 1.0 { tr("Caber") } else { format!("{:.0}%", self.pv_zoom * 100.0) };
-                    egui::ComboBox::from_id_salt("zoom_vista").width(72.0).selected_text(z).show_ui(ui, |ui| {
-                        for (v, t) in [(1.0f32, tr("Caber")), (1.5, "150%".into()), (2.0, "200%".into()), (3.0, "300%".into()), (5.0, "500%".into())] {
-                            if ui.selectable_label((self.pv_zoom - v).abs() < 0.005, t).clicked() {
-                                self.pv_pan *= v / self.pv_zoom;
-                                self.pv_zoom = v;
-                                if v == 1.0 {
-                                    self.pv_pan = egui::Vec2::ZERO;
+                    if !tiny {
+                        egui::ComboBox::from_id_salt("zoom_vista").wrap_mode(egui::TextWrapMode::Truncate).width(72.0f32.min(ui.available_width() - 4.0)).selected_text(z).show_ui(ui, |ui| {
+                            for (v, t) in [(1.0f32, tr("Caber")), (1.5, "150%".into()), (2.0, "200%".into()), (3.0, "300%".into()), (5.0, "500%".into())] {
+                                if ui.selectable_label((self.pv_zoom - v).abs() < 0.005, t).clicked() {
+                                    self.pv_pan *= v / self.pv_zoom;
+                                    self.pv_zoom = v;
+                                    if v == 1.0 {
+                                        self.pv_pan = egui::Vec2::ZERO;
+                                    }
                                 }
                             }
-                        }
-                    })
-                    .response
-                    .on_hover_text(tr("Zoom da prévia (roda do mouse); não muda o vídeo"));
+                        })
+                        .response
+                        .on_hover_text(tr("Zoom da prévia (roda do mouse); não muda o vídeo"));
+                    }
                     if ib(ui, '\u{E722}', "Abrir este quadro no editor de imagens", !self.p.main.is_empty()) {
                         self.frame_to_photo();
                     }
@@ -3785,7 +3985,7 @@ impl VideoPage {
                     self.snap();
                 }
                 widgets::hint(ui, p, "Palavras entre *asteriscos* saem na cor de destaque.");
-                egui::ComboBox::from_id_salt(("fonte", it.id)).width(ui.available_width() - 8.0).selected_text(font.clone()).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt(("fonte", it.id)).wrap_mode(egui::TextWrapMode::Truncate).width(ui.available_width() - 8.0).selected_text(font.clone()).show_ui(ui, |ui| {
                     for fam in crate::photo::families() {
                         if ui.selectable_label(*font == fam.name, &fam.name).clicked() {
                             *font = fam.name.clone();
@@ -3852,7 +4052,7 @@ impl VideoPage {
         for (label, a) in [("Entrada", &mut it.anim_in), ("Saída", &mut it.anim_out)] {
             ui.horizontal(|ui| {
                 ui.label(tr(label));
-                egui::ComboBox::from_id_salt((label, it.id)).selected_text(tr(a.label())).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt((label, it.id)).wrap_mode(egui::TextWrapMode::Truncate).selected_text(tr(a.label())).show_ui(ui, |ui| {
                     for x in Anim::ALL {
                         ui.selectable_value(a, x, tr(x.label()));
                     }
@@ -3948,7 +4148,7 @@ impl VideoPage {
         };
         let before = b.clone();
         row(ui, "Marcar", &mut |ui| {
-            egui::ComboBox::from_id_salt("batidas_marcar").width((ui.available_width() - 4.0).max(60.0)).selected_text(tr(EVERY.iter().find(|e| e.0 == b.every).map_or("", |e| e.1))).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("batidas_marcar").wrap_mode(egui::TextWrapMode::Truncate).width((ui.available_width() - 4.0).max(60.0)).selected_text(tr(EVERY.iter().find(|e| e.0 == b.every).map_or("", |e| e.1))).show_ui(ui, |ui| {
                 for (v, t) in EVERY {
                     ui.selectable_value(&mut b.every, v, tr(t));
                 }
@@ -4190,7 +4390,7 @@ impl VideoPage {
                     ui.set_min_size(vec2(FX_LABEL, 24.0));
                     ui.add(egui::Label::new(RichText::new(tr(q.label)).color(p.muted)).truncate());
                 });
-                egui::ComboBox::from_id_salt(("ajuste_efeito", q.id)).width((ui.available_width() - 4.0).max(60.0)).selected_text(tr(q.options[v.min(q.options.len() - 1)])).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt(("ajuste_efeito", q.id)).wrap_mode(egui::TextWrapMode::Truncate).width((ui.available_width() - 4.0).max(60.0)).selected_text(tr(q.options[v.min(q.options.len() - 1)])).show_ui(ui, |ui| {
                     for (n, o) in q.options.iter().enumerate() {
                         ui.selectable_value(&mut v, n, tr(o));
                     }
@@ -4256,6 +4456,13 @@ impl VideoPage {
         };
         let audio_rect = |l: u32| Rect::from_min_size(pos2(body.min.x, main_r.max.y + 6.0 + sfx_used as f32 * lane_h + l as f32 * alane_h), vec2(body.width(), alane_h - 4.0));
         let painter = ui.painter_at(Rect::from_min_max(pos2(r.min.x, body.min.y), body.max));
+        // trocar de faixa desliza (camadas, efeitos e sons), em vez de pular
+        let actx = ui.ctx().clone();
+        let slide = |kind: &str, id: u64, r: Rect| -> Rect {
+            let rel = r.min.y - y0;
+            let shown = actx.animate_value_with_time(egui::Id::new(("faixa_y", kind, id)), rel, 0.14);
+            r.translate(vec2(0.0, shown - rel))
+        };
         // ícones das faixas
         let gp = ui.painter_at(Rect::from_min_max(pos2(r.min.x, body.min.y + ruler_h), pos2(body.min.x, body.max.y)));
         for l in 0..item_lanes {
@@ -4279,7 +4486,31 @@ impl VideoPage {
         if self.drag.is_none() {
             self.snapped = None;
         }
-        if resp.hovered() {
+        // toque: o projeto de quando o dedo encostou; com dois dedos, o que o primeiro começou é desfeito e eles
+        // andam no tempo (de lado), nas faixas (para cima e para baixo) e dão zoom (pinça, logo abaixo)
+        if widgets::touch() {
+            let down = ui.input(|i| i.pointer.any_down());
+            if !down {
+                self.touch_start = None;
+            } else if self.touch_start.is_none() && resp.is_pointer_button_down_on() {
+                self.touch_start = Some(self.p.clone());
+            }
+            if let Some(mt) = ui.input(|i| i.multi_touch()).filter(|m| r.contains(m.start_pos)) {
+                if !matches!(self.drag, None | Some(Drag::Nada)) {
+                    if let Some(p0) = self.touch_start.clone() {
+                        self.p = p0;
+                    }
+                }
+                if self.drag.is_some() {
+                    self.drag = Some(Drag::Nada);
+                }
+                self.scroll -= mt.translation_delta.x as f64 / self.pps;
+                self.vscroll = (self.vscroll - mt.translation_delta.y).clamp(0.0, max_v);
+            }
+        }
+        // a pinça que começou na prévia não mexe aqui
+        let pinch_here = ui.input(|i| i.multi_touch()).is_none_or(|m| r.contains(m.start_pos));
+        if resp.hovered() && pinch_here {
             let (scroll, pinch, mods) = ui.input(|i| (i.smooth_scroll_delta, i.zoom_delta(), i.modifiers));
             let x = hover.map(|h| h.x).unwrap_or(body.center().x);
             let at = t_of(x, self);
@@ -4380,7 +4611,7 @@ impl VideoPage {
         }
         // camadas
         for it in &self.p.items {
-            let lr = lane_rect(it.lane);
+            let lr = slide("camada", it.id, lane_rect(it.lane));
             let rr = Rect::from_min_max(pos2(x_of(it.start, self), lr.min.y), pos2(x_of(it.end(), self).max(x_of(it.start, self) + 3.0), lr.max.y));
             if rr.max.x < body.min.x || rr.min.x > body.max.x {
                 continue;
@@ -4414,7 +4645,7 @@ impl VideoPage {
             }
         }
         for e in &self.p.effects {
-            let lr = fx_rect(e.kind.is_sound(), e.lane);
+            let lr = slide("efeito", e.id, fx_rect(e.kind.is_sound(), e.lane));
             let rr = Rect::from_min_max(pos2(x_of(e.start, self), lr.min.y), pos2(x_of(e.end(), self).max(x_of(e.start, self) + 3.0), lr.max.y));
             if rr.max.x < body.min.x || rr.min.x > body.max.x {
                 continue;
@@ -4541,7 +4772,7 @@ impl VideoPage {
         // áudio
         let audio = self.p.audio.clone();
         for a in &audio {
-            let ar = audio_rect(a.lane);
+            let ar = slide("som", a.id, audio_rect(a.lane));
             let rr = Rect::from_min_max(pos2(x_of(a.start, self), ar.min.y), pos2(x_of(a.end(), self), ar.max.y));
             if rr.max.x < body.min.x || rr.min.x > body.max.x {
                 continue;
@@ -4712,6 +4943,8 @@ impl VideoPage {
             } else if ruler.contains(q) {
                 let t = self.needle_to(t, dur);
                 self.player.seek(t);
+            } else if !more && widgets::touch() && hit.is_none() && q.y > marks.max.y && cut_under(q).is_none() && trans_under(q).is_none() {
+                self.drag = Some(Drag::Scroll);
             } else if more || (hit.is_none() && q.y > marks.max.y && cut_under(q).is_none() && trans_under(q).is_none()) {
                 // no vazio (ou em qualquer lugar, com Ctrl ou Shift): um quadro que escolhe o que tocar
                 self.drag_sel = if more { picked } else { Vec::new() };
@@ -4797,6 +5030,11 @@ impl VideoPage {
                         for (x, st) in loose {
                             self.set_start(x, st + d);
                         }
+                    }
+                    Some(Drag::Scroll) => {
+                        let d = resp.drag_delta();
+                        self.scroll = (self.scroll - d.x as f64 / self.pps).clamp(0.0, (dur * 1.05 - visible).max(0.0));
+                        self.vscroll = (self.vscroll - d.y).clamp(0.0, max_v);
                     }
                     Some(Drag::Box { t: t0, y }) => {
                         // encostou na borda: a linha do tempo anda
@@ -5185,8 +5423,11 @@ impl VideoPage {
 
     /// Barra de ferramentas da linha do tempo: só ícones, com o nome e o atalho ao passar o mouse.
     fn timeline_bar(&mut self, ui: &mut Ui, p: &Palette, r: Rect, fit_pps: f64, max_pps: f64) {
+        // estreita (celular): os botões rolam de lado e o zoom fica só na pinça e no "ver tudo"
+        let narrow = r.width() < 600.0;
         widgets::ws_at(ui, r.shrink2(vec2(6.0, 3.0)), |ui| {
-            ui.horizontal_centered(|ui| {
+            let scroll = egui::ScrollArea::horizontal().id_salt("barra_linha_tempo").scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden).enable_scrolling(narrow);
+            scroll.show(ui, |ui| ui.horizontal_centered(|ui| {
                 ui.spacing_mut().item_spacing.x = 2.0;
                 let sep = |ui: &mut Ui| {
                     let (l, _) = ui.allocate_exact_size(vec2(9.0, 18.0), Sense::hover());
@@ -5224,6 +5465,17 @@ impl VideoPage {
                 if crate::ico::button(ui, "marcador", "Marcador na agulha (M)", !self.p.main.is_empty() || !self.p.audio.is_empty()) {
                     self.add_marker();
                 }
+                if narrow {
+                    sep(ui);
+                    if crate::ico::toggle(ui, "ima", if self.magnet { "Ímã ligado: a agulha e os clipes grudam em cortes e marcadores (N)" } else { "Ímã desligado (N)" }, self.magnet, p.accent) {
+                        self.magnet = !self.magnet;
+                    }
+                    if crate::ico::button(ui, "caber", "Ver o projeto inteiro", true) {
+                        self.pps = fit_pps;
+                        self.scroll = 0.0;
+                    }
+                    return;
+                }
                 ui.with_layout(widgets::back(Align::Center), |ui| {
                     let min = fit_pps.min(0.5);
                     if crate::ico::button(ui, "caber", "Ver o projeto inteiro", true) {
@@ -5246,7 +5498,7 @@ impl VideoPage {
                         self.magnet = !self.magnet;
                     }
                 });
-            });
+            }));
         });
     }
 
@@ -5825,7 +6077,7 @@ impl VideoPage {
         let mut keep = true;
         let running = self.job.state().running;
         egui::Modal::new(egui::Id::new("exportar_video")).show(ctx, |ui| {
-            ui.set_width(440.0);
+            ui.set_width(widgets::modal_width(ui.ctx(), 440.0));
             ui.label(RichText::new(tr("Exportar")).family(bold()).size(16.0).color(p.text));
             ui.add_space(6.0);
             let mut kind = d.kind;
@@ -5864,7 +6116,7 @@ impl VideoPage {
                             opts.push((Some(v), name.to_string()));
                         }
                     }
-                    egui::ComboBox::from_id_salt("resolucao_exportar").selected_text(opts.iter().find(|o| o.0 == d.short).map(|o| o.1.clone()).unwrap_or_default()).show_ui(ui, |ui| {
+                    egui::ComboBox::from_id_salt("resolucao_exportar").wrap_mode(egui::TextWrapMode::Truncate).selected_text(opts.iter().find(|o| o.0 == d.short).map(|o| o.1.clone()).unwrap_or_default()).show_ui(ui, |ui| {
                         for (v, name) in &opts {
                             ui.selectable_value(&mut d.short, *v, name);
                         }
@@ -5884,10 +6136,7 @@ impl VideoPage {
                 ui.add(egui::Label::new(RichText::new(crate::tools::file_name(&d.out)).color(p.text)).truncate());
                 if ui.small_button(tr("Mudar…")).clicked() {
                     let ext = d.out.extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_else(|| "mp4".into());
-                    if let Some(f) = rfd::FileDialog::new().set_file_name(crate::tools::file_name(&d.out)).add_filter(ext.to_uppercase(), &[&ext]).save_file() {
-                        d.out = f;
-                        d.chosen = true;
-                    }
+                    crate::picker::Dialog::new("video_destino").name(crate::tools::file_name(&d.out)).filter(&ext.to_uppercase(), &[&ext]).dir(d.out.parent()).save_file();
                 }
             });
             widgets::hint(ui, p, "Pode continuar editando: a exportação aparece na Fila. Trechos sem efeito são copiados sem recodificar.");
@@ -5959,7 +6208,7 @@ impl VideoPage {
         let Some(mut name) = self.template_name.take() else { return };
         let mut keep = true;
         egui::Modal::new(egui::Id::new("modelo_video")).show(ctx, |ui| {
-            ui.set_width(380.0);
+            ui.set_width(widgets::modal_width(ui.ctx(), 380.0));
             ui.label(RichText::new(tr("Salvar como modelo")).family(bold()).size(16.0).color(p.text));
             widgets::hint(ui, p, "Guarda o projeto como está (abertura, logo, textos, estilo) para começar outros a partir dele.");
             let r = ui.add(egui::TextEdit::singleline(&mut name).hint_text(tr("Nome do modelo")).desired_width(f32::INFINITY));
@@ -5971,10 +6220,14 @@ impl VideoPage {
                         let clean: String = name.trim().chars().filter(|c| !"\\/:*?\"<>|".contains(*c)).collect();
                         let _ = std::fs::create_dir_all(templates_dir());
                         let file = templates_dir().join(format!("{clean}.{EXT}"));
-                        let go = !file.exists() || crate::pages::confirm(&format!("{} \"{clean}\"?", tr("Já existe um modelo com esse nome. Substituir")));
-                        match if go { self.p.save(&file) } else { Err(tr("Escolha outro nome para o modelo.")) } {
-                            Ok(()) => self.say(true, "✔ Modelo salvo."),
-                            Err(e) => self.say(false, format!("✖ {e}")),
+                        if file.exists() {
+                            crate::picker::confirm("video_substituir_modelo", &format!("{} \"{clean}\"?", tr("Já existe um modelo com esse nome. Substituir")));
+                            self.template_pending = Some(file);
+                        } else {
+                            match self.p.save(&file) {
+                                Ok(()) => self.say(true, "✔ Modelo salvo."),
+                                Err(e) => self.say(false, format!("✖ {e}")),
+                            }
                         }
                         keep = false;
                     }
@@ -6035,6 +6288,8 @@ impl VideoPage {
             "efeitos_som" => (self.drawer, self.fx_sound) = (Some(Drawer::Efeitos), true),
             "ia" | "automatico" => self.drawer = Some(Drawer::Auto),
             "nenhuma" => self.drawer = None,
+            // celular: os ajustes do escolhido no painel de baixo
+            "ajustes" => (self.drawer, self.phone_insp) = (None, true),
             _ => {}
         }
         // CONVER_VIDEO_RECORTE=1: o clipe 2 com recorte, no modo Recortar
@@ -6210,17 +6465,9 @@ fn text_size(l: &crate::photo::Layer) -> f32 {
     }
 }
 
-fn ask_discard() -> bool {
-    rfd::MessageDialog::new()
-        .set_title(tr("Editor de vídeo"))
-        .set_description(tr("O projeto tem mudanças que não foram salvas. Continuar mesmo assim?"))
-        .set_buttons(rfd::MessageButtons::YesNo)
-        .show()
-        == rfd::MessageDialogResult::Yes
-}
 
 fn dirs_pictures() -> PathBuf {
-    std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Pictures")).unwrap_or_else(crate::tools::exe_dir)
+    Some(crate::tools::user_dir("Pictures")).unwrap_or_else(crate::tools::exe_dir)
 }
 
 /// Põe (ou atualiza) o enquadramento no tempo `local` do clipe: sem pontos, o enquadramento é fixo (um ponto só).

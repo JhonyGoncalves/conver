@@ -271,7 +271,7 @@ impl CaptionsPage {
         });
         egui::CollapsingHeader::new(RichText::new(tr("Mais ajustes")).color(p.text)).id_salt("caps_more").default_open(demo()).show(ui, |ui| {
             row(ui, p, "Fonte:", |ui| {
-                egui::ComboBox::from_id_salt("caps_font").selected_text(st.font.clone()).width(200.0).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt("caps_font").wrap_mode(egui::TextWrapMode::Truncate).selected_text(st.font.clone()).width(200.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                     for f in &self.fonts {
                         ui.selectable_value(&mut st.font, f.to_string(), *f);
                     }
@@ -341,7 +341,10 @@ impl CaptionsPage {
                 }
             }
             if widgets::secondary(ui, p, "Abrir legenda…", file.is_some() && !running) {
-                if let (Some(f), Some(s)) = (file, rfd::FileDialog::new().add_filter("SRT / VTT", &["srt", "vtt"]).pick_file()) {
+                crate::picker::Dialog::new("legendas_abrir").filter("SRT / VTT", &["srt", "vtt"]).dir(file.and_then(|f| f.parent())).pick_file();
+            }
+            {
+                if let (Some(f), Some(s)) = (file, crate::picker::got_one("legendas_abrir")) {
                     match std::fs::read_to_string(&s) {
                         Ok(t) => {
                             let c = captions::parse_subtitle(&t);
@@ -357,13 +360,14 @@ impl CaptionsPage {
             }
             let cues = file.and_then(|f| self.cues.get(f));
             if widgets::secondary(ui, p, "Salvar .srt…", cues.is_some_and(|c| !c.is_empty())) {
-                if let (Some(f), Some(c)) = (file, cues) {
+                if let Some(f) = file {
                     let name = format!("{}.srt", f.file_stem().map(|s| s.to_string_lossy()).unwrap_or_default());
-                    let mut dlg = rfd::FileDialog::new().add_filter("SRT", &["srt"]).set_file_name(name);
-                    if let Some(dir) = f.parent() {
-                        dlg = dlg.set_directory(dir);
-                    }
-                    if let Some(dst) = dlg.save_file() {
+                    crate::picker::Dialog::new("legendas_salvar").filter("SRT", &["srt"]).name(name).dir(f.parent()).save_file();
+                }
+            }
+            {
+                if let Some(c) = cues {
+                    if let Some(dst) = crate::picker::got_one("legendas_salvar") {
                         self.msg = Some(match std::fs::write(&dst, captions::to_srt(c)) {
                             Ok(()) => (true, format!("✔ Salvo: {}", crate::tools::file_name(&dst))),
                             Err(e) => (false, format!("✖ não foi possível salvar: {e}")),
@@ -479,7 +483,7 @@ impl CaptionsPage {
             );
             row(ui, p, "Idioma falado:", |ui| {
                 let mut li = self.lang_index();
-                egui::ComboBox::from_id_salt("caps_lang").selected_text(tr(transcribe::LANGS[li].1)).width(220.0).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt("caps_lang").wrap_mode(egui::TextWrapMode::Truncate).selected_text(tr(transcribe::LANGS[li].1)).width(220.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                     for (i, (_, n)) in transcribe::LANGS.iter().enumerate() {
                         ui.selectable_value(&mut li, i, tr(n));
                     }
@@ -497,9 +501,9 @@ impl CaptionsPage {
         }
         ui.add_space(4.0);
         card(ui, p, |ui| {
-            ui.horizontal_top(|ui| {
+            crate::widgets::side_by_side(ui, |ui| {
                 crate::widgets::vt(ui, |ui| {
-                    ui.set_width((ui.available_width() - 250.0).max(320.0));
+                    ui.set_width(if crate::widgets::compact() { ui.available_width() } else { (ui.available_width() - 250.0).max(320.0) });
                     self.style_controls(ui, p);
                 });
                 ui.add_space(8.0);

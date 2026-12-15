@@ -185,6 +185,17 @@ Se existir `portatil.txt` ao lado do exe, os dados vão para `dados\` em vez de 
   `menu_image_button`), `ico::button`, `ico::labeled`. Ícone novo = entrada em `ICONS` (caminho SVG e as formas `c r F D R G`);
   `glyph_name` só traduz glifos antigos. Não use a fonte de ícones do Windows nem símbolos de texto (× ↔ ▶) como ícone.
   O teste `icons_render_all` desenha todos e salva a folha em `%TEMP%\conver_icones.png`.
+- Otimizar o PC (só Windows; `ui2::offered` esconde fora dele), tela `optimize_page.rs` com abas Monitor, Modo foco, Liberar espaço e
+  Clean Windows (captura: `CONVER_OTIMIZAR=monitor|foco|espaco|clean`). `sysmon.rs`: contadores PDH por `PdhAddEnglishCounterW` (não
+  dependem do idioma), RAM/VRAM/CPU/GPU por programa, amostrador vivo enquanto alguém chama `want`, sessões gravadas em
+  `otimizar/sessoes`. Minimonitor: viewport adiada (`viewports`, chamada a cada quadro em `main.update`). `winsys.rs`: o que pede
+  administrador vai como lista de `Act` para `Conver.exe --otimizar-admin <pedido.json>` (runas), que grava `.resultado.json`;
+  `elevated_hold` fica esperando o arquivo de parada (ou o app morrer) e religa os serviços. `focus.rs`: Modo foco (fecha com WM_CLOSE,
+  "Fechar à força" só por botão, plano de energia, pausa WSearch/wuauserv/UsoSvc, prioridade alta reaplicada a cada 3 s, esvazia a
+  memória em espera); estado em `otimizar/foco.json` para desfazer depois de um fechamento. `cleanwin.rs`: catálogo (`defs`) por nível
+  (`Safe` marcado; `Depends` marcado conforme o que detecta), `PROTECTED` nunca é tocado (Hyper-V, WSL, rede, som, Defender…), backup do
+  estado original em `otimizar/clean_backup.json` e ponto de restauração antes; `reverted` avisa na abertura se o Windows religou algo.
+  `space.rs`: caches, compilações de projetos (`find_builds`), lixeira, instantâneos do emulador e `compact_wsl`. Nada apaga sem `picker::confirm`.
 - `paste.rs`: Ctrl+V e botão Colar. O egui engole o Ctrl+V sem texto (nem `Event::Key` chega), por isso `main::handle_paste` olha a
   tecla com `GetKeyState`. Prints vão para Imagens\Conver\Prints e entram por `add_paths`, como arquivos soltos.
 - `media_extra::adjust_video` (`VideoAdjust`): cor e desfoque do vídeo inteiro por filtros do ffmpeg, com os mesmos intervalos e `Filter` de `image_adjust`; tela em `extras6.rs`, op `video_adjust`.
@@ -243,7 +254,7 @@ Se existir `portatil.txt` ao lado do exe, os dados vão para `dados\` em vez de 
 - Nunca apague o destino antes de terminar: a exportação do editor grava em `<nome>.conver-parcial.<ext>` e só troca no fim, e recusa
   gravar por cima de uma mídia do projeto. JSON de configuração (fluxos, predefinições, projetos de foto) grava `.tmp` + rename.
 - Recuperação dos editores: o `recuperar.cvid` vira `recuperar_pendente.cvid` no primeiro uso, e só some por Recuperar/Descartar.
-  Pergunta de sim/não: `pages::confirm`. Fechar o app com trabalho ou edição sem salvar pergunta antes (`main::close_warning`).
+  Pergunta de sim/não: `picker::confirm`. Fechar o app com trabalho ou edição sem salvar pergunta antes (`main::close_warning`).
 - Emenda de pedaços com o concat do ffmpeg: `-reinit_filter 0` na entrada e todos os pedaços com `-color_range tv` (uma foto JPG
   sai em faixa "pc" e a reconfiguração dos filtros no meio travava o ffmpeg).
 - `extrair.py` extrai todo `tr("…")` literal, mesmo minúsculo e sem acento.
@@ -260,8 +271,9 @@ Se existir `portatil.txt` ao lado do exe, os dados vão para `dados\` em vez de 
    Numeração: atualização pequena (uma configuração, um bug corrigido, um recurso modesto, sem muitas ferramentas
    novas nem mudanças de interface) sobe só o último número (1.2.0 → 1.2.1 → 1.2.2); levas maiores sobem o do
    meio (1.2 → 1.3).
-2. Rodar os testes e o `build.ps1` (Inno Setup 6 em `installer\conver.iss`); conferir o conteúdo do zip.
+2. Rodar os testes e o `build.ps1` (Inno Setup 6 em `installer\conver.iss`); conferir o conteúdo do zip. No WSL, `bash build-linux.sh`
+   e acrescentar a soma do `-linux.tar.gz` ao `-SHA256.txt` (o `updater` do Linux confere por ela).
 3. Commit (mensagem por arquivo, `git commit -F`) e push em `main`.
-4. `gh release create vX.Y.Z dist\Conver-X.Y.Z-instalador.exe dist\Conver-X.Y.Z-portatil.zip dist\Conver-X.Y.Z-SHA256.txt --title "Conver X.Y.Z" --notes-file <notas>`
+4. `gh release create vX.Y.Z dist\Conver-X.Y.Z-instalador.exe dist\Conver-X.Y.Z-portatil.zip dist\Conver-X.Y.Z-linux.tar.gz dist\Conver-X.Y.Z-SHA256.txt --title "Conver X.Y.Z" --notes-file <notas>`
    (`gh` fica em `C:\Program Files\GitHub CLI\gh.exe`).
 5. Componentes de terceiros novos vão para `THIRD-PARTY.md` e `licenses\` (copiados para `Conver\licencas`).

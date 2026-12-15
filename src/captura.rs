@@ -10,6 +10,7 @@
 //! CONVER_ESPERA=300                                        (opcional: quadros de espera por cena; padrão 45)
 //! CONVER_DEMO_AUDIO=1                                      (opcional: o gravador de áudio mostra um som gerado)
 //! CONVER_FOTO_FERRAMENTA=mover|texto|forma|pincel|cortar [+ CONVER_FOTO_DEMO=1]   (opcional: editor com a 1ª imagem de CONVER_ARQUIVOS)
+//! CONVER_FOTO_PAINEL=ajustes|camadas                       (opcional: no celular, o painel de baixo do editor aberto)
 //! CONVER_FOTO_REGUAS=1 / CONVER_FOTO_RECUPERAR=1            (opcional: editor com grade e réguas / aviso de trabalho para recuperar)
 //! CONVER_FOTO_DESTAQUE=1                                    (opcional: o texto de exemplo com uma palavra na cor de destaque)
 //! CONVER_FOTO_ESCREVER=1                                    (opcional: escrevendo no texto de exemplo, com uma palavra escolhida)

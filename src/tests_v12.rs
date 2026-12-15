@@ -32,7 +32,10 @@ pub(crate) fn ctx_call(name: &str, args: serde_json::Value) -> Result<serde_json
 
 /// PDF de 2 páginas "escaneadas" (imagens com texto, sem camada de texto).
 fn scanned_pdf(d: &Path) -> PathBuf {
-    let fonts = PathBuf::from(std::env::var("WINDIR").unwrap()).join("Fonts");
+    // a fonte do sistema vai para a pasta do teste como arial.ttf (o ffmpeg a acha pelo nome relativo)
+    let fonts = d.to_path_buf();
+    let (font, _) = tools::system_font("arial.ttf", "sans-serif").expect("fonte do sistema");
+    std::fs::copy(font, fonts.join("arial.ttf")).unwrap();
     let mut pages = Vec::new();
     for (i, text) in ["Relatorio anual Conver 2026", "Segunda pagina com texto"].iter().enumerate() {
         let out = d.join(format!("pag{i}.jpg"));

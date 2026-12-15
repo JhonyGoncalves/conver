@@ -79,10 +79,17 @@ const NATIVE_FIXES: &[(&str, &str)] = &[("iw", "he"), ("jw", "jv"), ("in", "id")
 /// Nome do idioma na própria língua ("Português (Brasil)", "English", "日本語"), pelo Windows.
 pub fn native_name(code: &str, fallback: &str) -> String {
     let tag = NATIVE_FIXES.iter().find(|(a, _)| *a == code).map(|(_, b)| *b).unwrap_or(code);
+    #[cfg(windows)]
     let name = windows::Globalization::Language::CreateLanguage(&windows::core::HSTRING::from(tag))
         .and_then(|l| l.NativeName())
         .map(|n| n.to_string())
         .unwrap_or_default();
+    // Linux: os nomes dos idiomas da interface do Conver; os outros ficam com o nome que veio
+    #[cfg(not(windows))]
+    let name = {
+        let base = tag.split('-').next().unwrap_or(tag);
+        crate::i18n::LANGS.iter().find(|l| l.code == tag || l.code == base).map(|l| l.name.to_string()).unwrap_or_default()
+    };
     let name = if name.is_empty() || name.eq_ignore_ascii_case(tag) { fallback.to_string() } else { name };
     let mut c = name.chars();
     match c.next() {

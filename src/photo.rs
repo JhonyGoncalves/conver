@@ -65,10 +65,12 @@ impl Adjust {
 
 // i18n: fora
 /// Fonte de quem não escolheu outra.
-pub const DEFAULT_FONT: &str = "Segoe UI";
+pub const DEFAULT_FONT: &str = if cfg!(target_os = "android") { "Roboto" } else { "Segoe UI" };
 /// Para letras que a fonte escolhida não tem (chinês, japonês, coreano, árabe…).
+#[cfg(windows)]
 const FALLBACK_FONTS: &[(&str, u32)] = &[("segoeui.ttf", 0), ("msyh.ttc", 0), ("YuGothM.ttc", 0), ("malgun.ttf", 0), ("arial.ttf", 0), ("seguisym.ttf", 0)];
 const PROJECT_MAGIC: &[u8] = b"CONVER-PROJETO-1\n";
+#[cfg(windows)]
 const FONTS_KEY: &str = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts";
 // i18n: dentro
 
@@ -746,6 +748,7 @@ fn sharpen(img: &mut RgbaImage, amount: f32) {
 
 // ------------------------------------------------------------------ texto
 
+#[cfg(windows)]
 fn font_dir() -> PathBuf {
     std::env::var_os("WINDIR").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows")).join("Fonts")
 }
@@ -769,6 +772,7 @@ pub struct Family {
 }
 
 /// Separa "Arial Bold Italic" em ("Arial", negrito, itálico).
+#[cfg(windows)]
 fn split_style(name: &str) -> (String, bool, bool) {
     let mut words: Vec<&str> = name.split_whitespace().collect();
     let (mut bold, mut italic) = (false, false);
@@ -784,13 +788,12 @@ fn split_style(name: &str) -> (String, bool, bool) {
     (words.join(" "), bold, italic)
 }
 
-/// Todas as fontes instaladas: as do Windows e as do usuário (registro do Windows), agrupadas por família.
-pub fn families() -> &'static [Family] {
-    static LIST: OnceLock<Vec<Family>> = OnceLock::new();
-    LIST.get_or_init(|| {
-        use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
-        let mut faces: Vec<(String, bool, bool, PathBuf)> = Vec::new();
-        for root in [HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER] {
+/// Fontes do registro do Windows (as do sistema e as do usuário): (família, negrito, itálico, arquivo).
+#[cfg(windows)]
+fn installed_faces() -> Vec<(String, bool, bool, PathBuf)> {
+    use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
+    let mut faces: Vec<(String, bool, bool, PathBuf)> = Vec::new();
+    for root in [HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER] {
             let Ok(key) = winreg::RegKey::predef(root).open_subkey(FONTS_KEY) else { continue };
             for (name, _) in key.enum_values().flatten() {
                 let Ok(file) = key.get_value::<String, _>(&name) else { continue };
@@ -807,6 +810,77 @@ pub fn families() -> &'static [Family] {
                 }
             }
         }
+    faces
+}
+
+/// Android: não há fontconfig; as fontes ficam em /system/fonts com o nome "Família-Estilo.ttf"
+/// ("NotoSerif-BoldItalic.ttf" vira "Noto Serif", negrito, itálico).
+#[cfg(target_os = "android")]
+fn installed_faces() -> Vec<(String, bool, bool, PathBuf)> {
+    let Ok(dir) = std::fs::read_dir("/system/fonts") else { return Vec::new() };
+    let mut out = Vec::new();
+    for e in dir.flatten() {
+        let path = e.path();
+        if !matches!(crate::tools::ext_lower(&path).as_str(), "ttf" | "otf") {
+            continue;
+        }
+        let stem = path.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
+        let (fam, style) = stem.split_once('-').unwrap_or((stem.as_str(), "Regular"));
+        // "NotoSansSymbols" → "Noto Sans Symbols"; as subconjuntos ("-Subsetted") e as de emoji ficam de fora
+        // i18n: fora
+        let skip = stem.contains("Subsetted") || stem.contains("Emoji") || fam.starts_with("Noto") && fam.len() > 16;
+        // i18n: dentro
+        if fam.is_empty() || skip {
+            continue;
+        }
+        let mut family = String::new();
+        for (i, c) in fam.chars().enumerate() {
+            if i > 0 && c.is_ascii_uppercase() && !family.ends_with(' ') {
+                family.push(' ');
+            }
+            family.push(c);
+        }
+        let style = style.to_lowercase();
+        let bold = style.contains("bold") || style.contains("black");
+        let italic = style.contains("italic");
+        let plain = ["regular", "medium", "bold", "italic", "bolditalic"].contains(&style.as_str());
+        if plain {
+            out.push((family, bold, italic, path));
+        }
+    }
+    out
+}
+
+/// Fontes do fontconfig (`fc-list`): (família, negrito, itálico, arquivo).
+#[cfg(all(not(windows), not(target_os = "android")))]
+fn installed_faces() -> Vec<(String, bool, bool, PathBuf)> {
+    let Ok(out) = std::process::Command::new("fc-list").args([":", "file", "family", "style"]).output() else { return Vec::new() };
+    // "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf: DejaVu Sans:style=Bold"
+    String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .filter_map(|l| {
+            let (file, rest) = l.split_once(": ")?;
+            let path = PathBuf::from(file);
+            if !matches!(crate::tools::ext_lower(&path).as_str(), "ttf" | "otf" | "ttc") {
+                return None;
+            }
+            let (family, style) = rest.split_once(":style=").unwrap_or((rest, "Regular"));
+            let family = family.split(',').next()?.trim().to_string();
+            let style = style.split(',').next().unwrap_or("").to_lowercase();
+            let bold = style.contains("bold") || style.contains("black") || style.contains("heavy");
+            let italic = style.contains("italic") || style.contains("oblique");
+            // só os pesos comuns: normal e negrito
+            let plain = ["regular", "book", "normal", "roman", "medium", "bold", "italic", "bold italic", "oblique", "bold oblique"].contains(&style.as_str());
+            (plain && !family.is_empty()).then_some((family, bold, italic, path))
+        })
+        .collect()
+}
+
+/// Todas as fontes instaladas: as do Windows e as do usuário (registro do Windows), agrupadas por família.
+pub fn families() -> &'static [Family] {
+    static LIST: OnceLock<Vec<Family>> = OnceLock::new();
+    LIST.get_or_init(|| {
+        let mut faces: Vec<(String, bool, bool, PathBuf)> = installed_faces();
         let mut map: HashMap<String, Family> = HashMap::new();
         // primeiro os não itálicos: o itálico só serve se for o único da família
         faces.sort_by_key(|f| f.2);
@@ -841,15 +915,53 @@ fn family(name: &str) -> Option<&'static Family> {
 
 fn fonts_for(name: &str, bold: bool) -> Vec<&'static FontVec> {
     let mut list = Vec::new();
-    let fam = family(name).or_else(|| family(DEFAULT_FONT)).or_else(|| family("Arial"));
+    // sem a escolhida (um projeto feito no PC aberto no celular), a padrão; no Android, a Roboto
+    // i18n: fora
+    let fam = family(name).or_else(|| family(DEFAULT_FONT)).or_else(|| family("Arial")).or_else(|| family("Roboto")).or_else(|| families().first());
+    // i18n: dentro
     if let Some(f) = fam {
         let chosen = if bold { f.bold.as_ref().unwrap_or(&f.regular) } else { &f.regular };
         if let Some(font) = load_font(chosen, 0).or_else(|| load_font(&f.regular, 0)) {
             list.push(font);
         }
     }
-    list.extend(FALLBACK_FONTS.iter().filter_map(|(f, i)| load_font(&font_dir().join(f), *i)));
+    list.extend(fallback_fonts().iter().filter_map(|(f, i)| load_font(f, *i)));
     list
+}
+
+/// Fontes para as letras que a escolhida não tem (chinês, japonês, coreano, símbolos).
+#[cfg(windows)]
+fn fallback_fonts() -> Vec<(PathBuf, u32)> {
+    FALLBACK_FONTS.iter().map(|(f, i)| (font_dir().join(f), *i)).collect()
+}
+
+/// Android: as do sistema para cada escrita (as mesmas da interface).
+#[cfg(target_os = "android")]
+fn fallback_fonts() -> Vec<(PathBuf, u32)> {
+    ["sans-serif", "sans-serif:lang=zh-cn", "sans-serif:lang=ja", "sans-serif:lang=ko", "sans-serif:lang=ar", "symbols"]
+        .iter()
+        .filter_map(|p| crate::tools::system_font("", p))
+        .collect()
+}
+
+/// Linux: as que o fontconfig escolhe para cada escrita (Noto, DejaVu…).
+#[cfg(all(not(windows), not(target_os = "android")))]
+fn fallback_fonts() -> Vec<(PathBuf, u32)> {
+    static LIST: OnceLock<Vec<(PathBuf, u32)>> = OnceLock::new();
+    LIST.get_or_init(|| {
+        let mut list: Vec<(PathBuf, u32)> = Vec::new();
+        for pattern in ["sans-serif", "sans-serif:lang=zh-cn", "sans-serif:lang=ja", "sans-serif:lang=ko", "sans-serif:lang=ar", "symbol"] {
+            let Ok(out) = std::process::Command::new("fc-match").args(["-f", "%{file}|%{index}", pattern]).output() else { continue };
+            let text = String::from_utf8_lossy(&out.stdout).into_owned();
+            let Some((file, index)) = text.split_once('|') else { continue };
+            let item = (PathBuf::from(file), index.trim().parse().unwrap_or(0));
+            if !file.is_empty() && !list.contains(&item) {
+                list.push(item);
+            }
+        }
+        list
+    })
+    .clone()
 }
 
 fn has_rtl(s: &str) -> bool {

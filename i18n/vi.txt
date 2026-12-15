@@ -1,2659 +1,2953 @@
-1|✔ Mô hình {} đã sẵn sàng trên máy này.
-2|Mô hình {} được tải một lần, khi bạn dùng lần đầu (chữ ký được kiểm tra).
-3|không thể tải {label} ({e}).
-4|Đã hủy.
-5|việc tải đã dừng ({e}).
-6|{label} đã tải không khớp với chữ ký đã công bố; không có gì bị thay đổi. Hãy thử lại.
-7|không tìm thấy onnxruntime.dll (thư mục bin).
-8|không thể tải mô hình: {e}
-9|không lưu được cài đặt AI: {e}
-10|khóa đã lưu bị hỏng; hãy nhập lại.
-11|nhập mô hình AI trong Cài đặt → Trí tuệ nhân tạo.
-12|đặt khóa API trong Cài đặt → Trí tuệ nhân tạo.
-13|AI từ chối khóa (lỗi {code}): {msg}
-14|không tìm thấy mô hình hoặc địa chỉ (lỗi 404): {msg}
-15|địa chỉ này không nhận yêu cầu AI (lỗi 405): hãy kiểm tra đó là địa chỉ API, không phải trang web. {}
-16|đã đạt giới hạn sử dụng AI (lỗi 429): {msg}
-17|lỗi AI {code}: {msg}
-18|không kết nối được AI tại {url}: {e}
-19|phản hồi AI không hợp lệ.
-20|AI không trả về văn bản.
-21|lỗi {} khi lấy danh sách mô hình
-22|có
-23|CLAP — âm thanh (118 MB)
-24|CLAP — văn bản (127 MB)
-25|CLAP — bộ từ vựng (2 MB)
-26|bộ từ vựng không hợp lệ.
-27|không tìm thấy ffmpeg.
-28|tệp không có âm thanh.
-29|lỗi AI: {e}
-30|hãy nhập ít nhất hai lựa chọn.
-31|âm thanh quá ngắn để có nhịp.
-32|không tìm thấy nhịp trong âm thanh này.
-33|Hình ảnh
-34|Xóa nền
-35|Xóa nền ảnh bằng AI, ngay trên PC và không cần mạng.
-36|Chỉ xem
-37|Giữ nguyên
-38|Bỏ đi
-39|Xóa đối tượng
-40|Tô đầy (AI)
-41|Cỡ cọ
-42|Hoàn tác nét cọ cuối
-43|Xóa mọi nét cọ
-44|Xem bản gốc
-45|Bỏ phần tôi đã đánh dấu
-46|Nền mới
-47|Trong suốt
-48|Trắng
-49|Đen
-50|Màu
-51|Làm gì
-52|"Chỉ phần tôi đánh dấu" không xóa nền: chỉ phần bạn tô bằng "Bỏ đi", "Xóa đối tượng" hoặc "Tô đầy (AI)" mới mất.
-53|Xóa nền
-54|Chỉ phần tôi đánh dấu
-55|Tìm đối tượng
-56|Tự động: nền một màu (logo, biểu tượng, hình vẽ) xóa theo màu; ảnh chụp xóa bằng AI.
-57|Tự động
-58|AI (ảnh chụp)
-59|Màu nền
-60|Tách nền
-61|Bình thường
-62|Chi tiết (chậm)
-63|Tải mô hình (224 MB) trong lần đầu.
-64|Tinh chỉnh
-65|Bên trong đối tượng
-66|Với hình vẽ đường viền, "Giữ" lưu các phần tối bên trong; "Bỏ" khoét lỗ, như giữa chữ O. Nếu đường viền có khe hở, hãy tô "Giữ" lên đó để đóng lại.
-67|Viền
-68|Sắc nét
-69|Mềm (tóc, lông)
-70|Độ chính xác
-71|Cao hơn cắt nhiều hơn (chỉ giữ thứ chắc chắn là chủ thể); thấp hơn giữ nhiều hơn (bóng, tóc con).
-72|Chỉnh mép
-73|Số dương làm phần tách dày hơn; số âm làm mỏng hơn.
-74| px
-75|Làm mềm mép
-76|Viền mịn, không "răng cưa"
-77|Về mặc định
-78|"Tô đầy (AI)" tải mô hình LaMa (208 MB) trong lần đầu.
-79|"Xóa đối tượng" tải mô hình SlimSAM trong lần đầu.
-80|không có đánh dấu trên ảnh này.
-81|không thể lưu: {e}
-82|đã xóa nền • giữ lại {kept:.0}% ảnh
-83|Thêm một ảnh để bắt đầu.
-84|Tô phần cần giữ
-85|Tô phần cần bỏ
-86|Bấm vào một đối tượng để xóa
-87|Tô phần AI cần xóa và lấp đầy
-88|Đang cập nhật bản xem trước…
-89|không tìm thấy mô hình xóa nền (thư mục modelos).
-90|Tách nền chi tiết dùng một mô hình AI khác (BiRefNet, 224 MB, tải trong lần đầu). Nó xử lý tóc và tay đang chuyển động tốt hơn nhưng chậm hơn nhiều: khoảng 15 giây mỗi ảnh trên PC thường, so với 1 đến 2 giây khi tách thường.
-91|mô hình trả về kết quả không mong đợi.
-92|Reels
-93|Hộp màu
-94|Mỗi lần một từ
-95|Xuất hiện dần
-96|Cổ điển
-97|Dải tối
-98|tệp không có hình ảnh video.
-99|không tìm thấy giọng nói trong video.
-100|không thể lưu phụ đề: {e}
-101|{} từ • {}
-102|ffmpeg thất bại
-103|Video
-104|Phụ đề trên video của bạn trông như thế này
-105|Đang chuẩn bị…
-106|Nhấp chuột phải để xóa kiểu này.
-107|Hiệu ứng động:
-108|Làm nổi bật từng từ
-109|Hiệu ứng:
-110|Từ có màu
-111|Hộp
-112|Nảy nhẹ
-113|Màu:
-114|Văn bản
-115|Nổi bật
-116|Viền
-117|Vị trí:
-118|Trên
-119|Ở giữa
-120|Dưới
-121|Số từ cùng lúc:
-122|Viết hoa
-123|Thêm tùy chỉnh
-124|Phông chữ:
-125|Đậm
-126|Nghiêng
-127|Kích thước:
-128|Viền:
-129|Bóng:
-130|Dải phía sau:
-131|Ngang:
-132|Dọc:
-133|Lưu kiểu:
-134|tên kiểu
-135|Lưu
-136|Chép lời video
-137|Đang chép lời…
-138|{} từ
-139|Lỗi.
-140|Mở phụ đề…
-141|✖ không tìm thấy câu nào trong tệp.
-142|✔ {} câu
-143|✖ không thể đọc phụ đề: {e}
-144|Lưu .srt…
-145|✔ Đã lưu: {}
-146|✖ không thể lưu: {e}
-147|Thêm một video để bắt đầu.
-148|Chép lời video (hoặc mở phụ đề .srt) để xem và sửa các câu tại đây.
-149|Sửa chữ và thời gian của từng câu. Nhấp vào số để xem câu trong bản xem trước.
-150|Xóa câu
-151|Câu mới sau câu này
-152|{n} câu  •  {words} từ
-153|Phụ đề
-154|Thêm phụ đề cho video bằng Whisper, trên PC của bạn và không cần internet: ghi ngay hoặc xem lại chữ trước, dạng dòng cố định hoặc động từng từ.
-155|✖ không tìm thấy giọng nói trong video.
-156|✔ {} câu. Sửa những gì cần và ghi vào video.
-157|Chế độ:
-158|Xem lại chữ trước
-159|Chép lời video đã chọn và hiển thị các câu để bạn sửa trước khi ghi.
-160|Chép lời và ghi phụ đề vào mọi video trong danh sách, không dừng.
-161|Ngôn ngữ nói:
-162|Mô hình:
-163|Nhấp hoặc kéo trên bản xem trước để đổi vị trí.
-164|Lưu cả phụ đề (.ass)
-165|Ghi vào video
-166|Gắn phụ đề
-167|bộ từ vựng không hợp lệ: {e}
-168|AI không trả về vectơ như mong đợi.
-169|không thể đọc khung hình của video.
-170|không thể mở ảnh: {e}
-171|mục này không có văn bản.
-172|Dropbox
-173|Google Drive
-174|không tìm thấy OneDrive, Google Drive hay Dropbox trên máy này (cài ứng dụng của dịch vụ và đăng nhập).
-175|dịch vụ không xác định.
-176|không tìm thấy thư mục {} trên máy này: hãy cài ứng dụng và đăng nhập tài khoản.
-177|không tạo được {}: {e}
-178|webhook trả lỗi {}: {}
-179|không gọi được webhook: {}
-180|đã gửi {} mục (phản hồi {})
-181|đã gửi {} tệp
-182|đoạn cắt {}: "{}" không hợp lệ (dùng giây hoặc 1:30).
-183|đoạn cắt {}: cần một đối tượng có "start" và "end".
-184|đoạn cắt {}: trường không xác định "{}".
-185|đoạn cắt {}: thiếu "start".
-186|đoạn cắt {}: điểm cuối phải sau điểm đầu.
-187|đoạn cắt {}: "action" phải là "keep" hoặc "remove".
-188|JSON không hợp lệ: {}
-189|trường không xác định "{}".
-190|thiếu danh sách "cuts".
-191|danh sách "cuts" trống.
-192|"output" phải là "together" hoặc "separate".
-193|"precise" phải là true hoặc false.
-194|"mode" phải là "fast", "precise" hoặc "smart".
-195|không đọc được {}: {}
-196|nhận dạng giọng nói không phản hồi: {e}
-197|Đang chuẩn bị mô hình…
-198|Đang tải mô hình… {:.0}%
-199|không có cổng trống cho nhận dạng giọng nói.
-200|không thể khởi động nhận dạng giọng nói: {e}
-201|nhận dạng giọng nói đã đóng khi tải mô hình.
-202|nhận dạng giọng nói khởi động quá lâu.
-203|Đang nghe… cứ nói tự nhiên.
-204|Đã dừng: {e}
-205|Đã dừng.
-206|{size} • {}
-207|không tìm thấy tờ giấy (cả ảnh)
-208|320 kbps
-209|192 kbps
-210|128 kbps
-211|không tìm thấy yt-dlp (lẽ ra phải nằm trong thư mục bin).
-212|không tìm thấy ffmpeg (lẽ ra phải nằm trong thư mục bin).
-213|Tốt nhất
-214|không thể khởi động yt-dlp: {e}
-215|Đang xử lý bằng ffmpeg…
-216|{prefix}Đang tải: {title}   {speed}
-217|video này không có ảnh bìa.
-218|trang này yêu cầu đăng nhập. Trong "Đăng nhập trình duyệt", hãy chọn trình duyệt bạn đã đăng nhập vào trang rồi thử lại.
-219|tải xuống thất bại.
-220|Chỉnh sửa ảnh
-221|Thay đổi ảnh bằng AI trên PC: yêu cầu, tô hoặc tạo biến thể.
-222|Cọ
-223|Cách chỉnh sửa:
-224|Yêu cầu thay đổi
-225|Tô và yêu cầu
-226|Tạo biến thể
-227|Điều cần đổi
-228|vd.: đổi thành đêm có trời sao; thay áo sơ mi màu xanh; xóa người ở nền
-229|Đặt gì vào vùng đã tô
-230|vd.: mũ rơm; cửa sổ; hoa đỏ
-231|Kết quả mong muốn
-232|vd.: cùng cảnh vào mùa thu; phong cách màu nước
-233|Z-Image Turbo (tốt nhất)
-234|SDXL Lightning
-235|Nhanh
-236|Mức thay đổi:
-237|Ít
-238|Vừa
-239|Nhiều
-240|Chất lượng:
-241|Nhanh
-242|Tốt hơn (chậm hơn)
-243|Số lượng:
-244|Ngôn ngữ:
-245|Dịch yêu cầu sang tiếng Anh bằng AI đã cấu hình
-246|FLUX.2 klein 4B
-247|✔ Đã sẵn sàng trên máy này.
-248|Tải một lần, ở lần chỉnh sửa đầu tiên ({}).
-249|Dùng mô hình chỉnh sửa {what}; chỉ đổi điều bạn yêu cầu và giữ phần còn lại. Vài phút mỗi ảnh.
-250|Chỉ vùng đã tô thay đổi; phần còn lại của ảnh giữ nguyên.
-251|Tạo ảnh mới tương tự ảnh gốc: "Ít" giữ gần như tất cả, "Nhiều" thay đổi khá nhiều.
-252|Kết quả
-253|Nhấp để mở
-254|Tiếp tục sửa ảnh này
-255|Chỉnh sửa
-256|Đang dịch yêu cầu…
-257|Yêu cầu bằng tiếng Anh: {t}
-258|Không dịch ({e}); dùng văn bản như hiện có.
-259|Đang chỉnh sửa…
-260|✔ {} ảnh trong {}
-261|Sẵn sàng.
-262|AI đang chỉnh sửa…
-263|Tệp
-264|Đổi tên hàng loạt
-265|Đổi tên nhiều tệp cùng lúc. Kiểm tra tên mới trước khi áp dụng; có thể hoàn tác.
-266|Tên mới
-267|Thêm tệp để xem tên mới.
-268|→ {n}   ({why})
-269|Tên gốc:
-270|để trống = giữ tên hiện tại
-271|Thay văn bản:
-272|tìm
-273|thành
-274|thay bằng
-275|Thêm:
-276|phía trước (tiền tố)
-277|phía sau (hậu tố)
-278|Đánh số:
-279|Đánh số
-280|bắt đầu từ
-281|chữ số
-282|dấu phân cách
-283|Kiểu chữ:
-284|chữ thường
-285|CHỮ HOA
-286|Phần mở rộng (.jpg, .mp4…) luôn được giữ. Tệp được đổi tên trong cùng thư mục.
-287|Sẽ đổi tên {changed} tệp.
-288|Đổi tên
-289|✔ Đã đổi tên {} tệp.
-290|Hoàn tác
-291|Đã khôi phục tên gốc.
-292|Tạo mã QR
-293|Tạo mã QR từ liên kết, văn bản, Wi-Fi hoặc danh bạ và lưu thành ảnh PNG.
-294|Nội dung
-295|https://… hoặc bất kỳ văn bản nào
-296|Dán
-297|Mẫu Wi-Fi
-298|Trong mẫu Wi-Fi, thay NomeDaRede và SenhaDaRede bằng thông tin mạng của bạn.
-299|Màu:
-300|Sửa lỗi:
-301|Thấp
-302|Trung bình
-303|Cao
-304|Mức sửa lỗi cao làm mã dày hơn nhưng vẫn đọc được dù bị bẩn hay nhàu.
-305|Xem trước
-306|Nhập gì đó để tạo
-307|Lưu PNG…
-308|Mã QR
-309|✔ Đã lưu vào {}
-310|Sao chép ảnh
-311|✔ Đã sao chép; dán bằng Ctrl+V.
-312|Lịch sử
-313|Các lần chuyển đổi và tải xuống gần đây trong Conver.
-314|Có, xóa
-315|Hủy
-316|Xóa lịch sử
-317|Chưa có gì ở đây
-318|Các tệp bạn chuyển đổi hoặc tải xuống sẽ hiện trong danh sách này.
-319|{} → {out}
-320|tệp không còn tồn tại
-321|Hiện trong thư mục
-322|Mở
-323|Thêm một tệp PDF để xem các trang.
-324|Kéo các trang để đổi thứ tự. ⟲ ⟳ để xoay và × để xóa.
-325|Hoàn tác tất cả
-326|Xoay tất cả ⟳
-327|{}  •  tr. {page}
-328|Xoay trái
-329|Xoay phải
-330|Xóa trang
-331|{} trang trong PDF mới{}. Bản gốc không bị thay đổi.
-332|, đã xóa {removed}
-333|Gộp PDF
-334|Gộp nhiều PDF thành một, theo thứ tự trong danh sách.
-335|Gộp
-336|Tách PDF
-337|Trích các trang cụ thể (vd: 1-3, 7) hoặc lưu mỗi trang thành một PDF riêng.
-338|Tách
-339|Nén PDF
-340|Làm PDF nhỏ hơn bằng cách nén lại các hình ảnh bên trong (ảnh chụp, trang quét).
-341|Nén
-342|PDF sang hình ảnh
-343|Lưu các trang PDF thành hình ảnh PNG hoặc JPG.
-344|Chuyển đổi
-345|Bảo vệ PDF bằng mật khẩu
-346|Đặt mật khẩu để mở PDF và chọn có cho in hoặc sao chép hay không.
-347|Bảo vệ
-348|Gỡ mật khẩu PDF
-349|Gỡ mật khẩu khỏi PDF của bạn (cần biết mật khẩu hiện tại).
-350|Gỡ mật khẩu
-351|PDF tìm kiếm được (OCR)
-352|Nhận dạng văn bản của PDF quét bằng OCR của Windows: sau đó có thể tìm, chọn và sao chép.
-353|Nhận dạng văn bản
-354|Sắp xếp trang
-355|Đổi thứ tự, xoay và xóa các trang PDF khi xem hình thu nhỏ.
-356|Lưu PDF
-357|Bảng PDF sang Excel
-358|Lấy các bảng trong PDF (cả bản quét) ra bảng tính Excel hoặc CSV, với số liệu sẵn sàng để cộng.
-359|Trích xuất bảng
-360|Tên PDF:
-361|PDF cuối cùng sẽ có {total_pages} trang. Dùng ↑ và ↓ để đổi thứ tự.
-362|Trích trang
-363|Mỗi tệp một trang
-364|Trang:
-365|"10-" = từ trang 10 đến hết
-366|Các trang được lưu vào thư mục <tên PDF>_paginas.
-367|PDF đã chọn có {n} trang.
-368|Mức:
-369|Nhẹ
-370|Mạnh
-371|Nhẹ = gần như không mất chất lượng  •  Mạnh = ảnh tối đa 1200 px, nhỏ hơn nhiều. Văn bản giữ nguyên chất lượng.
-372|Định dạng:
-373|Độ phân giải:
-374|96 dpi (màn hình)
-375|150 dpi
-376|300 dpi (in)
-377|để trống = tất cả  •  vd.: 1-3, 7
-378|Mật khẩu:
-379|chỉ khi PDF có mật khẩu
-380|Hình ảnh được lưu trong thư mục <tên PDF>_imagens.
-381|Nhập lại mật khẩu:
-382|mật khẩu không khớp
-383|Cho phép:
-384|In
-385|Sao chép văn bản
-386|Mật khẩu chủ sở hữu:
-387|mở khóa mọi thứ cho ai biết mật khẩu này
-388|Hãy giữ mật khẩu: không có nó thì không mở được PDF.
-389|Mật khẩu hiện tại:
-390|Chỉ dùng với PDF của bạn hoặc PDF bạn được phép thay đổi.
-391|Lưu dưới dạng:
-392|Excel (.xlsx)
-393|Trích xuất gì:
-394|Chỉ các bảng
-395|Cả trang, theo cột
-396|Mỗi trang được đọc bằng OCR của Windows, nên dùng được cả với PDF quét. Trong Excel, mỗi trang thành một trang tính và các số (1.234,56 hoặc 1,234.56) thành số thật.
-397|Bảng có ô gộp hoặc chữ xuống nhiều dòng có thể cần chỉnh lại trong bảng tính.
-398|Ngôn ngữ văn bản:
-399|Tự động (ngôn ngữ của Windows)
-400|Trang có văn bản:
-401|Bỏ qua
-402|Nhận dạng lại
-403|Giao diện PDF không đổi: văn bản nhận dạng nằm trong một lớp vô hình phía trên các trang.
-404|Không đọc được PDF đã chọn (có thể bị hỏng hoặc được bảo vệ).
-405|{} PDF
-406|{n} trang • {}
-407|Thư mục theo dõi
-408|Chọn một thư mục: mọi thứ được thả vào sẽ tự động chuyển đổi khi Conver đang mở.
-409|Thư mục:
-410|chưa chọn
-411|Chọn…
-412|Thư mục cần theo dõi
-413|Việc cần làm:
-414|Chuyển thành:
-415|Xử lý cả các tệp đã có trong thư mục
-416|Kết quả được lưu vào thư mục con "{}". Tệp gốc không bị thay đổi.
-417|Đang theo dõi…
-418|Bắt đầu theo dõi
-419|Bấm "Hủy" để dừng theo dõi.
-420|tất cả
-421|không bắt buộc
-422|Ghi âm
-423|✔ Đã lưu bản ghi: {}  ({info})
-424|Ghi âm micro (hoặc đầu vào âm thanh khác của máy) thẳng sang MP3, WAV hoặc M4A.
-425|✖ Ghi âm đã dừng: {e}
-426|Micro:
-427|đang tìm micrô…
-428|không tìm thấy đầu vào âm thanh
-429|Làm mới danh sách
-430|WAV (không mất dữ liệu)
-431|Lưu vào:
-432|Thư mục bản ghi
-433|●  Đang ghi
-434|Đang thử micrô (không ghi gì cả)
-435|Sẵn sàng ghi
-436|Rãnh âm của lần ghi gần nhất.
-437|Dùng "Thử micrô" để xem mức âm trước khi ghi.
-438|⚠ Không có âm thanh từ đầu vào này. Hãy dừng và chọn micro khác trong danh sách.
-439|■  Dừng
-440|●  Ghi
-441|Dừng thử
-442|Thử micrô
-443|Nghe
-444|Mẹo: nếu danh sách trống, hãy kiểm tra trong Cài đặt Windows › Quyền riêng tư › Micro rằng ứng dụng được phép dùng micro.
-445|bộ nhớ tạm không có hình ảnh.
-446|Chữ trong ảnh (OCR)
-447|Đọc chữ trong ảnh chụp màn hình, ảnh tài liệu và biển hiệu bằng tính năng nhận dạng có sẵn của Windows, không cần internet.
-448|Văn bản tìm thấy
-449|Lưu .txt
-450|Sao chép
-451|✔ Đã sao chép văn bản.
-452|Bấm "Đọc chữ" để nhận dạng chữ trong ảnh này.
-453|Không tìm thấy chữ trong ảnh này.
-454|Văn bản sẽ hiện ở đây. Bạn có thể sửa trước khi sao chép.
-455|Ảnh chụp màn hình:
-456|Dán ảnh (Ctrl+V)
-457|chụp màn hình bằng Win+Shift+S rồi dán vào đây
-458|Windows chưa cài ngôn ngữ OCR nào. Hãy cài trong Cài đặt › Thời gian và ngôn ngữ › Ngôn ngữ.
-459|Ngôn ngữ khác: Cài đặt Windows › Thời gian và ngôn ngữ › Ngôn ngữ › thêm ngôn ngữ có "Nhận dạng ký tự quang học".
-460|Đọc chữ
-461|[{}/{n}] Đang đọc {name}…
-462|✔ {name}   {lines} dòng
-463|✖ {name}: {e}
-464|Xong: {ok}/{n} ảnh.
-465|Thông tin tệp
-466|Xem chi tiết ảnh, video, âm thanh và PDF: độ phân giải, thời lượng, codec, máy ảnh, vị trí chụp và hơn thế nữa.
-467|Thêm hoặc kéo một tệp vào để xem thông tin.
-468|Sao chép tất cả
-469|✔ Đã sao chép thông tin.
-470|Xem trên bản đồ
-471|⚠ Ảnh này chứa vị trí nơi chụp. Hãy dùng "Xóa siêu dữ liệu" trước khi chia sẻ.
-472|Âm thanh và video
-473|Chép lời / phụ đề
-474|Chuyển lời nói trong âm thanh và video thành văn bản và phụ đề (SRT/VTT) bằng Whisper, trên máy của bạn, không cần internet.
-475|Dịch sang tiếng Anh
-476|Văn bản (.txt)
-477|Phụ đề (.srt)
-478|Phụ đề web (.vtt)
-479|Phụ đề .srt có cùng tên với video: Ghép phụ đề và trình phát tự tìm thấy.
-480|Chép lời
-481|Bài hát
-482|Tách giọng hát và nhạc nền
-483|Bỏ giọng hát khỏi bài hát (karaoke) hoặc tách riêng giọng hát bằng trí tuệ nhân tạo, trên máy của bạn.
-484|Lưu:
-485|MP3 320 kbps
-486|Mất khoảng 15 đến 30 giây cho mỗi phút nhạc, tùy máy tính.
-487|Tách
-488|Chọn một cửa sổ
-489|❚❚  TẠM DỪNG
-490|●  REC
-491|Cửa sổ đang thu nhỏ hoặc đã đóng.
-492|Đang tải xem trước…
-493|Quay màn hình
-494|Ghi toàn màn hình, một màn hình, một cửa sổ hoặc một vùng thành MP4, có hoặc không có micrô.
-495|Quay:
-496|Toàn màn hình
-497|Một màn hình
-498|Một cửa sổ
-499|Một vùng
-500|Khi có nhiều màn hình, "Toàn màn hình" sẽ ghi tất cả cùng lúc. Để chỉ ghi một màn hình, chọn "Một màn hình".
-501|Màn hình:
-502|không tìm thấy màn hình
-503|Màn hình
-504|Cửa sổ:
-505|không tìm thấy cửa sổ
-506|Vùng (px):
-507|Chiều rộng
-508|Chiều cao
-509|Nhẹ (tệp nhỏ hơn)
-510|Độ phân giải tối đa:
-511|Gốc
-512|Khung hình mỗi giây:
-513|Không có âm thanh (đang tìm micrô…)
-514|Không có âm thanh
-515|Tùy chọn:
-516|Hiện con trỏ
-517|Thu nhỏ Conver khi bắt đầu
-518|❚❚  Đã tạm dừng
-519|▶  Tiếp tục
-520|❚❚  Tạm dừng
-521|Xem
-522|Để tạm dừng hoặc dừng, quay lại Conver (nó vẫn ở thanh tác vụ). Các đoạn tạm dừng được ghép thành một MP4.
-523|Cài đặt sẵn
-524|Các thiết lập yêu thích của bạn, dùng được bằng một cú nhấp, từ dòng lệnh hoặc bởi tác nhân AI (MCP).
-525|Chưa có cài đặt sẵn. Hãy tạo cái đầu tiên bên dưới.
-526|Xóa
-527|Đóng biểu mẫu
-528|+ Cài đặt sẵn mới
-529|Khôi phục các cài đặt có sẵn
-530|Tên:
-531|Mô tả:
-532|Công cụ:
-533|Lưu cài đặt sẵn
-534|✔ Đã lưu cài đặt sẵn: {}
-535|Dòng lệnh: conver-cli preset "{}" tệp…
-536|Dùng cài đặt sẵn
-537|Đang dùng: {}
-538|Xong: {} ok, {} lỗi.
-539|Đã lưu vào: {}
-540|chính
-541|Xóa vật thể
-542|Tô lên phần muốn xóa và AI sẽ lấp nền.
-543|✖ không thể mở ảnh: {e}
-544|✔ Xong. Tô thêm để tiếp tục xóa hoặc lưu ảnh.
-545|AI đang lấp đầy…
-546|Tô phần muốn xóa. Con lăn chuột để phóng; phím cách hoặc nút giữa để kéo ảnh.
-547|Lưu ảnh
-548|Trở về bản gốc
-549|Đang xóa…
-550|Văn bản thành giọng nói
-551|Biến văn bản và phụ đề thành lời thuyết minh với giọng tự nhiên, trên PC của bạn và không cần internet.
-552|Xóa hết
-553|Mở tệp…
-554|Văn bản và phụ đề
-555|{n} ký tự  •  ~{} lời nói
-556|Nhập hoặc dán văn bản vào đây (hoặc kéo tệp .txt hay phụ đề .srt vào cửa sổ).
-557|Giọng:
-558|{} (Kokoro)
-559|Tốc độ:
-560|Chậm
-561|Rất nhanh
-562|✔ Giọng đã sẵn sàng trên máy này.
-563|Giọng Kokoro: tự nhiên hơn. Mô hình (92 MB) tải một lần, khi dùng lần đầu (có kiểm tra chữ ký).
-564|Giọng (khoảng 63 MB) được tải một lần, khi bạn dùng lần đầu (chữ ký được kiểm tra).
-565|Tạo lời thuyết minh
-566|Tạo ảnh
-567|Mô tả một bức ảnh và AI sẽ tạo nó trên PC của bạn bằng card đồ họa. Không cần internet và không giới hạn.
-568|Ảnh thể hiện điều gì
-569|vd.: một căn chòi gỗ trong rừng tuyết lúc hoàng hôn, ánh sáng ấm ở cửa sổ
-570|Tải một lần, khi tạo ảnh đầu tiên ({}).
-571|Hiểu tốt nhất yêu cầu dài, bàn tay và khuôn mặt, và viết được chữ trong ảnh. Chậm nhất: vài phút mỗi ảnh (768 px ở chất lượng nhanh, 1024 px ở chất lượng tốt hơn).
-572|Ảnh 1024 px nhiều chi tiết; khoảng 2 phút mỗi ảnh trên card đồ họa phổ thông.
-573|Ảnh 512 px trong vài giây, cho card đồ họa yếu; hay sai bàn tay, khuôn mặt và chữ hơn.
-574|{}  {state}
-575|Tránh:
-576|tùy chọn: những gì không được xuất hiện
-577|Vuông
-578|Dọc
-579|Ngang
-580|Mô hình hiểu yêu cầu tiếng Anh tốt hơn. Khi có AI được cấu hình trong Cài đặt, Conver tự dịch.
-581|Dùng card đồ họa (Vulkan). Trước ảnh đầu tiên cần vài giây để tải mô hình; các mô hình 1024 px cần card 6 GB trở lên.
-582|Tạo
-583|Đang tạo…
-584|Đọc chính tả trực tiếp
-585|Hãy nói và chữ hiện trên màn hình ngay khi bạn nói, nhờ Whisper trên PC của bạn. Để đọc chính tả, phụ đề trực tiếp hoặc ghi chú.
-586|Nhanh (82 MB)
-587|Cân bằng (264 MB, chậm hơn)
-588|Chữ hiện ra trễ 1–2 giây; khi ngừng nói, câu được xác nhận. Không có gì rời khỏi máy tính của bạn.
-589|●  Đang nghe
-590|Đã dừng
-591|●  Bắt đầu đọc
-592|Văn bản đọc chính tả hiện ở đây. Bạn có thể tự do chỉnh sửa.
-593|… {partial}
-594|✔ Đã sao chép.
-595|Đang tải…
-596|không thể đọc trang đầu tiên.
-597|Ảnh, video và PDF
-598|Hình mờ
-599|Logo hoặc chữ của bạn trên nhiều ảnh, video và PDF cùng lúc.
-600|Thêm tệp để xem bản xem trước.
-601|Dấu:
-602|Logo (ảnh)
-603|Logo:
-604|Chọn ảnh…
-605|PNG, JPG, WEBP
-606|PNG nền trong suốt là đẹp nhất.
-607|Chữ:
-608|vd.: © Tên bạn 2026
-609|Chéo, ở giữa
-610|Độ mờ đục:
-611|Lề:
-612|Ảnh và PDF giữ nguyên chất lượng; video được mã hóa lại có dấu (âm thanh được sao chép).
-613|Áp dụng
-614|Ảnh và video
-615|Làm mờ khuôn mặt
-616|Tìm và che khuôn mặt trong ảnh và video, ngay trên PC.
-617|Thêm ảnh hoặc video để xem bản xem trước.
-618|Che bằng:
-619|Làm mờ
-620|Điểm ảnh
-621|Dải đen
-622|Độ nhạy:
-623|Nhạy hơn sẽ tìm được mặt nhỏ, nghiêng hoặc trong tối, nhưng có thể đánh dấu nhầm thứ không phải mặt.
-624|{n} khuôn mặt trong bản xem trước
-625|Video được phân tích từng khung hình (âm thanh được sao chép); video 1 phút 1080p mất khoảng 1–2 phút.
-626|Che khuôn mặt
-627|Màu sắc và làm mờ
-628|Chuyển video sang đen trắng, làm mờ hoặc đổi màu bằng cách chỉnh độ sáng, độ tương phản và độ bão hòa.
-629|Độ sáng:
-630|Độ tương phản:
-631|Độ bão hòa:
-632|Đặt lại
-633|Bộ lọc:
-634|Làm mờ:
-635|Khung hình xem trước:
-636|Âm thanh của video giữ nguyên. Để chỉ đổi một phần, hãy cắt phần đó trước.
-637|Thêm video để xem trước.
-638|Áp dụng điều chỉnh
-639|Phụ đề, video và âm thanh
-640|Dịch và lồng tiếng
-641|Dịch phụ đề sang ngôn ngữ khác và, nếu muốn, lồng tiếng video bằng giọng tự nhiên, tất cả trên PC của bạn và không cần internet.
-642|Dịch sang:
-643|Không dịch (chỉ lồng tiếng)
-644|Lồng tiếng:
-645|Tạo lời nói bằng giọng tự nhiên
-646|Chưa có giọng để lồng tiếng cho ngôn ngữ này; phụ đề đã dịch vẫn được lưu bình thường.
-647|Âm thanh gốc:
-648|Mỗi câu vào đúng thời điểm của phụ đề; nếu không vừa, câu sẽ được tăng tốc (tối đa 1,5×). Video cùng tên với phụ đề sẽ được lồng tiếng; không có video thì tạo MP3.
-649|Video và âm thanh không có phụ đề sẽ được chép lời trước (Whisper). Bản dịch do một AI cục bộ nhỏ thực hiện: hãy kiểm tra tên riêng và thuật ngữ.
-650|Dịch
-651|Ảnh tài liệu
-652|Quét tài liệu
-653|Ảnh chụp tờ giấy thành tài liệu thẳng và sạch, dạng PDF hoặc ảnh.
-654|Thêm ảnh tài liệu để xem bản xem trước.
-655|Làm sạch:
-656|Tài liệu (đen trắng)
-657|Thang xám
-658|Cắt:
-659|Tìm tờ giấy và làm thẳng
-660|Cả ảnh
-661|PDF (tất cả trong một tệp)
-662|Mỗi ảnh một trang, theo thứ tự danh sách (dùng ↑ và ↓ để đổi).
-663|Hiệu quả nhất khi cả tờ giấy nằm trong ảnh, trên bàn tối màu hơn giấy.
-664|⚠ Không tìm thấy tờ giấy trong ảnh này: ảnh chỉ được làm sạch, không cắt.
-665|Quét
-666|{n} trang
-667|không có
-668|Dọc tự động
-669|Chuyển video ngang thành dọc cho Reels, Shorts và TikTok, bám theo khuôn mặt người nói thay vì luôn cắt phần giữa.
-670|9:16 (Reels, Shorts, TikTok)
-671|4:5 (bảng tin)
-672|Bám theo:
-673|Mềm
-674|Máy quay đứng yên khi khuôn mặt ở giữa và bám theo khi nó ra ngoài; khi chuyển cảnh thì nhảy thẳng. Không có mặt thì giữ ở giữa. Xuất rộng 1080 px, giữ âm thanh gốc.
-675|Làm dọc
-676|Video và âm thanh
-677|Khoảnh khắc hay nhất
-678|AI nghe video dài (podcast, livestream, bài giảng) và chọn các đoạn mạnh nhất để làm clip, mỗi đoạn có một tiêu đề.
-679|Bao nhiêu khoảnh khắc:
-680|Độ dài mỗi đoạn:
-681|AI chọn:
-682|Cục bộ (không cần mạng)
-683|AI trong Cài đặt
-684|Sau đó:
-685|Chỉ gợi ý (xem lại trong Cắt đoạn)
-686|Cắt luôn
-687|Lời nói được chép bằng Whisper và đọc theo từng phần ~10 phút. Các khoảnh khắc lưu vào <video>.cortes.json cạnh video: mở video trong Cắt đoạn để xem và chỉnh từng đoạn trên dòng thời gian. AI cục bộ (1,3 GB) và Whisper được tải về ở lần dùng đầu.
-688|Tìm khoảnh khắc
-689|Phục hồi ảnh
-690|Phục hồi khuôn mặt mờ hoặc hỏng trong ảnh cũ, bằng AI trên PC.
-691|Thêm ảnh để xem trước.
-692|Mức độ:
-693|Phần còn lại của ảnh:
-694|Phóng to 2× (nét hơn)
-695|Giữ kích thước
-696|Khuôn mặt đi qua GFPGAN (340 MB) và phần còn lại có thể phóng to bằng Real-ESRGAN. Tốt nhất với mặt nhìn thẳng. Lưu dạng PNG với hậu tố _restaurada.
-697|Phục hồi
-698|Tô màu ảnh
-699|Tô màu ảnh đen trắng bằng AI, trên máy bạn và không cần mạng.
-700|AI (DDColor, 206 MB) chọn màu; độ sáng và chi tiết vẫn là của ảnh gốc, ở độ phân giải đầy đủ. Cũng dùng được với ảnh màu (màu được làm lại).
-701|Tô màu
-702|Biểu tượng và favicon
-703|Biểu tượng .ico đủ mọi kích thước, hoặc bộ biểu tượng cho trang web.
-704|Thêm ảnh để xem trước.
-705|Tạo:
-706|Biểu tượng .ico (Windows)
-707|Bộ cho trang web
-708|Ảnh không vuông:
-709|Vừa cả ảnh
-710|Cắt phần giữa
-711|Trông thế nào:
-712|Một thư mục gồm favicon.ico, PNG từ 16 đến 512 px, biểu tượng Apple, site.webmanifest và các dòng để dán vào <head> của trang.
-713|Một .ico gồm 16, 24, 32, 48, 64, 128 và 256 px cho lối tắt, thư mục và chương trình. Dùng ảnh tối thiểu 256 px.
-714|Tạo biểu tượng
-716|{} khuôn mặt
-717|không thể khởi động ffmpeg: {e}
-718|khung hình không hợp lệ
-719|ffmpeg đã ngừng nhận khung hình.
-720|ffmpeg lỗi: {}
-721|không có khung hình
-722|{n} khung hình • tối đa {most} khuôn mặt mỗi khung
-723|luồng có vòng lặp (một nút quay lại nút trước).
-724|luồng cần có tên.
-725|có hai nút cùng id {}.
-726|nút {}: loại không xác định "{}" (xem flow_node_types).
-727|liên kết {} → {}: nút {} không có đầu ra "{}" (có: {}).
-728|liên kết {} → {}: nút {} không nhận đầu vào.
-729|liên kết {} → {}: nút không tồn tại.
-730|HÌNH ẢNH
-731|VIDEO
-732|ÂM THANH
-733|TẢI XUỐNG
-734|CÔNG CỤ
-735|Tệp đầu vào
-736|Lưu vào thư mục
-737|AI: chỉ dẫn
-738|AI: đánh giá
-739|Lọc tệp
-740|AI cục bộ: phân loại
-741|Đổi tên theo mẫu
-742|Điều kiện
-743|Gọi webhook
-744|Gửi lên đám mây
-745|luồng "{}" đã tồn tại và dùng cùng tệp. Hãy chọn tên khác.
-746|không lưu được luồng: {e}
-747|không tìm thấy luồng: {name}
-748|không tạo được thư mục làm việc: {e}
-749|luồng trống.
-750|không có gì đến
-751|▶ {title}
-752|{n} mục
-753|✔ {title}: {note}
-754|✖ {title}: {e}
-755|không có tệp đầu vào (thêm tệp vào nút hoặc truyền "files").
-756|{n} tệp
-757|văn bản trống.
-758|{} có, {} không
-759|nhập giá trị để so sánh.
-760|hãy viết ít nhất hai lựa chọn.
-761|{n} đã lưu vào {}
-762|không có gì để gửi
-763|{} tệp trong {}
-764|nhập địa chỉ webhook.
-765|viết chỉ dẫn cho AI.
-766|   AI: {label}
-767|{label}: {e}
-768|{n} câu trả lời
-769|viết tiêu chí đánh giá.
-770|   {} {}: {reason}
-771|loại không xác định: {other}
-772|công cụ không xác định: {name}
-773|không có tệp nào đến nút này.
-774|{} mục, {failed} lỗi
-775|{} mục
-776|ĐẦU VÀO VÀ ĐẦU RA
-777|Thêm một nút "Tệp đầu vào" để nhận tệp.
-778|Luồng đã bị thay đổi từ bên ngoài (MCP hoặc chương trình khác) và đã được tải lại.
-779|Luồng mới
-780|Tự động hóa
-781|Đã có luồng với tên này.
-782|+ Mới
-783|Nhân bản
-784|bản sao
-785|Xuất
-786|Luồng Conver
-787|✔ Đã xuất: {}
-788|Nhập
-789|✔ Đã nhập: {name}
-790|Bấm lần nữa để xóa
-791|Xóa
-792|🔍  Tìm nút…
-793|kéo tệp vào đây
-794|{k} tệp hoặc thư mục
-795|(trống)
-796|viết chỉ dẫn
-797|viết tiêu chí
-798|viết các lựa chọn
-799|{n} lựa chọn
-800|độ tin cậy tối thiểu {min:.0}%
-801|Tài liệu\Conver
-802|dán địa chỉ
-803|{what}: {}
-804|{what} {op} {v}
-805|cho qua tất cả
-806|cài đặt mặc định
-807|Tạo luồng bằng "+ Mới".
-808|đang chạy…
-809|Xóa
-810|Nút này không nhận đầu vào.
-811|Liên kết đó sẽ tạo vòng lặp.
-812|+  Thêm nút
-813|Vừa khung
-814|Hiện toàn bộ luồng
-815|Phóng to
-816|Thu nhỏ
-817|Thêm nút bằng nút "+ Thêm nút".
-818|Kéo từ chấm bên phải của một nút đến nút khác để nối chúng.
-819|Liên kết
-820|không
-821|không chắc
-822|Xóa liên kết
-823|Mẹo: phím Delete cũng xóa.
-824|Luồng
-825|Mô tả
-826|Tự chạy
-827|Khi có tệp mới trong một thư mục
-828|Đổi
-829|Hoạt động khi Conver đang mở (có thể thu nhỏ). Những gì đã có sẵn trong thư mục không tính.
-830|Vào một giờ
-831|HH:MM, ví dụ 08:30
-832|CN
-833|T2
-834|T3
-835|T4
-836|T5
-837|T6
-838|T7
-839|Dùng Trình lập lịch tác vụ của Windows: chạy cả khi Conver đã đóng. Không chọn ngày nào thì chạy mỗi ngày.
-840|Báo khi xong (thông báo Windows)
-841|Cách hoạt động
-842|1. Thêm nút bằng nút "+ Thêm nút" (công cụ, AI, bộ lọc).
-843|2. Kéo từ chấm bên phải của một nút đến nút khác để nối: kết quả của nút này chuyển sang nút kế tiếp.
-844|3. Bấm vào nút để điều chỉnh; kéo tệp vào cửa sổ để đưa vào đầu vào.
-845|4. Bấm Chạy luồng.
-846|Các nút AI dùng API đặt trong Cài đặt. Các tác tử AI cũng có thể tạo và chạy luồng qua MCP (flow_save, flow_run).
-847|⚠ AI: {e}
-848|Thiết lập AI
-849|Loại không xác định: {}
-850|Tên trên bảng
-851|Thư mục đích
-852|Tài liệu\Conver\<luồng>
-853|Trong văn bản, {text} thành văn bản đến và {file} thành tên tệp.
-854|Xóa nút
-855|Tệp và thư mục
-856|Chưa có: kéo tệp vào cửa sổ hoặc dùng các nút bên dưới.
-857|Xóa khỏi danh sách
-858|+ Tệp…
-859|+ Thư mục…
-860|Từ dòng lệnh hoặc MCP, các tệp truyền cho flow_run sẽ thay thế các tệp này.
-861|▶  Chạy luồng
-862|Đang chạy “{}”…
-863|Xong, {failed} nút bị lỗi.
-864|Xong: {n} kết quả.
-865|Kết quả lần chạy gần nhất
-866|Nút này không chạy trong lần chạy gần nhất.
-867|Không có gì đến nút này.
-868|{name} ({})
-869|và {} mục nữa
-870|Không có gì ra khỏi nút này.
-871|Hiện tệp
-872|Các lần chạy gần đây
-873|Luồng chưa được chạy lần nào.
-874|{when}  •  {secs:.0} s
-875|{outs} kết quả
-876|{outs} kết quả, {bad_nodes} nút lỗi
-877|{outs} kết quả, {} tệp lỗi
-878|Thư mục
-879|Chạy lại phần lỗi
-880|(mặc định)
-881|(tự động)
-882|mỗi dòng một mục
-883|Ảnh
-884|Âm thanh
-885|Video
-886|Phụ đề
-887|Tệp cắt
-888|#ffffff
-889|Mục đầu tiên trong danh sách
-890|Không có micro
-891|tệp này không phải luồng Conver.
-892|Luồng đã nhập
-893|luồng dùng một nút mà Conver này không có: {} (hãy cập nhật Conver).
-894|Hoạt hình (từng từ)
-895|Màu hộp
-896|Độ mờ đục của hộp (%)
-897|Bao nhiêu
-898|Khử cả tiếng ồn
-899|Lồng tiếng
-900|Hiệu ứng
-901|Phông chữ
-902|Cỡ chữ
-903|Màu nổi bật
-904|Giữ tệp .ass
-905|Âm lượng cuối
-906|Lề (%)
-907|Mặt nạ
-908|Tránh
-909|Độ mờ đục (%)
-910|Thứ tự trang
-911|Âm thanh gốc (%)
-912|Màu viền
-913|Kiểu có sẵn
-914|Vùng
-915|Seed
-916|Độ nhạy
-917|Đổ bóng
-918|Định dạng
-919|Chia vào thư mục
-920|Tốc độ
-921|Cường độ
-922|Che bằng
-923|Tệp phụ đề
-924|Màu chữ
-925|Dịch sang
-926|Dịch yêu cầu sang tiếng Anh
-927|Giọng
-928|Số từ mỗi dòng
-929|Vị trí ngang (%)
-930|Vị trí dọc (%)
-931|Lựa chọn (mỗi dòng một)
-932|Kiểm tra gì
-933|Độ chính xác (%)
-934|Chỉnh viền (px)
-935|Làm mềm viền (px)
-936|Khử răng cưa
-937|Cách chỉnh sửa
-938|Hướng
-939|Làm sạch
-940|So sánh
-941|Giá trị
-942|Tên gốc
-943|Tìm
-944|Thay bằng
-945|Trước tên
-946|Sau tên
-947|Dấu phân cách
-948|Chữ hoa/thường
-949|Sửa lỗi
-950|Mẫu tên
-951|Số chữ số
-952|Đếm riêng theo từng lựa chọn
-953|Độ tin cậy tối thiểu (%)
-954|Xem gì
-955|Chất lượng
-956|Mức
-957|Ngôn ngữ
-958|Phần trăm
-959|Giữ tỉ lệ
-960|Bắt đầu
-961|Kết thúc
-962|Thời lượng (giây)
-963|Kích thước
-964|Xoay (độ)
-965|Cắt chính xác
-966|Tệp cắt (JSON hoặc auto)
-967|Dịch vụ
-968|Thư mục trên đám mây
-969|Địa chỉ webhook
-970|Gửi
-971|Tin nhắn
-972|Ngưỡng âm lượng (dB)
-973|Khoảng dừng tối thiểu (giây)
-974|Lề (giây)
-975|Bám theo
-976|Độ dài tối thiểu (giây)
-977|Độ dài tối đa (giây)
-978|AI chọn
-979|Phóng to ảnh 2×
-980|Chế độ cắt
-981|Đoạn cần giữ
-982|Đoạn cần bỏ
-983|Trang
-984|Khung hình mỗi giây
-985|Lật ngang
-986|Lật dọc
-987|Mã hóa
-988|Cửa sổ
-989|Âm lượng
-990|Liên kết
-991|Kích thước cuối (MB)
-992|Tải phụ đề
-993|Bỏ qua trang đã có chữ
-994|Giây
-995|Tỉ lệ
-996|Độ bão hòa
-997|Độ phân giải
-998|Thay âm thanh
-999|Vùng
-1000|Vị trí
-1001|Cả danh sách phát
-1002|Khổ trang
-1003|Mật khẩu chủ sở hữu
-1004|Mật khẩu
-1005|Nhạc
-1006|Mono
-1007|Mô hình
-1008|Micrô
-1009|Độ to mục tiêu (LUFS)
-1010|Lặp lại
-1011|Loại
-1012|Giữ âm thanh
-1013|Kbps
-1014|Lưu dạng
-1015|Bộ lọc
-1016|Hệ số
-1017|Mỗi (giây)
-1018|Độ phân giải (DPI)
-1019|Cắt khung
-1020|Tải ảnh bìa
-1021|Độ tương phản
-1022|Đăng nhập trình duyệt
-1023|Ngôn ngữ phụ đề
-1024|Định dạng phụ đề
-1025|Độ sáng
-1026|Nền
-1027|Âm thanh (kbps)
-1028|Tỉ lệ khung
-1029|Cho phép in
-1030|Cho phép sao chép
-1031|Tệp đầu ra
-1032|Tên
-1033|Chỉ dẫn cho AI
-1034|Một câu trả lời cho mỗi tệp
-1035|Chuyển tiếp tệp
-1036|Lưu câu trả lời dạng
-1037|Tiêu chí
-1038|Loại được chấp nhận
-1039|Đuôi tệp được chấp nhận
-1040|Kích thước tối thiểu (MB)
-1041|Kích thước tối đa (MB)
-1042|Di chuyển thay vì sao chép
-1043|Lưu văn bản dạng .txt
-1044|Chi tiết (chậm hơn)
-1045|Cân bằng
-1046|Chính xác
-1047|Giọng hát và nhạc nền
-1048|Chỉ giọng hát
-1049|Chỉ nhạc nền
-1050|Không
-1051|Đen trắng
-1052|Nâu cổ điển
-1053|Đảo màu
-1054|Nhỏ
-1055|Lớn
-1056|Thông minh
-1057|Gộp thành một tệp
-1058|Dữ liệu (JSON)
-1059|Chính các tệp
-1060|Biểu tượng .ico
-1061|Chỉ phụ đề
-1062|Chỉ ảnh bìa
-1063|Mỗi đoạn một tệp
-1064|Âm thanh
-1065|PDF
-1066|Văn bản
-1067|Âm thanh
-1068|A4 dọc
-1069|A4 ngang
-1070|Trên bên trái
-1071|Trên bên phải
-1072|Dưới bên trái
-1073|Dưới bên phải
-1074|Ở giữa
-1075|Bên trái
-1076|Bên phải
-1077|Podcast (−16 LUFS)
-1078|Reels và YouTube (−14 LUFS)
-1079|Rộng (px)
-1080|Cao (px)
-1081|Dung lượng (MB)
-1082|Số trang PDF
-1083|Có âm thanh
-1084|Dọc
-1085|Ngang
-1086|Lớn hơn
-1087|Nhỏ hơn
-1088|Đầu luồng: các tệp sẽ đi qua các nút.
-1089|Một đoạn văn bản do bạn viết, chuyển cho các nút tiếp theo.
-1090|Lưu mọi thứ đến (tệp và văn bản) vào một thư mục.
-1091|Sao chép tệp vào thư mục OneDrive, Google Drive hoặc Dropbox trên máy; ứng dụng của dịch vụ sẽ tải lên đám mây.
-1092|Báo cho dịch vụ khác (n8n, Zapier, Make, Discord) qua URL webhook, kèm dữ liệu hoặc chính các tệp.
-1093|Nhờ AI đã cài trong Cài đặt làm gì đó với nội dung đến: mô tả, tóm tắt, dịch, viết phụ đề… Câu trả lời đi tiếp dưới dạng văn bản.
-1094|AI đã cài kiểm tra từng mục theo tiêu chí bạn viết và gửi đến đầu ra "có" hoặc "không".
-1095|Chỉ cho qua các tệp có loại, đuôi hoặc kích thước đã chọn.
-1096|Ảnh chụp giấy bằng điện thoại thành tài liệu thẳng và sạch: Conver tìm tờ giấy, làm thẳng và xóa bóng. Để làm PDF hoặc OCR.
-1097|Đổi ảnh bằng AI trên máy: viết điều cần đổi, tô một vùng và nói muốn đặt gì, hoặc tạo phiên bản tương tự.
-1098|Chia tệp theo thuộc tính: hướng, thời lượng, chiều rộng, chiều cao, dung lượng, số trang PDF hoặc có âm thanh hay không.
-1099|Sao chép tệp với tên mới: tên gốc, tìm và thay, trước và sau tên, chữ hoa/thường và đánh số.
-1100|Sao chép từng tệp với tên mới, ghép từ lựa chọn của AI, ngày, bộ đếm hoặc tên gốc.
-1101|Một AI trên chính máy bạn xem từng ảnh, nghe từng âm thanh hoặc đọc từng văn bản và gửi đến đầu ra của lựa chọn khớp nhất.
-1102|Chuyển giữa PNG, JPG, WEBP, BMP, GIF, TIFF và ICO.
-1103|Thay đổi kích thước một hoặc nhiều ảnh theo phần trăm hoặc pixel.
-1104|Giảm dung lượng tệp mà vẫn giữ định dạng (JPG, PNG, WEBP…).
-1105|Chọn từ 1 đến 100. JPG và WEBP giữ định dạng; các loại khác chuyển thành JPG (hoặc WEBP nếu có trong suốt).
-1106|Xoay, lật hoặc cắt ảnh theo tỉ lệ có sẵn (phần cắt nằm giữa).
-1107|Thay đổi độ sáng, độ tương phản, độ bão hòa hoặc áp bộ lọc có sẵn. Xem trước trước khi lưu.
-1108|Xóa thông tin ẩn trong ảnh (EXIF, vị trí GPS, máy ảnh, ngày chụp) mà không giảm chất lượng.
-1109|Xóa nền ảnh người, sản phẩm và thú cưng bằng trí tuệ nhân tạo, ngay trên máy bạn và không cần internet.
-1110|Phóng to ảnh 2× hoặc 4× mà không mờ: trí tuệ nhân tạo tái tạo chi tiết. Chạy trên máy của bạn, không cần internet.
-1111|Ghép nhiều ảnh thành một PDF, mỗi trang một ảnh, theo thứ tự trong danh sách.
-1112|Chuyển giữa MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF hoặc tách âm thanh ra MP3.
-1113|Làm video nhẹ hơn bằng cách chọn mức nén hoặc kích thước cuối tính bằng MB.
-1114|Bỏ các khoảng lặng khỏi video và âm thanh, để lời nói liền mạch.
-1115|Làm video dọc (9:16) bám theo khuôn mặt người nói.
-1116|AI chọn các đoạn hay nhất của video dài và lưu các đoạn cắt gợi ý.
-1117|Phục hồi khuôn mặt mờ trong ảnh cũ bằng AI.
-1118|Tô màu ảnh đen trắng bằng AI.
-1119|Tạo biểu tượng .ico hoặc bộ biểu tượng trang web từ một ảnh.
-1120|Chọn điểm đầu và cuối, hoặc nhiều đoạn để giữ và bỏ (0:10-1:00; 2:00-3:30).
-1121|Ghép nhiều video thành một, theo thứ tự trong danh sách.
-1122|Tăng tốc hoặc quay chậm (0,25× đến 4×). Âm thanh đi theo mà không bị the thé hay trầm.
-1123|Tắt tiếng video hoặc lưu ảnh từ video sau mỗi khoảng thời gian.
-1124|Biến một đoạn video thành ảnh GIF động.
-1125|Xoay video quay bị nghiêng hoặc cắt sang 9:16 (Reels/TikTok), 1:1, 4:5 hay 16:9.
-1126|Gắn cứng phụ đề (.srt, .ass hoặc .vtt) vào video để hiện trên mọi trình phát và mạng xã hội.
-1127|Thêm nhạc vào video, trộn với âm thanh gốc hoặc thay thế nó.
-1128|Chuyển giữa MP3, WAV, FLAC, OGG, M4A và OPUS. Cũng tách âm thanh từ video.
-1129|Ghép nhiều bài hát hoặc bản ghi thành một tệp, theo thứ tự trong danh sách.
-1130|Đưa âm lượng của nhiều tệp âm thanh (hoặc video) về cùng mức, không bị vỡ tiếng.
-1131|Loại bỏ tiếng rè, quạt, tiếng ồn đường phố và nền khỏi bản ghi giọng nói, trong âm thanh và video.
-1132|Cho giọng nói âm thanh như podcast chỉ với một cú nhấp: ít ồn, rõ và gần hơn, không bị đỉnh và đúng âm lượng.
-1133|Giảm dung lượng tệp âm thanh bằng cách chọn tốc độ bit.
-1134|Đặt logo hoặc chữ lên nhiều ảnh, video và PDF cùng lúc, có vị trí và độ trong suốt.
-1135|Tìm và che khuôn mặt trong ảnh và video để bảo vệ quyền riêng tư, trên PC của bạn và không cần internet.
-1136|Tô lên vật thể, người, chữ hoặc hình mờ và AI sẽ lấp nền. Trên PC của bạn, không cần internet.
-1137|Tải video và nhạc từ hàng trăm trang web qua liên kết.
-1138|Dùng một cài đặt sẵn đã lưu: công cụ cùng các thiết lập bạn đã lưu.
-1139|tệp này gần như không có lời nói: khoảnh khắc hay nhất được chọn theo nội dung nói.
-1140|AI không trả về khoảnh khắc hợp lệ nào; hãy thử lại hoặc dùng AI khác.
-1141|{} khoảnh khắc: {}
-1142|đã cắt {} khoảnh khắc: {}
-1143|phụ đề
-1144|7 kích thước (16 đến 256 px)
-1145|ảnh nhỏ hơn 256 px: các kích thước lớn sẽ bị mờ
-1146|không thể tạo thư mục: {e}
-1147|10 tệp cho trang web
-1148|ảnh nhỏ hơn 512 px: các PNG lớn sẽ bị mờ
-1149|hãy mô tả ảnh.
-1150|hãy viết điều cần đổi trong ảnh.
-1151|không thể khởi động trình tạo ảnh: {e}
-1152|trình tạo ảnh đã dừng mà không lưu ảnh.
-1153|card đồ họa hết bộ nhớ; hãy thử định dạng vuông. ({why})
-1154|Không cắt
-1155|Đảo màu
-1156|Nhập chiều rộng và/hoặc chiều cao.
-1157|Khi không giữ tỉ lệ, hãy nhập cả chiều rộng VÀ chiều cao.
-1158|{w}x{h} → {nw}x{nh}
-1159| • đã lưu dạng PNG
-1160|chất lượng {q} • {}
-1161|đã xoay {rotate}°
-1162|đã lật ↔
-1163|đã lật ↕
-1164|cắt {}
-1165|không thay đổi
-1166|{what} • {}×{}
-1167|đã xóa siêu dữ liệu (đã áp dụng xoay của máy ảnh vào ảnh)
-1168|đã xóa siêu dữ liệu ({})
-1169|không tìm thấy siêu dữ liệu
-1170|độ bão hòa
-1171|{name} {v:+}
-1172|{w}x{h} → {}x{} (AI {scale}×)
-1173|Kích thước ảnh
-1174|A4 dọc
-1175|A4 ngang
-1176|{d} ngày trước
-1177|{} tháng trước
-1178|{} năm trước
-1179|Ngày chụp
-1180|Phơi sáng
-1181|Khẩu độ
-1182|Tiêu cự
-1183|Phần mềm
-1184|Tác giả
-1185|Bản quyền
-1186|Vị trí (GPS)
-1187|{lat:.6}, {lon:.6}
-1188|Tổng số trường EXIF
-1189|Ảnh (EXIF)
-1190|Thời lượng
-1191|Tốc độ bit tổng
-1192|Ảnh bìa
-1193|Đa phương tiện
-1194|Luồng
-1195|Thẻ
-1196|{} ({} byte)
-1197|Đã sửa
-1198|Đã tạo
-1199|Tệp
-1200|Kích thước ảnh
-1201|{w} × {h} px ({mp:.1} megapixel)
-1202|Màu
-1203| (có trong suốt)
-1204|không đọc được (hỏng hoặc được bảo vệ)
-1205|mặt nạ phải có cùng kích thước với ảnh.
-1206|tô lên phần cần xóa.
-1207|không thể truy vấn GitHub: {e}
-1208|không thể kết nối GitHub: {e}
-1209|tải xuống thất bại: {e}
-1210|tệp đã tải không khớp với chữ ký đã công bố; không có gì bị thay đổi.
-1211|không thể thay yt-dlp (đang được dùng?): {e}
-1212|phiên bản đã tải không chạy được; đã giữ bản trước.
-1213|Đang hủy…
-1214|Đang bắt đầu…
-1215|Lỗi không mong muốn.
-1216|Tiếng Bồ Đào Nha (Brazil) — Dora, nữ
-1217|Tiếng Bồ Đào Nha (Brazil) — Alex, nam
-1218|Tiếng Bồ Đào Nha (Brazil) — Santa, nam
-1219|Tiếng Anh (Mỹ) — Heart, nữ
-1220|Tiếng Anh (Mỹ) — Michael, nam
-1221|Tiếng Tây Ban Nha (Tây Ban Nha) — Dora, nữ
-1222|Tiếng Tây Ban Nha (Tây Ban Nha) — Alex, nam
-1223|Tiếng Pháp — Siwis, nữ
-1224|Tiếng Ý — Sara, nữ
-1225|Tiếng Ý — Nicola, nam
-1226|Tiếng Hindi — Alpha, nữ
-1227|Tiếng Hindi — Omega, nam
-1228|giọng này không khả dụng.
-1229|tệp giọng không hợp lệ.
-1230|Qwen 3.5 2B (1,3 GB)
-1231|không thể giải nén llama.cpp.
-1232|tiến trình đã đóng
-1233|AI cục bộ khởi động quá lâu.
-1234|không thể khởi động AI cục bộ: {last}
-1235|AI cục bộ không phản hồi: {e}
-1236|AI cục bộ không trả về văn bản.
-1237|AI cục bộ không chọn lựa chọn nào.
-1238|AI cục bộ không trả về bản dịch theo định dạng mong đợi.
-1239|bản dịch trả về số câu khác.
-1240|Tải xuống
-1241|TỰ ĐỘNG HÓA
-1242|Luồng tự động hóa
-1243|Trình sửa ảnh
-1244|Đổi kích thước
-1245|Giảm chất lượng
-1246|Chuyển định dạng
-1247|Phóng to bằng AI
-1248|Xoay / cắt
-1249|Chỉnh màu
-1250|Xóa siêu dữ liệu
-1251|Ảnh → PDF
-1252|Trình dựng video
-1253|Cắt đoạn
-1254|Cắt khoảng lặng
-1255|Ghép video
-1256|Đổi tốc độ
-1257|Video → GIF
-1258|Gắn cứng phụ đề
-1259|Nhạc nền
-1260|Xóa âm thanh / khung hình
-1261|Cắt âm thanh
-1262|Ghép âm thanh
-1263|Chuẩn hóa âm lượng
-1264|Khử tiếng ồn
-1265|Cải thiện giọng nói
-1266|PDF → hình ảnh
-1267|Bảng sang Excel
-1268|Bảo vệ bằng mật khẩu
-1269|Video và nhạc
-1270|Trí tuệ nhân tạo (luồng tự động hóa)
-1271|Được dùng bởi các nút "AI: chỉ dẫn" và "AI: đánh giá". Các tệp đi qua những nút này được gửi đến dịch vụ đã chọn; phần còn lại của Conver vẫn ngoại tuyến.
-1272|Dịch vụ:
-1273|Anthropic (Claude)
-1274|Tương thích OpenAI
-1275|vd: gpt-4o-mini, llama3.1 (Ollama)
-1276|Lối tắt:
-1277|Địa chỉ API:
-1278|Khóa API:
-1279|đã lưu (được Windows bảo vệ)
-1280|dán khóa vào đây
-1281|Lưu khóa
-1282|Kiểm tra kết nối
-1283|Đang kiểm tra…
-1284|✔ AI đã trả lời.
-1285|Mô hình của tài khoản này ({}): nhấp để dùng
-1286|Mô hình AI
-1287|Mỗi công cụ tải mô hình còn thiếu vào lần đầu bạn dùng. Tại đây bạn có thể tải trước hoặc xóa để giải phóng dung lượng.
-1288|Xóa {}?
-1289|✔ Đã tải • {}
-1290|Đang tải… {:.0}%
-1291|Đang chờ
-1292|Tải xuống
-1293|Dung lượng đã dùng: {}
-1294|Mở thư mục
-1295|Hủy tải xuống
-1296|trình chuyển đổi đa năng
-1297|🔍  Tìm công cụ…
-1298|Ctrl+F
-1299|Thư mục theo dõi  ●
-1300|Ghi âm  ●
-1301|Quay màn hình  ●
-1302|Đọc chính tả trực tiếp  ●
-1303|Không tìm thấy công cụ nào.
-1304|⚙  Cài đặt
-1305|🕘  Lịch sử
-1306|Đang tải mô hình AI… {:.0}%
-1307|Cài đặt
-1308|Tùy chỉnh Conver.
-1309|({here})  {native}
-1310|{native}  ({here})
-1311|20 ngôn ngữ được nói nhiều nhất thế giới. Tên tệp và thông báo của FFmpeg, yt-dlp không được dịch.
-1312|Giao diện
-1313|Sáng
-1314|Tối
-1315|Giao diện
-1316|Mới (Windows 11)
-1317|Giao diện mới bắt đầu từ tệp: thả hoặc dán tệp và chỉ thấy các công cụ phù hợp. Ctrl+K tìm mọi công cụ, và Hàng đợi hiển thị mọi tác vụ.
-1318|Thông báo
-1319|Thông báo của Windows khi một tác vụ dài hoàn tất (khi Conver chạy nền)
-1320|Phát âm thanh khi xong
-1321|Phát âm thanh khi thả tệp vào cửa sổ
-1322|Thử thông báo
-1323|Thông báo sẽ hiện như thế này khi một tác vụ hoàn tất.
-1324|thông báo hiện với tên "Windows PowerShell"; đó là cách Windows hiển thị ứng dụng không có trình cài đặt.
-1325|Thư mục mặc định:
-1326|Đổi…
-1327|Thư mục tải xuống mặc định
-1328|Giới thiệu
-1329|Phiên bản:
-1330|không tìm thấy
-1331|đang kiểm tra…
-1332|Dự án:
-1333|Tự động hóa (tác nhân AI và dòng lệnh)
-1334|Các tác nhân AI (Claude, Cursor, VS Code…) có thể dùng mọi công cụ của Conver qua MCP. Dán cấu hình bên dưới vào tệp MCP của tác nhân.
-1335|Chương trình:
-1336|Sao chép cấu hình MCP
-1337|Sao chép ví dụ dòng lệnh
-1338|"{}" image_convert foto.png --format webp
-1339|Trên dòng lệnh: conver-cli help  •  conver-cli <công cụ> tệp… --tùy chọn giá trị
-1340|Tích hợp với Windows
-1341|Hiện "Mở bằng Conver" trong menu chuột phải (ảnh, video, âm thanh và PDF)
-1342|Không thể thay đổi menu: {e}
-1343|Trên Windows 11, tùy chọn nằm trong "Hiển thị thêm tùy chọn". Nếu bạn di chuyển thư mục Conver, hãy bỏ chọn rồi chọn lại mục này.
-1344|Cập nhật
-1345|Kiểm tra phiên bản Conver mới khi mở (hỏi GitHub)
-1346|✔ bạn đang dùng bản mới nhất ({})
-1347|có phiên bản {}
-1348|Kiểm tra ngay
-1349|"Cập nhật ngay" tải trình cài đặt mới, kiểm tra chữ ký và cài đặt mà không hỏi: Conver sẽ đóng rồi tự mở lại, giữ nguyên cài đặt.
-1350|"Cập nhật ngay" tải bản di động mới, kiểm tra chữ ký và thay các tệp trong thư mục này (giữ nguyên thư mục dados): Conver sẽ đóng rồi tự mở lại.
-1351|Bản này không được cài bằng trình cài đặt và không phải bản di động: hãy tải bản mới từ trang web.
-1352|yt-dlp (bộ máy tải xuống)
-1353|Các trang web thay đổi thường xuyên. Nếu tải xuống ngừng hoạt động, hãy cập nhật yt-dlp (tải bản chính thức từ GitHub và kiểm tra chữ ký).
-1354|Cập nhật yt-dlp
-1355|Đang tải bản yt-dlp mới nhất…
-1356|Bạn đã có bản mới nhất ({after}).
-1357|Đã cập nhật: {before} → {after}.
-1358|✔ {text}
-1359|Cập nhật thất bại.
-1360|Đang tải Conver {}…
-1361|Đang cài đặt… Conver sẽ đóng rồi tự mở lại.
-1362|Bản cập nhật đã sẵn sàng và sẽ đóng Conver.
-1363|Có tác vụ đang chạy (xuất, chuyển đổi…) sẽ bị dừng.
-1364|Dự án trình dựng video có thay đổi chưa lưu.
-1365|Ảnh trong trình sửa ảnh có thay đổi chưa lưu.
-1366|Vẫn đóng?
-1367|Cập nhật ngay
-1368|Đã có phiên bản Conver mới: {}
-1369|Có gì mới
-1370|Để sau
-1371|điểm bắt đầu ({}) vượt quá cuối tệp ({}).
-1372|điểm kết thúc phải sau điểm bắt đầu.
-1373| ({} video, từ khung hình chính)
-1374|{range} • {}
-1375|không còn đoạn nào.
-1376|không đọc được thời lượng tệp.
-1377|các phần sẽ lặp lại đoạn (video có ít khung hình chính)
-1378|{} tệp • {} • {}
-1379|đã làm ở chế độ Chính xác: {}
-1380|không tìm thấy khoảng dừng với cài đặt này (thử ngưỡng âm lượng cao hơn hoặc khoảng dừng ngắn hơn).
-1381|chỉ còn lại im lặng: tệp có vẻ không có tiếng với cài đặt này.
-1382|đã bỏ {} khoảng dừng • {} → {} • {}
-1383|hãy thêm ít nhất 2 video.
-1384|{} không có hình ảnh video.
-1385|{} video • {}{extra} • {}
-1386|{e} — nếu các video khác nhau, hãy dùng "Mã hóa lại"
-1387|{label}×{d}
-1388|đã xóa âm thanh • {}
-1389|{n} ảnh trong thư mục {}
-1390|đã chỉnh âm lượng về {lufs} LUFS
-1391|đã khử ồn (AI)
-1392|đã khử ồn (mạnh)
-1393|đã khử tiếng rè
-1394|đã cải thiện giọng • {lufs} LUFS
-1395|điểm bắt đầu vượt quá cuối video.
-1396|{} → {} • {} fps • {}
-1397|9:16 (Reels/TikTok)
-1398|1:1 (bảng tin)
-1399|4:5 (Instagram)
-1400|16:9 (YouTube)
-1401|hãy chọn xoay, lật hoặc cắt.
-1402|không đọc được phụ đề: {e}
-1403|phụ đề: {}
-1404|{} không có âm thanh.
-1405|không đọc được thời lượng video.
-1406|trộn với âm thanh gốc
-1407|thay cho âm thanh gốc
-1408|{} {how} • âm lượng {volume}%
-1409|hãy thêm ít nhất 2 tệp.
-1410|{} tệp • {} • {}
-1411|làm mờ {}
-1412|hãy chọn ít nhất một điều chỉnh.
-1413|Chuyển định dạng video
-1414|Nén video
-1415|Cắt đoạn video
-1416|Đánh dấu một hoặc nhiều đoạn để giữ hoặc bỏ, kể cả đoạn nằm trong đoạn khác.
-1417|Cắt
-1418|Xóa âm thanh / tách khung hình
-1419|Chuyển định dạng âm thanh
-1420|Đánh dấu một hoặc nhiều đoạn của bài hát hoặc bản ghi để giữ hoặc bỏ.
-1421|Chuẩn hóa
-1422|Nén âm thanh
-1423|Video sang GIF
-1424|Tạo GIF
-1425|Xoay và cắt video
-1426|Tự động bỏ khoảng dừng trong video và âm thanh, để lời nói liền mạch (jump cut).
-1427|Cải thiện
-1428|Định dạng đầu ra:
-1429|Nén theo:
-1430|Kích thước cuối
-1431|Kích thước mong muốn:
-1432|mỗi video sẽ có kích thước khoảng chừng này (2 lượt, chậm hơn)
-1433|Mã hóa:
-1434|H.264 (tương thích)
-1435|H.265 (nhỏ hơn, chậm hơn)
-1436|Âm thanh:
-1437|64 kbps
-1438|96 kbps
-1439|Kết quả được lưu dạng MP4 với hậu tố _comprimido.
-1440|Nhanh (không mất chất lượng)
-1441|Chính xác (mã hóa lại)
-1442|Cắt đúng thời điểm đã nhập; lâu hơn vì phải mã hóa lại tệp.
-1443|Đúng điểm đã chọn, chỉ ghi lại đầu và cuối mỗi đoạn; phần còn lại của video được sao chép không mất dữ liệu. Âm thanh được ghi lại. Dành cho H.264 trong MP4, MOV và MKV; các trường hợp khác dùng Chính xác.
-1444|Tức thì và không mất chất lượng; với video, điểm cắt có thể sớm hơn vài giây.
-1445|Mã hóa lại (khuyên dùng)
-1446|Nhanh (chỉ nối)
-1447|Dùng được với các video khác nhau: tất cả theo độ phân giải của video đầu, thêm viền nếu cần. Lưu dạng MP4.
-1448|Tức thì, nhưng chỉ dùng được khi mọi video có cùng định dạng, độ phân giải và mã hóa.
-1449|Dùng ↑ và ↓ trong danh sách để đổi thứ tự.
-1450|Tùy chỉnh:
-1451|Giữ âm thanh (tăng/giảm tốc cùng)
-1452|Xóa âm thanh
-1453|Tách khung hình
-1454|Một ảnh sau mỗi:
-1455|PNG (không mất dữ liệu)
-1456|Ảnh được lưu vào thư mục <tên video>_frames.
-1457|Video được sao chép mà không mã hóa lại: nhanh và không mất chất lượng.
-1458|WAV và FLAC không mất dữ liệu: không cần chọn chất lượng.
-1459|Âm lượng mục tiêu:
-1460|Lớn (−14, phát trực tuyến)
-1461|Chuẩn (−16)
-1462|Nhỏ (−23, TV)
-1463|Với video, hình ảnh được sao chép nguyên vẹn; chỉ âm thanh được mã hóa lại.
-1464|Mức độ:
-1465|Nhẹ (chỉ tiếng rè)
-1466|Vừa (AI)
-1467|Tùy chọn AI (RNNoise) được huấn luyện cho giọng nói: làm sạch tốt lời nói, podcast và bài giảng, nhưng có thể làm nhạc bị đục.
-1468|Khoảng dừng tối thiểu:
-1469|Ngưỡng âm lượng:
-1470|Lề:
-1471|Các khoảng dừng dài hơn mức tối thiểu và nhỏ hơn ngưỡng sẽ bị bỏ. Lề để lại một nhịp thở trước và sau lời nói. Nếu có tạp âm nền, hãy nâng ngưỡng (vd: −30 dB).
-1472|Âm lượng cuối:
-1473|Tiếng ồn:
-1474|Khử luôn tiếng ồn nền (AI)
-1475|Cắt âm trầm làm đục giọng, làm nổi lời nói, làm mềm âm "s", giữ các đỉnh và chỉnh âm lượng. Trong video, hình ảnh được sao chép không mất chất lượng.
-1476|MP3 (tương thích)
-1477|OPUS (nhỏ hơn)
-1478|Tốc độ bit:
-1479|160 kbps
-1480|Kênh:
-1481|Chuyển sang mono (giảm một nửa dung lượng; tốt cho giọng nói)
-1482|64–96 kbps rất tốt cho giọng nói và podcast; 128–160 kbps cho nhạc.
-1483|Bắt đầu:
-1484|video đã chọn: {}
-1485|Thời lượng:
-1486|Chiều rộng:
-1487|320 px
-1488|480 px
-1489|640 px
-1490|800 px
-1491|GIF tăng dung lượng rất nhanh: đoạn ngắn, 480 px và 12 fps thường dưới 5 MB.
-1492|Điểm bắt đầu không hợp lệ. Dùng định dạng 00:01:30 (hoặc chỉ số giây).
-1493|Xoay:
-1494|Không xoay
-1495|Lật:
-1496|Theo chiều ngang ↔
-1497|Cắt:
-1498|Phần cắt nằm giữa. Âm thanh được sao chép nguyên vẹn.
-1499|Phụ đề:
-1500|tự động (cùng tên với video)
-1501|Chọn phụ đề
-1502|Tự động
-1503|Đã tìm thấy cho video đã chọn: {}
-1504|Không có phụ đề cùng tên với video đã chọn. Hãy chọn tệp.
-1505|Mỗi video dùng phụ đề cùng tên với nó (video.srt), hoặc chọn một tệp cho tất cả.
-1506|Cỡ chữ:
-1507|Nhạc:
-1508|Tất cả tệp
-1509|Chọn nhạc
-1510|Trộn với nhạc
-1511|Thay bằng nhạc
-1512|Âm lượng nhạc:
-1513|Lặp lại:
-1514|Lặp lại nhạc nếu nhạc ngắn hơn video
-1515|Với nhạc nền dưới lời nói, 20–40% thường vừa. Hình ảnh được sao chép nguyên vẹn.
-1516|Dùng ↑ và ↓ trong danh sách để đổi thứ tự. Cũng nhận video (dùng âm thanh của chúng).
-1517|{} tệp
-1518|{} video
-1519|không có phụ đề cùng tên với video; hãy chọn tệp phụ đề.
-1520|hãy chọn nhạc.
-1521|⚠ không tìm thấy ffmpeg — hãy đặt ffmpeg.exe vào thư mục bin.
-1522|Chuyển giọng nói thành văn bản (Whisper)
-1523|Tách giọng hát và nhạc nền (UVR)
-1524|Xóa vật thể (LaMa)
-1525|Xóa đối tượng bằng một cú nhấp (SlimSAM)
-1526|Tạo ảnh — nhanh (DreamShaper 8)
-1527|Tạo ảnh — SDXL Lightning
-1528|Tạo ảnh — Z-Image Turbo (tốt nhất)
-1529|Chỉnh sửa ảnh (FLUX.2 klein)
-1530|Phân loại ảnh (SigLIP 2)
-1531|Phân loại âm thanh (CLAP)
-1532|AI ngôn ngữ (Qwen 3.5 2B)
-1533|Giọng (Piper)
-1534|Giọng tự nhiên (Kokoro)
-1535|Phục hồi ảnh (GFPGAN)
-1536|Tô màu ảnh (DDColor)
-1537|Tách nền chi tiết (BiRefNet)
-1538|Phụ đề, Chép lời, Đọc chính tả trực tiếp và Dịch và lồng tiếng
-1539|Xóa nền: nhấp vào một phần của ảnh và phần đó biến mất, để lại trong suốt
-1540|Tạo ảnh 512 px: nhẹ nhất, cho card đồ họa yếu
-1541|Tạo ảnh 1024 px (card đồ họa 6 GB trở lên)
-1542|Tạo ảnh 1024 px: kết quả tốt nhất, hiểu yêu cầu dài và viết chữ trong ảnh
-1543|Sửa ảnh bằng cách viết điều cần đổi ("đổi thành đêm", "thay quần áo")
-1544|Nút "AI cục bộ: phân loại" trong luồng, với ảnh và video
-1545|Nút "AI cục bộ: phân loại" trong luồng, với âm thanh
-1546|Dịch phụ đề và phân loại văn bản trong luồng
-1547|Chuyển văn bản thành giọng nói và lồng tiếng, bằng giọng của ngôn ngữ Conver
-1548|Các giọng tự nhiên nhất để lồng tiếng và đọc: Bồ Đào Nha, Anh, Tây Ban Nha, Pháp, Ý và Hindi
-1549|Phục hồi ảnh: phục hồi khuôn mặt mờ trong ảnh cũ
-1550|Tô màu ảnh: tô màu ảnh đen trắng
-1551|Xóa nền và trình sửa ảnh, tùy chọn "Chi tiết": xử lý tóc và tay đang chuyển động tốt hơn nhưng chậm hơn nhiều (khoảng 15 giây mỗi ảnh, so với 1 đến 2 giây khi tách thường)
-1552|không thể xóa {} (có đang được dùng không?).
-1553|Chuyển đổi và nén
-1554|Video cho mạng xã hội
-1555|Podcast và âm thanh
-1556|Tài liệu và PDF
-1557|Tự động hóa bằng luồng
-1558|Sáng tạo với AI
-1559|Ảnh, video và âm thanh sang định dạng khác hoặc nhỏ hơn
-1560|Phụ đề, cắt, video dọc, dịch
-1561|Cải thiện giọng, chép lời, tách giọng và nhạc
-1562|Gộp và tách PDF, OCR, bảng sang Excel
-1563|Tự phân loại ảnh, âm thanh và văn bản theo chủ đề
-1564|Tạo ảnh, xóa vật thể, đọc văn bản
-1565|Có sẵn trong Conver, không cần tải: xóa nền, phóng to bằng AI, khử ồn, làm mờ khuôn mặt và OCR.
-1566|{} {name}…
-1567|Đang tải
-1568|✔ {name}
-1569|✖ {name}: {}
-1570|Đã tải {ok} gói.
-1571|✔ {} đã sẵn sàng trên máy này.
-1572|{} ({}) chỉ tải một lần: vào lần đầu bạn dùng, hoặc ngay bây giờ trong Cài đặt → Mô hình AI.
-1573|Conver — xong
-1574|Conver — lỗi
-1575|ngôn ngữ {lang} chưa được cài cho OCR trên Windows.
-1576|Chuyển đổi hình ảnh
-1577|Nén ảnh
-1578|Xoay và cắt
-1579|Chỉnh màu
-1580|Ảnh sang PDF
-1581|Chuyển đổi video
-1582|Phụ đề trong video
-1583|Chuyển đổi âm thanh
-1584|Dịch phụ đề và lồng tiếng
-1585|Phân loại bằng AI cục bộ
-1586|Tải xuống
-1587|Ngôn ngữ phụ đề
-1588|Micro và cửa sổ
-1589|Liệt kê cài đặt sẵn
-1590|Liệt kê luồng
-1591|Xem luồng
-1592|Loại nút
-1593|Lưu luồng
-1594|Xóa luồng
-1595|Lịch sử luồng
-1596|Chạy luồng
-1597|Ghép ảnh (trình sửa)
-1598|Ghép video (trình dựng)
-1599|Xem dự án video
-1600|Xem dự án trình sửa
-1601|Người dùng đã hủy.
-1602|[{}/{n}] {name}
-1603|✔ {name}   {info}
-1604|Xong: {ok}/{n} tệp.
-1605|Đang xử lý…
-1606|✔ {}   {info}
-1607|Xong.
-1608|Đổi kích thước ảnh
-1609|Đổi kích thước nhiều ảnh, theo phần trăm hoặc pixel.
-1610|Chọn từ 1 đến 100; JPG và WEBP giữ nguyên định dạng.
-1611|Chuyển định dạng ảnh
-1612|Xoay, lật và cắt
-1613|Xoay, lật hoặc cắt theo tỷ lệ có sẵn.
-1614|Xóa EXIF, GPS, máy ảnh và ngày, không giảm chất lượng.
-1615|Phóng ảnh 2× hoặc 4× không bị mờ, bằng AI trên PC.
-1616|Phóng to
-1617|Độ sáng, tương phản, bão hòa và bộ lọc có sẵn.
-1618|Gộp ảnh thành PDF, mỗi trang một ảnh, theo thứ tự danh sách.
-1619|Tạo PDF
-1620|Chiều rộng và chiều cao phải là số nguyên dương.
-1621|Nhập chiều rộng và/hoặc chiều cao theo pixel.
-1622|không có xem trước
-1623|Pixel
-1624|Giữ tỉ lệ
-1625|Khi giữ tỉ lệ, ảnh sẽ nằm gọn trong chiều rộng/chiều cao đã nhập.
-1626|Nhẹ = gần như không thấy giảm chất lượng  •  Mạnh = tệp nhỏ hơn nhiều
-1627|Biểu tượng tối đa 256×256; ảnh lớn hơn sẽ được thu nhỏ.
-1628|Theo chiều dọc ↕
-1629|JPG, PNG và WEBP: chỉ xóa siêu dữ liệu, ảnh không bị nén lại.
-1630|Nếu ảnh có thông tin xoay của máy ảnh, việc xoay được áp dụng trước để ảnh không bị nằm nghiêng.
-1631|Nền mới:
-1632|Viền:
-1633|Trong suốt sẽ lưu dạng PNG. Ảnh đầu tiên mất vài giây trong lúc mô hình tải.
-1634|⚠ Không tìm thấy mô hình AI: hãy đặt silueta.onnx vào thư mục modelos.
-1635|Phóng to:
-1636|Rất hợp với ảnh nhỏ, ảnh chụp màn hình và ảnh cũ. Ảnh lớn mất nhiều thời gian hơn (cả bản xem trước).
-1637|⚠ Không tìm thấy mô hình AI: hãy đặt realesr-general-x4v3.onnx vào thư mục modelos.
-1638|Khổ trang:
-1639|Dùng ↑ và ↓ trong danh sách để đổi thứ tự trang.
-1640|Trang {}  •
-1641|Thêm ảnh để xem trước
-1642|Đang tạo bản xem trước…
-1643|Không mở được ảnh này.
-1644|{} ảnh
-1645|{pages} trang • {}
-1646|Không dùng
-1647|của video
-1648|tự động
-1649|dịch tự động
-1650|Gốc (ngôn ngữ nói trong video)
-1651|Đang tìm ngôn ngữ…
-1652|video này không có phụ đề.
-1653|{} ngôn ngữ
-1654|Xem ngôn ngữ
-1655|Tệp:
-1656|SRT (có thời gian)
-1657|TXT (chỉ văn bản)
-1658|Chỉ tải một phụ đề, không tải video: phụ đề theo ngôn ngữ nói, hoặc phụ đề bạn chọn trong Xem ngôn ngữ (của video và bản dịch tự động của YouTube). Phụ đề tự động được bỏ các dòng lặp lại.
-1659|Tải video và nhạc
-1660|{n} liên kết — sẽ được tải lần lượt
-1661|Dán liên kết video, bài hát hoặc danh sách phát vào đây (một hoặc nhiều, mỗi dòng một liên kết)
-1662|MP4 (video)
-1663|MP3 (âm thanh)
-1664|Chỉ tải ảnh bìa (.jpg), không tải video.
-1665|Đăng nhập trình duyệt:
-1666|cho các trang cần tài khoản (Instagram, Facebook). Đóng trình duyệt trước khi tải.
-1667|Tải kèm:
-1668|Phụ đề (.srt, ngôn ngữ gốc)
-1669|Ảnh bìa (.jpg)
-1670|Tải cả danh sách phát (nếu liên kết là danh sách phát)
-1671|Chỉ tải nội dung mà bạn có quyền tải.
-1672|Hãy chọn thư mục lưu hợp lệ.
-1673|[liên kết {}/{n}]
-1674|{prefix}Đang lấy thông tin…
-1675| ({failed} liên kết bị lỗi)
-1676|Xong: đã tải {total} tệp{errors}.
-1678|hình ảnh không hợp lệ.
-1679|{}: không mở được PDF ({e})
-1680|{} được bảo vệ bằng mật khẩu.
-1681|hãy thêm ít nhất 2 PDF.
-1682|khoảng không hợp lệ: "{part}". Hãy dùng kiểu 1-3, 7, 10-
-1683|trang {a} không tồn tại (PDF có {total} trang).
-1684|hãy nhập các trang, ví dụ 1-3, 7
-1685|trang không hợp lệ: "{part}" (PDF có {total}).
-1686|hãy nhập ít nhất một trang.
-1687|PDF phải còn ít nhất một trang.
-1688|PDF không có cây trang.
-1689|PDF không có trang {n} (có {total}).
-1690|không thể đọc trang {n}.
-1691|{n} trang (đã bỏ {removed})
-1692|{n} trang
-1693|{}/{total} trang
-1694|{total} PDF trong thư mục {}
-1695|{} được bảo vệ bằng mật khẩu; hãy gỡ mật khẩu trước.
-1696|PDF đã được tối ưu (không giảm thêm)
-1697|{changed} ảnh đã được nén lại • {}
-1698|hãy nhập mật khẩu.
-1699|{} đã được bảo vệ bằng mật khẩu.
-1700|không thể bảo vệ: {e}
-1701|đã bảo vệ bằng mật khẩu (AES-128)
-1702|sai mật khẩu.
-1703|đã gỡ mật khẩu
-1704|PDF được bảo vệ: hãy nhập mật khẩu.
-1705|không thể mở PDF ({})
-1706|{} ảnh trong thư mục {}
-1707|{done} trang có văn bản được nhận dạng • {words_total} từ
-1708| • {skipped} trang đã có văn bản
-1709|không tìm thấy bảng nào trong PDF.
-1710|không tìm thấy văn bản trong PDF.
-1711|{rows} hàng trên {} trang
-1712|Nhân
-1713|Màn chiếu
-1714|Phủ
-1715|Làm tối
-1716|Làm sáng
-1717|kích thước khung vẽ
-1718|nghiêng
-1719|không tìm thấy ảnh của lớp.
-1720|không lưu được dự án: {}
-1721|tệp này không phải dự án Conver.
-1722|không lưu được: {}
-1723|chất lượng {q}
-1724|thu nhỏ còn {w} × {h}
-1725|không thể vừa kích thước yêu cầu.
-1726|Di chuyển và biến đổi
-1727|Vùng chọn
-1728|Hộp chữ
-1729|Hình khối
-1730|Tẩy
-1731|Chỉnh sửa (làm mờ, làm nét, làm sáng, làm tối)
-1732|Thùng sơn
-1733|Dải màu
-1734|Hút màu
-1735|Cắt khung và kích thước khung vẽ
-1736|Tự do
-1737|Vuông (Instagram)
-1738|Dọc (Stories, Reels, TikTok)
-1739|Ảnh thu nhỏ YouTube
-1740|Giấy A4 (300 dpi)
-1741|Bỏ các thay đổi của ảnh này?
-1742|Mũi tên
-1743|Hình elip
-1744|Điểm nhấn
-1745|Chưa đặt tên
-1746|Xuất…
-1747|Nhiều kích thước…
-1748|Lưu dự án
-1749|Lưu làm mẫu…
-1750|Làm lại
-1751|Mở…
-1752|Mới
-1753|Thao tác khác
-1754|Ảnh và dự án
-1755|Đang mở…
-1756|Có một bài trong trình sửa chưa được lưu
-1757|Bản sao lưu ở {}
-1758|Khôi phục
-1759|Bỏ
-1760|Mở ảnh
-1761|Bắt đầu chỉnh từ chính ảnh đó, đúng kích thước của nó. Ảnh gốc không bị thay đổi.
-1762|hoặc thả vào đây
-1763|Ctrl+V dán ảnh chụp màn hình
-1764|Mở dự án (.conver)…
-1765|Dự án Conver
-1766|Dự án giữ các lớp để chỉnh tiếp sau này.
-1767|Dùng một khung hình video…
-1768|Chọn thời điểm trong video: khung hình đó thành ảnh để chỉnh.
-1769|Tạo từ đầu
-1770|Khung vẽ trống với kích thước tùy ý.
-1771|Đổi chiều rộng và chiều cao
-1772|Trong suốt (PNG)
-1773|Tạo
-1774|Bắt đầu từ mẫu
-1775|Khi đang mở ảnh, "Lưu làm mẫu…" giữ lại bố cục (lớp, chữ, hiệu ứng) để bắt đầu ảnh tiếp theo, chỉ cần thay ảnh và chữ.
-1776|Bắt đầu từ mẫu này (chuột phải: xóa)
-1777|Xóa mẫu
-1778|Xóa mẫu
-1779|Lưu làm mẫu
-1780|Mẫu giữ toàn bộ bố cục. Nó hiện ở "Bắt đầu từ mẫu" khi không mở gì; bài hiện tại vẫn giữ nguyên.
-1781|Tên mẫu
-1783|Đã có mẫu trùng tên. Thay thế
-1784|✔ Đã lưu mẫu: {name}
-1785|Khung hình video
-1786|Khung hình trước
-1787|Khung hình sau
-1788|Kéo thanh để tìm thời điểm; mũi tên di chuyển một khung hình.
-1789|Dùng khung hình này
-1790|Chèn ảnh làm lớp
-1791|Chèn khung hình video làm lớp
-1792|Đổi chỗ hai màu
-1793|Màu chính
-1794|Màu phụ
-1795|Gần đây
-1796|Mã
-1797|Thu nhỏ (Ctrl+-)
-1798|Bấm để nhập mức phóng. Ctrl+1: kích thước thật
-1799|Phóng to (Ctrl+=)
-1800|Hiện toàn bộ ảnh (Ctrl+0)
-1801|Thước
-1802|Lưới
-1803|Hình chữ nhật
-1804|Đường thẳng
-1805|Trong mục Lớp, chọn một lớp ảnh hoặc lớp vẽ.
-1806|Vẽ
-1807|Bấm vào một tấm ảnh hoặc hình.
-1808|lớp mới
-1809|Thuộc tính
-1810|Bấm để chọn (Ctrl hoặc Shift để chọn nhiều), kéo để di chuyển; các nút kéo đổi kích thước và nút trên cùng để xoay. Shift khóa tỷ lệ và góc; Alt đổi từ tâm và khi kéo lớp thì mang theo bản sao. Giữ Ctrl để không dính đường gióng.
-1811|Bấm để viết ngay trên ảnh (hộp lớn theo chữ), hoặc kéo để tạo hộp đúng chiều rộng, chữ sẽ xuống dòng trong đó. Bấm vào chữ để sửa nội dung; kéo hoặc bấm đúp để chọn từ và tô màu nhấn. Esc hoặc bấm ra ngoài để kết thúc.
-1812|Tô bằng màu chính
-1813|Góc bo tròn
-1814|Độ dày viền
-1815|Kéo trên ảnh để vẽ. Shift: hình vuông, hình tròn hoặc đường thẳng.
-1816|Dây chọn
-1817|Đũa thần
-1818|Đối tượng (AI)
-1819|Dung sai
-1820|Chỉ vùng liền với điểm bấm
-1821|Bấm vào một màu: chọn vùng màu tương tự trên toàn ảnh.
-1822|Bấm vào người hoặc vật trong ảnh: AI chọn đường viền. Bấm tiếp để thêm phần và Alt-bấm để bớt. Enter để xong; Shift-bấm bắt đầu thêm đối tượng khác.
-1823|{} điểm thêm, {} điểm bớt
-1824|Xong
-1825|Đa giác
-1826|Nam châm
-1827|Kéo quanh phần muốn chọn; thả ra để khép kín.
-1828|Bấm từng điểm. Khép kín bằng cách bấm điểm đầu, bấm đúp hoặc Enter; Backspace bỏ điểm cuối, Esc hủy.
-1829|Bấm vào mép đối tượng rồi rê chuột vòng quanh: đường tự dính vào mép. Bấm để ghim điểm ở chỗ bị sai; khép kín ở điểm đầu, bằng bấm đúp hoặc Enter.
-1830|Kéo để chọn vùng.
-1831|Shift thêm vào vùng chọn và Ctrl bớt đi. Ctrl+A tất cả, Ctrl+D bỏ chọn, Ctrl+Shift+I đảo ngược.
-1832|Tất cả
-1833|Bỏ chọn
-1834|Mép vùng chọn
-1835|Làm mềm
-1836|Mở rộng / thu hẹp
-1837|Số dương làm vùng chọn lớn hơn; số âm làm nhỏ lại.
-1838|Làm tối phần ngoài vùng chọn
-1839|Chép sang lớp mới (Ctrl+J)
-1840|Xóa vùng (Delete)
-1841|Biến thành mặt nạ lớp
-1842|Làm mờ
-1843|Độ nét
-1844|Rê cọ trên lớp ảnh đã chọn: hiệu ứng chỉ áp dụng nơi cọ đi qua (và trong vùng chọn, nếu có).
-1845|Độ đục
-1846|Tô trên lớp đã chọn nếu đó là lớp ảnh hoặc lớp vẽ; nếu không, tạo một lớp vẽ.
-1847|Chỉ xóa trên lớp đã chọn (ảnh hoặc vẽ), để lại trong suốt.
-1848|[ và ] đổi kích thước; Shift+[ và Shift+] đổi độ cứng; 1 đến 0 đổi độ đục. Shift-bấm vẽ đường thẳng từ cuối nét trước; Alt-bấm lấy màu.
-1849|Trên ảnh, tô vùng màu tương tự; trên chữ và hình khối, đổi màu; ngoài tất cả, tô nền.
-1850|Kéo trên lớp: chuyển từ màu chính sang màu phụ. Trên chữ và hình khối thành màu tô; không chọn lớp nào thì tạo lớp mới.
-1851|Bấm vào ảnh để lấy màu làm màu chính.
-1852|Áp dụng cắt khung
-1853|Enter hoặc bấm đúp để áp dụng. Các lớp không bị cắt: vẫn di chuyển được sau này.
-1854|Kích thước khung vẽ
-1855|Đổi kích thước khung vẽ
-1856|Mở rộng hoặc thu nhỏ khung vẽ từ tâm, không làm méo các lớp.
-1857|Kiểu cho chữ mới
-1858|Căn giữa các lớp đã chọn
-1859|Căn theo khung vẽ
-1860|Căn trái
-1861|Căn giữa theo chiều ngang
-1862|Căn phải
-1863|Căn trên
-1864|Căn giữa theo chiều dọc
-1865|Căn dưới
-1866|Dàn đều theo chiều ngang
-1867|Theo chiều dọc
-1868|Chọn một lớp để xem và đổi thuộc tính của nó.
-1869|Đã chọn {} lớp
-1870|Góc xoay
-1871|Lật ngang
-1872|Lật dọc
-1873|Hòa trộn
-1874|Khóa độ trong suốt (chỉ tô nơi đã có pixel)
-1875|Vừa chiều rộng
-1876|Dòng dài nhất chiếm hết chiều rộng hộp (các chỗ xuống dòng giữ nguyên)
-1877|Căn lề
-1878|Trái
-1879|Giữa
-1880|Phải
-1881|Giãn dòng
-1882|Bỏ màu của các từ
-1883|Để tô màu riêng vài từ, hãy chọn chúng ngay trong chữ trên ảnh (kéo hoặc bấm đúp) rồi bấm một màu trên thanh nhỏ hiện phía trên.
-1884|Kiểu chữ
-1885|Lưu diện mạo của chữ này (phông, màu, viền, bóng và quầng sáng) để dùng lại bằng một cú bấm.
-1886|Áp dụng cho chữ này (chuột phải: xóa)
-1887|Xóa kiểu
-1888|Tên kiểu
-1889|Lưu kiểu
-1890|Hình
-1891|Màu tô
-1892|Màu đường
-1893|Độ dày
-1894|Ánh sáng và màu
-1895|Trí tuệ nhân tạo
-1896|Xóa nền của lớp này, để lại trong suốt
-1897|Xóa nền (chi tiết)
-1898|Giống "Xóa nền" nhưng dùng mô hình AI khác (BiRefNet), xử lý tóc và tay đang chuyển động tốt hơn, song chậm hơn nhiều và được tải trong lần đầu (224 MB)
-1899|Phóng 2×
-1900|Nhiều pixel và nét hơn (Real-ESRGAN); lớp giữ nguyên kích thước trên khung vẽ
-1901|Phục hồi khuôn mặt
-1902|Phục hồi khuôn mặt mờ hoặc hỏng (GFPGAN)
-1903|Tô màu cho ảnh đen trắng (DDColor)
-1904|Mặt nạ từ vùng chọn
-1905|Thêm mặt nạ
-1906|Tô trên mặt nạ
-1907|Bỏ mặt nạ
-1908|Khi bật "Tô trên mặt nạ", cọ màu tối che đi còn cọ màu sáng (hoặc tẩy) hiện lại.
-1909|Mặt nạ cắt: chỉ hiện trên lớp bên dưới
-1910|Hiệu ứng
-1911|Khoảng cách
-1912|Độ rộng viền
-1913|Quầng sáng ngoài
-1914|Cỡ quầng sáng
-1915|Làm mờ lớp
-1916|Lớp
-1917|Thao tác khác với lớp
-1918|Xóa lớp (Delete)
-1919|Nhân đôi lớp (Ctrl+J)
-1920|Tách nhóm (Ctrl+Shift+G)
-1921|Nhóm lại (Ctrl+G)
-1922|Xuống
-1923|Lên
-1924|Lớp vẽ mới
-1925|Ẩn
-1926|Hiện
-1927|Khóa
-1928|Mở hoặc đóng nhóm
-1929|Đã khóa độ trong suốt
-1930|Mặt nạ cắt
-1931|Ctrl+bấm: chọn đường viền của lớp
-1932|Nền trong suốt
-1933|Không có phần thừa trong suốt để cắt.
-1934|Không có lớp hiển thị bên dưới để gộp.
-1935|Không có lớp hiển thị bên trên để gộp.
-1936|Hãy mở khóa các lớp trước khi gộp.
-1937|Chọn từ hai lớp hiển thị trở lên để gộp.
-1938|Trong mục Lớp, chọn lớp ảnh cần chép.
-1939|✔ Đã chép {} lớp
-1940|Tô các chữ đã chọn bằng màu chính
-1941|Tô toàn bộ chữ bằng màu chính
-1942|Tô các chữ đã chọn bằng màu này
-1943|Tô toàn bộ chữ bằng màu này (muốn tô riêng vài chữ thì chọn trước)
-1944|Các chữ đã chọn trở lại màu của văn bản
-1945|Mọi chữ trở lại màu của văn bản
-1946|✔ Đã lưu dự án: {}
-1947|Đang xuất…
-1948|✔ Đã xuất: {}   {}{}
-1949|Xuất với tối đa
-1950|JPG và WEBP giảm chất lượng, nếu chưa đủ thì ảnh nhỏ lại; PNG chỉ nhỏ lại. Ảnh thu nhỏ YouTube nhận tối đa 2 MB.
-1951|Độ cứng
-1952|Đổi tên (F2)
-1953|Nhân bản (Ctrl+J)
-1954|Gộp với lớp dưới (Ctrl+E)
-1955|Gộp với lớp trên
-1956|Gộp các lớp đã chọn (Ctrl+E)
-1957|Mở khóa
-1958|Mở khóa độ trong suốt
-1959|Khóa độ trong suốt
-1960|Chọn đường viền
-1961|Cắt phần thừa trong suốt
-1962|Tìm phông chữ…
-1963|{} phông chữ
-1964|Vùng sáng
-1965|Vùng tối
-1966|Độ rực
-1967|Nhiệt độ màu
-1968|Sắc màu
-1969|Tối góc
-1970|Đường cong tông
-1971|Đặt lại ánh sáng và màu
-1972|Trong mục Lớp, chọn lớp ảnh cần xóa.
-1973|Trong mục Lớp, chọn lớp sẽ nhận mặt nạ.
-1974|Nhóm
-1975|Đang xóa nền…
-1976|Đang xóa nền (chi tiết, lâu hơn)…
-1977|Đang phóng to…
-1978|Đang phục hồi khuôn mặt…
-1979|Đang tô màu…
-1980|✔ Sẵn sàng.
-1981|Xuất nhiều kích thước
-1982|Mỗi kích thước được đánh dấu một tệp, cùng thư mục, có kích thước trong tên.
-1983|Chân dung (bảng tin)
-1984|+ Kích thước khác
-1985|Cách vừa khung
-1986|Lấp đầy (cắt bớt)
-1987|Toàn bộ (có viền)
-1988|Chọn thư mục và xuất
-1989|Đóng
-1990|✔ Đã xuất {} ảnh
-1991|Đang nhận diện đối tượng…
-1992|Chép vùng sang lớp mới (Ctrl+J)
-1993|Lấy vùng ra khỏi lớp và đặt vào lớp mới
-1994|Xóa vùng trên lớp đã chọn (Delete)
-1995|Lấp đầy
-1996|Tô vùng bằng màu chính
-1997|Vùng trở thành mặt nạ của lớp đã chọn
-1998|Cắt khung tại đây
-1999|Cắt toàn bộ ảnh theo khung vùng chọn
-2000|Chọn phần ngược lại (Ctrl+Shift+I)
-2001|Bỏ chọn (Ctrl+D)
-2002|Trong mục Lớp, chọn lớp ảnh cần tách.
-2005|hÌNH ẢNH
-2006|văn bản quá dài cho mã QR.
-2007|ghi âm đã dừng.
-2008|không có âm thanh từ micro này. Hãy chọn đầu vào khác trong danh sách (vd: "Micro (…)").
-2009|micrô đã ngừng phản hồi.
-2010|video này đã là dọc (hoặc hẹp hơn định dạng đã chọn).
-2011|không tìm thấy khuôn mặt: giữ phần giữa
-2012|bám theo khuôn mặt
-2013|tên trống
-2014|tên quá dài
-2015|tên dành riêng của Windows
-2016|tên bị trùng
-2017|đã có tệp mang tên này
-2018|không thể giải nén mô hình DDColor.
-2019|không tìm thấy khuôn mặt
-2020|đã phục hồi {} khuôn mặt
-2021|cửa sổ đang thu nhỏ hoặc đã đóng.
-2022|không có gì được ghi lại.
-2023|không tạo được thư mục tạm: {e}
-2024|{e} — các đoạn đã ghi được lưu ở {}
-2025|{e} — các đoạn đã ghi vẫn ở {}
-2026|không ghép được các đoạn ghi: {e}
-2027|UVR MDX-Net (67 MB)
-2028|Chỉ nhạc nền (karaoke)
-2029|không thể lưu: {}
-2030|âm thanh quá ngắn (dưới nửa giây).
-2031|{} • {dur}
-2032|chỉ hoạt động với MP4, MOV và MKV
-2033|tệp không có video
-2034|chỉ hoạt động với video H.264
-2035|chỉ hoạt động với video 8-bit
-2036|không hoạt động với video xen kẽ
-2037|không hoạt động với video bị xoay, như từ điện thoại
-2038|không hỗ trợ cấu hình H.264 này
-2039|không đọc được thông tin video.
-2040|YouTube yêu cầu tạm dừng; thử lại sau {} giây…
-2041|YouTube đã giới hạn yêu cầu dịch tự động. Hãy thử lại sau vài phút, hoặc tải phụ đề ngôn ngữ gốc rồi dùng Dịch và lồng tiếng.
-2042|YouTube đã giới hạn yêu cầu. Hãy thử lại sau vài phút.
-2043|lỗi {} khi tải phụ đề
-2044|tải phụ đề thất bại.
-2045|phụ đề có định dạng không mong đợi.
-2046|phụ đề trống.
-2047|không lưu được phụ đề: {}
-2048|Đang tìm phụ đề…
-2049|Đang tải phụ đề: {}
-2050|không tìm thấy phụ đề.
-2051|{} → {} ({sign}{:.0}%)
-2052|Cân bằng (264 MB)
-2053|Chính xác (574 MB)
-2054|Whisper base (82 MB)
-2055|Whisper small (264 MB)
-2056|Whisper large-v3 turbo (574 MB)
-2057|Tự động nhận diện
-2058|Tiếng Bồ Đào Nha
-2059|Tiếng Anh
-2060|Tiếng Tây Ban Nha
-2061|Tiếng Pháp
-2062|Tiếng Đức
-2063|Tiếng Ý
-2064|Tiếng Nga
-2065|Tiếng Trung
-2066|Tiếng Nhật
-2067|Tiếng Hàn
-2068|Tiếng Ả Rập
-2069|Tiếng Hindi
-2070|Tiếng Thổ Nhĩ Kỳ
-2071|Tiếng Ba Lan
-2072|Tiếng Ukraina
-2073|Tiếng Hà Lan
-2074|Tiếng Indonesia
-2075|Tiếng Việt
-2076|Tiếng Ba Tư
-2077|không thể khởi động Whisper: {e}
-2078|Whisper bị lỗi: {}
-2079|Whisper không tạo ra tệp nào.
-2080|{words} từ • {}
-2081|Whisper không trả về kết quả.
-2082|WAV không hợp lệ
-2083|WAV không có dữ liệu
-2084|không tìm thấy Piper (thư mục bin\piper).
-2085|giọng không tạo được âm thanh.
-2086|không có câu nào để dịch.
-2087|ngôn ngữ không xác định: {code}
-2088|không thể ghép phần lồng tiếng.
-2089| • {faster} câu được tăng tốc cho vừa
-2090|{} câu đã lồng tiếng{extra}
-2091|không có gì để làm: hãy chọn dịch và/hoặc lồng tiếng.
-2092|{} câu đã dịch
-2093|Không có lịch.
-2094|giờ không hợp lệ; dùng HH:MM, như 08:30.
-2095|không thể dùng Trình lập lịch tác vụ: {e}
-2096|Trình lập lịch tác vụ từ chối: {msg}
-2097|Đã lên lịch lúc {h:02}:{m:02}.
-2098|Thư mục theo dõi không tồn tại.
-2099|Đang theo dõi thư mục.
-2100|Đang chạy với {n} tệp mới…
-2101|{when}: {n} tệp, {outs} kết quả{}
-2102|, {fails} lỗi
-2103|{when}: lỗi — {e}
-2104|Conver — luồng đã xong
-2105|Conver — luồng có lỗi
-2106|Điểm kết thúc không hợp lệ. Dùng định dạng 00:02:45 (hoặc chỉ số giây).
-2107|Điểm kết thúc phải sau điểm bắt đầu.
-2108|Kết thúc:
-2109|đến hết
-2110|Bỏ đoạn này
-2111|+ Đoạn cần giữ
-2112|+ Đoạn cần bỏ
-2113|Bắt đầu tại đây
-2114|Kết thúc tại đây
-2115|Kết quả: {} tệp • {} trên {}
-2116|Đọc tệp cắt
-2117|Lưu tệp cắt
-2118|Khi có nhiều tệp, tệp nào có .cortes.json cùng tên bên cạnh sẽ dùng tệp đó; các tệp khác dùng các đoạn ở trên.
-2119|Đoạn cần bỏ nằm trong đoạn cần giữ sẽ mở một khoảng trống trong đó. Với mỗi đoạn một tệp, một đoạn có thể nằm trong đoạn khác và cả hai đều ra đầy đủ.
-2120|Ở chế độ Nhanh, một đoạn cắt sẽ bắt đầu sớm hơn {} giây so với dấu, tại khung hình chính trước đó. Để đúng điểm, hãy dùng Thông minh.
-2121|Ở chế độ Nhanh, mỗi mối nối rơi vào khung hình chính gần nhất và có thể còn sót một chút phần đã bỏ. Để cắt đúng điểm, hãy dùng Chính xác.
-2122|Tiếng Bồ Đào Nha (Brazil) — Faber, nam
-2123|Tiếng Bồ Đào Nha (Brazil) — Cadu, nam
-2124|Tiếng Bồ Đào Nha (Brazil) — Jeff, nam
-2125|Tiếng Anh (Mỹ) — Amy, nữ
-2126|Tiếng Anh (Mỹ) — Lessac, nữ
-2127|Tiếng Tây Ban Nha (Tây Ban Nha) — Davefx, nam
-2128|Tiếng Tây Ban Nha (Mexico) — Claude, nam
-2129|Tiếng Đức — Thorsten, nam
-2130|Tiếng Ý — Paola, nữ
-2131|không thể tạo MP3.
-2132|văn bản này không có gì để đọc.
-2133|không thể khởi động Piper: {e}
-2134|Piper không tạo ra âm thanh.
-2135|không thể chuyển sang MP3.
-2136|Giống Windows
-2137|Nửa đêm
-2138|Rừng
-2139|Thạch anh tím
-2140|Cát
-2141|Độ tương phản cao
-2142|video
-2143|video
-2144|âm thanh
-2145|âm thanh
-2146|Bỏ khỏi thanh bên
-2147|Ghim vào thanh bên
-2148|Tìm
-2149|Trình sửa
-2150|Hàng đợi
-2151|Đang ghi
-2152|Đang đọc chép
-2153|Cài đặt
-2154|Tìm công cụ
-2155|Ctrl+K
-2156|Thả tệp vào đây để bắt đầu
-2157|hoặc nhấp để chọn
-2158|Dùng gần đây
-2159|+ Thêm
-2160|Xóa khỏi danh sách
-2161|Không có công cụ nào mở được loại tệp này.
-2162|Làm gì với chúng
-2163|↑ ↓ để chọn, Enter để mở cùng {} tệp ở màn hình chính, Esc để đóng
-2164|↑ ↓ để chọn, Enter để mở, Esc để đóng
-2165|Tác vụ vẫn chạy khi bạn dùng công cụ khác.
-2166|Chưa có tác vụ nào.
-2167|Tác vụ
-2168|Xóa tác vụ đã xong
-2169|bản Conver này không được cài bằng trình cài đặt và không phải bản di động; hãy tải từ trang web.
-2170|phiên bản mới không có tệp cho bản Conver này; hãy tải từ trang web.
-2171|phiên bản mới không công bố mã kiểm tra; hãy tải từ trang web.
-2172|tệp cập nhật không có trong danh sách kiểm tra; hãy tải từ trang web.
-2173|không thể giải nén bản cập nhật: {e}
-2174|không thể giải nén bản cập nhật.
-2175|không thể khởi động trình cài đặt: {e}
-2176|không thể bắt đầu cập nhật: {e}
-2177|không có cập nhật tự động cho bản này.
-2178|Không thể hoàn tất cập nhật: {e}
-2179|không tìm thấy mô hình phóng to (thư mục modelos).
-2180|cạnh ảnh sẽ lớn hơn {MAX_SIDE} pixel; hãy thu nhỏ trước hoặc dùng 2×.
-2181|Ấm
-2182|Lạnh
-2183|Rực rỡ
-2184|Phai màu
-2185|Đơn giản
-2186|Chuyển động
-2187|Ánh sáng và glitch
-2188|Hòa tan
-2189|Qua màu đen
-2190|Chớp trắng
-2191|Trượt sang trái
-2192|Trượt sang phải
-2193|Đẩy
-2194|Thu phóng
-2195|Lia nhanh
-2196|Thu phóng mờ
-2197|Lóe sáng
-2198|Glitch
-2199|Không có
-2200|Hiện dần
-2201|Trượt
-2202|Lớn dần
-2203|dự án không hợp lệ: {e}
-2204|Tiêu đề
-2205|Nhấn vàng
-2206|Tối
-2207|không tìm thấy tệp của clip.
-2208|không tạo được độ vang.
-2209|dòng thời gian trống.
-2210|không tìm thấy ảnh của lớp.
-2211|không tìm thấy video của lớp.
-2212|ffmpeg gặp lỗi.
-2213|tệp đích là một trong các tệp của dự án: hãy chọn tên khác.
-2214|định dạng đầu ra không hỗ trợ: .{ext} (video: .mp4, .mov hoặc .mkv; âm thanh: .mp3, .m4a hoặc .wav).
-2215|không lưu được {}: {e}
-2216|chép không mã hóa lại
-2217|đã áp dụng các lớp
-2218|nối không mã hóa lại
-2219|Không khí và ánh sáng
-2220|Glitch và hoài cổ
-2221|Không gian
-2222|Thiết bị
-2223|Thu phóng nhanh
-2224|Thu phóng chậm
-2225|Rung lắc
-2226|Nhịp đập
-2227|Máy quay cầm tay
-2228|Kính lúp
-2229|Làm tối phần còn lại
-2230|Làm mờ một vùng
-2231|Khoanh tròn
-2232|Bút dạ quang
-2233|Hạt phim
-2234|Lọt sáng
-2235|Dải đen điện ảnh
-2236|Lỗi kỹ thuật số
-2237|Tách màu
-2238|TV cũ
-2239|Tiếng vọng
-2240|Hội trường
-2241|Hang động
-2242|Bị nghẹt
-2243|Dưới nước
-2244|Giọng trầm
-2245|Giọng cao
-2246|Rô-bốt
-2247|Điện thoại
-2248|Radio cũ
-2249|Loa cầm tay
-2250|Độ dày
-2251|Cao độ
-2252|Tròn
-2253|Chữ nhật
-2254|Giọng trong video
-2255|Toàn bộ âm thanh
-2256|Tuyến tính
-2257|Đàn hồi
-2258|Âm trầm
-2259|Âm cao
-2260|Phóng tối đa
-2261|Nghiêng
-2262|Vệt mờ
-2263|Tốc độ diễn ra
-2264|Đều
-2265|Nhanh dần
-2266|Chậm dần
-2267|Sang ngang
-2268|Lên trên
-2269|Độ trễ
-2270|Độ nhanh
-2271|Lóe
-2272|Nhịp thở
-2273|Làm tối bên ngoài
-2274|Độ mềm
-2275|Góc
-2276|Làm mờ bên ngoài
-2277|Bỏ màu
-2278|Khảm
-2279|Thanh đặc
-2280|Ở đâu
-2281|Bên trong
-2282|Bên ngoài
-2283|Nét
-2284|Liền
-2285|Đứt
-2286|Đầu mũi
-2287|Uốn cong
-2288|Nhấp nhô
-2289|Bầu dục
-2290|Số vòng
-2291|Vẽ tay
-2292|Tô nổi
-2293|Gạch chân
-2294|Gạch ngang
-2295|Dòng
-2296|Không đều
-2297|Bo tròn
-2298| fps
-2299|Nhiều màu
-2300|Bắt đầu từ
-2301|Lan rộng
-2302|Hồng
-2303|Xanh dương
-2304|Pha trộn
-2305|Phía
-2306|Cả hai
-2307|Hướng
-2308|Trên và dưới
-2309|Hai bên
-2310|Dịch chuyển
-2311|Tách màu
-2312|Khối
-2313|Đỏ và xanh dương
-2314|Xanh lá và hồng
-2315|Chỉ ở mép
-2316|Rung
-2317|Màu lem
-2318|Nhiễu hạt
-2319|Dải nhiễu
-2320|Xám
-2321|Xanh lá
-2322|Hơi xanh
-2323|Độ cong
-2324|Nhấp nháy
-2325|Âm sắc
-2326|Đổi theo
-2327|Tự nhiên
-2328|Tiếng rè
-2329|Cao
-2330|Trầm
-2331|Kim loại
-2332|Khoảng cách
-2333|Số lần lặp
-2334|Hai bên
-2335|Luân phiên
-2336|Giọng gốc
-2337|Làm nghẹt
-2338|Phòng bên cạnh
-2339|Gợn sóng
-2340|Độ sâu
-2341|Méo tiếng
-2342|Tiếng xì
-2343|Mất tiếng
-2344|Dao động
-2345|Tiếng vọng đường phố
-2346|MP3 (chỉ âm thanh)
-2347|không lấy được khung hình của video.
-2348|{mb} MB quá nhỏ cho video dài {:.0} giây (tối thiểu ≈ {:.1} MB).
-2349|Phụ đề và chép lời
-2350|Chuyển cảnh
-2351|không đọc được tệp.
-2352|✔ Đã thêm vào cuối dòng thời gian.
-2353|Chữ của bạn ở đây
-2354|Lưu dự án video
-2355|Dự án video Conver
-2356|dự án
-2357|✔ Đã lưu dự án.
-2358|{} fps
-2359|Dự án mới
-2360|Mở dự án…
-2361|Lưu dạng…
-2362|Có một dự án video chưa được lưu.
-2363|Định dạng video
-2364|Shorts, Reels, TikTok (9:16)
-2365|Vuông (1:1)
-2366|Bảng tin dọc (4:5)
-2367|Điện ảnh (21:9)
-2368|+ Nhập video…
-2369|Chưa có video nào. Thả tệp vào cửa sổ.
-2370|+ Nhập ảnh…
-2371|Chưa có ảnh nào. Thả tệp vào cửa sổ.
-2372|+ Nhập âm thanh…
-2373|Chưa có âm thanh nào. Thả nhạc và bản ghi vào cửa sổ.
-2374|Đặt tại đầu phát
-2375|Đặt ở cuối video
-2376|Đặt đè lên video, tại đầu phát
-2377|Bỏ khỏi dự án (tệp vẫn còn trên máy)
-2378|Bỏ khỏi dự án
-2379|✔ {name} đã bỏ khỏi dự án và dòng thời gian. Ctrl+Z để hoàn tác.
-2380|+ Thêm chữ
-2381|Đặt tại đầu phát, trong 3 giây. Kéo trên khung xem trước để đổi chỗ.
-2382|Kiểu có sẵn
-2383|Thêm với kiểu này
-2384|Khi đã chọn một chữ, bấm chuột phải vào một kiểu để áp dụng.
-2385|Bấm để đặt tại đầu phát, hoặc kéo vào dòng thời gian.
-2386|Hiệu ứng thay đổi video: hãy đặt một clip vào dòng thời gian trước.
-2387|Bấm để đặt tại đầu phát và nghe thử, hoặc kéo vào dòng thời gian.
-2388|Hiệu ứng thay đổi âm thanh của dự án: hãy thêm video hoặc âm thanh trước.
-2389|Bấm một chuyển cảnh: nó vào vết cắt trước mỗi clip đã chọn.
-2390|Bấm một chuyển cảnh: nó vào vết cắt đã chọn và phát ở khung xem trước.
-2391|Bấm một chuyển cảnh: nó vào vết cắt trước clip đã chọn và phát ở khung xem trước.
-2392|Chuyển cảnh nằm giữa hai clip. Hãy chia video (S) hoặc đặt thêm một clip phía sau.
-2393|Clip đầu tiên không có vết cắt phía trước. Bấm nút giữa hai clip trên dòng thời gian.
-2394|Bấm nút giữa hai clip trên dòng thời gian và chọn chuyển cảnh.
-2395|Không chuyển cảnh
-2396|Xem chuyển cảnh
-2397|Áp dụng cho mọi vết cắt
-2398|Bỏ tất cả
-2399|Vùng
-2400|Mốc
-2401|Chép lời
-2402|Chép lời lại
-2403|Không thấy lời nói. Hãy chọn ngôn ngữ, mô hình chính xác hơn hoặc đánh dấu giọng nhỏ rồi thử lại.
-2404|Chép lời để cắt theo văn bản và tạo phụ đề. Được lưu lại cho lần sau.
-2405|Giọng nhỏ: tăng âm lượng trước
-2406|Thử lại
-2407|Xóa phần đã chọn
-2408|Tạo phụ đề
-2409|Bấm một từ để tới đó; Shift+bấm để chọn một đoạn.
-2410|Đang chép lời
-2411|+ Phụ đề
-2412|Tải lên…
-2413|Lưu…
-2414|Mốc thời gian của nó thuộc video nào?
-2415|Video gốc, trước khi cắt
-2416|Dự án này
-2417|Viết tại đầu phát, tải tệp .srt, .vtt hoặc .ass, hoặc tạo từ bản chép lời.
-2418|Không thấy phụ đề trong tệp đó.
-2419|Không có phụ đề nào rơi vào các đoạn còn lại trong dự án.
-2420|phụ đề trong dự án.
-2421|Phụ đề cũ đã bị bỏ (Ctrl+Z để lấy lại).
-2422|phụ đề • bấm vào thời gian để tới đó
-2423|Kiểu
-2424|Áp dụng cho tất cả…
-2425|Giữa
-2426|Viết phụ đề
-2427|Xóa phụ đề này
-2428|Xóa mọi phụ đề
-2429|Bắt đầu
-2430|Bắt đầu tại đầu phát
-2431|Kết thúc tại đầu phát
-2432|Bỏ các khoảng nghỉ khỏi rãnh chính; phần còn lại dồn lại.
-2433|Im lặng dưới mức
-2434|Khoảng nghỉ dài hơn
-2435|Đang tìm khoảng nghỉ…
-2436|AI đọc lời nói và đánh dấu những đoạn tự đứng được, thành các vùng.
-2437|Tìm khoảnh khắc hay nhất
-2438|Đang tìm khoảnh khắc hay nhất…
-2439|Khoảnh khắc
-2440|Bám theo khuôn mặt
-2441|Canh khung clip đã chọn theo khuôn mặt chính, mỗi giây một điểm. Rất hợp với dự án 9:16.
-2442|Bám theo khuôn mặt trong clip đã chọn
-2443|Đang tìm khuôn mặt…
-2444|Nhịp
-2445|Chỉnh nhịp
-2446|Đặt một bản nhạc vào rãnh âm thanh để đánh dấu nhịp của nó.
-2447|nhịp trong âm thanh này không rõ. Hãy kiểm tra các dấu trước khi dùng.
-2448|✔ {name}: {n} {}, {bpm:.0} BPM.
-2449|nhịp
-2450|Bản chép lời không thấy lời nói trong {}.
-2451|Không thấy khoảng nghỉ nào với các cài đặt này.
-2452|✔ Đã cắt {} khoảng nghỉ (ngắn hơn {}).
-2453|✔ Đã đánh dấu {n} khoảnh khắc thành vùng.
-2454|✔ Khung hình đang bám theo khuôn mặt.
-2455|Thả video, ảnh và nhạc vào đây
-2456|Về đầu (Home)
-2457|Khung hình trước (←)
-2458|Phát / tạm dừng (phím cách)
-2459|Khung hình sau (→)
-2460|Cắt mép khung hình của clip tại đầu phát
-2461|Vừa khung
-2462|Mức phóng xem trước (con lăn chuột); không thay đổi video
-2463|Mở khung hình này trong trình sửa ảnh
-2464|Đặt lại
-2465|Khung hình
-2466|Đã chọn {}
-2467|Xóa (Delete)
-2468|Nhân bản (Ctrl+D)
-2469|Di chuyển, nhân đôi hoặc xóa tất cả cùng lúc. Muốn đổi cài đặt, chỉ chọn những mục cùng loại.
-2470|Thay đổi ở đây áp dụng cho tất cả.
-2471|Vết cắt
-2472|Chọn chuyển cảnh
-2473|Dự án
-2474|Bấm vào clip, chữ hoặc âm thanh để xem cài đặt của nó.
-2475|Phím cách
-2476|phát / tạm dừng
-2477|lùi, tạm dừng, phát
-2478|S  hoặc  Ctrl+B
-2479|chia tại đầu phát
-2480|bỏ phần trước, bỏ phần sau
-2481|bật và tắt nam châm
-2482|xóa (phần còn lại dồn lại)
-2483|từng khung hình (Shift: 1 giây)
-2484|đánh dấu đầu và cuối
-2485|hoàn tác, làm lại
-2486|chép, dán tại đầu phát
-2487|Ctrl+bấm
-2488|chọn thêm một mục
-2489|Shift+bấm
-2490|chọn đến đó
-2491|chọn tất cả
-2492|Con lăn
-2493|Shift+con lăn
-2494|di chuyển trên dòng thời gian
-2495|Kéo chỗ trống
-2496|di chuyển khung xem trước đã phóng
-2497|Clip
-2498|Tắt tiếng
-2499|Hiện dần
-2500|Mờ dần
-2501|Hiện dần và mờ dần áp dụng cho cả tiếng và hình.
-2502|Tách âm thanh
-2503|Đặt lại màu
-2504|Bộ lọc
-2505|Khoảng cách từ giữa màn hình, tính bằng pixel. Kéo hoặc bấm để nhập.
-2506|Tạo chuyển động
-2507|Tới điểm trước
-2508|Bỏ điểm tại đầu phát
-2509|Tạo một điểm ở đây: sau đó di chuyển đầu phát và đổi kích thước hoặc vị trí
-2510|Tới điểm sau
-2511|Nhảy
-2512|Đặt đầu phát lên clip để đổi kích thước và vị trí.
-2513|Vừa toàn bộ
-2514|Nền mờ
-2515|Cắt mép khung hình, trong khung xem trước
-2516|Xoay
-2517|Xoay 90° theo chiều kim đồng hồ
-2518|Lật ngược
-2519|Đặt lại tất cả
-2520|Video bên trên
-2521|Các từ giữa *dấu sao* có màu nhấn.
-2522|Thời gian và chuyển động
-2523|Vào
-2524|Ra
-2525|Toàn màn hình
-2526|Đánh dấu nhịp của nhạc trên dòng thời gian. Nam châm dính vào các dấu.
-2527|Tìm nhịp
-2528|Đang tìm nhịp…
-2529|Bỏ nhịp
-2530|Nhịp và nửa nhịp
-2531|Mọi nhịp
-2532|Cách một nhịp
-2533|Chỉ nhịp mạnh
-2534|Mỗi 2 ô nhịp
-2535|Mỗi 4 ô nhịp
-2536|Nhịp mạnh
-2537|Sớm hơn một nhịp
-2538|Muộn hơn một nhịp
-2539|Đưa vết cắt về nhịp
-2540|vết cắt đã đưa về nhịp.
-2541|Chia video theo nhịp
-2542|vết cắt theo nhịp.
-2543|Các vết cắt đã đúng nhịp.
-2544|Giảm tiếng khi nói
-2545|Tự giảm tiếng khi có người nói
-2546|Bao nhiêu
-2547|Xem hiệu ứng
-2548|Trả cài đặt về mặc định
-2549|Trong khung xem trước, bấm vào điểm cần phóng.
-2550|Trong khung xem trước, kéo vùng hoặc vẽ vùng khác.
-2551|Trong khung xem trước, kéo đầu và đuôi, hoặc vẽ mũi tên khác.
-2552|Nhịp/phút
-2553|Theo nhạc
-2554|Màu khác
-2555|Vào và ra
-2556|Âm lượng và âm sắc
-2557|Chữ, ảnh và video bên trên: kéo vào đây
-2558|Nhạc và âm thanh: kéo vào đây
-2559|Hiệu ứng âm thanh: kéo vào đây
-2560|Hiệu ứng: kéo vào đây
-2561|đang chuẩn bị ảnh thu nhỏ…
-2562|Đặt chuyển cảnh vào vết cắt này
-2563|Phát vùng
-2564|Xuất vùng…
-2565|Bỏ chuyển cảnh
-2566|Chia tại đầu phát (S)
-2567|Bỏ phần trước đầu phát (Q)
-2568|Bỏ phần sau đầu phát (W)
-2569|Đặt mốc tại đầu phát (M)
-2570|Vùng từ đoạn đã đánh dấu (I và O)
-2571|Xem toàn bộ dự án
-2572|Hoàn tác (Ctrl+Z)
-2573|Làm lại (Ctrl+Y)
-2574|Xóa mục đã chọn (Delete)
-2575|Phóng to (+)
-2576|Mức phóng dòng thời gian (con lăn chuột)
-2577|Thu nhỏ (-)
-2578|Nam châm bật: đầu phát và clip dính vào vết cắt và mốc (N)
-2579|Nam châm tắt (N)
-2580|Hãy tách âm thanh khi tốc độ là 1×.
-2581|✔ Đã tách âm thanh sang rãnh âm thanh.
-2582|Video (MP4)
-2583|Chỉ âm thanh (MP3)
-2584|Tệp nhẹ
-2585|Dùng card đồ họa
-2586|Không có card đồ họa phù hợp: xuất bằng bộ xử lý.
-2587|Theo dự án
-2588|Đoạn
-2589|Đoạn đã đánh dấu (I/O)
-2590|Đổi…
-2591|Bạn có thể dựng tiếp: việc xuất hiện trong Hàng đợi. Các đoạn không có hiệu ứng được chép mà không mã hóa lại.
-2592|Hủy xuất
-2593|Giữ dự án nguyên trạng (mở đầu, logo, chữ, kiểu) để bắt đầu dự án khác từ đó.
-2594|Lưu mẫu
-2596|Hãy chọn tên khác cho mẫu.
-2597|✔ Đã lưu mẫu.
-2598|Dự án có thay đổi chưa lưu. Vẫn tiếp tục?
-2599|không đọc được video.
-2600|video
-2601|{}: không có video lẫn âm thanh.
-2602|{}: không đọc được thời lượng.
-2603|không có âm thanh
-2604|Nén ảnh
-2605|Chuyển đổi ảnh
-2606|Nén video
-2607|Chuyển đổi video
-2608|Chuyển đổi âm thanh
-2609|✖ không thể tạo thư mục {OUT_FOLDER}: {e}
-2610|Đang theo dõi {} — {}
-2611|Kết quả được lưu vào thư mục con "{OUT_FOLDER}".
-2612|Đang theo dõi thư mục… (đã xử lý {count})
-2613|Đang xử lý {name}…
-2614|{name}: {info}
-2615|{name}: {e}
-2616|Đã dừng. Đã xử lý {count} tệp.
-2617|hãy viết chữ cho hình mờ.
-2618|hãy chọn ảnh logo.
-2619|không thể đọc {}: {e}
-2620|hình mờ trên video
-2621|hình mờ
-2622|{label} • {}
-2623|không vẽ được chữ của hình mờ.
-2624|Chào mừng đến với Conver
-2625|Bạn sẽ dùng Conver để làm gì? Chọn bao nhiêu tùy thích: Conver sẽ gợi ý mô hình AI nào đáng tải. Công cụ không thay đổi, tất cả vẫn ở trong menu.
-2626|Nếu không chọn gì, Conver sẽ hiện tất cả mô hình.
-2627|Tiếp tục
-2628|Một số công cụ dùng mô hình không có sẵn trong bản tải Conver. Tải ngay những gì bạn sẽ dùng, hoặc để đến lần đầu mở công cụ: nó báo dung lượng trước.
-2629|Quá trình tải tiếp tục chạy nền trong khi bạn dùng Conver.
-2630|Quay lại
-2631|Bắt đầu
-2632|Tải {} và bắt đầu
-2633|Bắt đầu mà không tải
-2634|Xóa danh sách
-2635|Bỏ tệp này khỏi danh sách
-2636|Chuyển xuống
-2637|Chuyển lên
-2638|Dán (Ctrl+V)
-2639|Thêm tệp
-2640|Thả tệp vào đây hoặc bấm +
-2641|Chọn tệp
-2642|Chưa có tệp
-2643|1 tệp
-2644|{n} tệp
-2645|thứ tự:
-2646|Kéo tệp vào đây
-2647|hoặc bấm để chọn
-2648|{w}×{h}  •  {size}
-2649|{t}  •  {size}
-2650|{}º  •  {sub}
-2651|Rãnh âm thanh hiện ở đây
-2652|0 dB
-2653|{d:.1} dB
-2654|Đang chờ âm thanh từ micrô…
-2655|⚠ Gần như không có âm thanh: nói gần hơn hoặc tăng âm lượng micrô trong Windows.
-2656|Hơi nhỏ: nói gần micrô hơn.
-2657|✔ Mức âm tốt.
-2658|Cùng thư mục với tệp gốc
-2659|Chọn thư mục lưu
-2660|Quay về thư mục của tệp gốc
-2661|Chọn thư mục
-2662|thư mục của tệp gốc
-2663|Mở trong trình dựng video
-2664|Thả để thêm
-2665|Ảnh và video sẽ vào đúng công cụ
+1|✔ Mô hình {} đã sẵn sàng trên thiết bị này.
+2|✔ Mô hình {} đã sẵn sàng trên máy này.
+3|Mô hình {} được tải một lần, khi bạn dùng lần đầu (chữ ký được kiểm tra).
+4|không thể tải {label} ({e}).
+5|Đã hủy.
+6|việc tải đã dừng ({e}).
+7|{label} đã tải không khớp với chữ ký đã công bố; không có gì bị thay đổi. Hãy thử lại.
+8|không tìm thấy onnxruntime.dll (thư mục bin).
+9|không thể tải mô hình: {e}
+10|không lưu được cài đặt AI: {e}
+11|khóa đã lưu bị hỏng; hãy nhập lại.
+12|nhập mô hình AI trong Cài đặt → Trí tuệ nhân tạo.
+13|đặt khóa API trong Cài đặt → Trí tuệ nhân tạo.
+14|AI từ chối khóa (lỗi {code}): {msg}
+15|không tìm thấy mô hình hoặc địa chỉ (lỗi 404): {msg}
+16|địa chỉ này không nhận yêu cầu AI (lỗi 405): hãy kiểm tra đó là địa chỉ API, không phải trang web. {}
+17|đã đạt giới hạn sử dụng AI (lỗi 429): {msg}
+18|lỗi AI {code}: {msg}
+19|không kết nối được AI tại {url}: {e}
+20|phản hồi AI không hợp lệ.
+21|AI không trả về văn bản.
+22|lỗi {} khi lấy danh sách mô hình
+23|có
+24|không thể bảo vệ khóa: {e}
+25|CLAP — âm thanh (118 MB)
+26|CLAP — văn bản (127 MB)
+27|CLAP — bộ từ vựng (2 MB)
+28|bộ từ vựng không hợp lệ.
+29|không tìm thấy ffmpeg.
+30|tệp không có âm thanh.
+31|lỗi AI: {e}
+32|hãy nhập ít nhất hai lựa chọn.
+33|âm thanh quá ngắn để có nhịp.
+34|không tìm thấy nhịp trong âm thanh này.
+35|Hình ảnh
+36|Xóa nền
+37|Xóa nền ảnh bằng AI, ngay trên PC và không cần mạng.
+38|Chỉ xem
+39|Giữ nguyên
+40|Bỏ đi
+41|Xóa đối tượng
+42|Tô đầy (AI)
+43|Cỡ cọ
+44|Hoàn tác nét cọ cuối
+45|Xóa mọi nét cọ
+46|Xem bản gốc
+47|Bỏ phần tôi đã đánh dấu
+48|Nền mới
+49|Trong suốt
+50|Trắng
+51|Đen
+52|Màu
+53|Làm gì
+54|"Chỉ phần tôi đánh dấu" không xóa nền: chỉ phần bạn tô bằng "Bỏ đi", "Xóa đối tượng" hoặc "Tô đầy (AI)" mới mất.
+55|Xóa nền
+56|Chỉ phần tôi đánh dấu
+57|Tìm đối tượng
+58|Tự động: nền một màu (logo, biểu tượng, hình vẽ) xóa theo màu; ảnh chụp xóa bằng AI.
+59|Tự động
+60|AI (ảnh chụp)
+61|Màu nền
+62|Tách nền
+63|Bình thường
+64|Chi tiết (chậm)
+65|Tải mô hình (224 MB) trong lần đầu.
+66|Tinh chỉnh
+67|Bên trong đối tượng
+68|Với hình vẽ đường viền, "Giữ" lưu các phần tối bên trong; "Bỏ" khoét lỗ, như giữa chữ O. Nếu đường viền có khe hở, hãy tô "Giữ" lên đó để đóng lại.
+69|Viền
+70|Sắc nét
+71|Mềm (tóc, lông)
+72|Độ chính xác
+73|Cao hơn cắt nhiều hơn (chỉ giữ thứ chắc chắn là chủ thể); thấp hơn giữ nhiều hơn (bóng, tóc con).
+74|Chỉnh mép
+75|Số dương làm phần tách dày hơn; số âm làm mỏng hơn.
+76| px
+77|Làm mềm mép
+78|Viền mịn, không "răng cưa"
+79|Về mặc định
+80|"Tô đầy (AI)" tải mô hình LaMa (208 MB) trong lần đầu.
+81|"Xóa đối tượng" tải mô hình SlimSAM trong lần đầu.
+82|không có đánh dấu trên ảnh này.
+83|không thể lưu: {e}
+84|đã xóa nền • giữ lại {kept:.0}% ảnh
+85|Thêm một ảnh để bắt đầu.
+86|Tô phần cần giữ
+87|Tô phần cần bỏ
+88|Bấm vào một đối tượng để xóa
+89|Tô phần AI cần xóa và lấp đầy
+90|Đang tải mô hình tách nền…
+91|Đang cập nhật bản xem trước…
+92|không tìm thấy mô hình xóa nền (thư mục modelos).
+93|Tách nền chi tiết dùng một mô hình AI khác (BiRefNet, 224 MB, tải trong lần đầu). Nó xử lý tóc và tay đang chuyển động tốt hơn nhưng chậm hơn nhiều: khoảng 15 giây mỗi ảnh trên PC thường, so với 1 đến 2 giây khi tách thường.
+94|mô hình trả về kết quả không mong đợi.
+95|Reels
+96|Hộp màu
+97|Mỗi lần một từ
+98|Xuất hiện dần
+99|Cổ điển
+100|Dải tối
+101|tệp không có hình ảnh video.
+102|không tìm thấy giọng nói trong video.
+103|không thể lưu phụ đề: {e}
+104|{} từ • {}
+105|ffmpeg thất bại
+106|Video
+107|Phụ đề trên video của bạn trông như thế này
+108|Đang chuẩn bị…
+109|Nhấp chuột phải để xóa kiểu này.
+110|Hiệu ứng động:
+111|Làm nổi bật từng từ
+112|Hiệu ứng:
+113|Từ có màu
+114|Hộp
+115|Nảy nhẹ
+116|Màu:
+117|Văn bản
+118|Nổi bật
+119|Viền
+120|Vị trí:
+121|Trên
+122|Ở giữa
+123|Dưới
+124|Số từ cùng lúc:
+125|Viết hoa
+126|Thêm tùy chỉnh
+127|Phông chữ:
+128|Đậm
+129|Nghiêng
+130|Kích thước:
+131|Viền:
+132|Bóng:
+133|Dải phía sau:
+134|Ngang:
+135|Dọc:
+136|Lưu kiểu:
+137|tên kiểu
+138|Lưu
+139|Chép lời video
+140|Đang chép lời…
+141|{} từ
+142|Lỗi.
+143|Mở phụ đề…
+144|✖ không tìm thấy câu nào trong tệp.
+145|✔ {} câu
+146|✖ không thể đọc phụ đề: {e}
+147|Lưu .srt…
+148|✔ Đã lưu: {}
+149|✖ không thể lưu: {e}
+150|Thêm một video để bắt đầu.
+151|Chép lời video (hoặc mở phụ đề .srt) để xem và sửa các câu tại đây.
+152|Sửa chữ và thời gian của từng câu. Nhấp vào số để xem câu trong bản xem trước.
+153|Xóa câu
+154|Câu mới sau câu này
+155|{n} câu  •  {words} từ
+156|Phụ đề
+157|Thêm phụ đề cho video bằng Whisper, trên PC của bạn và không cần internet: ghi ngay hoặc xem lại chữ trước, dạng dòng cố định hoặc động từng từ.
+158|✖ không tìm thấy giọng nói trong video.
+159|✔ {} câu. Sửa những gì cần và ghi vào video.
+160|Chế độ:
+161|Xem lại chữ trước
+162|Chép lời video đã chọn và hiển thị các câu để bạn sửa trước khi ghi.
+163|Chép lời và ghi phụ đề vào mọi video trong danh sách, không dừng.
+164|Ngôn ngữ nói:
+165|Mô hình:
+166|Nhấp hoặc kéo trên bản xem trước để đổi vị trí.
+167|Lưu cả phụ đề (.ass)
+168|Ghi vào video
+169|Gắn phụ đề
+170|bộ từ vựng không hợp lệ: {e}
+171|AI không trả về vectơ như mong đợi.
+172|không thể đọc khung hình của video.
+173|không thể mở ảnh: {e}
+174|mục này không có văn bản.
+175|Dịch vụ
+176|Tác vụ đo từ xa
+177|Nền và tải trước
+178|Chương trình khởi động
+179|Đo từ xa của Windows
+180|Gửi dữ liệu sử dụng cho Microsoft.
+181|Chế độ trình diễn cửa hàng
+182|Chỉ dùng trên máy trưng bày ở cửa hàng.
+183|Bản đồ đã tải
+184|Cập nhật bản đồ của ứng dụng Bản đồ.
+185|Ví và thanh toán NFC
+186|Thanh toán chạm, thứ máy tính gần như không bao giờ có.
+187|Sổ đăng ký từ xa
+188|Cho máy khác trong mạng sửa sổ đăng ký của máy này.
+189|Fax
+190|Gửi và nhận fax qua modem.
+191|Báo cáo lỗi
+192|Gửi cho Microsoft báo cáo về chương trình bị treo.
+193|Chương trình Windows Insider
+194|Chỉ dành cho người thử bản xem trước của Windows.
+195|Theo dõi lối tắt trong mạng
+196|Sửa lối tắt đến tệp đã chuyển trên máy khác trong mạng.
+197|Trợ lý tương thích
+198|Cảnh báo về chương trình cũ có lỗi đã biết.
+199|Kiểm soát của phụ huynh
+200|Giới hạn thời gian và bộ lọc của Microsoft Family.
+201|In
+202|Hàng đợi in. "In ra PDF" cũng dùng.
+203|Bluetooth
+204|Tai nghe, chuột và tay cầm không dây qua Bluetooth.
+205|Sinh trắc học
+206|Đăng nhập bằng vân tay hoặc khuôn mặt (Windows Hello).
+207|Bàn phím cảm ứng và viết tay
+208|Cũng mở bảng emoji (Win + .).
+209|Xbox Live và Game Pass
+210|Đăng nhập tài khoản Xbox và lưu trò chơi lên đám mây.
+211|Vị trí
+212|Thời tiết, bản đồ và "Tìm thiết bị của tôi" dùng nó.
+213|Không có cách biết bạn có dùng không
+214|Tải trước vào RAM các chương trình bạn mở nhiều nhất.
+215|Có ích với HDD; với SSD gần như không đổi
+216|Lập chỉ mục tìm kiếm
+217|Làm cho tìm kiếm ở Start và Explorer nhanh.
+218|Tìm kiếm của Windows chậm đi nếu thiếu nó
+219|Thu thập dữ liệu tương thích
+220|Kiểm tra các chương trình đã cài và gửi kết quả.
+221|Chương trình cải thiện
+222|Thu thập dữ liệu sử dụng của Chương trình Cải thiện Trải nghiệm Khách hàng.
+223|Chẩn đoán ổ đĩa
+224|Gửi dữ liệu chẩn đoán ổ đĩa.
+225|Khảo sát ý kiến
+226|Hỏi ý kiến của bạn về Windows.
+227|Gửi báo cáo lỗi
+228|Gửi các báo cáo lỗi đã lưu.
+229|Ứng dụng cửa hàng chạy nền
+230|Ứng dụng cửa hàng chạy ẩn. Ứng dụng đã đóng sẽ không báo nữa.
+231|Khởi động nhanh Edge
+232|Edge được tải sẵn từ lúc Windows bật.
+233|Edge chạy sau khi đóng
+234|Tiện ích và thông báo của Edge chạy khi nó đã đóng.
+235|Tin tức và sở thích
+236|Thời tiết và tin tức trên thanh tác vụ (Windows 10).
+237|Tiện ích
+238|Bảng tiện ích trên thanh tác vụ (Windows 11).
+239|Windows Update
+240|Windows Defender
+241|Mạng và internet
+242|Âm thanh
+243|Hyper-V, WSL và trình giả lập Android
+244|Có máy in đã cài
+245|Máy này có Bluetooth
+246|Có đầu đọc vân tay hoặc camera Hello
+247|Màn hình cảm ứng
+248|Ứng dụng Xbox đã được cài
+249|Không tồn tại
+250|Mở cùng với Windows.
+251|Dropbox
+252|Google Drive
+253|không tìm thấy OneDrive, Google Drive hay Dropbox trên máy này (cài ứng dụng của dịch vụ và đăng nhập).
+254|dịch vụ không xác định.
+255|không tìm thấy thư mục {} trên máy này: hãy cài ứng dụng và đăng nhập tài khoản.
+256|không tạo được {}: {e}
+257|webhook trả lỗi {}: {}
+258|không gọi được webhook: {}
+259|đã gửi {} mục (phản hồi {})
+260|đã gửi {} tệp
+261|đoạn cắt {}: "{}" không hợp lệ (dùng giây hoặc 1:30).
+262|đoạn cắt {}: cần một đối tượng có "start" và "end".
+263|đoạn cắt {}: trường không xác định "{}".
+264|đoạn cắt {}: thiếu "start".
+265|đoạn cắt {}: điểm cuối phải sau điểm đầu.
+266|đoạn cắt {}: "action" phải là "keep" hoặc "remove".
+267|JSON không hợp lệ: {}
+268|trường không xác định "{}".
+269|thiếu danh sách "cuts".
+270|danh sách "cuts" trống.
+271|"output" phải là "together" hoặc "separate".
+272|"precise" phải là true hoặc false.
+273|"mode" phải là "fast", "precise" hoặc "smart".
+274|không đọc được {}: {}
+275|nhận dạng giọng nói không phản hồi: {e}
+276|Đang chuẩn bị mô hình…
+277|Đang tải mô hình… {:.0}%
+278|không có cổng trống cho nhận dạng giọng nói.
+279|không thể khởi động nhận dạng giọng nói: {e}
+280|nhận dạng giọng nói đã đóng khi tải mô hình.
+281|nhận dạng giọng nói khởi động quá lâu.
+282|Đang nghe… cứ nói tự nhiên.
+283|Đã dừng: {e}
+284|Đã dừng.
+285|{size} • {}
+286|không tìm thấy tờ giấy (cả ảnh)
+287|320 kbps
+288|192 kbps
+289|128 kbps
+290|ứng dụng thiếu trình khởi chạy Python.
+291|không tìm thấy yt-dlp (lẽ ra phải nằm trong thư mục bin).
+292|không tìm thấy ffmpeg (lẽ ra phải nằm trong thư mục bin).
+293|Đang chuẩn bị tải xuống (chỉ lần đầu)…
+294|Tốt nhất
+295|không thể khởi động yt-dlp: {e}
+296|Đang xử lý bằng ffmpeg…
+297|{prefix}Đang tải: {title}   {speed}
+298|video này không có ảnh bìa.
+299|trang này yêu cầu đăng nhập. Trong "Đăng nhập trình duyệt", hãy chọn trình duyệt bạn đã đăng nhập vào trang rồi thử lại.
+300|tải xuống thất bại.
+301|Chỉnh sửa ảnh
+302|Thay đổi ảnh bằng AI trên PC: yêu cầu, tô hoặc tạo biến thể.
+303|Cọ
+304|Cách chỉnh sửa:
+305|Yêu cầu thay đổi
+306|Tô và yêu cầu
+307|Tạo biến thể
+308|Điều cần đổi
+309|vd.: đổi thành đêm có trời sao; thay áo sơ mi màu xanh; xóa người ở nền
+310|Đặt gì vào vùng đã tô
+311|vd.: mũ rơm; cửa sổ; hoa đỏ
+312|Kết quả mong muốn
+313|vd.: cùng cảnh vào mùa thu; phong cách màu nước
+314|Z-Image Turbo (tốt nhất)
+315|SDXL Lightning
+316|Nhanh
+317|Mức thay đổi:
+318|Ít
+319|Vừa
+320|Nhiều
+321|Chất lượng:
+322|Nhanh
+323|Tốt hơn (chậm hơn)
+324|Số lượng:
+325|Ngôn ngữ:
+326|Dịch yêu cầu sang tiếng Anh bằng AI đã cấu hình
+327|FLUX.2 klein 4B
+328|✔ Đã sẵn sàng trên thiết bị này.
+329|✔ Đã sẵn sàng trên máy này.
+330|Tải một lần, ở lần chỉnh sửa đầu tiên ({}).
+331|Dùng mô hình chỉnh sửa {what}; chỉ đổi điều bạn yêu cầu và giữ phần còn lại. Vài phút mỗi ảnh.
+332|Chỉ vùng đã tô thay đổi; phần còn lại của ảnh giữ nguyên.
+333|Tạo ảnh mới tương tự ảnh gốc: "Ít" giữ gần như tất cả, "Nhiều" thay đổi khá nhiều.
+334|Kết quả
+335|Nhấp để mở
+336|Tiếp tục sửa ảnh này
+337|Chỉnh sửa
+338|Đang dịch yêu cầu…
+339|Yêu cầu bằng tiếng Anh: {t}
+340|Không dịch ({e}); dùng văn bản như hiện có.
+341|Đang chỉnh sửa…
+342|✔ {} ảnh trong {}
+343|Sẵn sàng.
+344|AI đang chỉnh sửa…
+345|Tệp
+346|Đổi tên hàng loạt
+347|Đổi tên nhiều tệp cùng lúc. Kiểm tra tên mới trước khi áp dụng; có thể hoàn tác.
+348|Tên mới
+349|Thêm tệp để xem tên mới.
+350|→ {n}   ({why})
+351|Tên gốc:
+352|để trống = giữ tên hiện tại
+353|Thay văn bản:
+354|tìm
+355|thành
+356|thay bằng
+357|Thêm:
+358|phía trước (tiền tố)
+359|phía sau (hậu tố)
+360|Đánh số:
+361|Đánh số
+362|bắt đầu từ
+363|chữ số
+364|dấu phân cách
+365|Kiểu chữ:
+366|chữ thường
+367|CHỮ HOA
+368|Phần mở rộng (.jpg, .mp4…) luôn được giữ. Tệp được đổi tên trong cùng thư mục.
+369|Sẽ đổi tên {changed} tệp.
+370|Đổi tên
+371|✔ Đã đổi tên {} tệp.
+372|Hoàn tác
+373|Đã khôi phục tên gốc.
+374|Tạo mã QR
+375|Tạo mã QR từ liên kết, văn bản, Wi-Fi hoặc danh bạ và lưu thành ảnh PNG.
+376|Nội dung
+377|https://… hoặc bất kỳ văn bản nào
+378|Dán
+379|Mẫu Wi-Fi
+380|Trong mẫu Wi-Fi, thay NomeDaRede và SenhaDaRede bằng thông tin mạng của bạn.
+381|Màu:
+382|Sửa lỗi:
+383|Thấp
+384|Trung bình
+385|Cao
+386|Mức sửa lỗi cao làm mã dày hơn nhưng vẫn đọc được dù bị bẩn hay nhàu.
+387|Xem trước
+388|Nhập gì đó để tạo
+389|Lưu PNG…
+390|Mã QR
+391|✔ Đã lưu vào {}
+392|Sao chép ảnh
+393|✔ Đã sao chép; dán bằng Ctrl+V.
+394|Lịch sử
+395|Các lần chuyển đổi và tải xuống gần đây trong Conver.
+396|Có, xóa
+397|Hủy
+398|Xóa lịch sử
+399|Chưa có gì ở đây
+400|Các tệp bạn chuyển đổi hoặc tải xuống sẽ hiện trong danh sách này.
+401|{} → {out}
+402|tệp không còn tồn tại
+403|Hiện trong thư mục
+404|Mở
+405|Thêm một tệp PDF để xem các trang.
+406|Kéo các trang để đổi thứ tự. ⟲ ⟳ để xoay và × để xóa.
+407|Hoàn tác tất cả
+408|Xoay tất cả ⟳
+409|{}  •  tr. {page}
+410|Xoay trái
+411|Xoay phải
+412|Xóa trang
+413|{} trang trong PDF mới{}. Bản gốc không bị thay đổi.
+414|, đã xóa {removed}
+415|Gộp PDF
+416|Gộp nhiều PDF thành một, theo thứ tự trong danh sách.
+417|Gộp
+418|Tách PDF
+419|Trích các trang cụ thể (vd: 1-3, 7) hoặc lưu mỗi trang thành một PDF riêng.
+420|Tách
+421|Nén PDF
+422|Làm PDF nhỏ hơn bằng cách nén lại các hình ảnh bên trong (ảnh chụp, trang quét).
+423|Nén
+424|PDF sang hình ảnh
+425|Lưu các trang PDF thành hình ảnh PNG hoặc JPG.
+426|Chuyển đổi
+427|Bảo vệ PDF bằng mật khẩu
+428|Đặt mật khẩu để mở PDF và chọn có cho in hoặc sao chép hay không.
+429|Bảo vệ
+430|Gỡ mật khẩu PDF
+431|Gỡ mật khẩu khỏi PDF của bạn (cần biết mật khẩu hiện tại).
+432|Gỡ mật khẩu
+433|PDF tìm kiếm được (OCR)
+434|Nhận dạng văn bản của PDF quét bằng OCR của Windows: sau đó có thể tìm, chọn và sao chép.
+435|Nhận dạng chữ trong PDF quét: sau đó có thể tìm, chọn và sao chép.
+436|Nhận dạng văn bản
+437|Sắp xếp trang
+438|Đổi thứ tự, xoay và xóa các trang PDF khi xem hình thu nhỏ.
+439|Lưu PDF
+440|Bảng PDF sang Excel
+441|Lấy các bảng trong PDF (cả bản quét) ra bảng tính Excel hoặc CSV, với số liệu sẵn sàng để cộng.
+442|Trích xuất bảng
+443|Tên PDF:
+444|PDF cuối cùng sẽ có {total_pages} trang. Dùng ↑ và ↓ để đổi thứ tự.
+445|Trích trang
+446|Mỗi tệp một trang
+447|Trang:
+448|"10-" = từ trang 10 đến hết
+449|Các trang được lưu vào thư mục <tên PDF>_paginas.
+450|PDF đã chọn có {n} trang.
+451|Mức:
+452|Nhẹ
+453|Mạnh
+454|Nhẹ = gần như không mất chất lượng  •  Mạnh = ảnh tối đa 1200 px, nhỏ hơn nhiều. Văn bản giữ nguyên chất lượng.
+455|Định dạng:
+456|Độ phân giải:
+457|96 dpi (màn hình)
+458|150 dpi
+459|300 dpi (in)
+460|để trống = tất cả  •  vd.: 1-3, 7
+461|Mật khẩu:
+462|chỉ khi PDF có mật khẩu
+463|Hình ảnh được lưu trong thư mục <tên PDF>_imagens.
+464|Nhập lại mật khẩu:
+465|mật khẩu không khớp
+466|Cho phép:
+467|In
+468|Sao chép văn bản
+469|Mật khẩu chủ sở hữu:
+470|mở khóa mọi thứ cho ai biết mật khẩu này
+471|Hãy giữ mật khẩu: không có nó thì không mở được PDF.
+472|Mật khẩu hiện tại:
+473|Chỉ dùng với PDF của bạn hoặc PDF bạn được phép thay đổi.
+474|Lưu dưới dạng:
+475|Excel (.xlsx)
+476|Trích xuất gì:
+477|Chỉ các bảng
+478|Cả trang, theo cột
+479|Mỗi trang được đọc bằng OCR của Windows, nên dùng được cả với PDF quét. Trong Excel, mỗi trang thành một trang tính và các số (1.234,56 hoặc 1,234.56) thành số thật.
+480|Mỗi trang được nhận dạng chữ, nên dùng được cả với PDF quét. Trong Excel, mỗi trang thành một trang tính và các số (1.234,56 hoặc 1,234.56) thành số thật.
+481|Bảng có ô gộp hoặc chữ xuống nhiều dòng có thể cần chỉnh lại trong bảng tính.
+482|Ngôn ngữ văn bản:
+483|Tự động (ngôn ngữ của Windows)
+484|Trang có văn bản:
+485|Bỏ qua
+486|Nhận dạng lại
+487|Giao diện PDF không đổi: văn bản nhận dạng nằm trong một lớp vô hình phía trên các trang.
+488|Không đọc được PDF đã chọn (có thể bị hỏng hoặc được bảo vệ).
+489|{} PDF
+490|{n} trang • {}
+491|Thư mục theo dõi
+492|Chọn một thư mục: mọi thứ được thả vào sẽ tự động chuyển đổi khi Conver đang mở.
+493|Thư mục:
+494|chưa chọn
+495|Chọn…
+496|Thư mục cần theo dõi
+497|Việc cần làm:
+498|Chuyển thành:
+499|Xử lý cả các tệp đã có trong thư mục
+500|Kết quả được lưu vào thư mục con "{}". Tệp gốc không bị thay đổi.
+501|Đang theo dõi…
+502|Bắt đầu theo dõi
+503|Bấm "Hủy" để dừng theo dõi.
+504|tất cả
+505|không bắt buộc
+506|Ghi âm
+507|✔ Đã lưu bản ghi: {}  ({info})
+508|Ghi âm micro (hoặc đầu vào âm thanh khác của máy) thẳng sang MP3, WAV hoặc M4A.
+509|✖ Ghi âm đã dừng: {e}
+510|Micro:
+511|đang tìm micrô…
+512|không tìm thấy đầu vào âm thanh
+513|Làm mới danh sách
+514|WAV (không mất dữ liệu)
+515|Lưu vào:
+516|Thư mục bản ghi
+517|●  Đang ghi
+518|Đang thử micrô (không ghi gì cả)
+519|Sẵn sàng ghi
+520|Rãnh âm của lần ghi gần nhất.
+521|Dùng "Thử micrô" để xem mức âm trước khi ghi.
+522|⚠ Không có âm thanh từ đầu vào này. Hãy dừng và chọn micro khác trong danh sách.
+523|■  Dừng
+524|●  Ghi
+525|Dừng thử
+526|Thử micrô
+527|Nghe
+528|Mẹo: nếu danh sách trống, hãy kiểm tra trong Cài đặt Windows › Quyền riêng tư › Micro rằng ứng dụng được phép dùng micro.
+529|bộ nhớ tạm không có hình ảnh.
+530|Chữ trong ảnh (OCR)
+531|Đọc chữ trong ảnh chụp màn hình, ảnh tài liệu và biển hiệu bằng tính năng nhận dạng có sẵn của Windows, không cần internet.
+532|Đọc chữ trong ảnh chụp màn hình, ảnh tài liệu và biển hiệu, không cần mạng.
+533|Văn bản tìm thấy
+534|Lưu .txt
+535|Sao chép
+536|✔ Đã sao chép văn bản.
+537|Bấm "Đọc chữ" để nhận dạng chữ trong ảnh này.
+538|Không tìm thấy chữ trong ảnh này.
+539|Văn bản sẽ hiện ở đây. Bạn có thể sửa trước khi sao chép.
+540|Ảnh chụp màn hình:
+541|Dán ảnh (Ctrl+V)
+542|chụp màn hình bằng Win+Shift+S rồi dán vào đây
+543|Windows chưa cài ngôn ngữ OCR nào. Hãy cài trong Cài đặt › Thời gian và ngôn ngữ › Ngôn ngữ.
+544|Ngôn ngữ khác: Cài đặt Windows › Thời gian và ngôn ngữ › Ngôn ngữ › thêm ngôn ngữ có "Nhận dạng ký tự quang học".
+545|Đọc chữ
+546|[{}/{n}] Đang đọc {name}…
+547|✔ {name}   {lines} dòng
+548|✖ {name}: {e}
+549|Xong: {ok}/{n} ảnh.
+550|Thông tin tệp
+551|Xem chi tiết ảnh, video, âm thanh và PDF: độ phân giải, thời lượng, codec, máy ảnh, vị trí chụp và hơn thế nữa.
+552|Thêm hoặc kéo một tệp vào để xem thông tin.
+553|Sao chép tất cả
+554|✔ Đã sao chép thông tin.
+555|Xem trên bản đồ
+556|⚠ Ảnh này chứa vị trí nơi chụp. Hãy dùng "Xóa siêu dữ liệu" trước khi chia sẻ.
+557|Âm thanh và video
+558|Chép lời / phụ đề
+559|Chuyển lời nói trong âm thanh và video thành văn bản và phụ đề (SRT/VTT) bằng Whisper, trên máy của bạn, không cần internet.
+560|Dịch sang tiếng Anh
+561|Văn bản (.txt)
+562|Phụ đề (.srt)
+563|Phụ đề web (.vtt)
+564|Phụ đề .srt có cùng tên với video: Ghép phụ đề và trình phát tự tìm thấy.
+565|Chép lời
+566|Bài hát
+567|Tách giọng hát và nhạc nền
+568|Bỏ giọng hát khỏi bài hát (karaoke) hoặc tách riêng giọng hát bằng trí tuệ nhân tạo, trên máy của bạn.
+569|Lưu:
+570|MP3 320 kbps
+571|Mất khoảng 15 đến 30 giây cho mỗi phút nhạc, tùy máy tính.
+572|Tách
+573|Chọn một cửa sổ
+574|❚❚  TẠM DỪNG
+575|●  REC
+576|Cửa sổ đang thu nhỏ hoặc đã đóng.
+577|Đang tải xem trước…
+578|Quay màn hình
+579|Ghi toàn màn hình, một màn hình, một cửa sổ hoặc một vùng thành MP4, có hoặc không có micrô.
+580|Quay:
+581|Màn hình hoặc cửa sổ
+582|Một vùng
+583|Chọn cái khác
+584|Toàn màn hình
+585|Một màn hình
+586|Một cửa sổ
+587|Hệ thống sẽ hỏi chia sẻ gì: một màn hình hay một cửa sổ.
+588|Khi có nhiều màn hình, "Toàn màn hình" sẽ ghi tất cả cùng lúc. Để chỉ ghi một màn hình, chọn "Một màn hình".
+589|Màn hình:
+590|không tìm thấy màn hình
+591|Màn hình
+592|Cửa sổ:
+593|không tìm thấy cửa sổ
+594|Vùng (px):
+595|Chiều rộng
+596|Chiều cao
+597|Nhẹ (tệp nhỏ hơn)
+598|Độ phân giải tối đa:
+599|Gốc
+600|Khung hình mỗi giây:
+601|Không có âm thanh (đang tìm micrô…)
+602|Không có âm thanh
+603|Tùy chọn:
+604|Hiện con trỏ
+605|Thu nhỏ Conver khi bắt đầu
+606|❚❚  Đã tạm dừng
+607|▶  Tiếp tục
+608|❚❚  Tạm dừng
+609|Xem
+610|Để tạm dừng hoặc dừng, quay lại Conver (nó vẫn ở thanh tác vụ). Các đoạn tạm dừng được ghép thành một MP4.
+611|Cài đặt sẵn
+612|Các thiết lập yêu thích của bạn, dùng được bằng một cú nhấp, từ dòng lệnh hoặc bởi tác nhân AI (MCP).
+613|Chưa có cài đặt sẵn. Hãy tạo cái đầu tiên bên dưới.
+614|Xóa
+615|Đóng biểu mẫu
+616|+ Cài đặt sẵn mới
+617|Khôi phục các cài đặt có sẵn
+618|Tên:
+619|Mô tả:
+620|Công cụ:
+621|Lưu cài đặt sẵn
+622|✔ Đã lưu cài đặt sẵn: {}
+623|Dòng lệnh: conver-cli preset "{}" tệp…
+624|Dùng cài đặt sẵn
+625|Đang dùng: {}
+626|Xong: {} ok, {} lỗi.
+627|Đã lưu vào: {}
+628|chính
+629|Xóa vật thể
+630|Tô lên phần muốn xóa và AI sẽ lấp nền.
+631|✖ không thể mở ảnh: {e}
+632|✔ Xong. Tô thêm để tiếp tục xóa hoặc lưu ảnh.
+633|AI đang lấp đầy…
+634|Tô phần muốn xóa. Con lăn chuột để phóng; phím cách hoặc nút giữa để kéo ảnh.
+635|Lưu ảnh
+636|Trở về bản gốc
+637|Đang xóa…
+638|Văn bản thành giọng nói
+639|Biến văn bản và phụ đề thành lời thuyết minh với giọng tự nhiên, trên PC của bạn và không cần internet.
+640|{n} ký tự  •  ~{} lời nói
+641|Xóa hết
+642|Mở tệp…
+643|Văn bản và phụ đề
+644|Nhập hoặc dán văn bản vào đây (hoặc kéo tệp .txt hay phụ đề .srt vào cửa sổ).
+645|Giọng:
+646|{} (Kokoro)
+647|Tốc độ:
+648|Chậm
+649|Rất nhanh
+650|✔ Giọng nói đã sẵn sàng trên thiết bị này.
+651|✔ Giọng đã sẵn sàng trên máy này.
+652|Giọng Kokoro: tự nhiên hơn. Mô hình (92 MB) tải một lần, khi dùng lần đầu (có kiểm tra chữ ký).
+653|Giọng (khoảng 63 MB) được tải một lần, khi bạn dùng lần đầu (chữ ký được kiểm tra).
+654|Tạo lời thuyết minh
+655|Tạo ảnh
+656|Mô tả một bức ảnh và AI sẽ tạo nó trên PC của bạn bằng card đồ họa. Không cần internet và không giới hạn.
+657|Ảnh thể hiện điều gì
+658|vd.: một căn chòi gỗ trong rừng tuyết lúc hoàng hôn, ánh sáng ấm ở cửa sổ
+659|Tải một lần, khi tạo ảnh đầu tiên ({}).
+660|Hiểu tốt nhất yêu cầu dài, bàn tay và khuôn mặt, và viết được chữ trong ảnh. Chậm nhất: vài phút mỗi ảnh (768 px ở chất lượng nhanh, 1024 px ở chất lượng tốt hơn).
+661|Ảnh 1024 px nhiều chi tiết; khoảng 2 phút mỗi ảnh trên card đồ họa phổ thông.
+662|Ảnh 512 px trong vài giây, cho card đồ họa yếu; hay sai bàn tay, khuôn mặt và chữ hơn.
+663|{}  {state}
+664|Tránh:
+665|tùy chọn: những gì không được xuất hiện
+666|Vuông
+667|Dọc
+668|Ngang
+669|Mô hình hiểu yêu cầu tiếng Anh tốt hơn. Khi có AI được cấu hình trong Cài đặt, Conver tự dịch.
+670|Dùng card đồ họa (Vulkan). Trước ảnh đầu tiên cần vài giây để tải mô hình; các mô hình 1024 px cần card 6 GB trở lên.
+671|Tạo
+672|Đang tạo…
+673|Đọc chính tả trực tiếp
+674|Hãy nói và chữ hiện trên màn hình ngay khi bạn nói, nhờ Whisper trên PC của bạn. Để đọc chính tả, phụ đề trực tiếp hoặc ghi chú.
+675|Nhanh (82 MB)
+676|Cân bằng (264 MB, chậm hơn)
+677|Chữ hiện ra trễ 1–2 giây; khi ngừng nói, câu được xác nhận. Không có gì rời khỏi máy tính của bạn.
+678|●  Đang nghe
+679|Đã dừng
+680|●  Bắt đầu đọc
+681|Văn bản đọc chính tả hiện ở đây. Bạn có thể tự do chỉnh sửa.
+682|… {partial}
+683|✔ Đã sao chép.
+684|Đang tải…
+685|không thể đọc trang đầu tiên.
+686|Ảnh, video và PDF
+687|Hình mờ
+688|Logo hoặc chữ của bạn trên nhiều ảnh, video và PDF cùng lúc.
+689|Thêm tệp để xem bản xem trước.
+690|Dấu:
+691|Logo (ảnh)
+692|Logo:
+693|Chọn ảnh…
+694|PNG, JPG, WEBP
+695|PNG nền trong suốt là đẹp nhất.
+696|Chữ:
+697|vd.: © Tên bạn 2026
+698|Chéo, ở giữa
+699|Độ mờ đục:
+700|Lề:
+701|Ảnh và PDF giữ nguyên chất lượng; video được mã hóa lại có dấu (âm thanh được sao chép).
+702|Áp dụng
+703|Ảnh và video
+704|Làm mờ khuôn mặt
+705|Tìm và che khuôn mặt trong ảnh và video, ngay trên PC.
+706|Thêm ảnh hoặc video để xem bản xem trước.
+707|Che bằng:
+708|Làm mờ
+709|Điểm ảnh
+710|Dải đen
+711|Độ nhạy:
+712|Nhạy hơn sẽ tìm được mặt nhỏ, nghiêng hoặc trong tối, nhưng có thể đánh dấu nhầm thứ không phải mặt.
+713|{n} khuôn mặt trong bản xem trước
+714|Video được phân tích từng khung hình (âm thanh được sao chép); video 1 phút 1080p mất khoảng 1–2 phút.
+715|Che khuôn mặt
+716|Màu sắc và làm mờ
+717|Chuyển video sang đen trắng, làm mờ hoặc đổi màu bằng cách chỉnh độ sáng, độ tương phản và độ bão hòa.
+718|Độ sáng:
+719|Độ tương phản:
+720|Độ bão hòa:
+721|Đặt lại
+722|Bộ lọc:
+723|Làm mờ:
+724|Khung hình xem trước:
+725|Âm thanh của video giữ nguyên. Để chỉ đổi một phần, hãy cắt phần đó trước.
+726|Thêm video để xem trước.
+727|Áp dụng điều chỉnh
+728|Phụ đề, video và âm thanh
+729|Dịch và lồng tiếng
+730|Dịch phụ đề sang ngôn ngữ khác và, nếu muốn, lồng tiếng video bằng giọng tự nhiên, tất cả trên PC của bạn và không cần internet.
+731|Dịch sang:
+732|Không dịch (chỉ lồng tiếng)
+733|Lồng tiếng:
+734|Tạo lời nói bằng giọng tự nhiên
+735|Chưa có giọng để lồng tiếng cho ngôn ngữ này; phụ đề đã dịch vẫn được lưu bình thường.
+736|Âm thanh gốc:
+737|Mỗi câu vào đúng thời điểm của phụ đề; nếu không vừa, câu sẽ được tăng tốc (tối đa 1,5×). Video cùng tên với phụ đề sẽ được lồng tiếng; không có video thì tạo MP3.
+738|Video và âm thanh không có phụ đề sẽ được chép lời trước (Whisper). Bản dịch do một AI cục bộ nhỏ thực hiện: hãy kiểm tra tên riêng và thuật ngữ.
+739|Dịch
+740|Ảnh tài liệu
+741|Quét tài liệu
+742|Ảnh chụp tờ giấy thành tài liệu thẳng và sạch, dạng PDF hoặc ảnh.
+743|Thêm ảnh tài liệu để xem bản xem trước.
+744|Làm sạch:
+745|Tài liệu (đen trắng)
+746|Thang xám
+747|Cắt:
+748|Tìm tờ giấy và làm thẳng
+749|Cả ảnh
+750|PDF (tất cả trong một tệp)
+751|Mỗi ảnh một trang, theo thứ tự danh sách (dùng ↑ và ↓ để đổi).
+752|Hiệu quả nhất khi cả tờ giấy nằm trong ảnh, trên bàn tối màu hơn giấy.
+753|⚠ Không tìm thấy tờ giấy trong ảnh này: ảnh chỉ được làm sạch, không cắt.
+754|Quét
+755|{n} trang
+756|không có
+757|Dọc tự động
+758|Chuyển video ngang thành dọc cho Reels, Shorts và TikTok, bám theo khuôn mặt người nói thay vì luôn cắt phần giữa.
+759|9:16 (Reels, Shorts, TikTok)
+760|4:5 (bảng tin)
+761|Bám theo:
+762|Mềm
+763|Máy quay đứng yên khi khuôn mặt ở giữa và bám theo khi nó ra ngoài; khi chuyển cảnh thì nhảy thẳng. Không có mặt thì giữ ở giữa. Xuất rộng 1080 px, giữ âm thanh gốc.
+764|Làm dọc
+765|Video và âm thanh
+766|Khoảnh khắc hay nhất
+767|AI nghe video dài (podcast, livestream, bài giảng) và chọn các đoạn mạnh nhất để làm clip, mỗi đoạn có một tiêu đề.
+768|Bao nhiêu khoảnh khắc:
+769|Độ dài mỗi đoạn:
+770|AI chọn:
+771|Cục bộ (không cần mạng)
+772|AI trong Cài đặt
+773|Sau đó:
+774|Chỉ gợi ý (xem lại trong Cắt đoạn)
+775|Cắt luôn
+776|Lời nói được chép bằng Whisper và đọc theo từng phần ~10 phút. Các khoảnh khắc lưu vào <video>.cortes.json cạnh video: mở video trong Cắt đoạn để xem và chỉnh từng đoạn trên dòng thời gian. AI cục bộ (1,3 GB) và Whisper được tải về ở lần dùng đầu.
+777|Tìm khoảnh khắc
+778|Phục hồi ảnh
+779|Phục hồi khuôn mặt mờ hoặc hỏng trong ảnh cũ, bằng AI trên PC.
+780|Thêm ảnh để xem trước.
+781|Mức độ:
+782|Phần còn lại của ảnh:
+783|Phóng to 2× (nét hơn)
+784|Giữ kích thước
+785|Khuôn mặt đi qua GFPGAN (340 MB) và phần còn lại có thể phóng to bằng Real-ESRGAN. Tốt nhất với mặt nhìn thẳng. Lưu dạng PNG với hậu tố _restaurada.
+786|Phục hồi
+787|Tô màu ảnh
+788|Tô màu ảnh đen trắng bằng AI, trên máy bạn và không cần mạng.
+789|AI (DDColor, 206 MB) chọn màu; độ sáng và chi tiết vẫn là của ảnh gốc, ở độ phân giải đầy đủ. Cũng dùng được với ảnh màu (màu được làm lại).
+790|Tô màu
+791|Biểu tượng và favicon
+792|Biểu tượng .ico đủ mọi kích thước, hoặc bộ biểu tượng cho trang web.
+793|Thêm ảnh để xem trước.
+794|Tạo:
+795|Biểu tượng .ico (Windows)
+796|Bộ cho trang web
+797|Ảnh không vuông:
+798|Vừa cả ảnh
+799|Cắt phần giữa
+800|Trông thế nào:
+801|Một thư mục gồm favicon.ico, PNG từ 16 đến 512 px, biểu tượng Apple, site.webmanifest và các dòng để dán vào <head> của trang.
+802|Một .ico gồm 16, 24, 32, 48, 64, 128 và 256 px cho lối tắt, thư mục và chương trình. Dùng ảnh tối thiểu 256 px.
+803|Tạo biểu tượng
+804|đến
+805|{} khuôn mặt
+806|không thể khởi động ffmpeg: {e}
+807|khung hình không hợp lệ
+808|ffmpeg đã ngừng nhận khung hình.
+809|ffmpeg lỗi: {}
+810|không có khung hình
+811|{n} khung hình • tối đa {most} khuôn mặt mỗi khung
+812|luồng có vòng lặp (một nút quay lại nút trước).
+813|luồng cần có tên.
+814|có hai nút cùng id {}.
+815|nút {}: loại không xác định "{}" (xem flow_node_types).
+816|liên kết {} → {}: nút {} không có đầu ra "{}" (có: {}).
+817|liên kết {} → {}: nút {} không nhận đầu vào.
+818|liên kết {} → {}: nút không tồn tại.
+819|HÌNH ẢNH
+820|VIDEO
+821|ÂM THANH
+822|TẢI XUỐNG
+823|CÔNG CỤ
+824|Tệp đầu vào
+825|Lưu vào thư mục
+826|AI: chỉ dẫn
+827|AI: đánh giá
+828|Lọc tệp
+829|AI cục bộ: phân loại
+830|Đổi tên theo mẫu
+831|Điều kiện
+832|Gọi webhook
+833|Gửi lên đám mây
+834|luồng "{}" đã tồn tại và dùng cùng tệp. Hãy chọn tên khác.
+835|không lưu được luồng: {e}
+836|không tìm thấy luồng: {name}
+837|không tạo được thư mục làm việc: {e}
+838|luồng trống.
+839|không có gì đến
+840|▶ {title}
+841|{n} mục
+842|✔ {title}: {note}
+843|✖ {title}: {e}
+844|không có tệp đầu vào (thêm tệp vào nút hoặc truyền "files").
+845|{n} tệp
+846|văn bản trống.
+847|{} có, {} không
+848|nhập giá trị để so sánh.
+849|hãy viết ít nhất hai lựa chọn.
+850|{n} đã lưu vào {}
+851|không có gì để gửi
+852|{} tệp trong {}
+853|nhập địa chỉ webhook.
+854|viết chỉ dẫn cho AI.
+855|   AI: {label}
+856|{label}: {e}
+857|{n} câu trả lời
+858|viết tiêu chí đánh giá.
+859|   {} {}: {reason}
+860|loại không xác định: {other}
+861|công cụ không xác định: {name}
+862|không có tệp nào đến nút này.
+863|{} mục, {failed} lỗi
+864|{} mục
+865|ĐẦU VÀO VÀ ĐẦU RA
+866|Thêm một nút "Tệp đầu vào" để nhận tệp.
+867|Luồng đã bị thay đổi từ bên ngoài (MCP hoặc chương trình khác) và đã được tải lại.
+868|Luồng mới
+869|Tự động hóa
+870|Đã có luồng với tên này.
+871|+ Mới
+872|Nhân bản
+873|bản sao
+874|Xuất
+875|Luồng Conver
+876|✔ Đã xuất: {}
+877|Nhập
+878|✔ Đã nhập: {name}
+879|Bấm lần nữa để xóa
+880|Xóa
+881|🔍  Tìm nút…
+882|kéo tệp vào đây
+883|{k} tệp hoặc thư mục
+884|(trống)
+885|viết chỉ dẫn
+886|viết tiêu chí
+887|viết các lựa chọn
+888|{n} lựa chọn
+889|độ tin cậy tối thiểu {min:.0}%
+890|Tài liệu\Conver
+891|dán địa chỉ
+892|{what}: {}
+893|{what} {op} {v}
+894|cho qua tất cả
+895|cài đặt mặc định
+896|Tạo luồng bằng "+ Mới".
+897|đang chạy…
+898|Xóa
+899|Nút này không nhận đầu vào.
+900|Liên kết đó sẽ tạo vòng lặp.
+901|+  Thêm nút
+902|Vừa khung
+903|Hiện toàn bộ luồng
+904|Phóng to
+905|Thu nhỏ
+906|Thêm nút bằng nút "+ Thêm nút".
+907|Kéo từ chấm bên phải của một nút đến nút khác để nối chúng.
+908|Liên kết
+909|không
+910|không chắc
+911|Xóa liên kết
+912|Mẹo: phím Delete cũng xóa.
+913|Luồng
+914|Mô tả
+915|Tự chạy
+916|Khi có tệp mới trong một thư mục
+917|Đổi
+918|Hoạt động khi Conver đang mở (có thể thu nhỏ). Những gì đã có sẵn trong thư mục không tính.
+919|Vào một giờ
+920|HH:MM, ví dụ 08:30
+921|CN
+922|T2
+923|T3
+924|T4
+925|T5
+926|T6
+927|T7
+928|Dùng Trình lập lịch tác vụ của Windows: chạy cả khi Conver đã đóng. Không chọn ngày nào thì chạy mỗi ngày.
+929|Chạy cả khi Conver đã đóng. Không chọn ngày thì chạy mỗi ngày.
+930|Báo khi xong (thông báo Windows)
+931|Báo khi xong (thông báo)
+932|Cách hoạt động
+933|1. Thêm nút bằng nút "+ Thêm nút" (công cụ, AI, bộ lọc).
+934|2. Kéo từ chấm bên phải của một nút đến nút khác để nối: kết quả của nút này chuyển sang nút kế tiếp.
+935|3. Bấm vào nút để điều chỉnh; kéo tệp vào cửa sổ để đưa vào đầu vào.
+936|4. Bấm Chạy luồng.
+937|Các nút AI dùng API đặt trong Cài đặt. Các tác tử AI cũng có thể tạo và chạy luồng qua MCP (flow_save, flow_run).
+938|⚠ AI: {e}
+939|Thiết lập AI
+940|Loại không xác định: {}
+941|Tên trên bảng
+942|Thư mục đích
+943|Tài liệu\Conver\<luồng>
+944|Trong văn bản, {text} thành văn bản đến và {file} thành tên tệp.
+945|Xóa nút
+946|Tệp và thư mục
+947|Chưa có: kéo tệp vào cửa sổ hoặc dùng các nút bên dưới.
+948|Xóa khỏi danh sách
+949|+ Tệp…
+950|+ Thư mục…
+951|Từ dòng lệnh hoặc MCP, các tệp truyền cho flow_run sẽ thay thế các tệp này.
+952|▶  Chạy luồng
+953|Đang chạy “{}”…
+954|Xong, {failed} nút bị lỗi.
+955|Xong: {n} kết quả.
+956|Kết quả lần chạy gần nhất
+957|Nút này không chạy trong lần chạy gần nhất.
+958|Không có gì đến nút này.
+959|{name} ({})
+960|và {} mục nữa
+961|Không có gì ra khỏi nút này.
+962|Hiện tệp
+963|Các lần chạy gần đây
+964|Luồng chưa được chạy lần nào.
+965|{when}  •  {secs:.0} s
+966|{outs} kết quả
+967|{outs} kết quả, {bad_nodes} nút lỗi
+968|{outs} kết quả, {} tệp lỗi
+969|Thư mục
+970|Chạy lại phần lỗi
+971|(mặc định)
+972|(tự động)
+973|mỗi dòng một mục
+974|Ảnh
+975|Video
+976|Phụ đề
+977|Tệp cắt
+978|#ffffff
+979|Mục đầu tiên trong danh sách
+980|Không có micro
+981|tệp này không phải luồng Conver.
+982|Luồng đã nhập
+983|luồng dùng một nút mà Conver này không có: {} (hãy cập nhật Conver).
+984|Hoạt hình (từng từ)
+985|Màu hộp
+986|Độ mờ đục của hộp (%)
+987|Bao nhiêu
+988|Khử cả tiếng ồn
+989|Lồng tiếng
+990|Hiệu ứng
+991|Phông chữ
+992|Cỡ chữ
+993|Màu nổi bật
+994|Giữ tệp .ass
+995|Âm lượng cuối
+996|Lề (%)
+997|Mặt nạ
+998|Tránh
+999|Độ mờ đục (%)
+1000|Thứ tự trang
+1001|Âm thanh gốc (%)
+1002|Màu viền
+1003|Kiểu có sẵn
+1004|Vùng
+1005|Seed
+1006|Độ nhạy
+1007|Đổ bóng
+1008|Định dạng
+1009|Chia vào thư mục
+1010|Tốc độ
+1011|Cường độ
+1012|Che bằng
+1013|Tệp phụ đề
+1014|Màu chữ
+1015|Dịch sang
+1016|Dịch yêu cầu sang tiếng Anh
+1017|Giọng
+1018|Số từ mỗi dòng
+1019|Vị trí ngang (%)
+1020|Vị trí dọc (%)
+1021|Lựa chọn (mỗi dòng một)
+1022|Kiểm tra gì
+1023|Độ chính xác (%)
+1024|Chỉnh viền (px)
+1025|Làm mềm viền (px)
+1026|Khử răng cưa
+1027|Cách chỉnh sửa
+1028|Hướng
+1029|Làm sạch
+1030|So sánh
+1031|Giá trị
+1032|Tên gốc
+1033|Tìm
+1034|Thay bằng
+1035|Trước tên
+1036|Sau tên
+1037|Dấu phân cách
+1038|Chữ hoa/thường
+1039|Sửa lỗi
+1040|Mẫu tên
+1041|Số chữ số
+1042|Đếm riêng theo từng lựa chọn
+1043|Độ tin cậy tối thiểu (%)
+1044|Xem gì
+1045|Chất lượng
+1046|Mức
+1047|Ngôn ngữ
+1048|Phần trăm
+1049|Giữ tỉ lệ
+1050|Bắt đầu
+1051|Kết thúc
+1052|Thời lượng (giây)
+1053|Kích thước
+1054|Xoay (độ)
+1055|Cắt chính xác
+1056|Tệp cắt (JSON hoặc auto)
+1057|Dịch vụ
+1058|Thư mục trên đám mây
+1059|Địa chỉ webhook
+1060|Gửi
+1061|Tin nhắn
+1062|Ngưỡng âm lượng (dB)
+1063|Khoảng dừng tối thiểu (giây)
+1064|Lề (giây)
+1065|Bám theo
+1066|Độ dài tối thiểu (giây)
+1067|Độ dài tối đa (giây)
+1068|AI chọn
+1069|Phóng to ảnh 2×
+1070|Chế độ cắt
+1071|Đoạn cần giữ
+1072|Đoạn cần bỏ
+1073|Trang
+1074|Khung hình mỗi giây
+1075|Lật ngang
+1076|Lật dọc
+1077|Mã hóa
+1078|Cửa sổ
+1079|Âm lượng
+1080|Liên kết
+1081|Kích thước cuối (MB)
+1082|Tải phụ đề
+1083|Bỏ qua trang đã có chữ
+1084|Giây
+1085|Tỉ lệ
+1086|Độ bão hòa
+1087|Độ phân giải
+1088|Thay âm thanh
+1089|Vùng
+1090|Vị trí
+1091|Cả danh sách phát
+1092|Khổ trang
+1093|Mật khẩu chủ sở hữu
+1094|Mật khẩu
+1095|Nhạc
+1096|Mono
+1097|Mô hình
+1098|Micrô
+1099|Độ to mục tiêu (LUFS)
+1100|Lặp lại
+1101|Loại
+1102|Giữ âm thanh
+1103|Kbps
+1104|Lưu dạng
+1105|Bộ lọc
+1106|Hệ số
+1107|Mỗi (giây)
+1108|Độ phân giải (DPI)
+1109|Cắt khung
+1110|Tải ảnh bìa
+1111|Độ tương phản
+1112|Đăng nhập trình duyệt
+1113|Ngôn ngữ phụ đề
+1114|Định dạng phụ đề
+1115|Độ sáng
+1116|Nền
+1117|Âm thanh (kbps)
+1118|Tỉ lệ khung
+1119|Cho phép in
+1120|Cho phép sao chép
+1121|Tệp đầu ra
+1122|Tên
+1123|Chỉ dẫn cho AI
+1124|Một câu trả lời cho mỗi tệp
+1125|Chuyển tiếp tệp
+1126|Lưu câu trả lời dạng
+1127|Tiêu chí
+1128|Loại được chấp nhận
+1129|Đuôi tệp được chấp nhận
+1130|Kích thước tối thiểu (MB)
+1131|Kích thước tối đa (MB)
+1132|Di chuyển thay vì sao chép
+1133|Lưu văn bản dạng .txt
+1134|Chi tiết (chậm hơn)
+1135|Cân bằng
+1136|Chính xác
+1137|Giọng hát và nhạc nền
+1138|Chỉ giọng hát
+1139|Chỉ nhạc nền
+1140|Không
+1141|Đen trắng
+1142|Nâu cổ điển
+1143|Đảo màu
+1144|Nhỏ
+1145|Lớn
+1146|Thông minh
+1147|Gộp thành một tệp
+1148|Dữ liệu (JSON)
+1149|Chính các tệp
+1150|Biểu tượng .ico
+1151|Chỉ phụ đề
+1152|Chỉ ảnh bìa
+1153|Mỗi đoạn một tệp
+1154|Âm thanh
+1155|PDF
+1156|Văn bản
+1157|Âm thanh
+1158|A4 dọc
+1159|A4 ngang
+1160|Trên bên trái
+1161|Trên bên phải
+1162|Dưới bên trái
+1163|Dưới bên phải
+1164|Ở giữa
+1165|Bên trái
+1166|Bên phải
+1167|Podcast (−16 LUFS)
+1168|Reels và YouTube (−14 LUFS)
+1169|Rộng (px)
+1170|Cao (px)
+1171|Dung lượng (MB)
+1172|Số trang PDF
+1173|Có âm thanh
+1174|Dọc
+1175|Ngang
+1176|Lớn hơn
+1177|Nhỏ hơn
+1178|Đầu luồng: các tệp sẽ đi qua các nút.
+1179|Một đoạn văn bản do bạn viết, chuyển cho các nút tiếp theo.
+1180|Lưu mọi thứ đến (tệp và văn bản) vào một thư mục.
+1181|Sao chép tệp vào thư mục OneDrive, Google Drive hoặc Dropbox trên máy; ứng dụng của dịch vụ sẽ tải lên đám mây.
+1182|Báo cho dịch vụ khác (n8n, Zapier, Make, Discord) qua URL webhook, kèm dữ liệu hoặc chính các tệp.
+1183|Nhờ AI đã cài trong Cài đặt làm gì đó với nội dung đến: mô tả, tóm tắt, dịch, viết phụ đề… Câu trả lời đi tiếp dưới dạng văn bản.
+1184|AI đã cài kiểm tra từng mục theo tiêu chí bạn viết và gửi đến đầu ra "có" hoặc "không".
+1185|Chỉ cho qua các tệp có loại, đuôi hoặc kích thước đã chọn.
+1186|Ảnh chụp giấy bằng điện thoại thành tài liệu thẳng và sạch: Conver tìm tờ giấy, làm thẳng và xóa bóng. Để làm PDF hoặc OCR.
+1187|Đổi ảnh bằng AI trên máy: viết điều cần đổi, tô một vùng và nói muốn đặt gì, hoặc tạo phiên bản tương tự.
+1188|Chia tệp theo thuộc tính: hướng, thời lượng, chiều rộng, chiều cao, dung lượng, số trang PDF hoặc có âm thanh hay không.
+1189|Sao chép tệp với tên mới: tên gốc, tìm và thay, trước và sau tên, chữ hoa/thường và đánh số.
+1190|Sao chép từng tệp với tên mới, ghép từ lựa chọn của AI, ngày, bộ đếm hoặc tên gốc.
+1191|Một AI trên chính máy bạn xem từng ảnh, nghe từng âm thanh hoặc đọc từng văn bản và gửi đến đầu ra của lựa chọn khớp nhất.
+1192|Chuyển giữa PNG, JPG, WEBP, BMP, GIF, TIFF và ICO.
+1193|Thay đổi kích thước một hoặc nhiều ảnh theo phần trăm hoặc pixel.
+1194|Giảm dung lượng tệp mà vẫn giữ định dạng (JPG, PNG, WEBP…).
+1195|Chọn từ 1 đến 100. JPG và WEBP giữ định dạng; các loại khác chuyển thành JPG (hoặc WEBP nếu có trong suốt).
+1196|Xoay, lật hoặc cắt ảnh theo tỉ lệ có sẵn (phần cắt nằm giữa).
+1197|Thay đổi độ sáng, độ tương phản, độ bão hòa hoặc áp bộ lọc có sẵn. Xem trước trước khi lưu.
+1198|Xóa thông tin ẩn trong ảnh (EXIF, vị trí GPS, máy ảnh, ngày chụp) mà không giảm chất lượng.
+1199|Xóa nền ảnh người, sản phẩm và thú cưng bằng trí tuệ nhân tạo, ngay trên máy bạn và không cần internet.
+1200|Phóng to ảnh 2× hoặc 4× mà không mờ: trí tuệ nhân tạo tái tạo chi tiết. Chạy trên máy của bạn, không cần internet.
+1201|Ghép nhiều ảnh thành một PDF, mỗi trang một ảnh, theo thứ tự trong danh sách.
+1202|Chuyển giữa MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF hoặc tách âm thanh ra MP3.
+1203|Làm video nhẹ hơn bằng cách chọn mức nén hoặc kích thước cuối tính bằng MB.
+1204|Bỏ các khoảng lặng khỏi video và âm thanh, để lời nói liền mạch.
+1205|Làm video dọc (9:16) bám theo khuôn mặt người nói.
+1206|AI chọn các đoạn hay nhất của video dài và lưu các đoạn cắt gợi ý.
+1207|Phục hồi khuôn mặt mờ trong ảnh cũ bằng AI.
+1208|Tô màu ảnh đen trắng bằng AI.
+1209|Tạo biểu tượng .ico hoặc bộ biểu tượng trang web từ một ảnh.
+1210|Chọn điểm đầu và cuối, hoặc nhiều đoạn để giữ và bỏ (0:10-1:00; 2:00-3:30).
+1211|Ghép nhiều video thành một, theo thứ tự trong danh sách.
+1212|Tăng tốc hoặc quay chậm (0,25× đến 4×). Âm thanh đi theo mà không bị the thé hay trầm.
+1213|Tắt tiếng video hoặc lưu ảnh từ video sau mỗi khoảng thời gian.
+1214|Biến một đoạn video thành ảnh GIF động.
+1215|Xoay video quay bị nghiêng hoặc cắt sang 9:16 (Reels/TikTok), 1:1, 4:5 hay 16:9.
+1216|Gắn cứng phụ đề (.srt, .ass hoặc .vtt) vào video để hiện trên mọi trình phát và mạng xã hội.
+1217|Thêm nhạc vào video, trộn với âm thanh gốc hoặc thay thế nó.
+1218|Chuyển giữa MP3, WAV, FLAC, OGG, M4A và OPUS. Cũng tách âm thanh từ video.
+1219|Ghép nhiều bài hát hoặc bản ghi thành một tệp, theo thứ tự trong danh sách.
+1220|Đưa âm lượng của nhiều tệp âm thanh (hoặc video) về cùng mức, không bị vỡ tiếng.
+1221|Loại bỏ tiếng rè, quạt, tiếng ồn đường phố và nền khỏi bản ghi giọng nói, trong âm thanh và video.
+1222|Cho giọng nói âm thanh như podcast chỉ với một cú nhấp: ít ồn, rõ và gần hơn, không bị đỉnh và đúng âm lượng.
+1223|Giảm dung lượng tệp âm thanh bằng cách chọn tốc độ bit.
+1224|Đặt logo hoặc chữ lên nhiều ảnh, video và PDF cùng lúc, có vị trí và độ trong suốt.
+1225|Tìm và che khuôn mặt trong ảnh và video để bảo vệ quyền riêng tư, trên PC của bạn và không cần internet.
+1226|Tô lên vật thể, người, chữ hoặc hình mờ và AI sẽ lấp nền. Trên PC của bạn, không cần internet.
+1227|Tải video và nhạc từ hàng trăm trang web qua liên kết.
+1228|Dùng một cài đặt sẵn đã lưu: công cụ cùng các thiết lập bạn đã lưu.
+1229|Đã đóng chương trình: {closed}
+1230|Kế hoạch nguồn đã là hiệu suất cao
+1231|Kế hoạch nguồn: hiệu suất cao
+1232|Không đổi được kế hoạch nguồn
+1233|Ưu tiên cao: {n} tiến trình
+1234|Các chương trình ưu tiên cao chưa mở (sẽ được khi mở)
+1235|Kế hoạch nguồn trở lại như trước
+1236|Ưu tiên bình thường trở lại
+1237|Lập chỉ mục và Windows Update đã bật lại
+1238|tệp này gần như không có lời nói: khoảnh khắc hay nhất được chọn theo nội dung nói.
+1239|AI không trả về khoảnh khắc hợp lệ nào; hãy thử lại hoặc dùng AI khác.
+1240|{} khoảnh khắc: {}
+1241|đã cắt {} khoảnh khắc: {}
+1242|phụ đề
+1243|7 kích thước (16 đến 256 px)
+1244|ảnh nhỏ hơn 256 px: các kích thước lớn sẽ bị mờ
+1245|không thể tạo thư mục: {e}
+1246|10 tệp cho trang web
+1247|ảnh nhỏ hơn 512 px: các PNG lớn sẽ bị mờ
+1248|hãy mô tả ảnh.
+1249|hãy viết điều cần đổi trong ảnh.
+1250|không thể khởi động trình tạo ảnh: {e}
+1251|trình tạo ảnh đã dừng mà không lưu ảnh.
+1252|card đồ họa hết bộ nhớ; hãy thử định dạng vuông. ({why})
+1253|Không cắt
+1254|Đảo màu
+1255|Nhập chiều rộng và/hoặc chiều cao.
+1256|Khi không giữ tỉ lệ, hãy nhập cả chiều rộng VÀ chiều cao.
+1257|{w}x{h} → {nw}x{nh}
+1258| • đã lưu dạng PNG
+1259|chất lượng {q} • {}
+1260|đã xoay {rotate}°
+1261|đã lật ↔
+1262|đã lật ↕
+1263|cắt {}
+1264|không thay đổi
+1265|{what} • {}×{}
+1266|đã xóa siêu dữ liệu (đã áp dụng xoay của máy ảnh vào ảnh)
+1267|đã xóa siêu dữ liệu ({})
+1268|không tìm thấy siêu dữ liệu
+1269|độ bão hòa
+1270|{name} {v:+}
+1271|{w}x{h} → {}x{} (AI {scale}×)
+1272|Kích thước ảnh
+1273|A4 dọc
+1274|A4 ngang
+1275|{d} ngày trước
+1276|{} tháng trước
+1277|{} năm trước
+1278|Ngày chụp
+1279|Phơi sáng
+1280|Khẩu độ
+1281|Tiêu cự
+1282|Phần mềm
+1283|Tác giả
+1284|Bản quyền
+1285|Vị trí (GPS)
+1286|{lat:.6}, {lon:.6}
+1287|Tổng số trường EXIF
+1288|Ảnh (EXIF)
+1289|Thời lượng
+1290|Tốc độ bit tổng
+1291|Ảnh bìa
+1292|Đa phương tiện
+1293|Luồng
+1294|Thẻ
+1295|{} ({} byte)
+1296|Đã sửa
+1297|Đã tạo
+1298|Tệp
+1299|Kích thước ảnh
+1300|{w} × {h} px ({mp:.1} megapixel)
+1301|Màu
+1302| (có trong suốt)
+1303|không đọc được (hỏng hoặc được bảo vệ)
+1304|mặt nạ phải có cùng kích thước với ảnh.
+1305|tô lên phần cần xóa.
+1306|không tìm thấy thư mục cá nhân.
+1307|không thể truy vấn GitHub: {e}
+1308|không thể kết nối GitHub: {e}
+1309|danh sách kiểm tra của yt-dlp không có tệp cho hệ thống này.
+1310|tải xuống thất bại: {e}
+1311|tệp đã tải không khớp với chữ ký đã công bố; không có gì bị thay đổi.
+1312|không thể thay yt-dlp (đang được dùng?): {e}
+1313|phiên bản đã tải không chạy được; đã giữ bản trước.
+1314|Đang hủy…
+1315|Đang bắt đầu…
+1316|Lỗi không mong muốn.
+1317|Tiếng Bồ Đào Nha (Brazil) — Dora, nữ
+1318|Tiếng Bồ Đào Nha (Brazil) — Alex, nam
+1319|Tiếng Bồ Đào Nha (Brazil) — Santa, nam
+1320|Tiếng Anh (Mỹ) — Heart, nữ
+1321|Tiếng Anh (Mỹ) — Michael, nam
+1322|Tiếng Tây Ban Nha (Tây Ban Nha) — Dora, nữ
+1323|Tiếng Tây Ban Nha (Tây Ban Nha) — Alex, nam
+1324|Tiếng Pháp — Siwis, nữ
+1325|Tiếng Ý — Sara, nữ
+1326|Tiếng Ý — Nicola, nam
+1327|Tiếng Hindi — Alpha, nữ
+1328|Tiếng Hindi — Omega, nam
+1329|giọng này không khả dụng.
+1330|tệp giọng không hợp lệ.
+1331|Qwen 3.5 2B (1,3 GB)
+1332|không thể giải nén llama.cpp.
+1333|tiến trình đã đóng
+1334|AI cục bộ khởi động quá lâu.
+1335|không thể khởi động AI cục bộ: {last}
+1336|AI cục bộ không phản hồi: {e}
+1337|AI cục bộ không trả về văn bản.
+1338|AI cục bộ không chọn lựa chọn nào.
+1339|AI cục bộ không trả về bản dịch theo định dạng mong đợi.
+1340|bản dịch trả về số câu khác.
+1341|Tải xuống
+1342|TỰ ĐỘNG HÓA
+1343|Luồng tự động hóa
+1344|Trình sửa ảnh
+1345|Đổi kích thước
+1346|Giảm chất lượng
+1347|Chuyển định dạng
+1348|Phóng to bằng AI
+1349|Xoay / cắt
+1350|Chỉnh màu
+1351|Xóa siêu dữ liệu
+1352|Ảnh → PDF
+1353|Trình dựng video
+1354|Cắt đoạn
+1355|Cắt khoảng lặng
+1356|Ghép video
+1357|Đổi tốc độ
+1358|Video → GIF
+1359|Gắn cứng phụ đề
+1360|Nhạc nền
+1361|Xóa âm thanh / khung hình
+1362|Cắt âm thanh
+1363|Ghép âm thanh
+1364|Chuẩn hóa âm lượng
+1365|Khử tiếng ồn
+1366|Cải thiện giọng nói
+1367|PDF → hình ảnh
+1368|Bảng sang Excel
+1369|Bảo vệ bằng mật khẩu
+1370|Video và nhạc
+1371|Tối ưu máy tính
+1372|Chọn tệp
+1373|Trí tuệ nhân tạo (luồng tự động hóa)
+1374|Được dùng bởi các nút "AI: chỉ dẫn" và "AI: đánh giá". Các tệp đi qua những nút này được gửi đến dịch vụ đã chọn; phần còn lại của Conver vẫn ngoại tuyến.
+1375|Dịch vụ:
+1376|Anthropic (Claude)
+1377|Tương thích OpenAI
+1378|vd: gpt-4o-mini, llama3.1 (Ollama)
+1379|Lối tắt:
+1380|Địa chỉ API:
+1381|Khóa API:
+1382|đã lưu (được Windows bảo vệ)
+1383|đã lưu (được bảo vệ)
+1384|dán khóa vào đây
+1385|Lưu khóa
+1386|Kiểm tra kết nối
+1387|Đang kiểm tra…
+1388|✔ AI đã trả lời.
+1389|Mô hình của tài khoản này ({}): nhấp để dùng
+1390|Mô hình AI
+1391|Mỗi công cụ tải mô hình còn thiếu vào lần đầu bạn dùng. Tại đây bạn có thể tải trước hoặc xóa để giải phóng dung lượng.
+1392|Xóa {}?
+1393|✔ Đã tải • {}
+1394|Đang tải… {:.0}%
+1395|Đang chờ
+1396|Tải xuống
+1397|Dung lượng đã dùng: {}
+1398|Mở thư mục
+1399|Hủy tải xuống
+1400|trình chuyển đổi đa năng
+1401|🔍  Tìm công cụ…
+1402|Ctrl+F
+1403|Thư mục theo dõi  ●
+1404|Ghi âm  ●
+1405|Quay màn hình  ●
+1406|Đọc chính tả trực tiếp  ●
+1407|Không tìm thấy công cụ nào.
+1408|⚙  Cài đặt
+1409|🕘  Lịch sử
+1410|Đang tải mô hình AI… {:.0}%
+1411|Cài đặt
+1412|Tùy chỉnh Conver.
+1413|({here})  {native}
+1414|{native}  ({here})
+1415|20 ngôn ngữ được nói nhiều nhất thế giới. Tên tệp và thông báo của FFmpeg, yt-dlp không được dịch.
+1416|Giao diện
+1417|Theo hệ thống
+1418|Sáng
+1419|Tối
+1420|Giao diện
+1421|Mới (Windows 11)
+1422|Giao diện mới bắt đầu từ tệp: thả hoặc dán tệp và chỉ thấy các công cụ phù hợp. Ctrl+K tìm mọi công cụ, và Hàng đợi hiển thị mọi tác vụ.
+1423|Thông báo
+1424|Thông báo của Windows khi một tác vụ dài hoàn tất (khi Conver chạy nền)
+1425|Phát âm thanh khi xong
+1426|Phát âm thanh khi thả tệp vào cửa sổ
+1427|Thử thông báo
+1428|Thông báo sẽ hiện như thế này khi một tác vụ hoàn tất.
+1429|thông báo hiện với tên "Windows PowerShell"; đó là cách Windows hiển thị ứng dụng không có trình cài đặt.
+1430|Thư mục mặc định:
+1431|Đổi…
+1432|Thư mục tải xuống mặc định
+1433|Giới thiệu
+1434|Phiên bản:
+1435|có sẵn
+1436|không tìm thấy
+1437|tải về ở lần tải đầu tiên
+1438|đang kiểm tra…
+1439|Dự án:
+1440|Tự động hóa (tác nhân AI và dòng lệnh)
+1441|Các tác nhân AI (Claude, Cursor, VS Code…) có thể dùng mọi công cụ của Conver qua MCP. Dán cấu hình bên dưới vào tệp MCP của tác nhân.
+1442|Chương trình:
+1443|Sao chép cấu hình MCP
+1444|Sao chép ví dụ dòng lệnh
+1445|"{}" image_convert foto.png --format webp
+1446|Trên dòng lệnh: conver-cli help  •  conver-cli <công cụ> tệp… --tùy chọn giá trị
+1447|Tích hợp với Windows
+1448|Hiện "Mở bằng Conver" trong menu chuột phải (ảnh, video, âm thanh và PDF)
+1449|Không thể thay đổi menu: {e}
+1450|Trên Windows 11, tùy chọn nằm trong "Hiển thị thêm tùy chọn". Nếu bạn di chuyển thư mục Conver, hãy bỏ chọn rồi chọn lại mục này.
+1451|Cập nhật
+1452|Kiểm tra phiên bản Conver mới khi mở (hỏi GitHub)
+1453|✔ bạn đang dùng bản mới nhất ({})
+1454|có phiên bản {}
+1455|Kiểm tra ngay
+1456|"Tải về" mở trang phiên bản mới: tải APK và cài đè lên bản này. Cài đặt và các mô hình đã tải vẫn giữ nguyên.
+1457|"Cập nhật ngay" tải trình cài đặt mới, kiểm tra chữ ký và cài đặt mà không hỏi: Conver sẽ đóng rồi tự mở lại, giữ nguyên cài đặt.
+1458|"Cập nhật ngay" tải bản di động mới, kiểm tra chữ ký và thay các tệp trong thư mục này (giữ nguyên thư mục dados): Conver sẽ đóng rồi tự mở lại.
+1459|Bản này không được cài bằng trình cài đặt và không phải bản di động: hãy tải bản mới từ trang web.
+1460|yt-dlp (bộ máy tải xuống)
+1461|Các trang web thay đổi thường xuyên. Nếu tải xuống ngừng hoạt động, hãy cập nhật yt-dlp (tải bản chính thức từ GitHub và kiểm tra chữ ký).
+1462|Cập nhật yt-dlp
+1463|Đang tải bản yt-dlp mới nhất…
+1464|Bạn đã có bản mới nhất ({after}).
+1465|Đã cập nhật: {before} → {after}.
+1466|✔ {text}
+1467|Cập nhật thất bại.
+1468|Đang tải Conver {}…
+1469|Đang cài đặt… Conver sẽ đóng rồi tự mở lại.
+1470|Bản cập nhật đã sẵn sàng và sẽ đóng Conver.
+1471|Có tác vụ đang chạy (xuất, chuyển đổi…) sẽ bị dừng.
+1472|Dự án trình dựng video có thay đổi chưa lưu.
+1473|Ảnh trong trình sửa ảnh có thay đổi chưa lưu.
+1474|Vẫn đóng?
+1475|Cập nhật ngay
+1476|Đã có phiên bản Conver mới: {}
+1477|Có gì mới
+1478|Để sau
+1479|điểm bắt đầu ({}) vượt quá cuối tệp ({}).
+1480|điểm kết thúc phải sau điểm bắt đầu.
+1481| ({} video, từ khung hình chính)
+1482|{range} • {}
+1483|không còn đoạn nào.
+1484|không đọc được thời lượng tệp.
+1485|các phần sẽ lặp lại đoạn (video có ít khung hình chính)
+1486|{} tệp • {} • {}
+1487|đã làm ở chế độ Chính xác: {}
+1488|không tìm thấy khoảng dừng với cài đặt này (thử ngưỡng âm lượng cao hơn hoặc khoảng dừng ngắn hơn).
+1489|chỉ còn lại im lặng: tệp có vẻ không có tiếng với cài đặt này.
+1490|đã bỏ {} khoảng dừng • {} → {} • {}
+1491|hãy thêm ít nhất 2 video.
+1492|{} không có hình ảnh video.
+1493|{} video • {}{extra} • {}
+1494|{e} — nếu các video khác nhau, hãy dùng "Mã hóa lại"
+1495|{label}×{d}
+1496|đã xóa âm thanh • {}
+1497|{n} ảnh trong thư mục {}
+1498|đã chỉnh âm lượng về {lufs} LUFS
+1499|đã khử ồn (AI)
+1500|đã khử ồn (mạnh)
+1501|đã khử tiếng rè
+1502|đã cải thiện giọng • {lufs} LUFS
+1503|điểm bắt đầu vượt quá cuối video.
+1504|{} → {} • {} fps • {}
+1505|9:16 (Reels/TikTok)
+1506|1:1 (bảng tin)
+1507|4:5 (Instagram)
+1508|16:9 (YouTube)
+1509|hãy chọn xoay, lật hoặc cắt.
+1510|không đọc được phụ đề: {e}
+1511|phụ đề: {}
+1512|{} không có âm thanh.
+1513|không đọc được thời lượng video.
+1514|trộn với âm thanh gốc
+1515|thay cho âm thanh gốc
+1516|{} {how} • âm lượng {volume}%
+1517|hãy thêm ít nhất 2 tệp.
+1518|{} tệp • {} • {}
+1519|làm mờ {}
+1520|hãy chọn ít nhất một điều chỉnh.
+1521|Chuyển định dạng video
+1522|Nén video
+1523|Cắt đoạn video
+1524|Đánh dấu một hoặc nhiều đoạn để giữ hoặc bỏ, kể cả đoạn nằm trong đoạn khác.
+1525|Cắt
+1526|Xóa âm thanh / tách khung hình
+1527|Chuyển định dạng âm thanh
+1528|Đánh dấu một hoặc nhiều đoạn của bài hát hoặc bản ghi để giữ hoặc bỏ.
+1529|Chuẩn hóa
+1530|Nén âm thanh
+1531|Video sang GIF
+1532|Tạo GIF
+1533|Xoay và cắt video
+1534|Tự động bỏ khoảng dừng trong video và âm thanh, để lời nói liền mạch (jump cut).
+1535|Cải thiện
+1536|Định dạng đầu ra:
+1537|Nén theo:
+1538|Kích thước cuối
+1539|Kích thước mong muốn:
+1540|mỗi video sẽ có kích thước khoảng chừng này (2 lượt, chậm hơn)
+1541|Mã hóa:
+1542|H.264 (tương thích)
+1543|H.265 (nhỏ hơn, chậm hơn)
+1544|Âm thanh:
+1545|64 kbps
+1546|96 kbps
+1547|Kết quả được lưu dạng MP4 với hậu tố _comprimido.
+1548|Nhanh (không mất chất lượng)
+1549|Chính xác (mã hóa lại)
+1550|Cắt đúng thời điểm đã nhập; lâu hơn vì phải mã hóa lại tệp.
+1551|Đúng điểm đã chọn, chỉ ghi lại đầu và cuối mỗi đoạn; phần còn lại của video được sao chép không mất dữ liệu. Âm thanh được ghi lại. Dành cho H.264 trong MP4, MOV và MKV; các trường hợp khác dùng Chính xác.
+1552|Tức thì và không mất chất lượng; với video, điểm cắt có thể sớm hơn vài giây.
+1553|Mã hóa lại (khuyên dùng)
+1554|Nhanh (chỉ nối)
+1555|Dùng được với các video khác nhau: tất cả theo độ phân giải của video đầu, thêm viền nếu cần. Lưu dạng MP4.
+1556|Tức thì, nhưng chỉ dùng được khi mọi video có cùng định dạng, độ phân giải và mã hóa.
+1557|Dùng ↑ và ↓ trong danh sách để đổi thứ tự.
+1558|Tùy chỉnh:
+1559|Giữ âm thanh (tăng/giảm tốc cùng)
+1560|Xóa âm thanh
+1561|Tách khung hình
+1562|Một ảnh sau mỗi:
+1563|PNG (không mất dữ liệu)
+1564|Ảnh được lưu vào thư mục <tên video>_frames.
+1565|Video được sao chép mà không mã hóa lại: nhanh và không mất chất lượng.
+1566|WAV và FLAC không mất dữ liệu: không cần chọn chất lượng.
+1567|Âm lượng mục tiêu:
+1568|Lớn (−14, phát trực tuyến)
+1569|Chuẩn (−16)
+1570|Nhỏ (−23, TV)
+1571|Với video, hình ảnh được sao chép nguyên vẹn; chỉ âm thanh được mã hóa lại.
+1572|Mức độ:
+1573|Nhẹ (chỉ tiếng rè)
+1574|Vừa (AI)
+1575|Tùy chọn AI (RNNoise) được huấn luyện cho giọng nói: làm sạch tốt lời nói, podcast và bài giảng, nhưng có thể làm nhạc bị đục.
+1576|Khoảng dừng tối thiểu:
+1577|Ngưỡng âm lượng:
+1578|Lề:
+1579|Các khoảng dừng dài hơn mức tối thiểu và nhỏ hơn ngưỡng sẽ bị bỏ. Lề để lại một nhịp thở trước và sau lời nói. Nếu có tạp âm nền, hãy nâng ngưỡng (vd: −30 dB).
+1580|Âm lượng cuối:
+1581|Tiếng ồn:
+1582|Khử luôn tiếng ồn nền (AI)
+1583|Cắt âm trầm làm đục giọng, làm nổi lời nói, làm mềm âm "s", giữ các đỉnh và chỉnh âm lượng. Trong video, hình ảnh được sao chép không mất chất lượng.
+1584|MP3 (tương thích)
+1585|OPUS (nhỏ hơn)
+1586|Tốc độ bit:
+1587|160 kbps
+1588|Kênh:
+1589|Chuyển sang mono (giảm một nửa dung lượng; tốt cho giọng nói)
+1590|64–96 kbps rất tốt cho giọng nói và podcast; 128–160 kbps cho nhạc.
+1591|Bắt đầu:
+1592|video đã chọn: {}
+1593|Thời lượng:
+1594|Chiều rộng:
+1595|320 px
+1596|480 px
+1597|640 px
+1598|800 px
+1599|GIF tăng dung lượng rất nhanh: đoạn ngắn, 480 px và 12 fps thường dưới 5 MB.
+1600|Điểm bắt đầu không hợp lệ. Dùng định dạng 00:01:30 (hoặc chỉ số giây).
+1601|Xoay:
+1602|Không xoay
+1603|Lật:
+1604|Theo chiều ngang ↔
+1605|Cắt:
+1606|Phần cắt nằm giữa. Âm thanh được sao chép nguyên vẹn.
+1607|Phụ đề:
+1608|tự động (cùng tên với video)
+1609|Chọn phụ đề
+1610|Tự động
+1611|Đã tìm thấy cho video đã chọn: {}
+1612|Không có phụ đề cùng tên với video đã chọn. Hãy chọn tệp.
+1613|Mỗi video dùng phụ đề cùng tên với nó (video.srt), hoặc chọn một tệp cho tất cả.
+1614|Cỡ chữ:
+1615|Nhạc:
+1616|Chọn nhạc
+1617|Tất cả tệp
+1618|Trộn với nhạc
+1619|Thay bằng nhạc
+1620|Âm lượng nhạc:
+1621|Lặp lại:
+1622|Lặp lại nhạc nếu nhạc ngắn hơn video
+1623|Với nhạc nền dưới lời nói, 20–40% thường vừa. Hình ảnh được sao chép nguyên vẹn.
+1624|Dùng ↑ và ↓ trong danh sách để đổi thứ tự. Cũng nhận video (dùng âm thanh của chúng).
+1625|{} tệp
+1626|{} video
+1627|không có phụ đề cùng tên với video; hãy chọn tệp phụ đề.
+1628|hãy chọn nhạc.
+1629|⚠ không tìm thấy ffmpeg — hãy đặt ffmpeg.exe vào thư mục bin.
+1630|hãy cho phép dùng micrô rồi thử lại.
+1631|không tìm thấy micrô.
+1632|không thể chuẩn bị micrô ({})
+1633|định dạng âm thanh của micrô không được hỗ trợ ({f:?}).
+1634|không thể mở micrô ({e})
+1635|micrô không mở được.
+1636|Chuyển giọng nói thành văn bản (Whisper)
+1637|Tách giọng hát và nhạc nền (UVR)
+1638|Xóa vật thể (LaMa)
+1639|Xóa đối tượng bằng một cú nhấp (SlimSAM)
+1640|Tạo ảnh — nhanh (DreamShaper 8)
+1641|Tạo ảnh — SDXL Lightning
+1642|Tạo ảnh — Z-Image Turbo (tốt nhất)
+1643|Chỉnh sửa ảnh (FLUX.2 klein)
+1644|Phân loại ảnh (SigLIP 2)
+1645|Phân loại âm thanh (CLAP)
+1646|AI ngôn ngữ (Qwen 3.5 2B)
+1647|Giọng (Piper)
+1648|Giọng tự nhiên (Kokoro)
+1649|Phục hồi ảnh (GFPGAN)
+1650|Tô màu ảnh (DDColor)
+1651|Tách nền chi tiết (BiRefNet)
+1652|Phụ đề, Chép lời, Đọc chính tả trực tiếp và Dịch và lồng tiếng
+1653|Xóa nền: nhấp vào một phần của ảnh và phần đó biến mất, để lại trong suốt
+1654|Tạo ảnh 512 px: nhẹ nhất, cho card đồ họa yếu
+1655|Tạo ảnh 1024 px (card đồ họa 6 GB trở lên)
+1656|Tạo ảnh 1024 px: kết quả tốt nhất, hiểu yêu cầu dài và viết chữ trong ảnh
+1657|Sửa ảnh bằng cách viết điều cần đổi ("đổi thành đêm", "thay quần áo")
+1658|Nút "AI cục bộ: phân loại" trong luồng, với ảnh và video
+1659|Nút "AI cục bộ: phân loại" trong luồng, với âm thanh
+1660|Dịch phụ đề và phân loại văn bản trong luồng
+1661|Chuyển văn bản thành giọng nói và lồng tiếng, bằng giọng của ngôn ngữ Conver
+1662|Các giọng tự nhiên nhất để lồng tiếng và đọc: Bồ Đào Nha, Anh, Tây Ban Nha, Pháp, Ý và Hindi
+1663|Phục hồi ảnh: phục hồi khuôn mặt mờ trong ảnh cũ
+1664|Tô màu ảnh: tô màu ảnh đen trắng
+1665|Xóa nền và trình sửa ảnh, tùy chọn "Chi tiết": xử lý tóc và tay đang chuyển động tốt hơn nhưng chậm hơn nhiều (khoảng 15 giây mỗi ảnh, so với 1 đến 2 giây khi tách thường)
+1666|không thể xóa {} (có đang được dùng không?).
+1667|Chuyển đổi và nén
+1668|Video cho mạng xã hội
+1669|Podcast và âm thanh
+1670|Tài liệu và PDF
+1671|Tự động hóa bằng luồng
+1672|Sáng tạo với AI
+1673|Ảnh, video và âm thanh sang định dạng khác hoặc nhỏ hơn
+1674|Phụ đề, cắt, video dọc, dịch
+1675|Cải thiện giọng, chép lời, tách giọng và nhạc
+1676|Gộp và tách PDF, OCR, bảng sang Excel
+1677|Tự phân loại ảnh, âm thanh và văn bản theo chủ đề
+1678|Tạo ảnh, xóa vật thể, đọc văn bản
+1679|Có sẵn trong Conver, không cần tải: xóa nền, phóng to bằng AI, khử ồn, làm mờ khuôn mặt và OCR.
+1680|{} {name}…
+1681|Đang tải
+1682|✔ {name}
+1683|✖ {name}: {}
+1684|Đã tải {ok} gói.
+1685|✔ {} đã sẵn sàng trên thiết bị này.
+1686|✔ {} đã sẵn sàng trên máy này.
+1687|{} ({}) chỉ tải một lần: vào lần đầu bạn dùng, hoặc ngay bây giờ trong Cài đặt → Mô hình AI.
+1688|Conver — xong
+1689|Conver — lỗi
+1690|ngôn ngữ {lang} chưa được cài cho OCR trên Windows.
+1691|Tesseract chưa được cài (trên Ubuntu: sudo apt install tesseract-ocr tesseract-ocr-vie).
+1692|ngôn ngữ {code} không có cho OCR.
+1693|ngôn ngữ {lang} chưa được cài cho Tesseract.
+1694|chưa cài ngôn ngữ nào cho Tesseract (trên Ubuntu: sudo apt install tesseract-ocr-vie).
+1695|OCR thất bại: {}
+1696|Chuyển đổi hình ảnh
+1697|Nén ảnh
+1698|Xoay và cắt
+1699|Chỉnh màu
+1700|Ảnh sang PDF
+1701|Chuyển đổi video
+1702|Phụ đề trong video
+1703|Chuyển đổi âm thanh
+1704|Dịch phụ đề và lồng tiếng
+1705|Phân loại bằng AI cục bộ
+1706|Tải xuống
+1707|Ngôn ngữ phụ đề
+1708|Micro và cửa sổ
+1709|Liệt kê cài đặt sẵn
+1710|Liệt kê luồng
+1711|Xem luồng
+1712|Loại nút
+1713|Lưu luồng
+1714|Xóa luồng
+1715|Lịch sử luồng
+1716|Chạy luồng
+1717|Ghép ảnh (trình sửa)
+1718|Ghép video (trình dựng)
+1719|Xem dự án video
+1720|Xem dự án trình sửa
+1721|Một bản cập nhật Windows đã bật lại {n} mục của Clean Windows.
+1722|Tắt lại
+1723|Theo dõi mức dùng máy, giải phóng bộ nhớ trước khi làm việc, xóa bộ nhớ đệm và tắt những gì Windows chạy vô ích.
+1724|Chế độ tập trung
+1725|Giải phóng dung lượng
+1726|Clean Windows
+1727|Hết RAM: Windows đang dùng ổ đĩa làm bộ nhớ, mọi thứ chậm đi.
+1728|Đóng màn hình theo dõi nhỏ
+1729|Màn hình theo dõi nhỏ
+1730|Dừng và lưu ({})
+1731|Ghi phiên
+1732|Ghi phiên lưu mức dùng máy mỗi giây (khi biên dịch hoặc thử trò chơi, chẳng hạn) và cho thấy các đỉnh và chương trình nặng nhất.
+1733|Chương trình
+1734|Phiên đã ghi
+1735|RAM tới {:.0}%
+1736|VRAM tới {:.0}%
+1737|Xem
+1738|Quay lại
+1739|Phiên lúc {}
+1740|Đỉnh RAM
+1741|{} trên {}
+1742|Đỉnh VRAM
+1743|Đỉnh CPU
+1744|Đỉnh GPU
+1745|Ổ đĩa làm bộ nhớ
+1746|Ổ đĩa
+1747|Chương trình nặng nhất (đỉnh)
+1748|Chế độ tập trung đang bật
+1749|Chế độ tập trung đang tắt
+1750|Tắt
+1751|Bật
+1752|Không đóng: {} (có thể đang hỏi có lưu không).
+1753|Buộc đóng
+1754|Tắt sẽ trả lại kế hoạch nguồn, lập chỉ mục, Windows Update và mức ưu tiên. Chương trình đã đóng không tự mở lại.
+1755|Đóng khi bật
+1756|Mỗi chương trình nhận yêu cầu đóng (như nút X của cửa sổ). Cái nào không đóng trong 8 giây thì bạn quyết định.
+1757|Ưu tiên cao cho
+1758|Trình soạn thảo, trình biên dịch hoặc trò chơi. Những cái mở khi đang tập trung cũng được.
+1759|Ngoài ra
+1760|Kế hoạch nguồn hiệu suất cao
+1761|Tạm dừng lập chỉ mục và Windows Update
+1762|Dọn bộ nhớ chờ
+1763|Tạm dừng và dọn cần quyền quản trị: Windows sẽ hỏi khi bật.
+1764|Chương trình đang mở
+1765|Tìm
+1766|Xong
+1767|{d} còn {} trên {}
+1768|Thư mục dự án
+1769|Nơi tìm bản biên dịch (Rust, Node, CMake, Unity, Unreal, Godot, .NET, Gradle). Chúng sẽ có lại khi biên dịch lần sau.
+1770|Xóa khỏi danh sách
+1771|+ Thư mục
+1772|Thư mục dự án
+1773|Tìm lại
+1774|Nén
+1775|sửa {a} ngày trước
+1776|Ổ đĩa WSL chỉ lớn lên. Nén sẽ đóng WSL và trả lại cho Windows phần dung lượng nó không còn dùng.
+1777|Xóa mục đã chọn ({})
+1778|Nén ổ đĩa của {}? WSL sẽ bị đóng.
+1779|Đang tìm…
+1780|Đã giải phóng {}
+1781|Đã giải phóng {} (còn {} mục đang dùng)
+1782|Đang nén ổ đĩa WSL (có thể mất vài phút)…
+1783|Đang kiểm tra…
+1784|Tắt những gì hầu như không ai dùng. Mọi thứ trở lại bằng "Khôi phục tất cả", và một điểm khôi phục Windows được tạo trước.
+1785|Không bao giờ đụng tới: {}.
+1786|Chương trình vẫn được cài; chỉ không tự mở nữa.
+1787|Áp dụng ({} mục, ≈ {} RAM)
+1788|Áp dụng ({} mục)
+1789|Đang áp dụng…
+1790|Khôi phục tất cả
+1791|Khôi phục mọi thứ Clean Windows đã tắt?
+1792|Kiểm tra lại
+1793|Đang khôi phục…
+1794|Conver đã tắt
+1795|đã tắt sẵn
+1796|tùy cách dùng
+1797|+ Thêm
+1798|ổ bận nhất
+1799|Đang đo…
+1800|Đóng
+1801|Dừng và lưu
+1802|RAM đầy: đang dùng ổ đĩa
+1803|không bao giờ
+1804|an toàn
+1805|Người dùng đã hủy.
+1806|[{}/{n}] {name}
+1807|✔ {name}   {info}
+1808|Xong: {ok}/{n} tệp.
+1809|Đang xử lý…
+1810|✔ {}   {info}
+1811|Xong.
+1812|Đổi kích thước ảnh
+1813|Đổi kích thước nhiều ảnh, theo phần trăm hoặc pixel.
+1814|Chọn từ 1 đến 100; JPG và WEBP giữ nguyên định dạng.
+1815|Chuyển định dạng ảnh
+1816|Xoay, lật và cắt
+1817|Xoay, lật hoặc cắt theo tỷ lệ có sẵn.
+1818|Xóa EXIF, GPS, máy ảnh và ngày, không giảm chất lượng.
+1819|Phóng ảnh 2× hoặc 4× không bị mờ, bằng AI trên PC.
+1820|Phóng to
+1821|Độ sáng, tương phản, bão hòa và bộ lọc có sẵn.
+1822|Gộp ảnh thành PDF, mỗi trang một ảnh, theo thứ tự danh sách.
+1823|Tạo PDF
+1824|Chiều rộng và chiều cao phải là số nguyên dương.
+1825|Nhập chiều rộng và/hoặc chiều cao theo pixel.
+1826|không có xem trước
+1827|Pixel
+1828|Giữ tỉ lệ
+1829|Khi giữ tỉ lệ, ảnh sẽ nằm gọn trong chiều rộng/chiều cao đã nhập.
+1830|Nhẹ = gần như không thấy giảm chất lượng  •  Mạnh = tệp nhỏ hơn nhiều
+1831|Biểu tượng tối đa 256×256; ảnh lớn hơn sẽ được thu nhỏ.
+1832|Theo chiều dọc ↕
+1833|JPG, PNG và WEBP: chỉ xóa siêu dữ liệu, ảnh không bị nén lại.
+1834|Nếu ảnh có thông tin xoay của máy ảnh, việc xoay được áp dụng trước để ảnh không bị nằm nghiêng.
+1835|Nền mới:
+1836|Viền:
+1837|Trong suốt sẽ lưu dạng PNG. Ảnh đầu tiên mất vài giây trong lúc mô hình tải.
+1838|⚠ Không tìm thấy mô hình AI: hãy đặt silueta.onnx vào thư mục modelos.
+1839|Phóng to:
+1840|Rất hợp với ảnh nhỏ, ảnh chụp màn hình và ảnh cũ. Ảnh lớn mất nhiều thời gian hơn (cả bản xem trước).
+1841|⚠ Không tìm thấy mô hình AI: hãy đặt realesr-general-x4v3.onnx vào thư mục modelos.
+1842|Khổ trang:
+1843|Dùng ↑ và ↓ trong danh sách để đổi thứ tự trang.
+1844|Trang {}  •
+1845|Thêm ảnh để xem trước
+1846|Đang tạo bản xem trước…
+1847|Không mở được ảnh này.
+1848|{} ảnh
+1849|{pages} trang • {}
+1850|Không dùng
+1851|của video
+1852|tự động
+1853|dịch tự động
+1854|Gốc (ngôn ngữ nói trong video)
+1855|Đang tìm ngôn ngữ…
+1856|video này không có phụ đề.
+1857|{} ngôn ngữ
+1858|Xem ngôn ngữ
+1859|Tệp:
+1860|SRT (có thời gian)
+1861|TXT (chỉ văn bản)
+1862|Chỉ tải một phụ đề, không tải video: phụ đề theo ngôn ngữ nói, hoặc phụ đề bạn chọn trong Xem ngôn ngữ (của video và bản dịch tự động của YouTube). Phụ đề tự động được bỏ các dòng lặp lại.
+1863|Tải video và nhạc
+1864|{n} liên kết — sẽ được tải lần lượt
+1865|Dán liên kết video, bài hát hoặc danh sách phát vào đây (một hoặc nhiều, mỗi dòng một liên kết)
+1866|MP4 (video)
+1867|MP3 (âm thanh)
+1868|Chỉ tải ảnh bìa (.jpg), không tải video.
+1869|Đăng nhập trình duyệt:
+1870|cho các trang cần tài khoản (Instagram, Facebook). Đóng trình duyệt trước khi tải.
+1871|Tải kèm:
+1872|Phụ đề (.srt, ngôn ngữ gốc)
+1873|Ảnh bìa (.jpg)
+1874|Tải cả danh sách phát (nếu liên kết là danh sách phát)
+1875|Chỉ tải nội dung mà bạn có quyền tải.
+1876|Hãy chọn thư mục lưu hợp lệ.
+1877|[liên kết {}/{n}]
+1878|{prefix}Đang lấy thông tin…
+1879| ({failed} liên kết bị lỗi)
+1880|Xong: đã tải {total} tệp{errors}.
+1881|px
+1882|hình ảnh không hợp lệ.
+1883|{}: không mở được PDF ({e})
+1884|{} được bảo vệ bằng mật khẩu.
+1885|hãy thêm ít nhất 2 PDF.
+1886|khoảng không hợp lệ: "{part}". Hãy dùng kiểu 1-3, 7, 10-
+1887|trang {a} không tồn tại (PDF có {total} trang).
+1888|hãy nhập các trang, ví dụ 1-3, 7
+1889|trang không hợp lệ: "{part}" (PDF có {total}).
+1890|hãy nhập ít nhất một trang.
+1891|PDF phải còn ít nhất một trang.
+1892|PDF không có cây trang.
+1893|PDF không có trang {n} (có {total}).
+1894|không thể đọc trang {n}.
+1895|{n} trang (đã bỏ {removed})
+1896|{n} trang
+1897|{}/{total} trang
+1898|{total} PDF trong thư mục {}
+1899|{} được bảo vệ bằng mật khẩu; hãy gỡ mật khẩu trước.
+1900|PDF đã được tối ưu (không giảm thêm)
+1901|{changed} ảnh đã được nén lại • {}
+1902|hãy nhập mật khẩu.
+1903|{} đã được bảo vệ bằng mật khẩu.
+1904|không thể bảo vệ: {e}
+1905|đã bảo vệ bằng mật khẩu (AES-128)
+1906|sai mật khẩu.
+1907|đã gỡ mật khẩu
+1908|PDF được bảo vệ: hãy nhập mật khẩu.
+1909|không thể mở PDF ({})
+1910|{name} chưa được cài (trên Ubuntu: sudo apt install poppler-utils).
+1911|trang không tồn tại.
+1912|trang trống.
+1913|không thể vẽ trang {n} ({})
+1914|{} ảnh trong thư mục {}
+1915|{done} trang có văn bản được nhận dạng • {words_total} từ
+1916| • {skipped} trang đã có văn bản
+1917|không tìm thấy bảng nào trong PDF.
+1918|không tìm thấy văn bản trong PDF.
+1919|{rows} hàng trên {} trang
+1920|Nhân
+1921|Màn chiếu
+1922|Phủ
+1923|Làm tối
+1924|Làm sáng
+1925|kích thước khung vẽ
+1926|nghiêng
+1927|không tìm thấy ảnh của lớp.
+1928|không lưu được dự án: {}
+1929|tệp này không phải dự án Conver.
+1930|không lưu được: {}
+1931|chất lượng {q}
+1932|thu nhỏ còn {w} × {h}
+1933|không thể vừa kích thước yêu cầu.
+1934|Di chuyển và biến đổi
+1935|Vùng chọn
+1936|Hộp chữ
+1937|Hình khối
+1938|Tẩy
+1939|Chỉnh sửa (làm mờ, làm nét, làm sáng, làm tối)
+1940|Thùng sơn
+1941|Dải màu
+1942|Hút màu
+1943|Cắt khung và kích thước khung vẽ
+1944|Tự do
+1945|Vuông (Instagram)
+1946|Dọc (Stories, Reels, TikTok)
+1947|Ảnh thu nhỏ YouTube
+1948|Giấy A4 (300 dpi)
+1949|Bỏ các thay đổi của ảnh này?
+1950|Mũi tên
+1951|Hình elip
+1952|Điểm nhấn
+1953|Kiểu
+1954|Di chuyển
+1955|Chỉnh sửa
+1956|Đổ màu
+1957|Chèn ảnh làm lớp
+1958|Khung hình
+1959|Chèn khung hình video làm lớp
+1960|Thuộc tính
+1961|Cài đặt
+1962|Lớp
+1963|Làm lại
+1964|Xuất…
+1965|Mới
+1966|Mở…
+1967|Lưu dự án
+1968|Lưu làm mẫu…
+1969|Nhiều kích thước…
+1970|Ảnh và dự án
+1971|Chưa đặt tên
+1972|Thao tác khác
+1973|Đang mở…
+1974|Có một bài trong trình sửa chưa được lưu
+1975|Bản sao lưu ở {}
+1976|Khôi phục
+1977|Bỏ
+1978|Mở ảnh
+1979|Bắt đầu chỉnh từ chính ảnh đó, đúng kích thước của nó. Ảnh gốc không bị thay đổi.
+1980|hoặc thả vào đây
+1981|Ctrl+V dán ảnh chụp màn hình
+1982|Mở dự án (.conver)…
+1983|Dự án Conver
+1984|Dự án giữ các lớp để chỉnh tiếp sau này.
+1985|Dùng một khung hình video…
+1986|Chọn thời điểm trong video: khung hình đó thành ảnh để chỉnh.
+1987|Tạo từ đầu
+1988|Khung vẽ trống với kích thước tùy ý.
+1989|Đổi chiều rộng và chiều cao
+1990|Trong suốt (PNG)
+1991|Tạo
+1992|Bắt đầu từ mẫu
+1993|Khi đang mở ảnh, "Lưu làm mẫu…" giữ lại bố cục (lớp, chữ, hiệu ứng) để bắt đầu ảnh tiếp theo, chỉ cần thay ảnh và chữ.
+1994|Bắt đầu từ mẫu này (chuột phải: xóa)
+1995|Xóa mẫu
+1996|Xóa mẫu
+1997|Lưu làm mẫu
+1998|Mẫu giữ toàn bộ bố cục. Nó hiện ở "Bắt đầu từ mẫu" khi không mở gì; bài hiện tại vẫn giữ nguyên.
+1999|Tên mẫu
+2000|{} "{name}"?
+2001|Đã có mẫu trùng tên. Thay thế
+2002|✔ Đã lưu mẫu: {name}
+2003|Khung hình video
+2004|Khung hình trước
+2005|Khung hình sau
+2006|Kéo thanh để tìm thời điểm; mũi tên di chuyển một khung hình.
+2007|Dùng khung hình này
+2008|Đổi chỗ hai màu
+2009|Màu chính
+2010|Màu phụ
+2011|Gần đây
+2012|Mã
+2013|Hiện toàn bộ ảnh (Ctrl+0)
+2014|Thu nhỏ (Ctrl+-)
+2015|Bấm để nhập mức phóng. Ctrl+1: kích thước thật
+2016|Phóng to (Ctrl+=)
+2017|Thước
+2018|Lưới
+2019|Sửa chữ
+2020|Đưa lên trên cùng
+2021|Đưa xuống dưới cùng
+2022|Mở khóa
+2023|Khóa
+2024|Hình chữ nhật
+2025|Đường thẳng
+2026|Trong mục Lớp, chọn một lớp ảnh hoặc lớp vẽ.
+2027|Vẽ
+2028|Bấm vào một tấm ảnh hoặc hình.
+2029|lớp mới
+2030|Bấm để chọn (Ctrl hoặc Shift để chọn nhiều), kéo để di chuyển; các nút kéo đổi kích thước và nút trên cùng để xoay. Shift khóa tỷ lệ và góc; Alt đổi từ tâm và khi kéo lớp thì mang theo bản sao. Giữ Ctrl để không dính đường gióng.
+2031|Bấm để viết ngay trên ảnh (hộp lớn theo chữ), hoặc kéo để tạo hộp đúng chiều rộng, chữ sẽ xuống dòng trong đó. Bấm vào chữ để sửa nội dung; kéo hoặc bấm đúp để chọn từ và tô màu nhấn. Esc hoặc bấm ra ngoài để kết thúc.
+2032|Tô bằng màu chính
+2033|Góc bo tròn
+2034|Độ dày viền
+2035|Kéo trên ảnh để vẽ. Shift: hình vuông, hình tròn hoặc đường thẳng.
+2036|Dây chọn
+2037|Đũa thần
+2038|Đối tượng (AI)
+2039|Dung sai
+2040|Chỉ vùng liền với điểm bấm
+2041|Bấm vào một màu: chọn vùng màu tương tự trên toàn ảnh.
+2042|Bấm vào người hoặc vật trong ảnh: AI chọn đường viền. Bấm tiếp để thêm phần và Alt-bấm để bớt. Enter để xong; Shift-bấm bắt đầu thêm đối tượng khác.
+2043|{} điểm thêm, {} điểm bớt
+2044|Xong
+2045|Đa giác
+2046|Nam châm
+2047|Kéo quanh phần muốn chọn; thả ra để khép kín.
+2048|Bấm từng điểm. Khép kín bằng cách bấm điểm đầu, bấm đúp hoặc Enter; Backspace bỏ điểm cuối, Esc hủy.
+2049|Bấm vào mép đối tượng rồi rê chuột vòng quanh: đường tự dính vào mép. Bấm để ghim điểm ở chỗ bị sai; khép kín ở điểm đầu, bằng bấm đúp hoặc Enter.
+2050|Kéo để chọn vùng.
+2051|Shift thêm vào vùng chọn và Ctrl bớt đi. Ctrl+A tất cả, Ctrl+D bỏ chọn, Ctrl+Shift+I đảo ngược.
+2052|Tất cả
+2053|Bỏ chọn
+2054|Mép vùng chọn
+2055|Làm mềm
+2056|Mở rộng / thu hẹp
+2057|Số dương làm vùng chọn lớn hơn; số âm làm nhỏ lại.
+2058|Làm tối phần ngoài vùng chọn
+2059|Chép sang lớp mới (Ctrl+J)
+2060|Xóa vùng (Delete)
+2061|Biến thành mặt nạ lớp
+2062|Làm mờ
+2063|Độ nét
+2064|Rê cọ trên lớp ảnh đã chọn: hiệu ứng chỉ áp dụng nơi cọ đi qua (và trong vùng chọn, nếu có).
+2065|Độ đục
+2066|Tô trên lớp đã chọn nếu đó là lớp ảnh hoặc lớp vẽ; nếu không, tạo một lớp vẽ.
+2067|Chỉ xóa trên lớp đã chọn (ảnh hoặc vẽ), để lại trong suốt.
+2068|[ và ] đổi kích thước; Shift+[ và Shift+] đổi độ cứng; 1 đến 0 đổi độ đục. Shift-bấm vẽ đường thẳng từ cuối nét trước; Alt-bấm lấy màu.
+2069|Trên ảnh, tô vùng màu tương tự; trên chữ và hình khối, đổi màu; ngoài tất cả, tô nền.
+2070|Kéo trên lớp: chuyển từ màu chính sang màu phụ. Trên chữ và hình khối thành màu tô; không chọn lớp nào thì tạo lớp mới.
+2071|Bấm vào ảnh để lấy màu làm màu chính.
+2072|Áp dụng cắt khung
+2073|Enter hoặc bấm đúp để áp dụng. Các lớp không bị cắt: vẫn di chuyển được sau này.
+2074|Kích thước khung vẽ
+2075|Đổi kích thước khung vẽ
+2076|Mở rộng hoặc thu nhỏ khung vẽ từ tâm, không làm méo các lớp.
+2077|Kiểu cho chữ mới
+2078|Căn giữa các lớp đã chọn
+2079|Căn theo khung vẽ
+2080|Căn trái
+2081|Căn giữa theo chiều ngang
+2082|Căn phải
+2083|Căn trên
+2084|Căn giữa theo chiều dọc
+2085|Căn dưới
+2086|Dàn đều theo chiều ngang
+2087|Theo chiều dọc
+2088|Chọn một lớp để xem và đổi thuộc tính của nó.
+2089|Đã chọn {} lớp
+2090|Góc xoay
+2091|Lật ngang
+2092|Lật dọc
+2093|Hòa trộn
+2094|Khóa độ trong suốt (chỉ tô nơi đã có pixel)
+2095|Vừa chiều rộng
+2096|Dòng dài nhất chiếm hết chiều rộng hộp (các chỗ xuống dòng giữ nguyên)
+2097|Căn lề
+2098|Trái
+2099|Giữa
+2100|Phải
+2101|Giãn dòng
+2102|Bỏ màu của các từ
+2103|Để tô màu riêng vài từ, hãy chọn chúng ngay trong chữ trên ảnh (kéo hoặc bấm đúp) rồi bấm một màu trên thanh nhỏ hiện phía trên.
+2104|Kiểu chữ
+2105|Lưu diện mạo của chữ này (phông, màu, viền, bóng và quầng sáng) để dùng lại bằng một cú bấm.
+2106|Áp dụng cho chữ này (chuột phải: xóa)
+2107|Xóa kiểu
+2108|Tên kiểu
+2109|Lưu kiểu
+2110|Hình
+2111|Màu tô
+2112|Màu đường
+2113|Độ dày
+2114|Ánh sáng và màu
+2115|Trí tuệ nhân tạo
+2116|Xóa nền của lớp này, để lại trong suốt
+2117|Xóa nền (chi tiết)
+2118|Giống "Xóa nền" nhưng dùng mô hình AI khác (BiRefNet), xử lý tóc và tay đang chuyển động tốt hơn, song chậm hơn nhiều và được tải trong lần đầu (224 MB)
+2119|Phóng 2×
+2120|Nhiều pixel và nét hơn (Real-ESRGAN); lớp giữ nguyên kích thước trên khung vẽ
+2121|Phục hồi khuôn mặt
+2122|Phục hồi khuôn mặt mờ hoặc hỏng (GFPGAN)
+2123|Tô màu cho ảnh đen trắng (DDColor)
+2124|Mặt nạ từ vùng chọn
+2125|Thêm mặt nạ
+2126|Tô trên mặt nạ
+2127|Bỏ mặt nạ
+2128|Khi bật "Tô trên mặt nạ", cọ màu tối che đi còn cọ màu sáng (hoặc tẩy) hiện lại.
+2129|Mặt nạ cắt: chỉ hiện trên lớp bên dưới
+2130|Hiệu ứng
+2131|Khoảng cách
+2132|Độ rộng viền
+2133|Quầng sáng ngoài
+2134|Cỡ quầng sáng
+2135|Làm mờ lớp
+2136|Thao tác khác với lớp
+2137|Xóa lớp (Delete)
+2138|Nhân đôi lớp (Ctrl+J)
+2139|Tách nhóm (Ctrl+Shift+G)
+2140|Nhóm lại (Ctrl+G)
+2141|Xuống
+2142|Lên
+2143|Lớp vẽ mới
+2144|Ẩn
+2145|Hiện
+2146|Mở hoặc đóng nhóm
+2147|Đã khóa độ trong suốt
+2148|Mặt nạ cắt
+2149|Ctrl+bấm: chọn đường viền của lớp
+2150|Nền trong suốt
+2151|Không có phần thừa trong suốt để cắt.
+2152|Không có lớp hiển thị bên dưới để gộp.
+2153|Không có lớp hiển thị bên trên để gộp.
+2154|Hãy mở khóa các lớp trước khi gộp.
+2155|Chọn từ hai lớp hiển thị trở lên để gộp.
+2156|Trong mục Lớp, chọn lớp ảnh cần chép.
+2157|✔ Đã chép {} lớp
+2158|Tô các chữ đã chọn bằng màu chính
+2159|Tô toàn bộ chữ bằng màu chính
+2160|Tô các chữ đã chọn bằng màu này
+2161|Tô toàn bộ chữ bằng màu này (muốn tô riêng vài chữ thì chọn trước)
+2162|Các chữ đã chọn trở lại màu của văn bản
+2163|Mọi chữ trở lại màu của văn bản
+2164|✔ Đã lưu dự án: {}
+2165|Đang xuất…
+2166|✔ Đã xuất: {}   {}{}
+2167|Xuất với tối đa
+2168|JPG và WEBP giảm chất lượng, nếu chưa đủ thì ảnh nhỏ lại; PNG chỉ nhỏ lại. Ảnh thu nhỏ YouTube nhận tối đa 2 MB.
+2169|Độ cứng
+2170|Đổi tên (F2)
+2171|Nhân bản (Ctrl+J)
+2172|Gộp với lớp dưới (Ctrl+E)
+2173|Gộp với lớp trên
+2174|Gộp các lớp đã chọn (Ctrl+E)
+2175|Mở khóa độ trong suốt
+2176|Khóa độ trong suốt
+2177|Chọn đường viền
+2178|Cắt phần thừa trong suốt
+2179|Tìm phông chữ…
+2180|{} phông chữ
+2181|Vùng sáng
+2182|Vùng tối
+2183|Độ rực
+2184|Nhiệt độ màu
+2185|Sắc màu
+2186|Tối góc
+2187|Đường cong tông
+2188|Đặt lại ánh sáng và màu
+2189|Trong mục Lớp, chọn lớp ảnh cần xóa.
+2190|Trong mục Lớp, chọn lớp sẽ nhận mặt nạ.
+2191|Nhóm
+2192|Đang xóa nền…
+2193|Đang xóa nền (chi tiết, lâu hơn)…
+2194|Đang phóng to…
+2195|Đang phục hồi khuôn mặt…
+2196|Đang tô màu…
+2197|✔ Sẵn sàng.
+2198|Xuất nhiều kích thước
+2199|Mỗi kích thước được đánh dấu một tệp, cùng thư mục, có kích thước trong tên.
+2200|Chân dung (bảng tin)
+2201|+ Kích thước khác
+2202|Cách vừa khung
+2203|Lấp đầy (cắt bớt)
+2204|Toàn bộ (có viền)
+2205|Chọn thư mục và xuất
+2206|✔ Đã xuất {} ảnh
+2207|Đang nhận diện đối tượng…
+2208|Chép vùng sang lớp mới (Ctrl+J)
+2209|Lấy vùng ra khỏi lớp và đặt vào lớp mới
+2210|Xóa vùng trên lớp đã chọn (Delete)
+2211|Lấp đầy
+2212|Tô vùng bằng màu chính
+2213|Vùng trở thành mặt nạ của lớp đã chọn
+2214|Cắt khung tại đây
+2215|Cắt toàn bộ ảnh theo khung vùng chọn
+2216|Chọn phần ngược lại (Ctrl+Shift+I)
+2217|Bỏ chọn (Ctrl+D)
+2218|Trong mục Lớp, chọn lớp ảnh cần tách.
+2219|L
+2220|A
+2221|hÌNH ẢNH
+2222|Chọn tệp
+2223|Chọn thư mục
+2224|Máy ảnh
+2225|Tài liệu
+2226|Conver cần quyền truy cập tệp
+2227|Để mở ảnh, video và tài liệu trên thiết bị và lưu kết quả bên cạnh chúng. Trên màn hình mở ra, bật tùy chọn cho Conver rồi quay lại.
+2228|Cho phép truy cập
+2229|Thiết bị
+2230|Thư mục cá nhân
+2231|Không có tệp gần đây loại này.
+2232|Thư mục trống
+2233|Tên tệp
+2234|Đã có tệp trùng tên: tệp đó sẽ bị thay thế.
+2235|Mở {n} tệp
+2236|Dùng thư mục này
+2237|Có
+2238|Không
+2239|cấu hình giọng nói không hợp lệ.
+2240|GStreamer đã dừng (trên Ubuntu: sudo apt install gstreamer1.0-tools gstreamer1.0-pipewire).
+2241|màn hình được chia sẻ không gửi hình nào.
+2242|cổng chụp màn hình: {e}
+2243|không có tên trên D-Bus
+2244|không có phản hồi
+2245|việc ghi màn hình bị từ chối (chọn màn hình hoặc cửa sổ rồi bấm Chia sẻ).
+2246|hộp hỏi đã bị đóng
+2247|không có phiên
+2248|chưa chọn màn hình nào
+2249|GStreamer chưa được cài (trên Ubuntu: sudo apt install gstreamer1.0-tools gstreamer1.0-pipewire).
+2250|không thể khởi động GStreamer: {e}
+2251|không thể giải nén Python.
+2252|văn bản quá dài cho mã QR.
+2253|ghi âm đã dừng.
+2254|không có âm thanh từ micro này. Hãy chọn đầu vào khác trong danh sách (vd: "Micro (…)").
+2255|micrô đã ngừng phản hồi.
+2256|video này đã là dọc (hoặc hẹp hơn định dạng đã chọn).
+2257|không tìm thấy khuôn mặt: giữ phần giữa
+2258|bám theo khuôn mặt
+2259|tên trống
+2260|tên quá dài
+2261|tên dành riêng của Windows
+2262|tên bị trùng
+2263|đã có tệp mang tên này
+2264|không thể giải nén mô hình DDColor.
+2265|không tìm thấy khuôn mặt
+2266|đã phục hồi {} khuôn mặt
+2267|không có gì được ghi lại.
+2268|cửa sổ đang thu nhỏ hoặc đã đóng.
+2269|không tạo được thư mục tạm: {e}
+2270|{e} — các đoạn đã ghi được lưu ở {}
+2271|{e} — các đoạn đã ghi vẫn ở {}
+2272|không ghép được các đoạn ghi: {e}
+2273|UVR MDX-Net (67 MB)
+2274|Chỉ nhạc nền (karaoke)
+2275|không thể lưu: {}
+2276|âm thanh quá ngắn (dưới nửa giây).
+2277|{} • {dur}
+2278|chỉ hoạt động với MP4, MOV và MKV
+2279|tệp không có video
+2280|chỉ hoạt động với video H.264
+2281|chỉ hoạt động với video 8-bit
+2282|không hoạt động với video xen kẽ
+2283|không hoạt động với video bị xoay, như từ điện thoại
+2284|không hỗ trợ cấu hình H.264 này
+2285|Bộ nhớ đệm của Windows, GPU và công cụ
+2286|Bản biên dịch trong dự án
+2287|Trình giả lập Android
+2288|Ổ đĩa WSL
+2289|Tệp tạm
+2290|Shader DirectX
+2291|Shader AMD (DirectX)
+2292|Shader AMD (DirectX 12)
+2293|Shader AMD (Vulkan)
+2294|Shader AMD (OpenGL)
+2295|Shader NVIDIA (DirectX)
+2296|Shader NVIDIA (OpenGL)
+2297|Shader Intel
+2298|Bản kết xuất sự cố
+2299|Báo cáo lỗi
+2300|Bản tải về của cargo (Rust)
+2301|Kho của cargo (Rust)
+2302|Bộ nhớ đệm npm
+2303|Bộ nhớ đệm pip
+2304|Bộ nhớ đệm Gradle
+2305|Thùng rác
+2306|Ảnh chụp của {name}
+2307|không đọc được thông tin video.
+2308|YouTube yêu cầu tạm dừng; thử lại sau {} giây…
+2309|YouTube đã giới hạn yêu cầu dịch tự động. Hãy thử lại sau vài phút, hoặc tải phụ đề ngôn ngữ gốc rồi dùng Dịch và lồng tiếng.
+2310|YouTube đã giới hạn yêu cầu. Hãy thử lại sau vài phút.
+2311|lỗi {} khi tải phụ đề
+2312|tải phụ đề thất bại.
+2313|phụ đề có định dạng không mong đợi.
+2314|phụ đề trống.
+2315|không lưu được phụ đề: {}
+2316|Đang tìm phụ đề…
+2317|Đang tải phụ đề: {}
+2318|không tìm thấy phụ đề.
+2319|{} → {} ({sign}{:.0}%)
+2320|Cân bằng (264 MB)
+2321|Chính xác (574 MB)
+2322|Whisper base (82 MB)
+2323|Whisper small (264 MB)
+2324|Whisper large-v3 turbo (574 MB)
+2325|Tự động nhận diện
+2326|Tiếng Bồ Đào Nha
+2327|Tiếng Anh
+2328|Tiếng Tây Ban Nha
+2329|Tiếng Pháp
+2330|Tiếng Đức
+2331|Tiếng Ý
+2332|Tiếng Nga
+2333|Tiếng Trung
+2334|Tiếng Nhật
+2335|Tiếng Hàn
+2336|Tiếng Ả Rập
+2337|Tiếng Hindi
+2338|Tiếng Thổ Nhĩ Kỳ
+2339|Tiếng Ba Lan
+2340|Tiếng Ukraina
+2341|Tiếng Hà Lan
+2342|Tiếng Indonesia
+2343|Tiếng Việt
+2344|Tiếng Ba Tư
+2345|không thể khởi động Whisper: {e}
+2346|Whisper bị lỗi: {}
+2347|Whisper không tạo ra tệp nào.
+2348|{words} từ • {}
+2349|Whisper không trả về kết quả.
+2350|WAV không hợp lệ
+2351|WAV không có dữ liệu
+2352|không tìm thấy Piper (thư mục bin\piper).
+2353|giọng không tạo được âm thanh.
+2354|không có câu nào để dịch.
+2355|ngôn ngữ không xác định: {code}
+2356|không thể ghép phần lồng tiếng.
+2357| • {faster} câu được tăng tốc cho vừa
+2358|{} câu đã lồng tiếng{extra}
+2359|không có gì để làm: hãy chọn dịch và/hoặc lồng tiếng.
+2360|{} câu đã dịch
+2361|Không có lịch.
+2362|giờ không hợp lệ; dùng HH:MM, như 08:30.
+2363|không thể dùng Trình lập lịch tác vụ: {e}
+2364|Trình lập lịch tác vụ từ chối: {msg}
+2365|Đã lên lịch lúc {h:02}:{m:02}.
+2366|không thể dùng cron: {e}
+2367|cron không có đầu vào.
+2368|cron từ chối: {}
+2369|Thư mục theo dõi không tồn tại.
+2370|Đang theo dõi thư mục.
+2371|Đang chạy với {n} tệp mới…
+2372|{when}: {n} tệp, {outs} kết quả{}
+2373|, {fails} lỗi
+2374|{when}: lỗi — {e}
+2375|Conver — luồng đã xong
+2376|Conver — luồng có lỗi
+2377|Điểm kết thúc không hợp lệ. Dùng định dạng 00:02:45 (hoặc chỉ số giây).
+2378|Điểm kết thúc phải sau điểm bắt đầu.
+2379|Kết thúc:
+2380|đến hết
+2381|Bỏ đoạn này
+2382|+ Đoạn cần giữ
+2383|+ Đoạn cần bỏ
+2384|Bắt đầu tại đây
+2385|Kết thúc tại đây
+2386|Kết quả: {} tệp • {} trên {}
+2387|Đọc tệp cắt
+2388|Lưu tệp cắt
+2389|Khi có nhiều tệp, tệp nào có .cortes.json cùng tên bên cạnh sẽ dùng tệp đó; các tệp khác dùng các đoạn ở trên.
+2390|Đoạn cần bỏ nằm trong đoạn cần giữ sẽ mở một khoảng trống trong đó. Với mỗi đoạn một tệp, một đoạn có thể nằm trong đoạn khác và cả hai đều ra đầy đủ.
+2391|Ở chế độ Nhanh, một đoạn cắt sẽ bắt đầu sớm hơn {} giây so với dấu, tại khung hình chính trước đó. Để đúng điểm, hãy dùng Thông minh.
+2392|Ở chế độ Nhanh, mỗi mối nối rơi vào khung hình chính gần nhất và có thể còn sót một chút phần đã bỏ. Để cắt đúng điểm, hãy dùng Chính xác.
+2393|Tiếng Bồ Đào Nha (Brazil) — Faber, nam
+2394|Tiếng Bồ Đào Nha (Brazil) — Cadu, nam
+2395|Tiếng Bồ Đào Nha (Brazil) — Jeff, nam
+2396|Tiếng Anh (Mỹ) — Amy, nữ
+2397|Tiếng Anh (Mỹ) — Lessac, nữ
+2398|Tiếng Tây Ban Nha (Tây Ban Nha) — Davefx, nam
+2399|Tiếng Tây Ban Nha (Mexico) — Claude, nam
+2400|Tiếng Đức — Thorsten, nam
+2401|Tiếng Ý — Paola, nữ
+2402|không thể tạo MP3.
+2403|văn bản này không có gì để đọc.
+2404|không thể khởi động Piper: {e}
+2405|Piper không tạo ra âm thanh.
+2406|không thể chuyển sang MP3.
+2407|Giống Windows
+2408|Nửa đêm
+2409|Rừng
+2410|Thạch anh tím
+2411|Cát
+2412|Độ tương phản cao
+2413|video
+2414|video
+2415|âm thanh
+2416|âm thanh
+2417|Bỏ khỏi thanh bên
+2418|Ghim vào thanh bên
+2419|Trình sửa
+2420|Hàng đợi
+2421|Đang ghi
+2422|Đang đọc chép
+2423|Thêm
+2424|Tìm công cụ
+2425|Đã ghim
+2426|Ctrl+K
+2427|Chạm để chọn tệp
+2428|hoặc chia sẻ sang Conver từ ứng dụng khác
+2429|Thả tệp vào đây để bắt đầu
+2430|hoặc nhấp để chọn
+2431|Dùng gần đây
+2432|Không có công cụ nào mở được loại tệp này.
+2433|Làm gì với chúng
+2434|↑ ↓ để chọn, Enter để mở cùng {} tệp ở màn hình chính, Esc để đóng
+2435|↑ ↓ để chọn, Enter để mở, Esc để đóng
+2436|Tác vụ vẫn chạy khi bạn dùng công cụ khác.
+2437|Chưa có tác vụ nào.
+2438|Tác vụ
+2439|Xóa tác vụ đã xong
+2440|bản Conver này không được cài bằng trình cài đặt và không phải bản di động; hãy tải từ trang web.
+2441|phiên bản mới không có tệp cho bản Conver này; hãy tải từ trang web.
+2442|phiên bản mới không công bố mã kiểm tra; hãy tải từ trang web.
+2443|tệp cập nhật không có trong danh sách kiểm tra; hãy tải từ trang web.
+2444|không thể giải nén bản cập nhật: {e}
+2445|không thể giải nén bản cập nhật.
+2446|không thể khởi động trình cài đặt: {e}
+2447|không thể bắt đầu cập nhật: {e}
+2448|không có cập nhật tự động cho bản này.
+2449|Không thể hoàn tất cập nhật: {e}
+2450|không tìm thấy mô hình phóng to (thư mục modelos).
+2451|cạnh ảnh sẽ lớn hơn {MAX_SIDE} pixel; hãy thu nhỏ trước hoặc dùng 2×.
+2452|Ấm
+2453|Lạnh
+2454|Rực rỡ
+2455|Phai màu
+2456|Đơn giản
+2457|Chuyển động
+2458|Ánh sáng và glitch
+2459|Hòa tan
+2460|Qua màu đen
+2461|Chớp trắng
+2462|Trượt sang trái
+2463|Trượt sang phải
+2464|Đẩy
+2465|Thu phóng
+2466|Lia nhanh
+2467|Thu phóng mờ
+2468|Lóe sáng
+2469|Glitch
+2470|Không có
+2471|Hiện dần
+2472|Trượt
+2473|Lớn dần
+2474|dự án không hợp lệ: {e}
+2475|Tiêu đề
+2476|Nhấn vàng
+2477|Tối
+2478|không tìm thấy tệp của clip.
+2479|không tạo được độ vang.
+2480|dòng thời gian trống.
+2481|không tìm thấy ảnh của lớp.
+2482|không tìm thấy video của lớp.
+2483|ffmpeg gặp lỗi.
+2484|tệp đích là một trong các tệp của dự án: hãy chọn tên khác.
+2485|định dạng đầu ra không hỗ trợ: .{ext} (video: .mp4, .mov hoặc .mkv; âm thanh: .mp3, .m4a hoặc .wav).
+2486|không lưu được {}: {e}
+2487|chép không mã hóa lại
+2488|đã áp dụng các lớp
+2489|nối không mã hóa lại
+2490|Không khí và ánh sáng
+2491|Glitch và hoài cổ
+2492|Không gian
+2493|Thu phóng nhanh
+2494|Thu phóng chậm
+2495|Rung lắc
+2496|Nhịp đập
+2497|Máy quay cầm tay
+2498|Kính lúp
+2499|Làm tối phần còn lại
+2500|Làm mờ một vùng
+2501|Khoanh tròn
+2502|Bút dạ quang
+2503|Hạt phim
+2504|Lọt sáng
+2505|Dải đen điện ảnh
+2506|Lỗi kỹ thuật số
+2507|Tách màu
+2508|TV cũ
+2509|Tiếng vọng
+2510|Hội trường
+2511|Hang động
+2512|Bị nghẹt
+2513|Dưới nước
+2514|Giọng trầm
+2515|Giọng cao
+2516|Rô-bốt
+2517|Điện thoại
+2518|Radio cũ
+2519|Loa cầm tay
+2520|Độ dày
+2521|Cao độ
+2522|Tròn
+2523|Chữ nhật
+2524|Giọng trong video
+2525|Toàn bộ âm thanh
+2526|Tuyến tính
+2527|Đàn hồi
+2528|Âm trầm
+2529|Âm cao
+2530|Phóng tối đa
+2531|Nghiêng
+2532|Vệt mờ
+2533|Tốc độ diễn ra
+2534|Đều
+2535|Nhanh dần
+2536|Chậm dần
+2537|Sang ngang
+2538|Lên trên
+2539|Độ trễ
+2540|Độ nhanh
+2541|Lóe
+2542|Nhịp thở
+2543|Làm tối bên ngoài
+2544|Độ mềm
+2545|Góc
+2546|Làm mờ bên ngoài
+2547|Bỏ màu
+2548|Khảm
+2549|Thanh đặc
+2550|Ở đâu
+2551|Bên trong
+2552|Bên ngoài
+2553|Nét
+2554|Liền
+2555|Đứt
+2556|Đầu mũi
+2557|Uốn cong
+2558|Nhấp nhô
+2559|Bầu dục
+2560|Số vòng
+2561|Vẽ tay
+2562|Tô nổi
+2563|Gạch chân
+2564|Gạch ngang
+2565|Dòng
+2566|Không đều
+2567|Bo tròn
+2568| fps
+2569|Nhiều màu
+2570|Bắt đầu từ
+2571|Lan rộng
+2572|Hồng
+2573|Xanh dương
+2574|Pha trộn
+2575|Phía
+2576|Cả hai
+2577|Hướng
+2578|Trên và dưới
+2579|Hai bên
+2580|Dịch chuyển
+2581|Tách màu
+2582|Khối
+2583|Đỏ và xanh dương
+2584|Xanh lá và hồng
+2585|Chỉ ở mép
+2586|Rung
+2587|Màu lem
+2588|Nhiễu hạt
+2589|Dải nhiễu
+2590|Xám
+2591|Xanh lá
+2592|Hơi xanh
+2593|Độ cong
+2594|Nhấp nháy
+2595|Âm sắc
+2596|Đổi theo
+2597|Tự nhiên
+2598|Tiếng rè
+2599|Cao
+2600|Trầm
+2601|Kim loại
+2602|Khoảng cách
+2603|Số lần lặp
+2604|Hai bên
+2605|Luân phiên
+2606|Giọng gốc
+2607|Làm nghẹt
+2608|Phòng bên cạnh
+2609|Gợn sóng
+2610|Độ sâu
+2611|Méo tiếng
+2612|Tiếng xì
+2613|Mất tiếng
+2614|Dao động
+2615|Tiếng vọng đường phố
+2616|MP3 (chỉ âm thanh)
+2617|không lấy được khung hình của video.
+2618|{mb} MB quá nhỏ cho video dài {:.0} giây (tối thiểu ≈ {:.1} MB).
+2619|Phụ đề và chép lời
+2620|Chuyển cảnh
+2621|không đọc được tệp.
+2622|✔ Đã thêm vào cuối dòng thời gian.
+2623|Chữ của bạn ở đây
+2624|Dự án có thay đổi chưa lưu. Vẫn tiếp tục?
+2625|✔ Đã lưu mẫu.
+2626|Lưu dự án video
+2627|Dự án video Conver
+2628|dự án
+2629|✔ Đã lưu dự án.
+2630|{} fps
+2631|Dự án mới
+2632|Mở dự án…
+2633|Lưu dạng…
+2634|Có một dự án video chưa được lưu.
+2635|Định dạng video
+2636|Shorts, Reels, TikTok (9:16)
+2637|Vuông (1:1)
+2638|Bảng tin dọc (4:5)
+2639|Điện ảnh (21:9)
+2640|+ Nhập video…
+2641|Chưa có video.
+2642|Chưa có video nào. Thả tệp vào cửa sổ.
+2643|+ Nhập ảnh…
+2644|Chưa có ảnh.
+2645|Chưa có ảnh nào. Thả tệp vào cửa sổ.
+2646|+ Nhập âm thanh…
+2647|Chưa có âm thanh.
+2648|Chưa có âm thanh nào. Thả nhạc và bản ghi vào cửa sổ.
+2649|Đặt tại đầu phát
+2650|Đặt ở cuối video
+2651|Đặt đè lên video, tại đầu phát
+2652|Bỏ khỏi dự án (tệp vẫn còn trên máy)
+2653|Bỏ khỏi dự án
+2654|✔ {name} đã bỏ khỏi dự án và dòng thời gian. Ctrl+Z để hoàn tác.
+2655|+ Thêm chữ
+2656|Đặt tại đầu phát, trong 3 giây. Kéo trên khung xem trước để đổi chỗ.
+2657|Kiểu có sẵn
+2658|Thêm với kiểu này
+2659|Khi đã chọn một chữ, bấm chuột phải vào một kiểu để áp dụng.
+2660|Chạm để đặt tại đầu phát.
+2661|Bấm để đặt tại đầu phát, hoặc kéo vào dòng thời gian.
+2662|Hiệu ứng thay đổi video: hãy đặt một clip vào dòng thời gian trước.
+2663|Chạm để đặt tại đầu phát và nghe.
+2664|Bấm để đặt tại đầu phát và nghe thử, hoặc kéo vào dòng thời gian.
+2665|Hiệu ứng thay đổi âm thanh của dự án: hãy thêm video hoặc âm thanh trước.
+2666|Bấm một chuyển cảnh: nó vào vết cắt trước mỗi clip đã chọn.
+2667|Bấm một chuyển cảnh: nó vào vết cắt đã chọn và phát ở khung xem trước.
+2668|Bấm một chuyển cảnh: nó vào vết cắt trước clip đã chọn và phát ở khung xem trước.
+2669|Chuyển cảnh nằm giữa hai clip. Hãy chia video (S) hoặc đặt thêm một clip phía sau.
+2670|Clip đầu tiên không có vết cắt phía trước. Bấm nút giữa hai clip trên dòng thời gian.
+2671|Bấm nút giữa hai clip trên dòng thời gian và chọn chuyển cảnh.
+2672|Không chuyển cảnh
+2673|Xem chuyển cảnh
+2674|Áp dụng cho mọi vết cắt
+2675|Bỏ tất cả
+2676|Vùng
+2677|Mốc
+2678|Chép lời
+2679|Chép lời lại
+2680|Không thấy lời nói. Hãy chọn ngôn ngữ, mô hình chính xác hơn hoặc đánh dấu giọng nhỏ rồi thử lại.
+2681|Chép lời để cắt theo văn bản và tạo phụ đề. Được lưu lại cho lần sau.
+2682|Giọng nhỏ: tăng âm lượng trước
+2683|Thử lại
+2684|Xóa phần đã chọn
+2685|Tạo phụ đề
+2686|Bấm một từ để tới đó; Shift+bấm để chọn một đoạn.
+2687|Đang chép lời
+2688|+ Phụ đề
+2689|Tải lên…
+2690|Lưu…
+2691|Mốc thời gian của nó thuộc video nào?
+2692|Video gốc, trước khi cắt
+2693|Dự án này
+2694|Viết tại đầu phát, tải tệp .srt, .vtt hoặc .ass, hoặc tạo từ bản chép lời.
+2695|Không thấy phụ đề trong tệp đó.
+2696|Không có phụ đề nào rơi vào các đoạn còn lại trong dự án.
+2697|phụ đề trong dự án.
+2698|Phụ đề cũ đã bị bỏ (Ctrl+Z để lấy lại).
+2699|phụ đề • bấm vào thời gian để tới đó
+2700|Áp dụng cho tất cả…
+2701|Giữa
+2702|Viết phụ đề
+2703|Xóa phụ đề này
+2704|Xóa mọi phụ đề
+2705|Bắt đầu
+2706|Bắt đầu tại đầu phát
+2707|Kết thúc tại đầu phát
+2708|Bỏ các khoảng nghỉ khỏi rãnh chính; phần còn lại dồn lại.
+2709|Im lặng dưới mức
+2710|Khoảng nghỉ dài hơn
+2711|Đang tìm khoảng nghỉ…
+2712|AI đọc lời nói và đánh dấu những đoạn tự đứng được, thành các vùng.
+2713|Tìm khoảnh khắc hay nhất
+2714|Đang tìm khoảnh khắc hay nhất…
+2715|Khoảnh khắc
+2716|Bám theo khuôn mặt
+2717|Canh khung clip đã chọn theo khuôn mặt chính, mỗi giây một điểm. Rất hợp với dự án 9:16.
+2718|Bám theo khuôn mặt trong clip đã chọn
+2719|Đang tìm khuôn mặt…
+2720|Nhịp
+2721|Chỉnh nhịp
+2722|Đặt một bản nhạc vào rãnh âm thanh để đánh dấu nhịp của nó.
+2723|nhịp trong âm thanh này không rõ. Hãy kiểm tra các dấu trước khi dùng.
+2724|✔ {name}: {n} {}, {bpm:.0} BPM.
+2725|nhịp
+2726|Bản chép lời không thấy lời nói trong {}.
+2727|Không thấy khoảng nghỉ nào với các cài đặt này.
+2728|✔ Đã cắt {} khoảng nghỉ (ngắn hơn {}).
+2729|✔ Đã đánh dấu {n} khoảnh khắc thành vùng.
+2730|✔ Khung hình đang bám theo khuôn mặt.
+2731|Chạm vào Đa phương tiện để thêm video, ảnh và nhạc
+2732|Thả video, ảnh và nhạc vào đây
+2733|Về đầu (Home)
+2734|Khung hình trước (←)
+2735|Phát / tạm dừng (phím cách)
+2736|Khung hình sau (→)
+2737|Cắt mép khung hình của clip tại đầu phát
+2738|Vừa khung
+2739|Mức phóng xem trước (con lăn chuột); không thay đổi video
+2740|Mở khung hình này trong trình sửa ảnh
+2741|Đặt lại
+2742|Khung hình
+2743|Đã chọn {}
+2744|Xóa (Delete)
+2745|Nhân bản (Ctrl+D)
+2746|Di chuyển, nhân đôi hoặc xóa tất cả cùng lúc. Muốn đổi cài đặt, chỉ chọn những mục cùng loại.
+2747|Thay đổi ở đây áp dụng cho tất cả.
+2748|Vết cắt
+2749|Chọn chuyển cảnh
+2750|Dự án
+2751|Bấm vào clip, chữ hoặc âm thanh để xem cài đặt của nó.
+2752|Phím cách
+2753|phát / tạm dừng
+2754|lùi, tạm dừng, phát
+2755|S  hoặc  Ctrl+B
+2756|chia tại đầu phát
+2757|bỏ phần trước, bỏ phần sau
+2758|bật và tắt nam châm
+2759|xóa (phần còn lại dồn lại)
+2760|từng khung hình (Shift: 1 giây)
+2761|đánh dấu đầu và cuối
+2762|hoàn tác, làm lại
+2763|chép, dán tại đầu phát
+2764|Ctrl+bấm
+2765|chọn thêm một mục
+2766|Shift+bấm
+2767|chọn đến đó
+2768|chọn tất cả
+2769|Con lăn
+2770|Shift+con lăn
+2771|di chuyển trên dòng thời gian
+2772|Kéo chỗ trống
+2773|di chuyển khung xem trước đã phóng
+2774|Clip
+2775|Tắt tiếng
+2776|Hiện dần
+2777|Mờ dần
+2778|Hiện dần và mờ dần áp dụng cho cả tiếng và hình.
+2779|Tách âm thanh
+2780|Đặt lại màu
+2781|Bộ lọc
+2782|Khoảng cách từ giữa màn hình, tính bằng pixel. Kéo hoặc bấm để nhập.
+2783|Tạo chuyển động
+2784|Tới điểm trước
+2785|Bỏ điểm tại đầu phát
+2786|Tạo một điểm ở đây: sau đó di chuyển đầu phát và đổi kích thước hoặc vị trí
+2787|Tới điểm sau
+2788|Nhảy
+2789|Đặt đầu phát lên clip để đổi kích thước và vị trí.
+2790|Vừa toàn bộ
+2791|Nền mờ
+2792|Cắt mép khung hình, trong khung xem trước
+2793|Xoay
+2794|Xoay 90° theo chiều kim đồng hồ
+2795|Lật ngược
+2796|Đặt lại tất cả
+2797|Video bên trên
+2798|Các từ giữa *dấu sao* có màu nhấn.
+2799|Thời gian và chuyển động
+2800|Vào
+2801|Ra
+2802|Toàn màn hình
+2803|Đánh dấu nhịp của nhạc trên dòng thời gian. Nam châm dính vào các dấu.
+2804|Tìm nhịp
+2805|Đang tìm nhịp…
+2806|Bỏ nhịp
+2807|Nhịp và nửa nhịp
+2808|Mọi nhịp
+2809|Cách một nhịp
+2810|Chỉ nhịp mạnh
+2811|Mỗi 2 ô nhịp
+2812|Mỗi 4 ô nhịp
+2813|Nhịp mạnh
+2814|Sớm hơn một nhịp
+2815|Muộn hơn một nhịp
+2816|Đưa vết cắt về nhịp
+2817|vết cắt đã đưa về nhịp.
+2818|Chia video theo nhịp
+2819|vết cắt theo nhịp.
+2820|Các vết cắt đã đúng nhịp.
+2821|Giảm tiếng khi nói
+2822|Tự giảm tiếng khi có người nói
+2823|Bao nhiêu
+2824|Xem hiệu ứng
+2825|Trả cài đặt về mặc định
+2826|Trong khung xem trước, bấm vào điểm cần phóng.
+2827|Trong khung xem trước, kéo vùng hoặc vẽ vùng khác.
+2828|Trong khung xem trước, kéo đầu và đuôi, hoặc vẽ mũi tên khác.
+2829|Nhịp/phút
+2830|Theo nhạc
+2831|Màu khác
+2832|Vào và ra
+2833|Âm lượng và âm sắc
+2834|Chữ, ảnh và video bên trên: kéo vào đây
+2835|Nhạc và âm thanh: kéo vào đây
+2836|Hiệu ứng âm thanh: kéo vào đây
+2837|Hiệu ứng: kéo vào đây
+2838|đang chuẩn bị ảnh thu nhỏ…
+2839|Đặt chuyển cảnh vào vết cắt này
+2840|Phát vùng
+2841|Xuất vùng…
+2842|Bỏ chuyển cảnh
+2843|Chia tại đầu phát (S)
+2844|Bỏ phần trước đầu phát (Q)
+2845|Bỏ phần sau đầu phát (W)
+2846|Đặt mốc tại đầu phát (M)
+2847|Vùng từ đoạn đã đánh dấu (I và O)
+2848|Xem toàn bộ dự án
+2849|Hoàn tác (Ctrl+Z)
+2850|Làm lại (Ctrl+Y)
+2851|Xóa mục đã chọn (Delete)
+2852|Nam châm bật: đầu phát và clip dính vào vết cắt và mốc (N)
+2853|Nam châm tắt (N)
+2854|Phóng to (+)
+2855|Mức phóng dòng thời gian (con lăn chuột)
+2856|Thu nhỏ (-)
+2857|Hãy tách âm thanh khi tốc độ là 1×.
+2858|✔ Đã tách âm thanh sang rãnh âm thanh.
+2859|Video (MP4)
+2860|Chỉ âm thanh (MP3)
+2861|Tệp nhẹ
+2862|Dùng card đồ họa
+2863|Không có card đồ họa phù hợp: xuất bằng bộ xử lý.
+2864|Theo dự án
+2865|Đoạn
+2866|Đoạn đã đánh dấu (I/O)
+2867|Đổi…
+2868|Bạn có thể dựng tiếp: việc xuất hiện trong Hàng đợi. Các đoạn không có hiệu ứng được chép mà không mã hóa lại.
+2869|Hủy xuất
+2870|Giữ dự án nguyên trạng (mở đầu, logo, chữ, kiểu) để bắt đầu dự án khác từ đó.
+2871|Lưu mẫu
+2872|{} "{clean}"?
+2873|không đọc được video.
+2874|video
+2875|{}: không có video lẫn âm thanh.
+2876|{}: không đọc được thời lượng.
+2877|không có âm thanh
+2878|Nén ảnh
+2879|Chuyển đổi ảnh
+2880|Nén video
+2881|Chuyển đổi video
+2882|Chuyển đổi âm thanh
+2883|✖ không thể tạo thư mục {OUT_FOLDER}: {e}
+2884|Đang theo dõi {} — {}
+2885|Kết quả được lưu vào thư mục con "{OUT_FOLDER}".
+2886|Đang theo dõi thư mục… (đã xử lý {count})
+2887|Đang xử lý {name}…
+2888|{name}: {info}
+2889|{name}: {e}
+2890|Đã dừng. Đã xử lý {count} tệp.
+2891|hãy viết chữ cho hình mờ.
+2892|hãy chọn ảnh logo.
+2893|không thể đọc {}: {e}
+2894|hình mờ trên video
+2895|hình mờ
+2896|{label} • {}
+2897|không vẽ được chữ của hình mờ.
+2898|Chào mừng đến với Conver
+2899|Bạn sẽ dùng Conver để làm gì? Chọn bao nhiêu tùy thích: Conver sẽ gợi ý mô hình AI nào đáng tải. Công cụ không thay đổi, tất cả vẫn ở trong menu.
+2900|Nếu không chọn gì, Conver sẽ hiện tất cả mô hình.
+2901|Tiếp tục
+2902|Một số công cụ dùng mô hình không có sẵn trong bản tải Conver. Tải ngay những gì bạn sẽ dùng, hoặc để đến lần đầu mở công cụ: nó báo dung lượng trước.
+2903|Quá trình tải tiếp tục chạy nền trong khi bạn dùng Conver.
+2904|Bắt đầu
+2905|Tải {} và bắt đầu
+2906|Bắt đầu mà không tải
+2907|Xóa danh sách
+2908|Bỏ tệp này khỏi danh sách
+2909|Chuyển xuống
+2910|Chuyển lên
+2911|Dán (Ctrl+V)
+2912|Thêm tệp
+2913|Chạm + để chọn tệp
+2914|Thả tệp vào đây hoặc bấm +
+2915|Chọn tệp
+2916|Chưa có tệp
+2917|1 tệp
+2918|{n} tệp
+2919|thứ tự:
+2920|Kéo tệp vào đây
+2921|hoặc bấm để chọn
+2922|{w}×{h}  •  {size}
+2923|{t}  •  {size}
+2924|{}º  •  {sub}
+2925|Rãnh âm thanh hiện ở đây
+2926|0 dB
+2927|{d:.1} dB
+2928|Đang chờ âm thanh từ micrô…
+2929|⚠ Gần như không có âm thanh: nói gần hơn hoặc tăng âm lượng micrô trong Windows.
+2930|⚠ Gần như không có tiếng: nói gần micrô hơn.
+2931|Hơi nhỏ: nói gần micrô hơn.
+2932|✔ Mức âm tốt.
+2933|Cùng thư mục với tệp gốc
+2934|Chọn thư mục lưu
+2935|Quay về thư mục của tệp gốc
+2936|Chọn thư mục
+2937|thư mục của tệp gốc
+2938|Mở trong trình dựng video
+2939|Thả để thêm
+2940|Ảnh và video sẽ vào đúng công cụ
+2941|Trình trợ giúp quản trị không phản hồi.
+2942|Quyền quản trị bị từ chối.
+2943|Dừng dịch vụ {s}
+2944|Bật dịch vụ {s}
+2945|Dịch vụ {s}: {}
+2946|Điểm khôi phục
+2947|Bật tác vụ
+2948|Tắt tác vụ
+2949|Sổ đăng ký: {n}
+2950|Nén {}
+2951|tự động
+2952|không tìm thấy
+2953|không tồn tại

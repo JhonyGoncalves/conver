@@ -23,6 +23,7 @@ pub const MODEL: ModelSpec = ModelSpec {
 
 // i18n: fora
 /// O llama.cpp não vai no download do Conver: é baixado (com o modelo) só por quem usa a IA de linguagem.
+#[cfg(windows)]
 pub const RUNTIME: ModelSpec = ModelSpec {
     file: "llama-b12121-bin-win-vulkan-x64.zip",
     url: "https://github.com/ggml-org/llama.cpp/releases/download/b12121/llama-b12121-bin-win-vulkan-x64.zip",
@@ -31,7 +32,17 @@ pub const RUNTIME: ModelSpec = ModelSpec {
     label: "llama.cpp b12121 (38 MB)",
 };
 
+#[cfg(not(windows))]
+pub const RUNTIME: ModelSpec = ModelSpec {
+    file: "llama-b12121-bin-ubuntu-vulkan-x64.tar.gz",
+    url: "https://github.com/ggml-org/llama.cpp/releases/download/b12121/llama-b12121-bin-ubuntu-vulkan-x64.tar.gz",
+    sha256: "1ae84bf3709b3f7ccbf15dde485b62910e2e4869a880ba3b5a20d8a31c90dfbf",
+    size: 35_883_086,
+    label: "llama.cpp b12121 (36 MB)",
+};
+
 /// O que se tira do zip: o servidor e as bibliotecas (sem os outros programas do llama.cpp).
+#[cfg(windows)]
 const RUNTIME_FILES: &[&str] = &[
     "llama-server.exe", "llama-server-impl.dll", "llama.dll", "llama-common.dll", "mtmd.dll", "ggml.dll", "ggml-base.dll",
     "ggml-vulkan.dll", "ggml-rpc.dll", "libomp.dll", "LICENSE-LLVM-OpenMP", "ggml-cpu-x64.dll", "ggml-cpu-sse42.dll",
@@ -39,6 +50,10 @@ const RUNTIME_FILES: &[&str] = &[
     "ggml-cpu-skylakex.dll", "ggml-cpu-cannonlake.dll", "ggml-cpu-cascadelake.dll", "ggml-cpu-cooperlake.dll",
     "ggml-cpu-icelake.dll", "ggml-cpu-alderlake.dll", "ggml-cpu-sapphirerapids.dll", "ggml-cpu-zen4.dll",
 ];
+
+/// Linux: o .tar.gz tem tudo numa pasta `llama-b12121/`; tira-se o servidor e as bibliotecas, sem a pasta.
+#[cfg(not(windows))]
+const RUNTIME_FILES: &[&str] = &["--strip-components", "1", "*/llama-server", "*/lib*.so*", "*/LICENSE"];
 
 // i18n: dentro
 
@@ -49,7 +64,7 @@ pub fn runtime_dir() -> PathBuf {
 
 fn server_exe() -> Option<PathBuf> {
     // uma cópia junto do programa (desenvolvimento) ou a baixada
-    tools::find_tool_file("llm\\llama-server.exe").or_else(|| Some(runtime_dir().join("llama-server.exe")).filter(|p| p.is_file()))
+    tools::find_tool_file("llm\\llama-server.exe").or_else(|| Some(runtime_dir().join(tools::exe("llama-server"))).filter(|p| p.is_file()))
 }
 
 pub fn runtime_installed() -> bool {
@@ -76,10 +91,10 @@ pub(crate) fn install_runtime(dir: &std::path::Path, on_progress: &dyn Fn(f32), 
     let zip = dir.with_file_name(RUNTIME.file);
     ai::download_verified(RUNTIME.url, &zip, RUNTIME.sha256, RUNTIME.size, RUNTIME.label, &|p| on_progress(p * 0.95), cancelled)?;
     // o tar do Windows (10 1803 ou mais novo) abre .zip
-    let tar = PathBuf::from(std::env::var("WINDIR").unwrap_or_else(|_| r"C:\Windows".into())).join(r"System32\tar.exe");
+    let tar = tools::tar();
     let st = tools::command(&tar).arg("-xf").arg(&zip).arg("-C").arg(&dir).args(RUNTIME_FILES).status();
     let _ = std::fs::remove_file(&zip);
-    let exe = dir.join("llama-server.exe");
+    let exe = dir.join(tools::exe("llama-server"));
     if !st.is_ok_and(|s| s.success()) || !exe.is_file() {
         let _ = std::fs::remove_dir_all(&dir);
         return Err("não foi possível extrair o llama.cpp.".into());

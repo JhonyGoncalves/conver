@@ -178,7 +178,7 @@ pub fn reframe(src: &Path, out_dir: Option<&Path>, o: Opts, on_progress: &dyn Fn
     let dst = tools::out_path(src, out_dir, "_vertical", "mp4");
     // o filtro lê o arquivo de comandos pela pasta temporária (caminhos do Windows não cabem bem num filtro)
     let input = s(&["-i", &path_s(src)]);
-    let output = s(&["-map", "0:v:0", "-map", "0:a?", "-vf", &filter, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"]);
+    let output = s(&["-map", "0:v:0", "-map", "0:a?", "-vf", &filter, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"]);
     let r = run_in(&dir, input, output, &dst, info.duration, &|p| on_progress(0.4 + p * 0.6), cancelled);
     let _ = std::fs::remove_dir_all(&dir);
     r?;

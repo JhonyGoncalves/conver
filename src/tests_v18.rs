@@ -529,8 +529,14 @@ fn llm_runtime_download() {
     assert!(exe.is_file());
     let n = std::fs::read_dir(d.join("llm")).unwrap().count();
     println!("{n} arquivos em {}", d.join("llm").display());
-    assert_eq!(n, 25, "só o servidor e as bibliotecas");
-    assert!(!d.join("llama-b12121-bin-win-vulkan-x64.zip").exists(), "o zip é apagado");
+    // Windows: 25 arquivos; Linux: o servidor, as bibliotecas (com os atalhos .so.0) e a licença
+    if cfg!(windows) {
+        assert_eq!(n, 25, "só o servidor e as bibliotecas");
+    } else {
+        assert!((20..60).contains(&n), "só o servidor e as bibliotecas ({n})");
+        assert!(!d.join("llm").join("llama-cli").exists());
+    }
+    assert!(!d.join(crate::llm::RUNTIME.file).exists(), "o arquivo baixado é apagado");
     // o servidor extraído abre
     let out = std::process::Command::new(&exe).arg("--version").output().unwrap();
     println!("{}", String::from_utf8_lossy(&out.stderr).lines().take(3).collect::<Vec<_>>().join(" | "));
@@ -1381,6 +1387,7 @@ fn queue_registry() {
 }
 
 #[test]
+#[cfg(windows)]
 fn explorer_select_argument() {
     use crate::tools::{explorer_path, select_arg};
     use std::path::Path;

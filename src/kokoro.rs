@@ -3,6 +3,7 @@
 //! primeiro uso. Só para os idiomas em que o espeak-ng dá bons fonemas ao Kokoro.
 
 use std::ffi::{CString, c_char, c_int, c_void};
+#[cfg(windows)]
 use std::path::PathBuf;
 use std::sync::{Mutex, OnceLock};
 
@@ -106,6 +107,7 @@ struct Espeak {
 unsafe impl Send for Espeak {}
 
 /// Caminho curto (8.3): o espeak-ng abre arquivos com a página de código do sistema, e o curto não tem acentos.
+#[cfg(windows)]
 fn short_path(p: &std::path::Path) -> String {
     use std::os::windows::ffi::OsStrExt;
     use windows::Win32::Storage::FileSystem::GetShortPathNameW;
@@ -117,6 +119,97 @@ fn short_path(p: &std::path::Path) -> String {
 }
 
 // i18n: fora
+/// Android: os dados do espeak-ng (espeak-ng-data, os mesmos do Piper) saem do pacote oficial do Piper para Linux,
+/// baixado uma vez; a biblioteca (libespeak-ng.so, compilada do mesmo espeak-ng) vem no APK.
+#[cfg(target_os = "android")]
+const ESPEAK_DATA: ModelSpec = ModelSpec {
+    file: "piper_linux_x86_64.tar.gz",
+    url: "https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz",
+    sha256: "a50cb45f355b7af1f6d758c1b360717877ba0a398cc8cbe6d2a7a3a26e225992",
+    size: 26_460_462,
+    label: "dados do espeak-ng (26 MB)",
+};
+
+#[cfg(target_os = "android")]
+fn espeak_dir() -> std::path::PathBuf {
+    tools::app_dir().join("ferramentas").join("espeak")
+}
+
+/// Garante os dados do espeak-ng (só o Android os baixa; no PC vêm com o Piper).
+pub fn ensure_espeak(on_progress: &dyn Fn(f32), cancelled: &dyn Fn() -> bool) -> Result<(), String> {
+    #[cfg(target_os = "android")]
+    {
+        let dir = espeak_dir();
+        if dir.join("espeak-ng-data").join("phontab").is_file() {
+            return Ok(());
+        }
+        let base = dir.parent().ok_or("pasta inválida")?.to_path_buf();
+        std::fs::create_dir_all(&base).map_err(|e| e.to_string())?;
+        let tgz = base.join(ESPEAK_DATA.file);
+        ai::download_verified(ESPEAK_DATA.url, &tgz, ESPEAK_DATA.sha256, ESPEAK_DATA.size, ESPEAK_DATA.label, &|p| on_progress(p * 0.9), cancelled)?;
+        let tmp = base.join(format!("espeak.{}", tools::temp_tag()));
+        let _ = std::fs::create_dir_all(&tmp);
+        let ok = tools::command(&tools::tar()).arg("-xzf").arg(&tgz).arg("-C").arg(&tmp).arg("piper/espeak-ng-data").status().is_ok_and(|s| s.success());
+        let _ = std::fs::remove_file(&tgz);
+        let _ = std::fs::remove_dir_all(&dir);
+        if !ok || std::fs::rename(tmp.join("piper"), &dir).is_err() {
+            let _ = std::fs::remove_dir_all(&tmp);
+            return Err("não foi possível extrair os dados do espeak-ng.".into());
+        }
+        let _ = std::fs::remove_dir_all(&tmp);
+        on_progress(1.0);
+    }
+    let _ = (on_progress, cancelled);
+    Ok(())
+}
+
+#[cfg(target_os = "android")]
+fn load_espeak() -> Result<Espeak, String> {
+    let lib = tools::find_tool_file("espeak-ng.dll").ok_or("libespeak-ng.so não está no aplicativo.")?;
+    let cdata = CString::new(espeak_dir().display().to_string()).map_err(|e| e.to_string())?;
+    unsafe {
+        let lib = libloading::Library::new(&lib).map_err(|e| format!("não foi possível abrir o espeak-ng: {e}"))?;
+        let lib: &'static libloading::Library = Box::leak(Box::new(lib));
+        let init = lib.get::<Init>(b"espeak_Initialize\0").map_err(|_| "esta versão do espeak-ng não tem as funções esperadas.")?;
+        let set = lib.get::<SetVoice>(b"espeak_SetVoiceByName\0").map_err(|_| "esta versão do espeak-ng não tem as funções esperadas.")?;
+        let to = lib.get::<ToPhonemes>(b"espeak_TextToPhonemes\0").map_err(|_| "esta versão do espeak-ng não tem as funções esperadas.")?;
+        if init(1, 0, cdata.as_ptr(), 0) < 0 {
+            return Err("não foi possível iniciar o espeak-ng.".into());
+        }
+        Ok(Espeak { set_voice: *set, to_phonemes: *to })
+    }
+}
+
+/// Linux: a libespeak-ng do sistema (pacote libespeak-ng1, que traz os dados em espeak-ng-data); sem ela, a do Piper.
+#[cfg(all(not(windows), not(target_os = "android")))]
+fn load_espeak() -> Result<Espeak, String> {
+    let bundled = tools::find_tool_file("piper/libespeak-ng.so.1");
+    let candidates: Vec<std::ffi::OsString> = bundled.iter().map(|p| p.as_os_str().to_owned()).chain(["libespeak-ng.so.1".into(), "libespeak-ng.so".into()]).collect();
+    // os dados vêm junto da cópia do Piper; com a do sistema, NULL = a pasta padrão dele
+    let data = bundled.as_ref().and_then(|p| p.parent()).map(|d| d.display().to_string());
+    let cdata = match &data {
+        Some(d) => Some(CString::new(d.as_str()).map_err(|e| e.to_string())?),
+        None => None,
+    };
+    unsafe {
+        let lib = candidates
+            .iter()
+            .find_map(|c| libloading::Library::new(c).ok())
+            .ok_or("espeak-ng não encontrado (no Ubuntu: sudo apt install libespeak-ng1).")?;
+        // a biblioteca fica carregada até o fim do programa
+        let lib: &'static libloading::Library = Box::leak(Box::new(lib));
+        let init = lib.get::<Init>(b"espeak_Initialize\0").map_err(|_| "esta versão do espeak-ng não tem as funções esperadas.")?;
+        let set = lib.get::<SetVoice>(b"espeak_SetVoiceByName\0").map_err(|_| "esta versão do espeak-ng não tem as funções esperadas.")?;
+        let to = lib.get::<ToPhonemes>(b"espeak_TextToPhonemes\0").map_err(|_| "esta versão do espeak-ng não tem as funções esperadas.")?;
+        // 1 = AUDIO_OUTPUT_RETRIEVAL: nada de placa de som, só os fonemas
+        if init(1, 0, cdata.as_ref().map_or(std::ptr::null(), |c| c.as_ptr()), 0) < 0 {
+            return Err("não foi possível iniciar o espeak-ng.".into());
+        }
+        Ok(Espeak { set_voice: *set, to_phonemes: *to })
+    }
+}
+
+#[cfg(windows)]
 fn load_espeak() -> Result<Espeak, String> {
     use windows::Win32::System::LibraryLoader::{GetProcAddress, LoadLibraryW};
     use windows::core::{HSTRING, s};
@@ -142,19 +235,70 @@ fn load_espeak() -> Result<Espeak, String> {
 
 fn espeak() -> Result<&'static Mutex<Espeak>, String> {
     static E: OnceLock<Result<Mutex<Espeak>, String>> = OnceLock::new();
+    ensure_espeak(&|_| {}, &|| false)?;
     E.get_or_init(|| load_espeak().map(Mutex::new)).as_ref().map_err(Clone::clone)
 }
 
 /// Fonemas de um trecho sem pontuação (IPA, com "^" ligando os que formam um som só).
 fn ipa(e: &Espeak, text: &str) -> String {
-    const CHARS_UTF8: c_int = 1;
     // bit 1: IPA; bit 7 + bits 8-23: "^" entre as letras de um mesmo fonema
-    const MODE: c_int = 0x02 | 0x80 | ((b'^' as c_int) << 8);
+    ipa_mode(e, text, 0x02 | 0x80 | ((b'^' as c_int) << 8))
+}
+
+/// Fonemas como o Piper usa: IPA sem ligação, a pontuação de volta no lugar e uma lista por frase.
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+pub fn piper_phonemes(espeak_voice: &str, text: &str) -> Result<Vec<String>, String> {
+    let e = espeak()?.lock().unwrap_or_else(|p| p.into_inner());
+    let name = CString::new(espeak_voice).map_err(|e| e.to_string())?;
+    if unsafe { (e.set_voice)(name.as_ptr()) } != 0 {
+        return Err("esta voz não está disponível.".into());
+    }
+    let mut sentences = Vec::new();
+    let mut cur = String::new();
+    let mut piece = String::new();
+    let flush = |piece: &mut String, cur: &mut String, punct: Option<char>| {
+        let t = piece.trim();
+        if t.chars().any(char::is_alphanumeric) {
+            if !cur.is_empty() && !cur.ends_with(' ') {
+                cur.push(' ');
+            }
+            cur.push_str(&ipa_mode(&e, t, 0x02));
+        }
+        if let Some(p) = punct {
+            if !cur.is_empty() {
+                cur.push(p);
+            }
+        }
+        piece.clear();
+    };
+    for c in text.chars() {
+        match c {
+            ',' | ';' | ':' => flush(&mut piece, &mut cur, Some(c)),
+            '.' | '!' | '?' | '…' | '\n' => {
+                flush(&mut piece, &mut cur, Some(if c == '\n' || c == '…' { '.' } else { c }));
+                if !cur.trim().is_empty() {
+                    sentences.push(std::mem::take(&mut cur));
+                }
+                cur.clear();
+            }
+            '\r' => {}
+            c => piece.push(c),
+        }
+    }
+    flush(&mut piece, &mut cur, None);
+    if !cur.trim().is_empty() {
+        sentences.push(cur);
+    }
+    Ok(sentences)
+}
+
+fn ipa_mode(e: &Espeak, text: &str, mode: c_int) -> String {
+    const CHARS_UTF8: c_int = 1;
     let Ok(c) = CString::new(text) else { return String::new() };
     let mut ptr = c.as_ptr() as *const c_void;
     let mut out = String::new();
     while !ptr.is_null() {
-        let r = unsafe { (e.to_phonemes)(&mut ptr, CHARS_UTF8, MODE) };
+        let r = unsafe { (e.to_phonemes)(&mut ptr, CHARS_UTF8, mode) };
         if r.is_null() {
             break;
         }

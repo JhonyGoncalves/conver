@@ -43,11 +43,11 @@ fn reencode_for(src: &Path, has_video: bool) -> (String, Vec<String>) {
         ),
         "mkv" | "mov" => (
             ext,
-            s(&["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k"]),
+            s(&["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k"]),
         ),
         _ => (
             "mp4".into(),
-            s(&["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+            s(&["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                 "-movflags", "+faststart"]),
         ),
     }
@@ -519,7 +519,7 @@ pub fn merge(
     let dst = tools::out_path(first, out_dir, "_juntado", "mp4");
     encode_to(
         input,
-        s(&["-filter_complex", &filter, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+        s(&["-filter_complex", &filter, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"]),
         &dst,
         Some(total),
@@ -562,7 +562,7 @@ pub fn speed(
     }
     let label = speed_label(factor);
     let dst = tools::out_path(src, out_dir, &format!("_{label}x"), &keep_or_mp4(src));
-    let mut out = s(&["-filter:v", &format!("setpts=PTS/{factor:.4}"), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+    let mut out = s(&["-filter:v", &format!("setpts=PTS/{factor:.4}"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                       "-pix_fmt", "yuv420p"]);
     if keep_audio && info.has_audio {
         out.extend(s(&["-filter:a", &atempo_chain(factor), "-c:a", "aac", "-b:a", "192k"]));

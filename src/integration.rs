@@ -6,7 +6,9 @@ use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
+#[cfg(windows)]
 use winreg::RegKey;
+#[cfg(windows)]
 use winreg::enums::HKEY_CURRENT_USER;
 
 use crate::{download, imaging, media, tools};
@@ -23,6 +25,7 @@ pub fn repo_url() -> String {
 
 // --------------------------------------------------------- menu de contexto
 
+#[cfg(windows)]
 const VERB: &str = "Conver";
 
 fn menu_exts() -> Vec<&'static str> {
@@ -35,10 +38,12 @@ fn menu_exts() -> Vec<&'static str> {
     v
 }
 
+#[cfg(windows)]
 fn key_path(ext: &str) -> String {
     format!(r"Software\Classes\SystemFileAssociations\.{ext}\shell\{VERB}")
 }
 
+#[cfg(windows)]
 /// Adiciona "Abrir com Conver" ao menu do botão direito (só para o usuário atual, sem precisar de administrador).
 pub fn register_menu() -> Result<(), String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
@@ -56,6 +61,7 @@ pub fn register_menu() -> Result<(), String> {
     Ok(())
 }
 
+#[cfg(windows)]
 pub fn unregister_menu() {
     let hkcu = RegKey::predef(HKEY_CURRENT_USER);
     for ext in menu_exts() {
@@ -63,11 +69,74 @@ pub fn unregister_menu() {
     }
 }
 
+#[cfg(windows)]
 pub fn menu_registered() -> bool {
     let hkcu = RegKey::predef(HKEY_CURRENT_USER);
     let Ok(cmd) = hkcu.open_subkey(format!(r"{}\command", key_path("png"))) else { return false };
     let Ok(value) = cmd.get_value::<String, _>("") else { return false };
     std::env::current_exe().is_ok_and(|exe| value.contains(&exe.display().to_string()))
+}
+
+// Linux: "Abrir com" pelo atalho `conver.desktop` em ~/.local/share/applications, com os tipos de arquivo do Conver.
+
+#[cfg(not(windows))]
+fn desktop_file() -> Option<PathBuf> {
+    let base = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| tools::home().map(|h| h.join(".local").join("share")))?;
+    Some(base.join("applications").join("conver.desktop"))
+}
+
+#[cfg(not(windows))]
+fn mime_of(ext: &str) -> String {
+    match ext {
+        "pdf" => "application/pdf".into(),
+        "jpg" | "jpeg" => "image/jpeg".into(),
+        "svg" => "image/svg+xml".into(),
+        "mp3" => "audio/mpeg".into(),
+        "mkv" => "video/x-matroska".into(),
+        "mov" => "video/quicktime".into(),
+        "avi" => "video/x-msvideo".into(),
+        e if imaging::IMAGE_EXTS.contains(&e) => format!("image/{e}"),
+        e if ["mp4", "webm", "ogv", "flv", "wmv", "m4v", "ts", "3gp"].contains(&e) => format!("video/{e}"),
+        e => format!("audio/{e}"),
+    }
+}
+
+/// Adiciona o Conver ao "Abrir com" dos arquivos que ele converte (só para o usuário atual). O mesmo arquivo
+/// `conver.desktop` põe o Conver no menu de aplicativos (o instalador cria sem os tipos de arquivo).
+#[cfg(not(windows))]
+pub fn register_menu() -> Result<(), String> {
+    let mut mimes: Vec<String> = menu_exts().into_iter().map(mime_of).collect();
+    mimes.dedup();
+    write_desktop(&mimes)
+}
+
+#[cfg(not(windows))]
+fn write_desktop(mimes: &[String]) -> Result<(), String> {
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let file = desktop_file().ok_or("pasta pessoal não encontrada.")?;
+    let mime_line = if mimes.is_empty() { String::new() } else { format!("MimeType={};\n", mimes.join(";")) };
+    let text = format!(
+        "[Desktop Entry]\nType=Application\nName=Conver\nComment=Conversor universal\nExec=\"{}\" %F\nIcon=conver\nTerminal=false\nCategories=AudioVideo;Graphics;Utility;\n{mime_line}",
+        exe.display()
+    );
+    if let Some(d) = file.parent() {
+        std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
+    }
+    std::fs::write(&file, text).map_err(|e| e.to_string())?;
+    let _ = std::process::Command::new("update-desktop-database").arg(file.parent().unwrap_or(&file)).status();
+    Ok(())
+}
+
+/// Tira o Conver do "Abrir com", mas o deixa no menu de aplicativos.
+#[cfg(not(windows))]
+pub fn unregister_menu() {
+    let _ = write_desktop(&[]);
+}
+
+#[cfg(not(windows))]
+pub fn menu_registered() -> bool {
+    let Some(text) = desktop_file().and_then(|f| std::fs::read_to_string(f).ok()) else { return false };
+    std::env::current_exe().is_ok_and(|exe| text.contains(&exe.display().to_string())) && text.lines().any(|l| l.starts_with("MimeType=") && l.len() > 10)
 }
 
 // ------------------------------------------------------------ instância única
@@ -266,6 +335,15 @@ pub fn sha256(data: &[u8]) -> String {
 
 const YTDLP: &str = "https://github.com/yt-dlp/yt-dlp/releases/latest/download";
 
+/// O arquivo da versão do yt-dlp para este sistema: o .exe no Windows, o executável de Linux e, no Android, o
+/// arquivo em Python (roda no Python baixado pelo `pyrt`).
+#[cfg(windows)]
+const YTDLP_ASSET: &str = "yt-dlp.exe";
+#[cfg(target_os = "android")]
+const YTDLP_ASSET: &str = "yt-dlp";
+#[cfg(all(not(windows), not(target_os = "android")))]
+const YTDLP_ASSET: &str = "yt-dlp_linux";
+
 /// Baixa o yt-dlp.exe oficial mais recente para `dst_dir`, conferindo o SHA-256 publicado.
 /// Devolve o caminho do arquivo baixado (ainda não colocado no lugar).
 pub fn download_ytdlp(dst_dir: &Path, on_progress: &dyn Fn(f32)) -> Result<PathBuf, String> {
@@ -278,9 +356,9 @@ pub fn download_ytdlp(dst_dir: &Path, on_progress: &dyn Fn(f32)) -> Result<PathB
         .map_err(|e| e.to_string())?;
     let expected = sums
         .lines()
-        .find_map(|l| l.strip_suffix(" yt-dlp.exe").or_else(|| l.strip_suffix("  yt-dlp.exe")).map(|h| h.trim().to_lowercase()))
-        .ok_or("lista de verificação do yt-dlp sem o yt-dlp.exe.")?;
-    let resp = a.get(&format!("{YTDLP}/yt-dlp.exe")).call().map_err(|e| format!("falha no download: {e}"))?;
+        .find_map(|l| l.strip_suffix(&format!(" {YTDLP_ASSET}")).map(|h| h.trim().trim_end_matches('*').trim().to_lowercase()))
+        .ok_or("lista de verificação do yt-dlp sem o arquivo deste sistema.")?;
+    let resp = a.get(&format!("{YTDLP}/{YTDLP_ASSET}")).call().map_err(|e| format!("falha no download: {e}"))?;
     let total: usize = resp.header("Content-Length").and_then(|v| v.parse().ok()).unwrap_or(20_000_000);
     let mut reader = resp.into_reader();
     let mut data = Vec::with_capacity(total);
@@ -296,20 +374,30 @@ pub fn download_ytdlp(dst_dir: &Path, on_progress: &dyn Fn(f32)) -> Result<PathB
     if sha256(&data) != expected {
         return Err("o arquivo baixado não confere com a assinatura publicada; nada foi alterado.".into());
     }
-    let tmp = dst_dir.join("yt-dlp.exe.novo");
+    let tmp = dst_dir.join(format!("{YTDLP_ASSET}.novo"));
     std::fs::write(&tmp, &data).map_err(|e| format!("não foi possível salvar: {e}"))?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let _ = std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o755));
+    }
     Ok(tmp)
 }
 
 /// Atualiza bin\yt-dlp.exe e devolve (versão anterior, versão nova).
 pub fn update_ytdlp(on_progress: &dyn Fn(f32)) -> Result<(String, String), String> {
-    let current = tools::find_tool("yt-dlp").filter(|p| p.starts_with(tools::exe_dir()));
-    let bin = tools::exe_dir().join("bin");
+    #[cfg(target_os = "android")]
+    let (current, bin) = {
+        let f = crate::pyrt::ytdlp_file();
+        (Some(f.clone()), f.parent().map(Path::to_path_buf).unwrap_or_default())
+    };
+    #[cfg(not(target_os = "android"))]
+    let (current, bin) = (tools::find_tool("yt-dlp").filter(|p| p.starts_with(tools::exe_dir())), tools::exe_dir().join("bin"));
     std::fs::create_dir_all(&bin).map_err(|e| e.to_string())?;
     let before = download::version().unwrap_or_else(|| "nenhuma".into());
     let new = download_ytdlp(&bin, on_progress)?;
-    let target = current.unwrap_or_else(|| bin.join("yt-dlp.exe"));
-    let backup = bin.join("yt-dlp.exe.antigo");
+    let target = current.unwrap_or_else(|| bin.join(tools::exe("yt-dlp")));
+    let backup = bin.join(format!("{}.antigo", tools::exe("yt-dlp")));
     let _ = std::fs::remove_file(&backup);
     if target.exists() {
         std::fs::rename(&target, &backup).map_err(|e| format!("não foi possível substituir o yt-dlp (está em uso?): {e}"))?;

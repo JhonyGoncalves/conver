@@ -245,7 +245,7 @@ impl MediaPage {
         match self.tool {
             MTool::VConvert => {
                 row(ui, p, "Formato de saída:", |ui| {
-                    egui::ComboBox::from_id_salt("vfmt").selected_text(crate::i18n::tr(self.fmt.label())).width(180.0).show_ui(ui, |ui| {
+                    egui::ComboBox::from_id_salt("vfmt").wrap_mode(egui::TextWrapMode::Truncate).selected_text(crate::i18n::tr(self.fmt.label())).width(180.0).show_ui(ui, |ui| {
                         for f in VFmt::ALL {
                             ui.selectable_value(&mut self.fmt, f, crate::i18n::tr(f.label()));
                         }
@@ -484,13 +484,10 @@ impl MediaPage {
                     };
                     ui.label(RichText::new(crate::i18n::tr(text)).color(p.text));
                     if widgets::secondary(ui, p, "Escolher…", true) {
-                        if let Some(f) = rfd::FileDialog::new()
-                            .add_filter(crate::i18n::tr("Legendas"), &["srt", "ass", "ssa", "vtt"])
-                            .set_title(crate::i18n::tr("Escolha a legenda"))
-                            .pick_file()
-                        {
-                            self.sub_file = Some(f);
-                        }
+                        crate::picker::Dialog::new("midia_legenda").filter("Legendas", &["srt", "ass", "ssa", "vtt"]).title("Escolha a legenda").pick_file();
+                    }
+                    if let Some(f) = crate::picker::got_one("midia_legenda") {
+                        self.sub_file = Some(f);
                     }
                     if self.sub_file.is_some() && widgets::secondary(ui, p, "Automática", true) {
                         self.sub_file = None;
@@ -520,14 +517,13 @@ impl MediaPage {
                     let text = self.music.as_ref().map(|f| tools::file_name(f)).unwrap_or_else(|| "nenhuma escolhida".into());
                     ui.label(RichText::new(crate::i18n::tr(text)).color(if self.music.is_some() { p.text } else { p.accent }));
                     if widgets::secondary(ui, p, "Escolher…", true) {
-                        if let Some(f) = rfd::FileDialog::new()
-                            .add_filter(crate::i18n::tr("Áudio"), media::AUDIO_EXTS)
-                            .add_filter(crate::i18n::tr("Todos os arquivos"), &["*"])
-                            .set_title(crate::i18n::tr("Escolha a música"))
-                            .pick_file()
-                        {
-                            self.music = Some(f);
-                        }
+                        let d = crate::picker::Dialog::new("midia_musica").filter("Áudio", media::AUDIO_EXTS).title("Escolha a música");
+                        // "todos os arquivos" só na janela do sistema (no navegador do Conver, o filtro apaga os outros)
+                        let d = if crate::picker::in_app() { d } else { d.filter("Todos os arquivos", &["*"]) };
+                        d.pick_file();
+                    }
+                    if let Some(f) = crate::picker::got_one("midia_musica") {
+                        self.music = Some(f);
                     }
                 });
                 row(ui, p, "Som original:", |ui| {

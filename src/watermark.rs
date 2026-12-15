@@ -84,8 +84,11 @@ fn filter_path(p: &Path) -> String {
 }
 
 fn font_file() -> PathBuf {
-    let fonts = std::env::var_os("WINDIR").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows")).join("Fonts");
-    ["segoeuib.ttf", "arialbd.ttf", "arial.ttf"].iter().map(|f| fonts.join(f)).find(|p| p.is_file()).unwrap_or_else(|| fonts.join("arial.ttf"))
+    ["segoeuib.ttf", "arialbd.ttf", "arial.ttf"]
+        .iter()
+        .find_map(|f| crate::tools::system_font(f, "sans-serif:bold"))
+        .map(|(p, _)| p)
+        .unwrap_or_else(|| PathBuf::from("arial.ttf"))
 }
 
 /// O filtro (filter_complex) que desenha a marca num quadro de `w`×`h`. O texto vai num arquivo (`textfile`), para

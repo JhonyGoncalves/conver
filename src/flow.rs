@@ -1044,7 +1044,7 @@ fn run_node(
         }
         "output" => {
             let folder = args.get("folder").and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()).map(PathBuf::from).or_else(|| out_dir.map(Path::to_path_buf)).unwrap_or_else(|| {
-                let docs = std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Documents")).unwrap_or_else(std::env::temp_dir);
+                let docs = Some(crate::tools::user_dir("Documents")).unwrap_or_else(std::env::temp_dir);
                 let sub = if node.title.trim().is_empty() { slug(&flow.name) } else { format!("{} - {}", slug(&flow.name), slug(&node.title)) };
                 docs.join("Conver").join(sub)
             });

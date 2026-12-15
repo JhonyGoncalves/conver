@@ -175,7 +175,7 @@ fn sd_cli() -> Result<PathBuf, String> {
 
 /// Pasta padrão: Imagens\Conver.
 pub fn default_dir() -> PathBuf {
-    std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Pictures").join("Conver")).unwrap_or_else(std::env::temp_dir)
+    crate::tools::user_dir("Pictures").join("Conver")
 }
 
 /// Baixa o que faltar de `files` (de 0 a 20% do progresso) e devolve os caminhos.

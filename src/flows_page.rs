@@ -311,6 +311,19 @@ impl FlowsPage {
         drop(st);
         let h = (ui.available_height() - bottom).max(260.0);
         let w = ui.available_width();
+        // celular: o quadro em cima e os ajustes do node embaixo, cada um com a largura toda
+        if crate::widgets::compact() {
+            let ch = (h * 0.5).max(220.0);
+            let ih = (h - ch - 8.0).max(200.0);
+            ui.allocate_ui_with_layout(vec2(w, ch), crate::widgets::down(), |ui| self.canvas(ui, p, vec2(w, ch)));
+            ui.add_space(8.0);
+            ui.allocate_ui_with_layout(vec2(w, ih), crate::widgets::down(), |ui| self.inspector(ui, p, ih));
+            self.run_bar(ui, p);
+            if self.job.state().running {
+                ui.ctx().request_repaint_after(Duration::from_millis(150));
+            }
+            return;
+        }
         ui.allocate_ui_with_layout(vec2(w, h), crate::widgets::fwd(Align::Min), |ui| {
             ui.spacing_mut().item_spacing.x = 8.0;
             let insp = 300.0;
@@ -327,7 +340,7 @@ impl FlowsPage {
     fn toolbar(&mut self, ui: &mut Ui, p: &Palette) {
         // a linha quebra quando não cabe (janela estreita, textos longos em outros idiomas)
         ui.horizontal_wrapped(|ui| {
-            ui.label(RichText::new(crate::i18n::tr("Automação")).family(bold()).size(22.0).color(p.text));
+            ui.label(RichText::new(crate::i18n::tr("Automação")).family(bold()).size(if crate::widgets::compact() { 19.0 } else { 22.0 }).color(p.text));
             ui.add_space(10.0);
             let current = self.flow.as_ref().map(|f| f.name.clone()).unwrap_or_default();
             if let Some(name) = &mut self.renaming {
@@ -353,7 +366,7 @@ impl FlowsPage {
                 }
                 return;
             }
-            egui::ComboBox::from_id_salt("flow_pick").selected_text(crate::i18n::tr(&current)).width((ui.available_width() - 620.0).clamp(180.0, 300.0)).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("flow_pick").wrap_mode(egui::TextWrapMode::Truncate).selected_text(crate::i18n::tr(&current)).width((ui.available_width() - 620.0).clamp(180.0, 300.0).min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                 for n in self.names.clone() {
                     if ui.selectable_label(n == current, crate::i18n::tr(&n)).clicked() && n != current {
                         self.open(&n);
@@ -380,12 +393,17 @@ impl FlowsPage {
             // exportar: um .json para compartilhar, sem os arquivos de entrada nem o gatilho (são do seu PC)
             if widgets::secondary(ui, p, "Exportar", has) {
                 self.save_now();
+                if let Some(f) = &self.flow {
+                    crate::picker::Dialog::new("fluxo_exportar").filter("Fluxo do Conver", &["json"]).name(format!("{}.json", f.name)).save_file();
+                }
+            }
+            if let Some(dst) = crate::picker::got_one("fluxo_exportar") {
                 if let Some(mut f) = self.flow.clone() {
                     for n in f.nodes.iter_mut().filter(|n| n.kind == "input") {
                         n.args.remove("files");
                     }
                     f.trigger = Default::default();
-                    if let Some(dst) = rfd::FileDialog::new().add_filter(crate::i18n::tr("Fluxo do Conver"), &["json"]).set_file_name(format!("{}.json", f.name)).save_file() {
+                    {
                         let r = serde_json::to_string_pretty(&f).map_err(|e| e.to_string()).and_then(|t| std::fs::write(&dst, t).map_err(|e| e.to_string()));
                         self.notice = Some(match r {
                             Ok(()) => (true, format!("✔ Exportado: {}", tools::file_name(&dst))),
@@ -395,7 +413,10 @@ impl FlowsPage {
                 }
             }
             if widgets::secondary(ui, p, "Importar", true) {
-                if let Some(src) = rfd::FileDialog::new().add_filter(crate::i18n::tr("Fluxo do Conver"), &["json"]).pick_file() {
+                crate::picker::Dialog::new("fluxo_importar").filter("Fluxo do Conver", &["json"]).pick_file();
+            }
+            {
+                if let Some(src) = crate::picker::got_one("fluxo_importar") {
                     match import_flow(&src) {
                         Ok(mut f) => {
                             self.save_now();
@@ -449,7 +470,7 @@ impl FlowsPage {
                     .hint_text(crate::i18n::tr("🔍  Procurar node…"))
                     .desired_width(f32::INFINITY),
             );
-            if !r.has_focus() && self.query.is_empty() {
+            if !r.has_focus() && self.query.is_empty() && !widgets::touch() {
                 r.request_focus();
             }
             ui.add_space(4.0);
@@ -817,6 +838,16 @@ impl FlowsPage {
                 .find(|(_, pts)| pts.windows(2).any(|w| dist_to_segment(ptr, w[0], w[1]) < 7.0))
                 .map(|(i, _)| Sel::Link(i));
         }
+        // dois dedos: pinça aproxima e afasta em volta do meio dos dedos
+        if let Some(t) = ui.input(|i| i.multi_touch()).filter(|t| rect.contains(t.start_pos)) {
+            if (t.zoom_delta - 1.0).abs() > 0.001 {
+                let at = t.start_pos;
+                let before = (at.to_vec2() - origin) / self.zoom;
+                self.zoom = (self.zoom * t.zoom_delta).clamp(0.3, 1.8);
+                self.pan = at - rect.min - before * self.zoom;
+            }
+            self.pan += t.translation_delta;
+        }
         if bg.hovered() || ui.rect_contains_pointer(rect) {
             let scroll = ui.input(|i| i.smooth_scroll_delta.y);
             if scroll.abs() > 0.1 {
@@ -852,15 +883,19 @@ impl FlowsPage {
             if ui.add(egui::Button::new(crate::i18n::tr("Ajustar")).min_size(vec2(0.0, 28.0))).on_hover_text(crate::i18n::tr("Mostrar o fluxo inteiro")).clicked() {
                 self.fit_pending = true;
             }
-            if ui.add(egui::Button::image(crate::ico::img("zoom_mais", 15.0)).min_size(vec2(28.0, 28.0))).on_hover_text(crate::i18n::tr("Aproximar")).clicked() {
-                self.zoom_at(rect, 1.15);
-            }
-            if ui.add(egui::Button::image(crate::ico::img("zoom_menos", 15.0)).min_size(vec2(28.0, 28.0))).on_hover_text(crate::i18n::tr("Afastar")).clicked() {
-                self.zoom_at(rect, 1.0 / 1.15);
+            // no toque o zoom é pela pinça: os botões só ocupariam o lugar do "Adicionar node"
+            if !crate::widgets::touch() {
+                if ui.add(egui::Button::image(crate::ico::img("zoom_mais", 15.0)).min_size(vec2(28.0, 28.0))).on_hover_text(crate::i18n::tr("Aproximar")).clicked() {
+                    self.zoom_at(rect, 1.15);
+                }
+                if ui.add(egui::Button::image(crate::ico::img("zoom_menos", 15.0)).min_size(vec2(28.0, 28.0))).on_hover_text(crate::i18n::tr("Afastar")).clicked() {
+                    self.zoom_at(rect, 1.0 / 1.15);
+                }
             }
         }
         if flow.nodes.is_empty() {
-            painter.text(rect.center(), Align2::CENTER_CENTER, crate::i18n::tr("Adicione nodes pelo botão \"+ Adicionar node\"."), FontId::proportional(14.0), p.muted);
+            let g = painter.layout(crate::i18n::tr("Adicione nodes pelo botão \"+ Adicionar node\"."), FontId::proportional(14.0), p.muted, rect.width() - 40.0);
+            painter.galley(rect.center() - g.size() / 2.0, g, p.muted);
         } else if flow.links.is_empty() {
             painter.text(
                 pos2(rect.center().x, rect.bottom() - 22.0),
@@ -976,12 +1011,14 @@ impl FlowsPage {
         let mut on_folder = !t.folder.trim().is_empty();
         if crate::widgets::check(ui, &mut on_folder, crate::i18n::tr("Quando chegar arquivo novo numa pasta")).changed() {
             if on_folder {
-                if let Some(d) = rfd::FileDialog::new().pick_folder() {
-                    t.folder = d.display().to_string();
-                }
+                crate::picker::Dialog::new("fluxo_gatilho_pasta").pick_folder();
             } else {
                 t.folder.clear();
             }
+            changed = true;
+        }
+        if let Some(d) = crate::picker::got_one("fluxo_gatilho_pasta") {
+            t.folder = d.display().to_string();
             changed = true;
         }
         if !t.folder.trim().is_empty() {
@@ -990,10 +1027,7 @@ impl FlowsPage {
                 let folder = std::path::Path::new(&t.folder);
                 ui.label(RichText::new(crate::tools::file_name(folder)).color(p.text)).on_hover_text(&t.folder);
                 if ui.small_button(crate::i18n::tr("Trocar")).clicked() {
-                    if let Some(d) = rfd::FileDialog::new().set_directory(folder).pick_folder() {
-                        t.folder = d.display().to_string();
-                        changed = true;
-                    }
+                    crate::picker::Dialog::new("fluxo_gatilho_pasta").dir(Some(folder)).pick_folder();
                 }
             });
             if let Some(st) = crate::triggers::folder_status(&f.name) {
@@ -1004,12 +1038,13 @@ impl FlowsPage {
             }
             widgets::hint(ui, p, "Funciona com o Conver aberto (pode ficar minimizado). O que já estava na pasta não conta.");
         }
+        // no Android não há agendador do sistema (nem crontab)
         let mut on_time = !t.time.trim().is_empty();
-        if crate::widgets::check(ui, &mut on_time, crate::i18n::tr("Num horário")).changed() {
+        if !cfg!(target_os = "android") && crate::widgets::check(ui, &mut on_time, crate::i18n::tr("Num horário")).changed() {
             t.time = if on_time { "08:00".into() } else { String::new() };
             changed = true;
         }
-        if on_time {
+        if on_time && !cfg!(target_os = "android") {
             ui.horizontal(|ui| {
                 ui.add_space(22.0);
                 let ok = crate::triggers::parse_time(&t.time).is_some();
@@ -1036,9 +1071,13 @@ impl FlowsPage {
                     ui.label(RichText::new(crate::i18n::tr(&m)).color(if good { p.ok } else { p.accent }).size(12.0));
                 });
             }
-            widgets::hint(ui, p, "Usa o Agendador de Tarefas do Windows: roda mesmo com o Conver fechado. Sem dias marcados, roda todo dia.");
+            if cfg!(windows) {
+                widgets::hint(ui, p, "Usa o Agendador de Tarefas do Windows: roda mesmo com o Conver fechado. Sem dias marcados, roda todo dia.");
+            } else {
+                widgets::hint(ui, p, "Roda mesmo com o Conver fechado. Sem dias marcados, roda todo dia.");
+            }
         }
-        if crate::widgets::check(ui, &mut t.notify, crate::i18n::tr("Avisar quando terminar (notificação do Windows)")).changed() {
+        if crate::widgets::check(ui, &mut t.notify, crate::i18n::tr(if cfg!(windows) { "Avisar quando terminar (notificação do Windows)" } else { "Avisar quando terminar (notificação)" })).changed() {
             changed = true;
         }
         if changed {
@@ -1089,9 +1128,10 @@ impl FlowsPage {
                         n.args.insert("folder".into(), json!(folder));
                     }
                     if widgets::secondary(ui, p, "Escolher…", true) {
-                        if let Some(d) = rfd::FileDialog::new().pick_folder() {
-                            n.args.insert("folder".into(), json!(d.display().to_string()));
-                        }
+                        crate::picker::Dialog::new("fluxo_pasta_node").pick_folder();
+                    }
+                    if let Some(d) = crate::picker::got_one("fluxo_pasta_node") {
+                        n.args.insert("folder".into(), json!(d.display().to_string()));
                     }
                 });
                 for key in ["move", "save_texts"] {
@@ -1174,14 +1214,16 @@ impl FlowsPage {
         }
         ui.horizontal(|ui| {
             if widgets::secondary(ui, p, "+ Arquivos…", true) {
-                if let Some(list) = rfd::FileDialog::new().pick_files() {
-                    files.extend(list.into_iter().map(|p| p.display().to_string()));
-                }
+                crate::picker::Dialog::new("fluxo_entrada_arquivos").pick_files();
+            }
+            if let Some(list) = crate::picker::got("fluxo_entrada_arquivos") {
+                files.extend(list.into_iter().map(|p| p.display().to_string()));
             }
             if widgets::secondary(ui, p, "+ Pasta…", true) {
-                if let Some(d) = rfd::FileDialog::new().pick_folder() {
-                    files.push(d.display().to_string());
-                }
+                crate::picker::Dialog::new("fluxo_entrada_pasta").pick_folder();
+            }
+            if let Some(d) = crate::picker::got_one("fluxo_entrada_pasta") {
+                files.push(d.display().to_string());
             }
             if widgets::secondary(ui, p, "Limpar", !files.is_empty()) {
                 files.clear();
@@ -1510,7 +1552,7 @@ fn arg_editor(ui: &mut Ui, p: &Palette, key: &str, prop: &Value, args: &mut Map<
             }
             return;
         }
-        egui::ComboBox::from_id_salt(("arg", key)).selected_text(enum_text(&cur)).width(ui.available_width() - 8.0).show_ui(ui, |ui| {
+        egui::ComboBox::from_id_salt(("arg", key)).wrap_mode(egui::TextWrapMode::Truncate).selected_text(enum_text(&cur)).width(ui.available_width() - 8.0).show_ui(ui, |ui| {
             for v in values.iter().filter_map(Value::as_str) {
                 if ui.selectable_label(v == cur, enum_text(v)).clicked() {
                     args.insert(key.into(), json!(v));
@@ -1691,7 +1733,7 @@ fn special_editor(ui: &mut Ui, p: &Palette, key: &str, cur: Option<&str>, args: 
     if key == "microphone" {
         let list = crate::recorder::cached_devices(ui.ctx()).unwrap_or_default();
         let shown = cur.map(String::from).unwrap_or_else(|| crate::i18n::tr(list.first().map(|_| "O primeiro da lista").unwrap_or("Sem microfone")));
-        egui::ComboBox::from_id_salt(("arg", key)).selected_text(shown).width(ui.available_width() - 8.0).show_ui(ui, |ui| {
+        egui::ComboBox::from_id_salt(("arg", key)).wrap_mode(egui::TextWrapMode::Truncate).selected_text(shown).width(ui.available_width() - 8.0).show_ui(ui, |ui| {
             if ui.selectable_label(cur.is_none(), crate::i18n::tr("O primeiro da lista")).clicked() {
                 args.remove(key);
             }
@@ -1719,16 +1761,19 @@ fn special_editor(ui: &mut Ui, p: &Palette, key: &str, cur: Option<&str>, args: 
                 args.insert(key.into(), json!(s));
             }
         }
+        // a chave é a do ajuste: só o painel de um node fica aberto, e o seletor não deixa trocar de node no meio
+        let ask = format!("fluxo_ajuste_{key}");
         if pick {
-            let picked = if folder {
-                rfd::FileDialog::new().pick_folder()
+            let d = crate::picker::Dialog::new(&ask);
+            if folder {
+                d.pick_folder();
             } else {
                 let (name, exts) = kind.unwrap();
-                rfd::FileDialog::new().add_filter(crate::i18n::tr(name), exts).pick_file()
-            };
-            if let Some(f) = picked {
-                args.insert(key.into(), json!(f.display().to_string()));
+                d.filter(name, exts).pick_file();
             }
+        }
+        if let Some(f) = crate::picker::got_one(&ask) {
+            args.insert(key.into(), json!(f.display().to_string()));
         }
     });
     true
@@ -2086,6 +2131,7 @@ pub(crate) fn node_help(kind: &str) -> &'static str {
         "image_remove_background" => "Tire o fundo de fotos de pessoas, produtos e animais com inteligência artificial, no seu PC e sem internet.",
         "image_upscale" => "Aumente imagens 2× ou 4× sem borrar: a inteligência artificial recria os detalhes. Roda no seu PC, sem internet.",
         "images_to_pdf" => "Junte várias imagens num único PDF, uma por página, na ordem da lista.",
+        "image_ocr" if !cfg!(windows) => "Leia o texto de prints, fotos de documentos e placas, sem internet.",
         "image_ocr" => "Leia o texto de prints, fotos de documentos e placas usando o reconhecimento do próprio Windows, sem internet.",
         "qr_code" => "Crie um QR Code de um link, texto, Wi-Fi ou contato e salve como imagem PNG.",
         "video_convert" => "Converta entre MP4, MKV, AVI, MOV, WEBM, FLV, WMV, GIF ou extraia o áudio em MP3.",
@@ -2126,6 +2172,7 @@ pub(crate) fn node_help(kind: &str) -> &'static str {
         "pdf_to_images" => "Salve as páginas do PDF como imagens PNG ou JPG.",
         "pdf_protect" => "Coloque uma senha para abrir o PDF e escolha se ele pode ser impresso ou copiado.",
         "pdf_unlock" => "Remova a senha de um PDF seu (é preciso saber a senha atual).",
+        "pdf_ocr" if !cfg!(windows) => "Reconhece o texto de PDFs escaneados: depois dá para pesquisar, selecionar e copiar.",
         "pdf_ocr" => "Reconhece o texto de PDFs escaneados com o OCR do Windows: depois dá para pesquisar, selecionar e copiar.",
         "pdf_organize" => "Mude a ordem, gire e apague páginas de um PDF vendo as miniaturas.",
         "pdf_tables" => "Tire as tabelas de PDFs (inclusive escaneados) para uma planilha do Excel ou um CSV, com os números prontos para somar.",

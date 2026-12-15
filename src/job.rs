@@ -141,6 +141,9 @@ impl Ctl {
 
     pub fn log(&self, kind: LogKind, text: impl Into<String>) {
         let text = text.into();
+        // Android: sem terminal, o registro também vai para o logcat (adb logcat -s Conver)
+        #[cfg(target_os = "android")]
+        crate::android::log(&text);
         self.update(|s| s.log.push((kind, text)));
     }
 

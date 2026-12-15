@@ -14,6 +14,7 @@ pub fn exit_now(code: i32) -> ! {
     let _ = std::io::stdout().flush();
     let _ = std::io::stderr().flush();
     // SAFETY: GetCurrentProcess devolve um pseudo-handle sempre válido para o próprio processo
+    #[cfg(windows)]
     unsafe {
         use windows::Win32::System::Threading::{GetCurrentProcess, TerminateProcess};
         let _ = TerminateProcess(GetCurrentProcess(), code as u32);
@@ -33,9 +34,39 @@ fn which(file: &str) -> Option<PathBuf> {
     std::env::split_paths(&path).map(|d| d.join(file)).find(|c| c.is_file())
 }
 
-/// Procura `name.exe` em `bin\` ao lado do Conver.exe, ao lado dele, e por fim no PATH.
+/// Nome do executável de um programa neste sistema: `ffmpeg.exe` no Windows, `ffmpeg` no Linux.
+pub fn exe(name: &str) -> String {
+    format!("{name}{}", std::env::consts::EXE_SUFFIX)
+}
+
+/// Android: a pasta de bibliotecas nativas do app, onde o instalador extrai o `libconver.so` e os programas que vão
+/// junto com nome de biblioteca (`libffmpeg.so`): é o único lugar de onde o Android deixa executar.
+#[cfg(target_os = "android")]
+pub fn native_dir() -> Option<PathBuf> {
+    static DIR: std::sync::OnceLock<Option<PathBuf>> = std::sync::OnceLock::new();
+    DIR.get_or_init(|| {
+        let maps = std::fs::read_to_string("/proc/self/maps").ok()?;
+        let line = maps.lines().find(|l| l.ends_with("/libconver.so"))?;
+        let path = PathBuf::from(&line[line.find('/')?..]);
+        path.parent().map(Path::to_path_buf)
+    })
+    .clone()
+}
+
+/// Android: o programa `name` (sem extensão) empacotado como `lib<name>.so`.
+#[cfg(target_os = "android")]
+fn android_tool(name: &str) -> Option<PathBuf> {
+    let p = native_dir()?.join(format!("lib{name}.so"));
+    p.is_file().then_some(p)
+}
+
+/// Procura o programa em `bin\` ao lado do Conver.exe, ao lado dele, e por fim no PATH.
 pub fn find_tool(name: &str) -> Option<PathBuf> {
-    let file = format!("{name}.exe");
+    #[cfg(target_os = "android")]
+    if let Some(p) = android_tool(name) {
+        return Some(p);
+    }
+    let file = exe(name);
     let dir = exe_dir();
     [dir.join("bin").join(&file), dir.join(&file)]
         .into_iter()
@@ -44,19 +75,86 @@ pub fn find_tool(name: &str) -> Option<PathBuf> {
 }
 
 /// Arquivo qualquer em `bin\` ao lado do Conver.exe (ou, no desenvolvimento, em `Conver\bin` do projeto).
+/// O nome é o do Windows (`whisper\whisper-cli.exe`, `onnxruntime.dll`); no Linux vira `whisper/whisper-cli` e
+/// `libonnxruntime.so`, e um programa que não está em `bin` é procurado também no PATH.
 pub fn find_tool_file(file: &str) -> Option<PathBuf> {
+    let parts: Vec<&str> = file.split(['\\', '/']).filter(|s| !s.is_empty()).collect();
+    let (last, dirs) = parts.split_last()?;
+    #[cfg(target_os = "android")]
+    if let Some(p) = last.strip_suffix(".exe").or_else(|| last.strip_suffix(".dll")).and_then(android_tool) {
+        return Some(p);
+    }
+    #[cfg(windows)]
+    let name = last.to_string();
+    #[cfg(not(windows))]
+    let name = match (last.strip_suffix(".exe"), last.strip_suffix(".dll")) {
+        (Some(n), _) => n.to_string(),
+        (_, Some(n)) => format!("lib{n}.so"),
+        _ => last.to_string(),
+    };
+    let rel: PathBuf = dirs.iter().collect::<PathBuf>().join(&name);
     let dir = exe_dir();
-    [dir.join("bin").join(file), dir.join(file), PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("Conver").join("bin").join(file)]
+    let found = [dir.join("bin").join(&rel), dir.join(&rel), PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("Conver").join("bin").join(&rel)]
         .into_iter()
-        .find(|c| c.is_file())
+        .find(|c| c.is_file());
+    #[cfg(not(windows))]
+    let found = found.or_else(|| last.ends_with(".exe").then(|| which(&name)).flatten());
+    found
+}
+
+/// Arquivo de fonte do sistema e o índice dela (num .ttc): no Windows, `win_file` em `Windows\Fonts`; no Linux, o
+/// que o fontconfig escolher para `pattern` (como "sans-serif:bold" ou "sans-serif:lang=ja").
+#[allow(unused_variables)]
+pub fn system_font(win_file: &str, pattern: &str) -> Option<(PathBuf, u32)> {
+    #[cfg(windows)]
+    {
+        let p = std::env::var_os("WINDIR").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows")).join("Fonts").join(win_file);
+        p.is_file().then_some((p, 0))
+    }
+    // Android: não há fontconfig; as fontes do sistema têm nomes fixos em /system/fonts (veja /system/etc/fonts.xml)
+    #[cfg(target_os = "android")]
+    {
+        // i18n: fora
+        let (file, index) = match pattern {
+            "sans-serif" => ("RobotoStatic-Regular.ttf", 0),
+            "sans-serif:semibold" => ("DroidSans-Bold.ttf", 0),
+            "sans-serif:lang=ja" => ("NotoSansCJK-Regular.ttc", 0),
+            "sans-serif:lang=ko" => ("NotoSansCJK-Regular.ttc", 1),
+            "sans-serif:lang=zh-cn" => ("NotoSansCJK-Regular.ttc", 2),
+            "sans-serif:lang=ar" => ("NotoNaskhArabicUI-Regular.ttf", 0),
+            "symbols" => ("NotoSansSymbols-Regular-Subsetted.ttf", 0),
+            _ => return None,
+        };
+        // i18n: dentro
+        let p = PathBuf::from("/system/fonts").join(file);
+        p.is_file().then_some((p, index))
+    }
+    #[cfg(all(not(windows), not(target_os = "android")))]
+    {
+        let out = Command::new("fc-match").args(["-f", "%{file}|%{index}", pattern]).output().ok()?;
+        let text = String::from_utf8_lossy(&out.stdout).into_owned();
+        let (file, index) = text.split_once('|')?;
+        let p = PathBuf::from(file);
+        p.is_file().then(|| (p, index.trim().parse().unwrap_or(0)))
+    }
+}
+
+/// O `tar` do sistema (no Windows, o que vem nele desde o 10, que também abre .zip).
+pub fn tar() -> PathBuf {
+    #[cfg(windows)]
+    return std::env::var_os("WINDIR").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows")).join("System32").join("tar.exe");
+    // Linux: o bsdtar abre .zip; o tar do GNU, não
+    #[cfg(not(windows))]
+    return which("bsdtar").unwrap_or_else(|| PathBuf::from("tar"));
 }
 
 pub fn find_in_path(name: &str) -> Option<PathBuf> {
-    which(&format!("{name}.exe"))
+    which(&exe(name))
 }
 
 /// Comando que não abre janela de console.
 pub fn command(program: &Path) -> Command {
+    #[cfg_attr(not(windows), allow(unused_mut))]
     let mut c = Command::new(program);
     #[cfg(windows)]
     {
@@ -102,6 +200,7 @@ pub fn spawn_free(c: &mut Command) -> std::io::Result<std::process::Child> {
 /// Comando para trabalho de fundo (miniaturas, cópias leves): prioridade baixa no Windows, para não roubar a CPU da
 /// gravação de tela, da prévia ou do que o usuário estiver fazendo.
 pub fn background_command(program: &Path) -> Command {
+    #[cfg_attr(not(windows), allow(unused_mut))]
     let mut c = Command::new(program);
     #[cfg(windows)]
     {
@@ -168,7 +267,20 @@ pub fn out_path(src: &Path, out_dir: Option<&Path>, suffix: &str, ext: &str) -> 
 }
 
 pub fn open_folder(p: &Path) {
+    #[cfg(windows)]
     let _ = spawn_free(Command::new("explorer").arg(explorer_path(p)));
+    #[cfg(not(windows))]
+    open_path(p);
+}
+
+/// Abre um link no navegador padrão.
+pub fn open_url(url: &str) {
+    #[cfg(windows)]
+    let _ = spawn_free(Command::new("explorer").arg(url));
+    #[cfg(target_os = "android")]
+    crate::android::open_url(url);
+    #[cfg(all(not(windows), not(target_os = "android")))]
+    let _ = spawn_free(Command::new("xdg-open").arg(url));
 }
 
 /// Pasta de dados do Conver (%APPDATA%\Conver).
@@ -178,7 +290,59 @@ pub fn app_dir() -> PathBuf {
     if dir.join("portatil.txt").is_file() {
         return dir.join("dados");
     }
-    std::env::var_os("APPDATA").map(PathBuf::from).unwrap_or(dir).join("Conver")
+    #[cfg(windows)]
+    let base = std::env::var_os("APPDATA").map(PathBuf::from);
+    // Linux: ~/.local/share/Conver (ou $XDG_DATA_HOME)
+    #[cfg(not(windows))]
+    let base = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| home().map(|h| h.join(".local").join("share")));
+    base.unwrap_or(dir).join("Conver")
+}
+
+/// Pasta pessoal do usuário.
+pub fn home() -> Option<PathBuf> {
+    #[cfg(windows)]
+    let v = std::env::var_os("USERPROFILE");
+    #[cfg(not(windows))]
+    let v = std::env::var_os("HOME");
+    v.map(PathBuf::from)
+}
+
+/// Pasta pessoal comum (`Videos`, `Pictures`, `Music`, `Documents`, `Downloads`, `Desktop`). No Linux vale a do
+/// `user-dirs.dirs` (que pode estar traduzida, como "Vídeos"); sem ela, a de nome em inglês.
+pub fn user_dir(name: &str) -> PathBuf {
+    // Android: as pastas comuns do armazenamento do aparelho (a pasta pessoal do app é interna e ninguém a vê)
+    #[cfg(target_os = "android")]
+    {
+        let root = std::env::var_os("EXTERNAL_STORAGE").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/storage/emulated/0"));
+        return root.join(match name {
+            "Videos" => "Movies",
+            "Downloads" | "Desktop" => "Download",
+            n => n,
+        });
+    }
+    #[allow(unreachable_code)]
+    let home = home().unwrap_or_else(exe_dir);
+    #[cfg(not(windows))]
+    {
+        let key = match name {
+            "Videos" => "VIDEOS",
+            "Pictures" => "PICTURES",
+            "Music" => "MUSIC",
+            "Documents" => "DOCUMENTS",
+            "Downloads" => "DOWNLOAD",
+            "Desktop" => "DESKTOP",
+            _ => "",
+        };
+        let conf = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).unwrap_or_else(|| home.join(".config"));
+        if let Ok(text) = std::fs::read_to_string(conf.join("user-dirs.dirs")) {
+            let want = format!("XDG_{key}_DIR=");
+            if let Some(v) = text.lines().find_map(|l| l.trim().strip_prefix(want.as_str())) {
+                let v = v.trim().trim_matches('"').replace("$HOME", &home.to_string_lossy());
+                return PathBuf::from(v);
+            }
+        }
+    }
+    home.join(name)
 }
 
 #[cfg(windows)]
@@ -208,9 +372,21 @@ pub fn now_string() -> String {
         unsafe { GetLocalTime(&mut t) };
         format!("{:02}/{:02}/{} {:02}:{:02}", t.day, t.month, t.year, t.hour, t.minute)
     }
+    // Linux: o relógio do sistema mais o fuso (`utc_offset`), convertido em data pelo algoritmo de H. Hinnant
     #[cfg(not(windows))]
     {
-        String::new()
+        let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0) + utc_offset();
+        let (days, rem) = (secs.div_euclid(86_400), secs.rem_euclid(86_400));
+        let z = days + 719_468;
+        let era = z.div_euclid(146_097);
+        let doe = z - era * 146_097;
+        let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let day = doy - (153 * mp + 2) / 5 + 1;
+        let month = if mp < 10 { mp + 3 } else { mp - 9 };
+        let year = yoe + era * 400 + i64::from(month <= 2);
+        format!("{day:02}/{month:02}/{year} {:02}:{:02}", rem / 3600, rem % 3600 / 60)
     }
 }
 
@@ -220,6 +396,7 @@ unsafe extern "system" {
 }
 
 /// Dias desde 1970-01-01 para uma data do calendário (algoritmo de H. Hinnant).
+#[cfg(windows)]
 fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
     let y = if m <= 2 { y - 1 } else { y };
     let era = y.div_euclid(400);
@@ -256,9 +433,19 @@ fn utc_offset() -> i64 {
         let secs = |t: &SystemTime| days_from_civil(t.year as i64, t.month as i64, t.day as i64) * 86_400 + t.hour as i64 * 3600 + t.minute as i64 * 60;
         ((secs(&l) - secs(&u)) as f64 / 900.0).round() as i64 * 900
     }
+    // Linux: o fuso do sistema pelo `date +%z` ("-0300"), lido uma vez
     #[cfg(not(windows))]
     {
-        0
+        static OFFSET: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+        *OFFSET.get_or_init(|| {
+            let out = Command::new("date").arg("+%z").output().map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).unwrap_or_default();
+            let (sign, digits) = match out.strip_prefix('-') {
+                Some(d) => (-1, d),
+                None => (1, out.trim_start_matches('+')),
+            };
+            let n: i64 = digits.parse().unwrap_or(0);
+            sign * ((n / 100) * 3600 + (n % 100) * 60)
+        })
     }
 }
 
@@ -272,11 +459,12 @@ pub fn local_parts(t: std::time::SystemTime) -> (i64, u32, u32, u32, u32, u32) {
 
 /// Abre o arquivo com o programa padrão.
 pub fn open_file(p: &Path) {
-    let _ = spawn_free(Command::new("explorer").arg(p));
+    open_path(p);
 }
 
 /// Caminho como o Explorer aceita: completo, com `\\` e sem o prefixo `\\?\`. Com `/` ou esse prefixo, ele ignora o
 /// pedido e abre em Documentos.
+#[cfg(windows)]
 pub fn explorer_path(p: &Path) -> String {
     // i18n: fora
     let full = std::path::absolute(p).unwrap_or_else(|_| p.to_path_buf());
@@ -289,16 +477,47 @@ pub fn explorer_path(p: &Path) -> String {
     // i18n: dentro
 }
 
+#[cfg(windows)]
 /// Argumento de "abrir com o arquivo selecionado". As aspas ficam só em volta do caminho: o `Command::arg` colocaria
 /// em volta de tudo, por causa dos espaços, e o Explorer não reconheceria o `/select` e abriria em Documentos.
 pub fn select_arg(p: &Path) -> String {
     format!("/select,\"{}\"", explorer_path(p))
 }
 
-/// Abre o Explorer com o arquivo selecionado.
+/// Abre o Explorer com o arquivo selecionado (no Linux, a pasta dele no gerenciador de arquivos).
 pub fn show_in_folder(p: &Path) {
-    use std::os::windows::process::CommandExt;
-    let _ = spawn_free(Command::new("explorer").raw_arg(select_arg(p)));
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        let _ = spawn_free(Command::new("explorer").raw_arg(select_arg(p)));
+    }
+    // Android: não há "mostrar na pasta" que funcione em todo aparelho; abre o próprio arquivo (com a escolha do app)
+    #[cfg(target_os = "android")]
+    crate::android::view(p);
+    #[cfg(all(not(windows), not(target_os = "android")))]
+    {
+        // o gerenciador de arquivos do sistema mostra o arquivo escolhido; sem ele, só a pasta
+        let uri = format!("file://{}", p.display());
+        let shown = Command::new("dbus-send")
+            .args(["--session", "--dest=org.freedesktop.FileManager1", "--type=method_call", "/org/freedesktop/FileManager1"])
+            .args(["org.freedesktop.FileManager1.ShowItems", &format!("array:string:{uri}"), "string:"])
+            .status()
+            .is_ok_and(|s| s.success());
+        if !shown {
+            open_path(p.parent().unwrap_or(p));
+        }
+    }
+}
+
+/// Abre um arquivo ou pasta com o programa padrão do sistema (Explorer no Windows, `xdg-open` no Linux, o app do aparelho no
+/// Android).
+pub fn open_path(p: &Path) {
+    #[cfg(windows)]
+    let _ = spawn_free(Command::new("explorer").arg(p));
+    #[cfg(target_os = "android")]
+    crate::android::view(p);
+    #[cfg(all(not(windows), not(target_os = "android")))]
+    let _ = spawn_free(Command::new("xdg-open").arg(p));
 }
 
 pub fn savings(before: u64, after: u64) -> String {

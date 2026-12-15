@@ -40,6 +40,8 @@ pub struct TrimPanel {
     asked: String,
     /// Resultado da última leitura de um arquivo de cortes: nome e erro, se houve.
     preset: Option<(String, Option<String>)>,
+    /// "Salvar arquivo de cortes" pedido: o modo dele, até a resposta do seletor chegar.
+    save_mode: Option<CutMode>,
     /// Modo vindo do arquivo lido, para a tela aplicar.
     pub wanted_mode: Option<CutMode>,
     /// Quadros-chave do arquivo aberto, lidos em segundo plano.
@@ -71,6 +73,7 @@ impl TrimPanel {
             busy: Arc::default(),
             asked: String::new(),
             preset: None,
+            save_mode: None,
             wanted_mode: None,
             keys: Vec::new(),
             keys_in: Arc::default(),
@@ -97,13 +100,18 @@ impl TrimPanel {
     }
 
     fn save(&mut self, mode: CutMode) {
-        let Ok(cuts) = self.cuts() else { return };
-        let name = cut_preset::file_name_for(self.file.as_deref());
-        let mut dialog = rfd::FileDialog::new().add_filter(tr("Arquivo de cortes"), &["json"]).set_file_name(name);
-        if let Some(dir) = self.file.as_deref().and_then(Path::parent) {
-            dialog = dialog.set_directory(dir);
+        if self.cuts().is_err() {
+            return;
         }
-        if let Some(dst) = dialog.save_file() {
+        let name = cut_preset::file_name_for(self.file.as_deref());
+        crate::picker::Dialog::new("cortes_salvar").filter("Arquivo de cortes", &["json"]).name(name).dir(self.file.as_deref().and_then(Path::parent)).save_file();
+        // o modo vai junto até a resposta chegar
+        self.save_mode = Some(mode);
+    }
+
+    fn save_to(&mut self, dst: std::path::PathBuf, mode: CutMode) {
+        let Ok(cuts) = self.cuts() else { return };
+        {
             let text = cut_preset::to_json(&CutPreset { cuts, together: self.together, mode: Some(mode) });
             let shown = crate::tools::file_name(&dst);
             self.preset = Some((shown, std::fs::write(&dst, text).err().map(|e| e.to_string())));
@@ -272,7 +280,17 @@ impl TrimPanel {
     fn rows_ui(&mut self, ui: &mut Ui, p: &Palette, dur: Option<f64>) {
         let mut remove = None;
         let many = self.rows.len() > 1;
+        // celular: número e Manter/Tirar numa linha, Início e Fim na de baixo (senão quebrava no meio do par)
+        let narrow = widgets::compact();
         for (i, row) in self.rows.iter_mut().enumerate() {
+            let mut times = |ui: &mut Ui, w: f32| {
+                ui.label(RichText::new(tr("Início:")).color(p.text));
+                let a = ui.add(egui::TextEdit::singleline(&mut row.start).margin(widgets::field_margin()).hint_text(tr("00:00:00")).desired_width(w));
+                ui.label(RichText::new(tr("Fim:")).color(p.text));
+                let b = ui.add(egui::TextEdit::singleline(&mut row.end).margin(widgets::field_margin()).hint_text(tr("até o fim")).desired_width(w));
+                a.gained_focus() || b.gained_focus()
+            };
+            let mut focus = false;
             ui.horizontal_wrapped(|ui| {
                 let number = RichText::new((i + 1).to_string()).family(bold()).color(if i == self.current { Color32::WHITE } else { p.muted });
                 if ui.selectable_label(i == self.current, number).clicked() {
@@ -281,17 +299,23 @@ impl TrimPanel {
                 if segmented(ui, p, &mut row.keep, &[(true, "Manter"), (false, "Tirar")]) {
                     self.current = i;
                 }
-                ui.label(RichText::new(tr("Início:")).color(p.text));
-                let a = ui.add(egui::TextEdit::singleline(&mut row.start).margin(widgets::field_margin()).hint_text(tr("00:00:00")).desired_width(100.0));
-                ui.label(RichText::new(tr("Fim:")).color(p.text));
-                let b = ui.add(egui::TextEdit::singleline(&mut row.end).margin(widgets::field_margin()).hint_text(tr("até o fim")).desired_width(100.0));
-                if a.gained_focus() || b.gained_focus() {
-                    self.current = i;
+                if !narrow {
+                    focus = times(ui, 100.0);
                 }
                 if many && crate::ico::button(ui, "fechar", "Tirar este trecho", true) {
                     remove = Some(i);
                 }
             });
+            if narrow {
+                ui.horizontal(|ui| {
+                    let w = ((ui.available_width() - 110.0) / 2.0).clamp(60.0, 120.0);
+                    focus = times(ui, w);
+                });
+                ui.add_space(4.0);
+            }
+            if focus {
+                self.current = i;
+            }
         }
         if let Some(i) = remove {
             self.rows.remove(i);
@@ -349,9 +373,13 @@ impl TrimPanel {
     fn preset_ui(&mut self, ui: &mut Ui, p: &Palette, mode: CutMode) {
         ui.horizontal_wrapped(|ui| {
             if secondary(ui, p, "Ler arquivo de cortes", true) {
-                if let Some(f) = rfd::FileDialog::new().add_filter(tr("Arquivo de cortes"), &["json"]).pick_file() {
-                    self.load(&f);
-                }
+                crate::picker::Dialog::new("cortes_ler").filter("Arquivo de cortes", &["json"]).pick_file();
+            }
+            if let Some(f) = crate::picker::got_one("cortes_ler") {
+                self.load(&f);
+            }
+            if let (Some(dst), Some(m)) = (crate::picker::got_one("cortes_salvar"), self.save_mode.take()) {
+                self.save_to(dst, m);
             }
             if secondary(ui, p, "Salvar arquivo de cortes", self.cuts().is_ok()) {
                 self.save(mode);

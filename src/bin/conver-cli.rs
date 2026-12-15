@@ -12,7 +12,7 @@ use std::process::{Command, Stdio};
 fn conver_exe() -> Option<PathBuf> {
     let me = std::env::current_exe().ok()?;
     let dir = me.parent()?;
-    ["Conver.exe", "conver.exe"].iter().map(|n| dir.join(n)).find(|p| p.is_file())
+    ["Conver.exe", "conver.exe", "conver"].iter().map(|n| dir.join(n)).find(|p| p.is_file())
 }
 
 /// Os programas abertos pelo Conver (ffmpeg, whisper, yt-dlp…) terminam junto com ele, mesmo se ele for fechado à força:

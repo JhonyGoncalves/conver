@@ -111,7 +111,7 @@ pub fn video_transform(
         return Err("escolha um giro, espelhamento ou recorte.".into());
     }
     let dst = tools::out_path(src, out_dir, "_editado", &keep_or_mp4(src));
-    let mut out = s(&["-vf", &filters.join(","), "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p"]);
+    let mut out = s(&["-vf", &filters.join(","), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]);
     out.extend(if info.has_audio { s(&["-c:a", "copy"]) } else { s(&["-an"]) });
     encode_to(s(&["-i", &path_s(src)]), out, &dst, info.duration, on_progress, cancelled)?;
     let size = probe(&dst).size.map(|(w, h)| format!(" • {w}×{h}")).unwrap_or_default();
@@ -178,7 +178,7 @@ pub fn burn_subtitles(
     };
     let filter = format!("subtitles={name}{charenc}{style}");
     let dst = tools::out_path(src, out_dir, "_legendado", &keep_or_mp4(src));
-    let mut args = s(&["-i", &path_s(src), "-vf", &filter, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p"]);
+    let mut args = s(&["-i", &path_s(src), "-vf", &filter, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]);
     args.extend(if info.has_audio { s(&["-c:a", "copy"]) } else { s(&["-an"]) });
     args.push(path_s(&dst));
     let r = run(args, info.duration, Some(&tmp), on_progress, cancelled);
@@ -342,7 +342,7 @@ pub fn adjust_video(
     let dst = tools::out_path(src, out_dir, "_ajustado", &keep_or_mp4(src));
     encode_to(
         s(&["-i", &path_s(src)]),
-        s(&["-map", "0:v:0", "-map", "0:a:0?", "-vf", &chain, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+        s(&["-map", "0:v:0", "-map", "0:a:0?", "-vf", &chain, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k"]),
         &dst,
         info.duration,

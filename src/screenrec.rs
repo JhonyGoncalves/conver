@@ -73,6 +73,7 @@ impl Monitor {
     }
 }
 
+#[cfg(windows)]
 /// Monitores ligados: o principal primeiro, depois da esquerda para a direita.
 pub fn monitors() -> Vec<Monitor> {
     use windows::Win32::Foundation::{LPARAM, RECT};
@@ -100,6 +101,7 @@ pub fn monitors() -> Vec<Monitor> {
     list
 }
 
+#[cfg(windows)]
 /// Títulos das janelas visíveis (para gravar só uma delas).
 pub fn windows() -> Vec<String> {
     use windows::Win32::Foundation::{HWND, LPARAM};
@@ -131,6 +133,20 @@ pub fn windows() -> Vec<String> {
     list
 }
 
+/// O próprio sistema pergunta o que gravar (Wayland): a tela não escolhe monitor nem janela.
+pub fn system_picker() -> bool {
+    #[cfg(target_os = "linux")]
+    return crate::portal::active();
+    #[cfg(not(target_os = "linux"))]
+    false
+}
+
+/// Wayland: esquece a tela ou janela escolhida, para o sistema perguntar de novo.
+pub fn pick_again() {
+    #[cfg(target_os = "linux")]
+    crate::portal::choose_again();
+}
+
 // ------------------------------------------------------------------ prévia
 
 /// Uma imagem reduzida do que vai ser gravado.
@@ -149,6 +165,7 @@ pub fn grab(area: &Area, max_w: u32) -> Option<Grab> {
     grab_with(area, max_w, false)
 }
 
+#[cfg(windows)]
 /// Como `grab`; com `cursor`, a seta do mouse entra na cópia da janela (o PrintWindow não desenha o cursor).
 pub fn grab_with(area: &Area, max_w: u32, cursor: bool) -> Option<Grab> {
     use windows::Win32::Foundation::RECT;
@@ -246,6 +263,7 @@ pub fn grab_with(area: &Area, max_w: u32, cursor: bool) -> Option<Grab> {
     }
 }
 
+#[cfg(windows)]
 /// Desenha o cursor do mouse, se ele estiver visível, na cópia da parte de dentro da janela.
 unsafe fn draw_cursor(hwnd: windows::Win32::Foundation::HWND, dc: windows::Win32::Graphics::Gdi::HDC) {
     use windows::Win32::Foundation::POINT;
@@ -346,11 +364,18 @@ impl Preview {
                 std::thread::sleep(std::time::Duration::from_millis(pause));
             }
             running.store(false, Ordering::SeqCst);
+            // Wayland: solta a tela compartilhada quando ninguém mais olha nem grava
+            #[cfg(target_os = "linux")]
+            {
+                std::thread::sleep(std::time::Duration::from_secs(6));
+                crate::portal::release_idle();
+            }
         });
         changed
     }
 }
 
+#[cfg(windows)]
 fn input_args(o: &Options) -> Vec<String> {
     let mut a: Vec<String> = vec!["-f".into(), "gdigrab".into(), "-framerate".into(), o.fps.clamp(5, 60).to_string()];
     a.extend(["-draw_mouse".into(), if o.cursor { "1" } else { "0" }.into()]);
@@ -397,12 +422,12 @@ impl ScreenRecording {
         // uma janela é copiada pelo PrintWindow, como na prévia: o gdigrab copia a janela pelo BitBlt, que fica
         // congelado em janelas desenhadas pela GPU (o próprio Conver, navegadores…)
         let window = match &o.area {
-            Area::Janela(_) => {
+            _ if fed(&o.area) => {
                 let (w, h) = match size {
                     Some(s) => s,
                     None => {
-                        let g = grab_with(&o.area, u32::MAX, false).ok_or("a janela está minimizada ou foi fechada.")?;
-                        (g.width, g.height)
+                        let g = first_grab(o)?;
+                        (g.width & !1, g.height & !1)
                     }
                 };
                 let fps = o.fps.clamp(5, 60).to_string();
@@ -534,6 +559,25 @@ impl Drop for ScreenRecording {
             let _ = self.child.kill();
         }
     }
+}
+
+/// Os quadros vão para o ffmpeg por esta thread (e não por um dispositivo de captura do ffmpeg): uma janela no
+/// Windows, e tudo no Wayland.
+fn fed(area: &Area) -> bool {
+    #[cfg(target_os = "linux")]
+    if crate::portal::active() {
+        return true;
+    }
+    matches!(area, Area::Janela(_))
+}
+
+/// O primeiro quadro, para saber o tamanho do vídeo.
+fn first_grab(o: &Options) -> Result<Grab, String> {
+    #[cfg(target_os = "linux")]
+    if crate::portal::active() {
+        crate::portal::frame(o.cursor)?;
+    }
+    grab_with(&o.area, u32::MAX, o.cursor).ok_or_else(|| "a janela está minimizada ou foi fechada.".to_string())
 }
 
 /// Copia a janela `fps` vezes por segundo e manda para o ffmpeg em `w`×`h` (se a janela mudar de tamanho, ela é
@@ -703,7 +747,7 @@ impl Drop for Session {
 
 /// Leva os trechos de uma gravação que não pôde ser gravada no destino para `Vídeos\Conver\gravacao_recuperada_<data>`.
 fn keep_parts(parts_dir: &Path) -> Option<PathBuf> {
-    let videos = std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Videos").join("Conver"))?;
+    let videos = tools::user_dir("Videos").join("Conver");
     let name = parts_dir.file_name()?.to_string_lossy().replace("conver_gravacao_", "gravacao_recuperada_");
     let dst = tools::unique_path(videos.join(name));
     std::fs::create_dir_all(&videos).ok()?;
@@ -755,4 +799,129 @@ pub fn record_for(o: &Options, dst: &Path, seconds: f64, on_progress: &dyn Fn(f3
     let secs = rec.seconds();
     let path = rec.stop()?;
     Ok((format!("{} • {}", crate::video::fmt_time(secs.max(started.elapsed().as_secs_f64().min(seconds))), tools::human_size(tools::file_size(&path))), path))
+}
+
+// ------------------------------------------------------------------ Linux (X11)
+// A tela é gravada pelo x11grab do ffmpeg. No Wayland ele só vê os programas que rodam pelo XWayland; janelas
+// avulsas ainda não são listadas (só tela inteira, monitor ou região).
+
+#[cfg(not(windows))]
+fn display() -> String {
+    std::env::var("DISPLAY").ok().filter(|d| !d.is_empty()).unwrap_or_else(|| ":0".into())
+}
+
+/// Monitores ligados (pelo `xrandr --listmonitors`): o principal primeiro, depois da esquerda para a direita.
+#[cfg(not(windows))]
+pub fn monitors() -> Vec<Monitor> {
+    let Ok(out) = std::process::Command::new("xrandr").arg("--listmonitors").output() else { return Vec::new() };
+    // " 0: +*HDMI-1 1920/530x1080/300+0+0  HDMI-1"
+    let mut list: Vec<Monitor> = String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .skip(1)
+        .filter_map(|l| {
+            let mut parts = l.split_whitespace();
+            parts.next()?;
+            let name = parts.next()?;
+            let geo = parts.next()?;
+            let (size, pos) = geo.split_once('+')?;
+            let (w, h) = size.split_once('x')?;
+            let w: u32 = w.split('/').next()?.parse().ok()?;
+            let h: u32 = h.split('/').next()?.parse().ok()?;
+            let (x, y) = pos.split_once('+')?;
+            Some(Monitor { x: x.parse().ok()?, y: y.parse().ok()?, w, h, primary: name.contains('*') })
+        })
+        .collect();
+    // sem um marcado como principal (WSLg, alguns Wayland), o primeiro da lista faz esse papel
+    if !list.iter().any(|m| m.primary) {
+        if let Some(m) = list.first_mut() {
+            m.primary = true;
+        }
+    }
+    list.sort_by_key(|m| (!m.primary, m.x));
+    list
+}
+
+/// Janelas abertas: ainda não no Linux.
+#[cfg(not(windows))]
+pub fn windows() -> Vec<String> {
+    Vec::new()
+}
+
+/// A tela inteira (todos os monitores juntos), em pixels.
+#[cfg(not(windows))]
+fn screen_size() -> (u32, u32) {
+    let ms = monitors();
+    let w = ms.iter().map(|m| m.x.max(0) as u32 + m.w).max().unwrap_or(1920);
+    let h = ms.iter().map(|m| m.y.max(0) as u32 + m.h).max().unwrap_or(1080);
+    (w, h)
+}
+
+/// x, y, largura e altura do que vai ser gravado (pares, como o H.264 pede).
+#[cfg(not(windows))]
+fn region(area: &Area) -> Option<(i32, i32, u32, u32)> {
+    match area {
+        Area::TelaInteira => {
+            let (w, h) = screen_size();
+            Some((0, 0, w & !1, h & !1))
+        }
+        Area::Regiao { x, y, w, h } => Some((*x, *y, (*w).max(16) & !1, (*h).max(16) & !1)),
+        Area::Janela(_) => None,
+    }
+}
+
+/// Como `grab`: um quadro do x11grab (ou, no Wayland, da tela compartilhada pelo portal), reduzido para no máximo
+/// `max_w` de largura.
+#[cfg(not(windows))]
+pub fn grab_with(area: &Area, max_w: u32, cursor: bool) -> Option<Grab> {
+    #[cfg(target_os = "linux")]
+    if crate::portal::active() {
+        return portal_grab(area, max_w, cursor);
+    }
+    let (x, y, w, h) = region(area)?;
+    let (ow, oh) = if w > max_w { (max_w & !1, ((h as u64 * max_w as u64 / w as u64) as u32).max(2) & !1) } else { (w, h) };
+    let ff = tools::find_tool("ffmpeg")?;
+    let out = tools::command(&ff)
+        .args(["-hide_banner", "-loglevel", "error", "-f", "x11grab", "-draw_mouse", if cursor { "1" } else { "0" }, "-video_size", &format!("{w}x{h}")])
+        .args(["-i", &format!("{}+{x},{y}", display()), "-frames:v", "1", "-vf", &format!("scale={ow}:{oh}"), "-f", "rawvideo", "-pix_fmt", "rgba", "-"])
+        .output()
+        .ok()?;
+    (out.stdout.len() == (ow * oh * 4) as usize).then(|| Grab { width: ow, height: oh, rgba: out.stdout, source: (w, h) })
+}
+
+#[cfg(not(windows))]
+fn input_args(o: &Options) -> Vec<String> {
+    let mut a: Vec<String> = vec!["-f".into(), "x11grab".into(), "-framerate".into(), o.fps.clamp(5, 60).to_string()];
+    a.extend(["-draw_mouse".into(), if o.cursor { "1" } else { "0" }.into()]);
+    let (x, y, w, h) = region(&o.area).unwrap_or((0, 0, 1920, 1080));
+    a.extend(["-video_size".into(), format!("{w}x{h}"), "-i".into(), format!("{}+{x},{y}", display())]);
+    if let Some(m) = &o.mic {
+        a.extend(crate::recorder::dshow_input(m));
+    }
+    a
+}
+
+/// Wayland: o quadro mais recente da tela compartilhada; uma área é recortada dele (em pixels da área de trabalho).
+#[cfg(target_os = "linux")]
+fn portal_grab(area: &Area, max_w: u32, cursor: bool) -> Option<Grab> {
+    let f = crate::portal::frame(cursor).ok()?;
+    let (x0, y0, w, h) = match area {
+        Area::Regiao { x, y, w, h } => {
+            let x0 = (x - f.pos.0).clamp(0, f.w as i32 - 16) as u32;
+            let y0 = (y - f.pos.1).clamp(0, f.h as i32 - 16) as u32;
+            (x0, y0, (*w).clamp(16, f.w - x0) & !1, (*h).clamp(16, f.h - y0) & !1)
+        }
+        _ => (0, 0, f.w, f.h),
+    };
+    let mut rgba = Vec::with_capacity((w * h * 4) as usize);
+    for row in y0..y0 + h {
+        let i = ((row * f.w + x0) * 4) as usize;
+        rgba.extend_from_slice(&f.rgba[i..i + (w * 4) as usize]);
+    }
+    if w <= max_w {
+        return Some(Grab { width: w, height: h, rgba, source: (w, h) });
+    }
+    let img = image::RgbaImage::from_raw(w, h, rgba)?;
+    let (ow, oh) = (max_w.max(2), ((h as u64 * max_w as u64 / w as u64) as u32).max(2));
+    let small = image::imageops::thumbnail(&img, ow, oh);
+    Some(Grab { width: ow, height: oh, rgba: small.into_raw(), source: (w, h) })
 }

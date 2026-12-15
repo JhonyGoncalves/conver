@@ -45,6 +45,23 @@ fn drop_wav() -> &'static [u8] {
 }
 
 /// Toca o som de "arquivo solto" (sem esperar terminar).
+#[cfg(not(windows))]
+pub fn play_drop() {
+    // Linux: o WAV vai para um arquivo e toca pelo paplay (PulseAudio/PipeWire) ou pelo aplay (ALSA)
+    let file = std::env::temp_dir().join("conver_soltar.wav");
+    if !file.exists() && std::fs::write(&file, drop_wav()).is_err() {
+        return;
+    }
+    std::thread::spawn(move || {
+        for player in ["paplay", "aplay"] {
+            if std::process::Command::new(player).arg(&file).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null()).status().is_ok_and(|s| s.success()) {
+                break;
+            }
+        }
+    });
+}
+
+#[cfg(windows)]
 pub fn play_drop() {
     use windows::Win32::Media::Audio::{PlaySoundW, SND_ASYNC, SND_MEMORY, SND_NODEFAULT};
     let wav = drop_wav();

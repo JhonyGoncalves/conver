@@ -494,7 +494,7 @@ fn t_audio_record(a: &Args, ctx: &Ctx) -> Result<Value, String> {
     let dst = match a.str("output").filter(|s| !s.trim().is_empty()) {
         Some(p) => tools::unique_path(PathBuf::from(p).with_extension(ext)),
         None => {
-            let dir = a.out_dir()?.or_else(|| std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Music"))).unwrap_or_else(std::env::temp_dir);
+            let dir = a.out_dir()?.or_else(|| Some(crate::tools::user_dir("Music"))).unwrap_or_else(std::env::temp_dir);
             std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
             tools::unique_path(dir.join(format!("gravacao_{}.{ext}", tools::now_string().replace([':', ' ', '/'], "-"))))
         }
@@ -578,7 +578,7 @@ fn t_document_scan(a: &Args, ctx: &Ctx) -> Result<Value, String> {
 }
 
 fn dirs_downloads() -> Option<PathBuf> {
-    std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Downloads")).filter(|p| p.is_dir())
+    Some(crate::tools::user_dir("Downloads")).filter(|p| p.is_dir())
 }
 
 fn t_video_convert(a: &Args, ctx: &Ctx) -> Result<Value, String> {
@@ -973,7 +973,7 @@ fn t_pdf_split(a: &Args, ctx: &Ctx) -> Result<Value, String> {
 }
 
 fn music_dir() -> Option<PathBuf> {
-    std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Music")).filter(|p| p.is_dir())
+    Some(crate::tools::user_dir("Music")).filter(|p| p.is_dir())
 }
 
 fn t_tts(a: &Args, ctx: &Ctx) -> Result<Value, String> {
@@ -1420,7 +1420,7 @@ fn t_screen_record(a: &Args, ctx: &Ctx) -> Result<Value, String> {
     let dst = match a.str("output").filter(|s| !s.trim().is_empty()) {
         Some(p) => tools::unique_path(PathBuf::from(p).with_extension("mp4")),
         None => {
-            let dir = a.out_dir()?.or_else(|| std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Videos"))).unwrap_or_else(std::env::temp_dir);
+            let dir = a.out_dir()?.or_else(|| Some(crate::tools::user_dir("Videos"))).unwrap_or_else(std::env::temp_dir);
             std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
             tools::unique_path(dir.join(format!("gravacao_tela_{}.mp4", tools::now_string().replace([':', ' ', '/'], "-"))))
         }

@@ -50,6 +50,12 @@ mod media_page;
 mod models;
 mod notify;
 mod ocr;
+mod optimize_page;
+mod focus;
+mod cleanwin;
+mod space;
+mod sysmon;
+mod winsys;
 mod ops;
 mod pages;
 mod pdf;
@@ -60,6 +66,18 @@ mod qr;
 mod recorder;
 mod rename;
 mod screenrec;
+#[cfg(target_os = "linux")]
+mod portal;
+mod picker;
+#[cfg(target_os = "android")]
+mod android;
+#[cfg(target_os = "android")]
+mod mic;
+#[cfg(target_os = "android")]
+mod pyrt;
+// no PC o piper.exe continua; este é o do Android (e do teste que compara os dois)
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+mod piper;
 mod search;
 mod paste;
 mod segment;
@@ -190,7 +208,7 @@ impl Config {
 
     fn download_dir(&self) -> PathBuf {
         self.download_dir.clone().filter(|d| d.is_dir()).unwrap_or_else(|| {
-            std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Downloads")).unwrap_or_else(tools::exe_dir)
+            Some(crate::tools::user_dir("Downloads")).unwrap_or_else(tools::exe_dir)
         })
     }
 }
@@ -237,6 +255,7 @@ enum Page {
     Colorize,
     Photo,
     Video,
+    Optimize,
 }
 
 const IMG_TOOLS: [ImgTool; 10] = [
@@ -364,6 +383,7 @@ const NAV: &[(&str, &[(Page, &str)])] = &[
             (Page::Rename, "Renomear em lote"),
             (Page::Watermark, "Marca d'água"),
             (Page::Qr, "QR Code"),
+            (Page::Optimize, "Otimizar o PC"),
         ],
     ),
 ];
@@ -395,6 +415,7 @@ struct ConverApp {
     watch: WatchPage,
     rename: RenamePage,
     qr: QrPage,
+    optimize: optimize_page::OptimizePage,
     history: HistoryPage,
     recorder: RecorderPage,
     ocr: OcrPage,
@@ -445,6 +466,7 @@ struct ConverApp {
     /// Downloads de modelos de IA em segundo plano (boas-vindas e Configurações).
     downloads: models::Downloads,
     /// Ctrl+V seguro no quadro anterior (colar só uma vez por toque).
+    #[cfg(windows)]
     paste_held: bool,
     /// Pacote esperando a confirmação para ser apagado.
     confirm_remove: Option<models::Pack>,
@@ -497,6 +519,7 @@ impl ConverApp {
             watch: WatchPage::new(),
             rename: RenamePage::new(),
             qr: QrPage::new(),
+            optimize: optimize_page::OptimizePage::new(pal),
             history: HistoryPage::new(),
             recorder: RecorderPage::new(),
             ocr: OcrPage::new(),
@@ -542,6 +565,7 @@ impl ConverApp {
             captura: captura::from_env(),
             welcome: None,
             downloads: models::Downloads::default(),
+            #[cfg(windows)]
             paste_held: false,
             confirm_remove: None,
             nav_shown: None,
@@ -625,12 +649,16 @@ impl ConverApp {
             self.page = match cena.page.as_str() {
                 "settings" => Page::Settings,
                 "history" => Page::History,
-                "home" | "home_busca" | "home_fila" => Page::Home,
+                "home" | "home_busca" | "home_fila" | "home_mais" | "arquivos" => Page::Home,
                 id => NAV.iter().flat_map(|(_, items)| items.iter()).map(|(p, _)| *p).find(|p| page_id(*p) == id).unwrap_or(self.page),
             };
             if let Some(v) = self.v2.as_mut() {
                 v.palette = (cena.page == "home_busca").then(|| ("cor".to_string(), 0));
                 v.queue_open = cena.page == "home_fila";
+                v.more_open = cena.page == "home_mais";
+                if cena.page == "arquivos" {
+                    picker::ask(picker::Want::Files, "Escolher arquivos");
+                }
             }
             if self.page == Page::Recorder && std::env::var_os("CONVER_DEMO_AUDIO").is_some() {
                 self.recorder.demo(ctx);
@@ -640,6 +668,9 @@ impl ConverApp {
             }
             if self.page == Page::Flows {
                 self.flows.demo();
+            }
+            if self.page == Page::Optimize {
+                self.optimize.capture();
             }
             if self.page == Page::Photo {
                 self.photo.capture(captura::arquivos());
@@ -710,7 +741,8 @@ impl ConverApp {
                 ui.label(RichText::new(crate::i18n::tr(problem)).size(12.5).color(p.accent));
             }
             row(ui, &p, "Chave da API:", |ui| {
-                let hint = crate::i18n::tr(if s.has_key() { "salva (protegida pelo Windows)" } else { "cole a chave aqui" });
+                let saved = if cfg!(windows) { "salva (protegida pelo Windows)" } else { "salva (protegida)" };
+                let hint = crate::i18n::tr(if s.has_key() { saved } else { "cole a chave aqui" });
                 ui.add(egui::TextEdit::singleline(&mut self.ai_key).password(true).margin(widgets::field_margin()).hint_text(hint).desired_width(320.0));
                 if widgets::secondary(ui, &p, "Salvar chave", !self.ai_key.trim().is_empty()) {
                     match s.set_key(&self.ai_key) {
@@ -776,7 +808,9 @@ impl ConverApp {
                     });
                 });
             }
-            widgets::hint(ui, &p, "Para uma IA no próprio PC, use \"Compatível com OpenAI\" com o endereço do Ollama (http://localhost:11434/v1) ou do LM Studio: não precisa de chave.");
+            if !cfg!(target_os = "android") {
+                widgets::hint(ui, &p, "Para uma IA no próprio PC, use \"Compatível com OpenAI\" com o endereço do Ollama (http://localhost:11434/v1) ou do LM Studio: não precisa de chave.");
+            }
         });
     }
 
@@ -793,12 +827,23 @@ impl ConverApp {
                     ui.separator();
                 }
                 let installed = pack.installed();
-                ui.horizontal(|ui| {
+                // numa tela estreita, estado e botões vão numa linha embaixo da descrição (ao lado, passavam por cima dela)
+                let narrow = ui.available_width() < 520.0;
+                let title = |ui: &mut Ui, w: f32| {
                     widgets::vt(ui, |ui| {
+                        ui.set_max_width(w.max(120.0));
                         ui.spacing_mut().item_spacing.y = 0.0;
-                        ui.label(RichText::new(crate::i18n::tr(pack.title())).family(bold()).color(p.text));
-                        ui.label(RichText::new(crate::i18n::tr(pack.used_by())).size(12.5).color(p.muted));
+                        ui.add(egui::Label::new(RichText::new(crate::i18n::tr(pack.title())).family(bold()).color(p.text)).wrap());
+                        ui.add(egui::Label::new(RichText::new(crate::i18n::tr(pack.used_by())).size(12.5).color(p.muted)).wrap());
                     });
+                };
+                if narrow {
+                    title(ui, ui.available_width());
+                }
+                ui.horizontal(|ui| {
+                    if !narrow {
+                        title(ui, ui.available_width() - 260.0);
+                    }
                     ui.with_layout(widgets::back(Align::Center), |ui| {
                         if self.confirm_remove == Some(pack) {
                             if widgets::secondary(ui, &p, "Cancelar", true) {
@@ -835,7 +880,8 @@ impl ConverApp {
             let used: u64 = models::Pack::ALL.iter().map(|k| k.disk()).sum();
             ui.horizontal(|ui| {
                 ui.label(RichText::new(crate::i18n::tr(format!("Espaço usado: {}", models_size(used)))).color(p.muted));
-                if widgets::secondary(ui, &p, "Abrir pasta", true) {
+                // no Android a pasta é interna do app: nenhum outro app a abre
+                if !cfg!(target_os = "android") && widgets::secondary(ui, &p, "Abrir pasta", true) {
                     let dir = tools::app_dir().join("modelos");
                     let _ = std::fs::create_dir_all(&dir);
                     tools::open_folder(&dir);
@@ -886,9 +932,18 @@ impl ConverApp {
 
     /// Ctrl+V fora de um campo de texto: cola arquivos copiados ou um print na tela atual, como se fossem soltos nela.
     fn handle_paste(&mut self, ctx: &egui::Context) {
-        let held = ctx.input(|i| i.focused && i.modifiers.command) && paste::v_key_down();
-        let pressed = held && !self.paste_held;
-        self.paste_held = held;
+        #[cfg(windows)]
+        let pressed = {
+            let held = ctx.input(|i| i.focused && i.modifiers.command) && paste::v_key_down();
+            let pressed = held && !self.paste_held;
+            self.paste_held = held;
+            pressed
+        };
+        // Linux: o egui-winit engole o Ctrl+V apertado (vira texto colado, ou nada), mas o soltar da tecla V chega
+        #[cfg(not(windows))]
+        let pressed = ctx.input(|i| {
+            i.focused && i.events.iter().any(|e| matches!(e, egui::Event::Key { key: egui::Key::V, pressed: false, modifiers, .. } if modifiers.command))
+        });
         // no editor, Ctrl+0, Ctrl+= e Ctrl+- são o zoom da imagem, não o da interface
         ctx.options_mut(|o| o.zoom_with_keyboard = !matches!(self.page, Page::Photo | Page::Video));
         if pressed && !ctx.wants_keyboard_input() {
@@ -1145,6 +1200,8 @@ impl ConverApp {
     fn settings_ui(&mut self, ui: &mut Ui) {
         let p = self.pal;
         widgets::header(ui, &p, "Configurações", "Personalize o Conver.");
+        // no celular ficam de fora o que não existe lá: interface clássica, avisos do sistema, MCP e menu do Windows
+        let android = cfg!(target_os = "android");
 
         card(ui, &p, |ui| {
             ui.label(RichText::new(crate::i18n::tr("Idioma")).family(bold()).size(15.0).color(p.text));
@@ -1162,7 +1219,7 @@ impl ConverApp {
                 }
             };
             let mut chosen = current.code;
-            egui::ComboBox::from_id_salt("lang").selected_text(label(current)).width(300.0).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("lang").wrap_mode(egui::TextWrapMode::Truncate).selected_text(label(current)).width(300.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                 for l in i18n::LANGS.iter() {
                     ui.selectable_value(&mut chosen, l.code, label(l));
                 }
@@ -1183,10 +1240,18 @@ impl ConverApp {
             if self.v2.is_some() {
                 // 2.0: igual ao Windows, clara, escura e temas de cores próprias
                 let mut chosen = None;
+                // dois por linha no celular, do tamanho que couber
+                let size = if widgets::compact() {
+                    let w = ((ui.available_width() - 10.0) / 2.0).floor();
+                    vec2(w, (w * 0.62).round())
+                } else {
+                    vec2(190.0, 130.0)
+                };
                 ui.horizontal_wrapped(|ui| {
                     ui.spacing_mut().item_spacing = vec2(10.0, 10.0);
                     for (id, name) in ui2::THEMES {
-                        if theme_card(ui, &p, ui2::theme_palette(id), name, self.cfg.theme == id) {
+                        let name = if id == "system" && !cfg!(windows) { "Igual ao sistema" } else { name };
+                        if theme_card(ui, &p, ui2::theme_palette(id), name, size, self.cfg.theme == id) {
                             chosen = Some(id);
                         }
                     }
@@ -1198,7 +1263,7 @@ impl ConverApp {
                 let mut dark = self.cfg.dark;
                 ui.horizontal(|ui| {
                     for (value, name) in [(false, "Clara"), (true, "Escura")] {
-                        if theme_card(ui, &p, Palette::new(value), name, dark == value) {
+                        if theme_card(ui, &p, Palette::new(value), name, vec2(190.0, 130.0), dark == value) {
                             dark = value;
                         }
                         ui.add_space(8.0);
@@ -1208,13 +1273,16 @@ impl ConverApp {
                     self.set_theme(ui.ctx(), false, dark);
                 }
             }
-            ui.add_space(10.0);
-            ui.label(RichText::new(crate::i18n::tr("Interface")).family(bold()).size(14.0).color(p.text));
-            let mut new = self.v2.is_some();
-            if crate::widgets::segmented(ui, &p, &mut new, &[(true, "Nova (Windows 11)"), (false, "Clássica")]) {
-                self.set_interface(ui.ctx(), new);
+            // a clássica não foi feita para o toque
+            if !android {
+                ui.add_space(10.0);
+                ui.label(RichText::new(crate::i18n::tr("Interface")).family(bold()).size(14.0).color(p.text));
+                let mut new = self.v2.is_some();
+                if crate::widgets::segmented(ui, &p, &mut new, &[(true, "Nova (Windows 11)"), (false, "Clássica")]) {
+                    self.set_interface(ui.ctx(), new);
+                }
+                crate::widgets::hint(ui, &p, "A nova começa pelo arquivo: solte ou cole e veja só as ferramentas que servem. Ctrl+K busca qualquer ferramenta, e a Fila mostra todas as tarefas.");
             }
-            crate::widgets::hint(ui, &p, "A nova começa pelo arquivo: solte ou cole e veja só as ferramentas que servem. Ctrl+K busca qualquer ferramenta, e a Fila mostra todas as tarefas.");
         });
         ui.add_space(4.0);
 
@@ -1222,6 +1290,7 @@ impl ConverApp {
         ui.add_space(4.0);
 
         let p = self.pal;
+        if !android {
         card(ui, &p, |ui| {
             ui.label(RichText::new(crate::i18n::tr("Avisos")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
@@ -1245,10 +1314,13 @@ impl ConverApp {
                     notify::toast("Conver", "Assim vai aparecer o aviso quando uma tarefa terminar.");
                     notify::finished("teste", true);
                 }
-                widgets::hint(ui, &p, "a notificação aparece com o nome \"Windows PowerShell\"; é o jeito do Windows para apps sem instalador.");
+                if cfg!(windows) {
+                    widgets::hint(ui, &p, "a notificação aparece com o nome \"Windows PowerShell\"; é o jeito do Windows para apps sem instalador.");
+                }
             });
         });
         ui.add_space(4.0);
+        }
 
         card(ui, &p, |ui| {
             ui.label(RichText::new(crate::i18n::tr("Downloads")).family(bold()).size(15.0).color(p.text));
@@ -1257,11 +1329,12 @@ impl ConverApp {
                 let dir = self.cfg.download_dir().display().to_string();
                 ui.add(egui::TextEdit::singleline(&mut dir.as_str()).margin(widgets::field_margin()).desired_width((ui.available_width() - 110.0).clamp(160.0, 460.0)));
                 if widgets::secondary(ui, &p, "Alterar…", true) {
-                    if let Some(d) = rfd::FileDialog::new().set_title(crate::i18n::tr("Pasta padrão dos downloads")).pick_folder() {
-                        self.cfg.download_dir = Some(d.clone());
-                        self.cfg.save();
-                        self.download.out.path = Some(d);
-                    }
+                    crate::picker::Dialog::new("downloads_pasta").title("Pasta padrão dos downloads").pick_folder();
+                }
+                if let Some(d) = crate::picker::got_one("downloads_pasta") {
+                    self.cfg.download_dir = Some(d.clone());
+                    self.cfg.save();
+                    self.download.out.path = Some(d);
                 }
             });
         });
@@ -1275,11 +1348,13 @@ impl ConverApp {
             let (ff, yt) = match &*about {
                 Some(a) => (
                     match &a.ffmpeg {
+                        Some(_) if android => "incluído".into(),
                         Some(f) if f.starts_with(tools::exe_dir()) => "incluído (bin\\ffmpeg.exe)".into(),
                         Some(f) => f.display().to_string(),
                         None => "não encontrado".into(),
                     },
-                    a.ytdlp.clone().unwrap_or_else(|| "não encontrado".into()),
+                    // no celular ele vem no primeiro download (com o Python que o roda)
+                    a.ytdlp.clone().unwrap_or_else(|| if android { "baixado no primeiro download" } else { "não encontrado" }.into()),
                 ),
                 None => ("verificando…".into(), "verificando…".into()),
             };
@@ -1295,11 +1370,12 @@ impl ConverApp {
         self.ai_card(ui);
         ui.add_space(4.0);
 
+        if !android {
         card(ui, &p, |ui| {
             ui.label(RichText::new(crate::i18n::tr("Automação (agentes de IA e linha de comando)")).family(bold()).size(15.0).color(p.text));
             ui.add_space(4.0);
             widgets::hint(ui, &p, "Agentes de IA (Claude, Cursor, VS Code…) podem usar todas as ferramentas do Conver pelo MCP. Cole a configuração abaixo no arquivo de MCP do seu agente.");
-            let cli = tools::exe_dir().join("conver-cli.exe");
+            let cli = tools::exe_dir().join(tools::exe("conver-cli"));
             row(ui, &p, "Programa:", |ui| ui.add(egui::Label::new(RichText::new(cli.display().to_string()).color(p.text)).truncate()));
             let snippet = serde_json::to_string_pretty(&serde_json::json!({ "mcpServers": { "conver": { "command": cli.display().to_string(), "args": ["mcp"] } } })).unwrap_or_default();
             ui.add(egui::TextEdit::multiline(&mut snippet.as_str()).code_editor().desired_rows(6).desired_width(f32::INFINITY));
@@ -1329,13 +1405,14 @@ impl ConverApp {
                 match r {
                     Ok(()) => self.menu_on = on,
                     Err(e) => {
-                        rfd::MessageDialog::new().set_title(crate::i18n::tr("Conver")).set_description(crate::i18n::tr(format!("Não foi possível alterar o menu: {e}"))).show();
+                        crate::picker::alert(format!("Não foi possível alterar o menu: {e}"));
                     }
                 }
             }
             widgets::hint(ui, &p, "No Windows 11, a opção fica em \"Mostrar mais opções\". Se você mover a pasta do Conver, desmarque e marque de novo.");
         });
         ui.add_space(4.0);
+        }
 
         card(ui, &p, |ui| {
             ui.label(RichText::new(crate::i18n::tr("Atualizações")).family(bold()).size(15.0).color(p.text));
@@ -1346,7 +1423,8 @@ impl ConverApp {
                 self.cfg.check_updates = check;
                 self.cfg.save();
             }
-            ui.horizontal(|ui| {
+            // quebra linha no celular (a frase da versão não cabe ao lado do botão)
+            ui.horizontal_wrapped(|ui| {
                 let state = self.update.lock().unwrap();
                 let checking = matches!(*state, UpdateState::Checking);
                 let (text, color) = match &*state {
@@ -1370,10 +1448,14 @@ impl ConverApp {
                     self.update_controls(ui, &rel);
                 }
             });
-            let how = match updater::mode() {
+            let how = if android {
+                "\"Baixar\" abre a página da versão nova: baixe o APK e instale por cima deste. As configurações e os modelos baixados ficam."
+            } else {
+                match updater::mode() {
                 updater::Mode::Instalado => "\"Atualizar agora\" baixa o instalador novo, confere a assinatura e instala sem perguntas: o Conver fecha e abre de novo sozinho, com as mesmas configurações.",
                 updater::Mode::Portatil => "\"Atualizar agora\" baixa a versão portátil nova, confere a assinatura e troca os arquivos desta pasta (a pasta dados é mantida): o Conver fecha e abre de novo sozinho.",
                 updater::Mode::Manual => "Esta cópia não foi instalada pelo instalador nem é a versão portátil: baixe a versão nova pelo site.",
+                }
             };
             widgets::hint(ui, &p, how);
             ui.add_space(8.0);
@@ -1447,7 +1529,7 @@ impl ConverApp {
         match updater::apply(&prep) {
             Ok(()) => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             Err(e) => {
-                rfd::MessageDialog::new().set_title(crate::i18n::tr("Conver")).set_description(crate::i18n::tr(e)).show();
+                crate::picker::alert(e);
             }
         }
     }
@@ -1486,7 +1568,7 @@ impl ConverApp {
             ui.add(egui::ProgressBar::new(progress).desired_width(160.0).show_percentage());
         } else if updater::mode() == updater::Mode::Manual {
             if widgets::primary(ui, &p, "Baixar", true) {
-                let _ = tools::spawn_free(std::process::Command::new("explorer").arg(&rel.url));
+                tools::open_url(&rel.url);
             }
         } else if widgets::primary(ui, &p, "Atualizar agora", true) {
             self.start_update(ui.ctx(), rel.clone());
@@ -1501,6 +1583,9 @@ impl ConverApp {
 
     fn update_banner(&mut self, ui: &mut Ui) {
         let p = self.pal;
+        if self.optimize.reverted_banner(ui, &p) {
+            self.page = Page::Optimize;
+        }
         self.poll_update(ui.ctx());
         let rel = match &*self.update.lock().unwrap() {
             UpdateState::Available(r) if !self.update_dismissed || self.update_job.state().running => r.clone(),
@@ -1582,6 +1667,7 @@ fn page_id(page: Page) -> &'static str {
         Page::Info => "info",
         Page::Rename => "rename",
         Page::Qr => "qr",
+        Page::Optimize => "optimize",
         Page::Transcribe => "transcribe",
         Page::Separate => "separate",
         Page::Screen => "screen",
@@ -1648,12 +1734,28 @@ fn nav_item_resp(ui: &mut Ui, p: &Palette, label: &str, selected: bool) -> egui:
 }
 
 /// Cartão com uma miniatura do tema.
-fn theme_card(ui: &mut Ui, current: &Palette, t: Palette, name: &str, selected: bool) -> bool {
-    let (rect, resp) = ui.allocate_exact_size(vec2(190.0, 130.0), Sense::click());
+fn theme_card(ui: &mut Ui, current: &Palette, t: Palette, name: &str, size: egui::Vec2, selected: bool) -> bool {
+    let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
     let painter = ui.painter();
     painter.rect_filled(rect, 12, t.bg);
     // a miniatura acompanha o layout: menu à direita em árabe, urdu e persa
     let m = |r: egui::Rect| widgets::mirror(r, rect);
+    if widgets::compact() {
+        // no celular, a miniatura é a de uma tela de celular: título, um cartão e a navegação embaixo
+        let screen = egui::Rect::from_min_max(rect.min + vec2(8.0, 8.0), egui::pos2(rect.right() - 8.0, rect.bottom() - 30.0));
+        let w = screen.width();
+        painter.rect_filled(m(egui::Rect::from_min_size(screen.min + vec2(2.0, 2.0), vec2(w * 0.4, 6.0))), 3, t.text);
+        let body = egui::Rect::from_min_max(screen.min + vec2(0.0, 13.0), egui::pos2(screen.right(), screen.bottom() - 13.0));
+        painter.rect_filled(m(body), 5, t.card);
+        painter.rect_filled(m(egui::Rect::from_min_size(body.min + vec2(6.0, 6.0), vec2(w * 0.55, 5.0))), 2, t.muted);
+        painter.rect_filled(m(egui::Rect::from_min_size(egui::pos2(body.right() - 6.0 - w * 0.3, body.bottom() - 13.0), vec2(w * 0.3, 8.0))), 3, t.accent);
+        let nav = egui::Rect::from_min_max(egui::pos2(screen.left(), screen.bottom() - 9.0), screen.max);
+        painter.rect_filled(nav, 3, t.sidebar);
+        for i in 0..5 {
+            let c = egui::pos2(nav.left() + w * (i as f32 + 0.5) / 5.0, nav.center().y);
+            painter.circle_filled(c, 2.2, if i == 0 { t.accent } else { t.muted });
+        }
+    } else {
     let side = egui::Rect::from_min_size(rect.min + vec2(8.0, 8.0), vec2(46.0, rect.height() - 40.0));
     painter.rect_filled(m(side), 6, t.sidebar);
     painter.rect_filled(m(egui::Rect::from_min_size(side.min + vec2(6.0, 10.0), vec2(34.0, 8.0))), 3, t.accent);
@@ -1665,13 +1767,14 @@ fn theme_card(ui: &mut Ui, current: &Palette, t: Palette, name: &str, selected: 
     painter.rect_filled(m(egui::Rect::from_min_size(main.min + vec2(8.0, 10.0), vec2(70.0, 8.0))), 3, t.text);
     painter.rect_filled(m(egui::Rect::from_min_size(main.min + vec2(8.0, 26.0), vec2(100.0, 6.0))), 3, t.muted);
     painter.rect_filled(m(egui::Rect::from_min_size(main.right_bottom() - vec2(50.0, 20.0), vec2(42.0, 12.0))), 4, t.accent);
-    painter.text(
-        if widgets::rtl() { egui::pos2(rect.right() - 12.0, rect.bottom() - 16.0) } else { egui::pos2(rect.left() + 12.0, rect.bottom() - 16.0) },
-        if widgets::rtl() { Align2::RIGHT_CENTER } else { Align2::LEFT_CENTER },
-        crate::i18n::tr(name),
-        FontId::new(14.0, bold()),
-        t.text,
-    );
+    }
+    // o nome corta antes do ✔ do escolhido
+    let mut job = egui::text::LayoutJob::simple_singleline(crate::i18n::tr(name), FontId::new(14.0, bold()), t.text);
+    job.wrap = egui::text::TextWrapping { max_width: rect.width() - 24.0 - if selected { 26.0 } else { 0.0 }, max_rows: 1, break_anywhere: true, overflow_character: Some('…') };
+    let galley = ui.fonts(|f| f.layout_job(job));
+    let y = rect.bottom() - 16.0 - galley.size().y / 2.0;
+    let x = if widgets::rtl() { rect.right() - 12.0 - galley.size().x } else { rect.left() + 12.0 };
+    painter.galley(egui::pos2(x, y), galley, t.text);
     let stroke = if selected {
         Stroke::new(2.5f32, current.accent)
     } else if resp.hovered() {
@@ -1691,6 +1794,11 @@ fn theme_card(ui: &mut Ui, current: &Palette, t: Palette, name: &str, selected: 
 impl eframe::App for ConverApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         crate::ico::set_frame(ctx, self.pal.text);
+        // "Igual ao sistema" no celular: acompanha a troca de tema do aparelho com o app aberto
+        if cfg!(target_os = "android") && self.v2.is_some() && self.cfg.theme == "system" && ui2::system_dark() != self.pal.dark {
+            self.pal = ui2::theme_palette("system");
+            theme::apply(ctx, &self.pal);
+        }
         // fechar com exportação rodando ou editor sem salvar: pergunta antes
         if ctx.input(|i| i.viewport().close_requested()) && !self.closing_ok && !captura::active() {
             if let Some(why) = self.close_warning() {
@@ -1704,6 +1812,18 @@ impl eframe::App for ConverApp {
         self.captura_frame(ctx);
         self.handle_drop(ctx);
         self.handle_paste(ctx);
+        // Android: o que outro app compartilhou com o Conver (link → Download; arquivos → como se fossem soltos)
+        #[cfg(target_os = "android")]
+        {
+            let files: Vec<PathBuf> = std::mem::take(&mut *android::SHARED_FILES.lock().unwrap());
+            self.inbox.lock().unwrap().extend(files);
+            let texts: Vec<String> = std::mem::take(&mut *android::SHARED_TEXT.lock().unwrap());
+            let links: Vec<String> = texts.iter().flat_map(|t| t.split_whitespace()).filter(|w| w.starts_with("http://") || w.starts_with("https://")).map(String::from).collect();
+            if !links.is_empty() {
+                self.download.add_links(&links);
+                self.page = Page::Download;
+            }
+        }
         // arquivos enviados por outra instância (menu do botão direito com o Conver já aberto)
         let received: Vec<PathBuf> = std::mem::take(&mut *self.inbox.lock().unwrap());
         if !received.is_empty() {
@@ -1712,14 +1832,37 @@ impl eframe::App for ConverApp {
             self.add_paths(received.into_iter().filter(|p| !p.as_os_str().is_empty()).collect());
         }
         ctx.request_repaint_after(std::time::Duration::from_millis(500));
+        let pal = self.pal;
+        self.optimize.viewports(ctx, &pal);
         notify::set_focused(ctx.input(|i| i.viewport().focused.unwrap_or(true)));
         let p = self.pal;
 
+        // celular em pé (menos de 600 dp): navegação embaixo, uma coluna e a Fila em tela cheia; o tablet fica como o PC
+        let compact = self.v2.is_some() && ctx.screen_rect().width() < widgets::COMPACT_WIDTH;
+        widgets::set_compact(compact);
+        // Android: faixas vazias no lugar da barra de status e da barra de gestos (ou do teclado, que empurra a tela)
+        #[cfg(target_os = "android")]
+        {
+            let (top, bottom) = android::insets(ctx.input(|i| i.time));
+            let ppp = ctx.pixels_per_point();
+            let screen = ctx.screen_rect();
+            widgets::set_safe(Some(egui::Rect::from_min_max(screen.min + egui::vec2(0.0, top / ppp), screen.max - egui::vec2(0.0, bottom / ppp))));
+            // ícones da barra de status escuros no tema claro
+            android::dark_bar_icons(!p.dark);
+            let fill = if compact || self.welcome.is_some() { p.bg } else { p.sidebar };
+            if top > 0.0 {
+                egui::TopBottomPanel::top("barra_status").exact_height(top / ppp).show_separator_line(false).frame(Frame::NONE.fill(fill)).show(ctx, |_| {});
+            }
+            if bottom > 0.0 {
+                let fill = if compact && self.welcome.is_none() { p.sidebar } else { fill };
+                egui::TopBottomPanel::bottom("barra_gestos").exact_height(bottom / ppp).show_separator_line(false).frame(Frame::NONE.fill(fill)).show(ctx, |_| {});
+            }
+        }
         if let Some(w) = self.welcome.as_mut() {
             widgets::set_crumb(None);
             let mut done = None;
             egui::CentralPanel::default()
-                .frame(Frame::default().fill(p.bg).inner_margin(Margin::symmetric(26, 20)))
+                .frame(Frame::default().fill(p.bg).inner_margin(if compact { Margin::symmetric(14, 12) } else { Margin::symmetric(26, 20) }))
                 .show(ctx, |ui| {
                     egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                         if let welcome::Outcome::Done(packs) = w.ui(ui, &p, &self.downloads) {
@@ -1750,7 +1893,22 @@ impl eframe::App for ConverApp {
             self.toggle_favorite(self.page);
         }
         widgets::set_star((self.v2.is_some() && ui2::can_pin(self.page)).then(|| self.is_favorite(self.page)));
-        if self.v2.is_some() {
+        // Voltar do Android (chega como Esc): fecha o que está por cima ou volta ao Início; no Início, sai
+        if self.v2.is_some() && widgets::touch() && ctx.input(|i| i.key_pressed(egui::Key::Escape)) && !self.go_back() && cfg!(target_os = "android") {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
+        if compact {
+            // com o teclado da tela aberto, a navegação some (sobra lugar para o campo e o que ele muda)
+            if !(widgets::touch() && ctx.wants_keyboard_input()) {
+                egui::TopBottomPanel::bottom("nav_baixo")
+                    .resizable(false)
+                    .show_separator_line(false)
+                    .frame(Frame::default().fill(p.sidebar).inner_margin(Margin { left: 0, right: 0, top: 4, bottom: 8 }))
+                    .show(ctx, |ui| self.bottom_nav(ui));
+            }
+            self.palette_ui(ctx);
+            self.more_sheet(ctx);
+        } else if self.v2.is_some() {
             egui::SidePanel::new(side, "nav2")
                 .exact_width(76.0)
                 .resizable(false)
@@ -1778,8 +1936,12 @@ impl eframe::App for ConverApp {
         }
 
         egui::CentralPanel::default()
-            .frame(Frame::default().fill(p.bg).inner_margin(Margin::symmetric(26, 20)))
+            .frame(Frame::default().fill(p.bg).inner_margin(if compact { Margin::symmetric(14, 12) } else { Margin::symmetric(26, 20) }))
             .show(ctx, |ui| ui.with_layout(widgets::down(), |ui| {
+                if compact && self.v2.as_ref().is_some_and(|v| v.queue_open) {
+                    self.queue_ui(ui);
+                    return;
+                }
                 if self.page == Page::Photo {
                     self.update_banner(ui);
                     self.photo.ui(ui, &p);
@@ -1877,6 +2039,7 @@ impl eframe::App for ConverApp {
                         Page::Watch => self.watch.ui(ui, &p),
                         Page::Rename => self.rename.ui(ui, &p),
                         Page::Qr => self.qr.ui(ui, &p),
+                        Page::Optimize => self.optimize.ui(ui, &p),
                         Page::History => self.history.ui(ui, &p),
                         Page::Recorder => self.recorder.ui(ui, &p),
                         Page::Ocr => self.ocr.ui(ui, &p, &self.thumbs),
@@ -1917,6 +2080,10 @@ impl eframe::App for ConverApp {
                 });
             }));
 
+        // navegador de arquivos do Conver (toque), por cima de tudo
+        picker::ui(ctx, &self.pal);
+        #[cfg(target_os = "android")]
+        android::keyboard(ctx.wants_keyboard_input());
         if ctx.input(|i| !i.raw.hovered_files.is_empty()) {
             widgets::paint_drop_overlay(ctx, &self.pal);
         }
@@ -1934,6 +2101,37 @@ fn ask_yes_no(text: &str) -> bool {
         == rfd::MessageDialogResult::Yes
 }
 
+/// Entrada no Android: o sistema carrega o Conver como biblioteca (`libconver.so`) e chama esta função.
+#[cfg(target_os = "android")]
+#[unsafe(no_mangle)]
+fn android_main(app: winit::platform::android::activity::AndroidApp) {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    // o Conver já está aberto e alguém compartilhou com ele: esta segunda Activity só entrega e fecha
+    static RUNNING: AtomicBool = AtomicBool::new(false);
+    if RUNNING.swap(true, Ordering::SeqCst) {
+        android::hand_over(&app);
+        return;
+    }
+    android::init(&app);
+    android::remember_task();
+    android::take_intent(&app);
+    // dados e temporários ficam na pasta interna do app
+    if let Some(dir) = app.internal_data_path() {
+        // SAFETY: ainda não há outras threads
+        unsafe {
+            std::env::set_var("HOME", &dir);
+            std::env::set_var("XDG_DATA_HOME", &dir);
+            std::env::set_var("TMPDIR", dir.join("tmp"));
+        }
+        let _ = std::fs::create_dir_all(dir.join("tmp"));
+    }
+    let inbox: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
+    let options = eframe::NativeOptions { android_app: Some(app), ..Default::default() };
+    let _ = eframe::run_native("Conver", options, Box::new(move |cc| Ok(Box::new(ConverApp::new(cc, inbox)))));
+    RUNNING.store(false, Ordering::SeqCst);
+}
+
+#[allow(dead_code)]
 fn main() -> eframe::Result {
     let args: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
     // linha de comando e MCP (chamados pelo conver-cli.exe, que repassa o terminal)
@@ -1951,6 +2149,11 @@ fn main() -> eframe::Result {
     if args.first().and_then(|a| a.to_str()) == Some("--aplicar-atualizacao") {
         let rest: Vec<String> = args[1..].iter().map(|a| a.to_string_lossy().into_owned()).collect();
         std::process::exit(updater::run_apply(&rest));
+    }
+    // ajudante da aba Otimizar, já como administrador (o Windows perguntou ao abrir)
+    if args.first().and_then(|a| a.to_str()) == Some("--otimizar-admin") {
+        let rest: Vec<String> = args[1..].iter().map(|a| a.to_string_lossy().into_owned()).collect();
+        std::process::exit(winsys::admin_main(&rest));
     }
     // usados pelo instalador
     match args.first().and_then(|a| a.to_str()) {
@@ -1975,7 +2178,7 @@ fn main() -> eframe::Result {
         viewport: egui::ViewportBuilder::default()
             .with_title("Conver")
             .with_inner_size(captura::janela().unwrap_or([1140.0, 740.0]))
-            .with_min_inner_size([920.0, 600.0])
+            .with_min_inner_size(if captura::active() { [320.0, 480.0] } else { [920.0, 600.0] })
             .with_drag_and_drop(true)
             .with_icon(Arc::new(icon)),
         ..Default::default()

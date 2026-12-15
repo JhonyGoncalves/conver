@@ -244,8 +244,9 @@ fn grab(r: &StillReq, fast: bool) -> Option<Frame> {
     Some(Frame { w: r.w, h: r.h, rgba })
 }
 
-// ------------------------------------------------------------------ som (waveOut)
+// ------------------------------------------------------------------ som (waveOut no Windows, cpal no Linux)
 
+#[cfg(windows)]
 mod wave {
     use windows::Win32::Media::Audio::*;
     use windows::Win32::Media::{MMTIME, TIME_SAMPLES};
@@ -327,6 +328,75 @@ mod wave {
                 }
                 waveOutClose(self.h);
             }
+        }
+    }
+}
+
+/// Linux: a mesma interface sobre o cpal (ALSA, PulseAudio ou PipeWire). A posição é o que a placa já pediu.
+#[cfg(not(windows))]
+mod wave {
+    use std::collections::VecDeque;
+    use std::sync::atomic::{AtomicU64, Ordering};
+    use std::sync::{Arc, Mutex};
+
+    use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+
+    pub const RATE: u32 = 48000;
+    pub const BLOCK: usize = 4800 * 4; // 100 ms, 16 bits estéreo
+    /// Até 8 blocos na fila, como os buffers do waveOut.
+    const QUEUE: usize = BLOCK / 2 * 8;
+
+    pub struct Out {
+        queue: Arc<Mutex<VecDeque<i16>>>,
+        played: Arc<AtomicU64>,
+        _stream: cpal::Stream,
+    }
+
+    impl Out {
+        pub fn open() -> Option<Out> {
+            let device = cpal::default_host().default_output_device()?;
+            let config = cpal::StreamConfig { channels: 2, sample_rate: cpal::SampleRate(RATE), buffer_size: cpal::BufferSize::Default };
+            let queue: Arc<Mutex<VecDeque<i16>>> = Arc::new(Mutex::new(VecDeque::with_capacity(QUEUE)));
+            let played = Arc::new(AtomicU64::new(0));
+            let (q, pl) = (queue.clone(), played.clone());
+            let stream = device
+                .build_output_stream(
+                    &config,
+                    move |data: &mut [i16], _| {
+                        let mut q = q.lock().unwrap_or_else(|e| e.into_inner());
+                        let n = data.len().min(q.len());
+                        for (d, s) in data.iter_mut().zip(q.drain(..n)) {
+                            *d = s;
+                        }
+                        data[n..].fill(0);
+                        pl.fetch_add((n / 2) as u64, Ordering::Relaxed);
+                    },
+                    |_| {},
+                    None,
+                )
+                .ok()?;
+            stream.play().ok()?;
+            Some(Out { queue, played, _stream: stream })
+        }
+
+        /// Há lugar para mais um bloco?
+        pub fn free(&mut self) -> Option<usize> {
+            (self.queue.lock().ok()?.len() + BLOCK / 2 <= QUEUE).then_some(0)
+        }
+
+        pub fn write(&mut self, _i: usize, data: &[u8]) {
+            if let Ok(mut q) = self.queue.lock() {
+                q.extend(data.chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])));
+            }
+        }
+
+        /// Amostras já tocadas.
+        pub fn position(&self) -> u64 {
+            self.played.load(Ordering::Relaxed)
+        }
+
+        pub fn busy(&self) -> bool {
+            self.queue.lock().is_ok_and(|q| !q.is_empty())
         }
     }
 }

@@ -323,10 +323,10 @@ fn convert_args(fmt: VFmt, q: VQuality) -> (&'static str, Vec<String>) {
     match fmt {
         VFmt::Mp4 | VFmt::Mov => (
             if fmt == VFmt::Mp4 { "mp4" } else { "mov" },
-            s(&["-c:v", "libx264", "-preset", "medium", "-crf", &crf, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a",
+            s(&["-c:v", "libx264", "-preset", "veryfast", "-crf", &crf, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a",
                 "192k", "-movflags", "+faststart"]),
         ),
-        VFmt::Mkv => ("mkv", s(&["-c:v", "libx264", "-preset", "medium", "-crf", &crf, "-c:a", "aac", "-b:a", "192k"])),
+        VFmt::Mkv => ("mkv", s(&["-c:v", "libx264", "-preset", "veryfast", "-crf", &crf, "-c:a", "aac", "-b:a", "192k"])),
         VFmt::Webm => (
             "webm",
             s(&["-c:v", "libvpx-vp9", "-crf", &(q.crf() + 10).to_string(), "-b:v", "0", "-row-mt", "1", "-deadline",
@@ -391,9 +391,11 @@ pub fn compress(
     if let Some(l) = opts.res.lines() {
         common.extend(["-vf".to_string(), scale_filter(l)]);
     }
+    // veryfast: num 1080p60 levou metade do tempo do medium e o arquivo não ficou maior (a placa de vídeo não ganhou
+    // dele: o AMF fez arquivo 2,4× maior no mesmo tempo). Vale para todas as ferramentas que recodificam.
     let codec = match opts.codec {
-        Codec::H264 => s(&["-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p"]),
-        Codec::H265 => s(&["-c:v", "libx265", "-preset", "medium", "-pix_fmt", "yuv420p", "-tag:v", "hvc1"]),
+        Codec::H264 => s(&["-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p"]),
+        Codec::H265 => s(&["-c:v", "libx265", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-tag:v", "hvc1"]),
     };
     common.extend(codec);
     let audio = s(&["-c:a", "aac", "-b:a", &format!("{}k", opts.audio_kbps), "-movflags", "+faststart"]);

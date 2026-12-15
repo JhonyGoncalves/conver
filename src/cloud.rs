@@ -20,8 +20,14 @@ pub fn folder(service: &str) -> Option<PathBuf> {
             .iter()
             .find_map(|v| std::env::var_os(v).map(PathBuf::from).and_then(dir))
             .or_else(|| {
-                let key = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER).open_subkey(r"Software\Microsoft\OneDrive").ok()?;
-                dir(PathBuf::from(key.get_value::<String, _>("UserFolder").ok()?))
+                #[cfg(windows)]
+                {
+                    let key = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER).open_subkey(r"Software\Microsoft\OneDrive").ok()?;
+                    dir(PathBuf::from(key.get_value::<String, _>("UserFolder").ok()?))
+                }
+                // Linux: o cliente do OneDrive (abraunegg) usa ~/OneDrive
+                #[cfg(not(windows))]
+                tools::home().map(|h| h.join("OneDrive")).and_then(dir)
             }),
         "dropbox" => {
             // o Dropbox escreve a pasta em info.json
@@ -40,7 +46,7 @@ pub fn folder(service: &str) -> Option<PathBuf> {
             ('D'..='Z')
                 .flat_map(|l| names.iter().map(move |n| PathBuf::from(format!("{l}:\\{n}"))))
                 .find(|p| p.is_dir())
-                .or_else(|| std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Google Drive")).and_then(dir))
+                .or_else(|| crate::tools::home().map(|h| h.join("Google Drive")).and_then(dir))
         }
         _ => None,
     }

@@ -18,6 +18,7 @@ pub const ICONS: &[(&str, &str)] = &[
     // --- navegação e app
     ("inicio", "M3.5 10.5 12 3.5l8.5 7V20a.5.5 0 0 1-.5.5h-5.5v-6h-5v6H4a.5.5 0 0 1-.5-.5z"),
     ("buscar", "c 10.5 10.5 6.5|M15.5 15.5 20.5 20.5"),
+    ("reticencias", "D 5.5 12 1.6|D 12 12 1.6|D 18.5 12 1.6"),
     ("apps", "r 4 4 6.5 6.5 1.5|r 13.5 4 6.5 6.5 1.5|r 4 13.5 6.5 6.5 1.5|r 13.5 13.5 6.5 6.5 1.5"),
     ("fila", "M4 6.5h16M4 12h16M4 17.5h9|M16.5 15v5l4-2.5z"),
     ("historico", "M3.5 12a8.5 8.5 0 1 0 2.5-6|M3.5 4v4.5H8|M12 7.5V12l3 2"),
@@ -158,6 +159,7 @@ pub const ICONS: &[(&str, &str)] = &[
     ("conta_gotas", "M13 6l5 5-8.5 8.5H5.5v-4z|M15.5 3.5a2.1 2.1 0 0 1 3 0l2 2a2.1 2.1 0 0 1 0 3L18 11l-5-5z"),
     ("adicionar_imagem", "r 3.5 5.5 14 13 2|M3.5 15l3.5-3 3 2.5 2-1.5 5.5 4.5|M19.5 3v6M16.5 6h6"),
     ("gravador", "r 9 3 6 11 3|M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21|D 19.5 4.5 1.6"),
+    ("otimizar", "M4.2 18A9 9 0 1 1 19.8 18|M12 14.5l4.5-5|D 12 14.5 1.6|M12 6V7.5M6 12.5h1.5M16.5 12.5H18"),
 ];
 
 /// O ícone de cada glifo da fonte do Windows que o app usava (para os lugares que ainda guardam o glifo).

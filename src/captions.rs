@@ -88,9 +88,18 @@ pub const FONTS: &[(&str, &str)] = &[
 const BASE_FONT: &str = "Segoe UI Black";
 const PLAIN_FONT: &str = "Segoe UI Semibold";
 
+#[cfg(windows)]
 pub fn installed_fonts() -> Vec<&'static str> {
     let dir = std::env::var_os("WINDIR").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows")).join("Fonts");
     FONTS.iter().filter(|(_, f)| dir.join(f).is_file()).map(|(n, _)| *n).collect()
+}
+
+/// Linux: as da lista que o fontconfig tem (o libass do ffmpeg acha pelo nome).
+#[cfg(not(windows))]
+pub fn installed_fonts() -> Vec<&'static str> {
+    let out = std::process::Command::new("fc-list").args([":", "family"]).output().map(|o| String::from_utf8_lossy(&o.stdout).to_lowercase()).unwrap_or_default();
+    let have: std::collections::HashSet<&str> = out.lines().flat_map(|l| l.split(',')).map(str::trim).collect();
+    FONTS.iter().filter(|(n, _)| have.contains(n.to_lowercase().as_str())).map(|(n, _)| *n).collect()
 }
 // i18n: dentro
 

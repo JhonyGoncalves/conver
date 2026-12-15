@@ -21,7 +21,7 @@ const AV_EXTS: &[&str] = &[
 
 fn model_note(ui: &mut Ui, p: &Palette, spec: &ai::ModelSpec) {
     if ai::is_installed(spec) {
-        hint(ui, p, &format!("✔ Modelo {} pronto neste computador.", spec.label));
+        hint(ui, p, &if crate::widgets::touch() { format!("✔ Modelo {} pronto neste aparelho.", spec.label) } else { format!("✔ Modelo {} pronto neste computador.", spec.label) });
     } else {
         hint(ui, p, &format!("O modelo {} é baixado uma vez, na primeira vez que você usar (a assinatura é conferida).", spec.label));
     }
@@ -64,7 +64,7 @@ impl TranscribePage {
             });
             row(ui, p, "Idioma falado:", |ui| {
                 let name = transcribe::LANGS[self.lang].1;
-                egui::ComboBox::from_id_salt("whisper_lang").selected_text(crate::i18n::tr(name)).width(240.0).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt("whisper_lang").wrap_mode(egui::TextWrapMode::Truncate).selected_text(crate::i18n::tr(name)).width(240.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                     for (i, (_, n)) in transcribe::LANGS.iter().enumerate() {
                         ui.selectable_value(&mut self.lang, i, crate::i18n::tr(*n));
                     }
@@ -178,7 +178,7 @@ pub struct ScreenPage {
 
 impl ScreenPage {
     pub fn new() -> Self {
-        let videos = std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Videos")).filter(|p| p.is_dir());
+        let videos = Some(crate::tools::user_dir("Videos")).filter(|p| p.is_dir());
         Self {
             kind: AreaKind::Tela,
             windows: Vec::new(),
@@ -315,12 +315,26 @@ impl ScreenPage {
         let mics = self.mics.clone().unwrap_or_default();
         card(ui, p, |ui| {
             ui.add_enabled_ui(!recording, |ui| {
+                let picker = screenrec::system_picker();
                 row(ui, p, "Gravar:", |ui| {
-                    segmented(ui, p, &mut self.kind, &[(AreaKind::Tela, "Tela inteira"), (AreaKind::Monitor, "Um monitor"), (AreaKind::Janela, "Uma janela"), (AreaKind::Regiao, "Uma área")]);
+                    if picker {
+                        if matches!(self.kind, AreaKind::Monitor | AreaKind::Janela) {
+                            self.kind = AreaKind::Tela;
+                        }
+                        segmented(ui, p, &mut self.kind, &[(AreaKind::Tela, "Tela ou janela"), (AreaKind::Regiao, "Uma área")]);
+                        if widgets::secondary(ui, p, "Escolher outra", true) {
+                            screenrec::pick_again();
+                        }
+                    } else {
+                        segmented(ui, p, &mut self.kind, &[(AreaKind::Tela, "Tela inteira"), (AreaKind::Monitor, "Um monitor"), (AreaKind::Janela, "Uma janela"), (AreaKind::Regiao, "Uma área")]);
+                    }
                 });
+                if picker {
+                    hint(ui, p, "O sistema pergunta o que compartilhar: um monitor ou uma janela.");
+                }
                 match self.kind {
                     AreaKind::Tela => {
-                        if self.monitors.len() > 1 {
+                        if self.monitors.len() > 1 && !picker {
                             hint(ui, p, "Com mais de um monitor, \"Tela inteira\" grava todos juntos. Para gravar só um, escolha \"Um monitor\".");
                         }
                     }
@@ -335,7 +349,7 @@ impl ScreenPage {
                                     format!("{} {}{main}  •  {}×{}", crate::i18n::tr("Monitor"), i + 1, m.w, m.h)
                                 };
                                 let cur = label(self.monitor, &self.monitors[self.monitor]);
-                                egui::ComboBox::from_id_salt("rec_monitor").selected_text(cur).width(320.0).show_ui(ui, |ui| {
+                                egui::ComboBox::from_id_salt("rec_monitor").wrap_mode(egui::TextWrapMode::Truncate).selected_text(cur).width(320.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                                     for (i, m) in self.monitors.iter().enumerate() {
                                         ui.selectable_value(&mut self.monitor, i, label(i, m));
                                     }
@@ -353,7 +367,7 @@ impl ScreenPage {
                             } else {
                                 self.window = self.window.min(self.windows.len() - 1);
                                 let cur: String = self.windows[self.window].chars().take(60).collect();
-                                egui::ComboBox::from_id_salt("rec_window").selected_text(cur).width(360.0).show_ui(ui, |ui| {
+                                egui::ComboBox::from_id_salt("rec_window").wrap_mode(egui::TextWrapMode::Truncate).selected_text(cur).width(360.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                                     for (i, w) in self.windows.iter().enumerate() {
                                         let t: String = w.chars().take(80).collect();
                                         ui.selectable_value(&mut self.window, i, t);
@@ -390,7 +404,7 @@ impl ScreenPage {
                 row(ui, p, "Microfone:", |ui| {
                     let none = crate::i18n::tr(if self.mics.is_none() { "Sem áudio (procurando microfones…)" } else { "Sem áudio" });
                     let cur = if self.mic == 0 { none.clone() } else { mics.get(self.mic - 1).cloned().unwrap_or_default() };
-                    egui::ComboBox::from_id_salt("rec_mic").selected_text(cur).width(320.0).show_ui(ui, |ui| {
+                    egui::ComboBox::from_id_salt("rec_mic").wrap_mode(egui::TextWrapMode::Truncate).selected_text(cur).width(320.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                         ui.selectable_value(&mut self.mic, 0, none);
                         for (i, m) in mics.iter().enumerate() {
                             ui.selectable_value(&mut self.mic, i + 1, m);
@@ -406,9 +420,10 @@ impl ScreenPage {
                     let dir = self.folder.display().to_string();
                     ui.add(egui::TextEdit::singleline(&mut dir.as_str()).margin(widgets::field_margin()).desired_width((ui.available_width() - 110.0).clamp(160.0, 460.0)));
                     if widgets::secondary(ui, p, "Escolher…", true) {
-                        if let Some(d) = rfd::FileDialog::new().set_title(crate::i18n::tr("Pasta das gravações")).pick_folder() {
-                            self.folder = d;
-                        }
+                        crate::picker::Dialog::new("gravacoes_tela_pasta").title("Pasta das gravações").dir(Some(&self.folder)).pick_folder();
+                    }
+                    if let Some(d) = crate::picker::got_one("gravacoes_tela_pasta") {
+                        self.folder = d;
                     }
                 });
             });
@@ -560,7 +575,7 @@ impl PresetsPage {
                     _ if prop["enum"].is_array() => {
                         let opts: Vec<String> = prop["enum"].as_array().unwrap().iter().filter_map(|v| v.as_str().map(String::from)).collect();
                         let mut v = cur.as_str().map(String::from).unwrap_or_else(|| opts.first().cloned().unwrap_or_default());
-                        egui::ComboBox::from_id_salt(("preset_arg", k)).selected_text(v.clone()).width(200.0).show_ui(ui, |ui| {
+                        egui::ComboBox::from_id_salt(("preset_arg", k)).wrap_mode(egui::TextWrapMode::Truncate).selected_text(v.clone()).width(200.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                             for o in &opts {
                                 ui.selectable_value(&mut v, o.clone(), o);
                             }
@@ -619,7 +634,31 @@ impl PresetsPage {
             }
             self.selected = self.selected.min(self.list.len().saturating_sub(1));
             let mut remove = None;
+            let narrow = ui.available_width() < 520.0;
             for (i, pr) in self.list.iter().enumerate() {
+                // tela estreita: nome e apagar numa linha, ferramenta e descrição embaixo
+                if narrow {
+                    if i > 0 {
+                        ui.add_space(4.0);
+                    }
+                    ui.horizontal(|ui| {
+                        if ui.radio(i == self.selected, RichText::new(&pr.name).family(bold()).color(p.text)).clicked() {
+                            self.selected = i;
+                        }
+                        ui.with_layout(crate::widgets::back(egui::Align::Center), |ui| {
+                            if crate::ico::button(ui, "apagar", "Apagar", true) {
+                                remove = Some(i);
+                            }
+                        });
+                    });
+                    let tool_title = ops::find(&pr.tool).map(|t| t.title).unwrap_or("?");
+                    ui.horizontal_wrapped(|ui| {
+                        ui.add_space(24.0);
+                        ui.label(RichText::new(crate::i18n::tr(tool_title)).size(12.5).color(p.accent));
+                        ui.label(RichText::new(&pr.description).size(12.5).color(p.muted));
+                    });
+                    continue;
+                }
                 ui.horizontal(|ui| {
                     let sel = i == self.selected;
                     if ui.radio(sel, RichText::new(&pr.name).family(bold()).color(p.text)).clicked() {
@@ -643,7 +682,7 @@ impl PresetsPage {
                 }
             }
             ui.add_space(4.0);
-            ui.horizontal(|ui| {
+            ui.horizontal_wrapped(|ui| {
                 if widgets::secondary(ui, p, if self.editing { "Fechar formulário" } else { "+ Nova predefinição" }, true) {
                     self.editing = !self.editing;
                 }
@@ -671,9 +710,9 @@ impl PresetsPage {
                 row(ui, p, "Ferramenta:", |ui| {
                     let before = self.new_tool;
                     self.new_tool = self.new_tool.min(tools_list.len() - 1);
-                    egui::ComboBox::from_id_salt("preset_tool")
+                    egui::ComboBox::from_id_salt("preset_tool").wrap_mode(egui::TextWrapMode::Truncate)
                         .selected_text(crate::i18n::tr(tools_list[self.new_tool].title))
-                        .width(260.0)
+                        .width(260.0f32.min(ui.available_width() - 4.0))
                         .show_ui(ui, |ui| {
                             for (i, t) in tools_list.iter().enumerate() {
                                 ui.selectable_value(&mut self.new_tool, i, crate::i18n::tr(t.title));

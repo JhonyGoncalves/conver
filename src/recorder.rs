@@ -47,11 +47,72 @@ pub fn refresh_devices(ctx: &eframe::egui::Context) {
 
 /// Entrada de áudio do DirectShow com blocos de 20 ms: sem isso o Windows entrega o som de meio em meio segundo
 /// e o medidor anda aos trancos.
+#[cfg(windows)]
 pub fn dshow_input(device: &str) -> Vec<String> {
     ["-f", "dshow", "-audio_buffer_size", "20", "-i"].iter().map(|s| s.to_string()).chain([format!("audio={device}")]).collect()
 }
 
+/// Entrada do ffmpeg para o microfone: no Linux, pelo PulseAudio (também atende o PipeWire). `device` é a descrição
+/// que `devices` mostra; sem ela, o microfone padrão.
+#[cfg(target_os = "linux")]
+pub fn dshow_input(device: &str) -> Vec<String> {
+    let name = pulse_sources().into_iter().find(|(_, d)| d == device).map(|(n, _)| n).unwrap_or_else(|| "default".into());
+    ["-f", "pulse", "-i"].iter().map(|s| s.to_string()).chain([name]).collect()
+}
+
+/// Entradas de som do PulseAudio que são microfones (sem os "monitores" das saídas): (nome, descrição).
+#[cfg(target_os = "linux")]
+fn pulse_sources() -> Vec<(String, String)> {
+    let Ok(out) = std::process::Command::new("pactl").args(["list", "sources"]).output() else { return Vec::new() };
+    let text = String::from_utf8_lossy(&out.stdout);
+    let mut list = Vec::new();
+    let mut name = String::new();
+    for l in text.lines().map(str::trim) {
+        if let Some(n) = l.strip_prefix("Name: ") {
+            name = n.to_string();
+        } else if let Some(d) = l.strip_prefix("Description: ") {
+            if !name.ends_with(".monitor") && !name.is_empty() {
+                list.push((name.clone(), d.to_string()));
+            }
+        }
+    }
+    list
+}
+
+/// Microfones do sistema, pela descrição.
+#[cfg(target_os = "linux")]
+pub fn devices() -> Vec<String> {
+    pulse_sources().into_iter().map(|(_, d)| d).collect()
+}
+
+/// Android: o microfone vem do `mic` (cpal) por um FIFO, aberto junto com o ffmpeg.
+#[cfg(target_os = "android")]
+pub fn devices() -> Vec<String> {
+    crate::mic::devices()
+}
+
+/// O microfone aberto durante a gravação (só no Android; nos outros a entrada é do próprio ffmpeg).
+#[cfg(target_os = "android")]
+pub type Source = Option<crate::mic::Mic>;
+#[cfg(not(target_os = "android"))]
+pub type Source = ();
+
+/// Android: o ffmpeg não tem entrada de microfone (use `open_input`); a gravação de tela não existe lá.
+#[cfg(target_os = "android")]
+pub fn dshow_input(_device: &str) -> Vec<String> {
+    Vec::new()
+}
+
+/// Entrada do ffmpeg para o microfone e o que precisa ficar aberto enquanto ele grava.
+pub fn open_input(device: &str) -> Result<(Source, Vec<String>), String> {
+    #[cfg(target_os = "android")]
+    return crate::mic::open(device).map(|(m, i)| (Some(m), i));
+    #[cfg(not(target_os = "android"))]
+    Ok(((), dshow_input(device)))
+}
+
 /// Microfones e outras entradas de áudio do Windows (lento: use `cached_devices` na tela).
+#[cfg(windows)]
 pub fn devices() -> Vec<String> {
     let Some(ff) = tools::find_tool("ffmpeg") else { return Vec::new() };
     let Ok(out) = tools::command(&ff).args(["-hide_banner", "-list_devices", "true", "-f", "dshow", "-i", "dummy"]).output() else {
@@ -206,6 +267,7 @@ const METER_OUT: [&str; 7] = ["-ac", "1", "-ar", "16000", "-f", "f32le", "pipe:1
 /// Uma gravação em andamento.
 pub struct Recording {
     child: std::process::Child,
+    _source: Source,
     pub dst: PathBuf,
     pub meter: Meter,
     errors: Arc<Mutex<String>>,
@@ -215,9 +277,10 @@ pub struct Recording {
 impl Recording {
     pub fn start(device: &str, fmt: AFmt, dst: &Path, on_tick: impl Fn() + Send + 'static) -> Result<Self, String> {
         let ff = tools::find_tool("ffmpeg").ok_or("ffmpeg não encontrado.")?;
+        let (source, input) = open_input(device)?;
         let mut child = tools::command(&ff)
             .args(["-hide_banner", "-y", "-nostats", "-loglevel", "error"])
-            .args(dshow_input(device))
+            .args(input)
             .args(audio_args(fmt, VQuality::Alta).into_iter().skip(3)) // sem "-vn -map_metadata 0"
             .arg(dst)
             .args(METER_OUT)
@@ -229,7 +292,7 @@ impl Recording {
         let meter: Meter = Arc::default();
         read_levels(child.stdout.take().unwrap(), meter.clone(), on_tick);
         let errors = read_errors(child.stderr.take().unwrap());
-        Ok(Self { child, dst: dst.to_path_buf(), meter, errors, started: Instant::now() })
+        Ok(Self { child, _source: source, dst: dst.to_path_buf(), meter, errors, started: Instant::now() })
     }
 
     fn samples(&self) -> u64 {
@@ -260,6 +323,9 @@ impl Recording {
 
     /// Para a gravação com calma ("q"), para o arquivo ficar completo.
     pub fn stop(mut self) -> Result<PathBuf, String> {
+        // Android: fechar o microfone dá ao ffmpeg o fim da entrada
+        #[cfg(target_os = "android")]
+        drop(self._source.take());
         if let Some(stdin) = self.child.stdin.as_mut() {
             let _ = stdin.write_all(b"q\n");
             let _ = stdin.flush();
@@ -308,6 +374,7 @@ impl Drop for Recording {
 /// Só escuta o microfone para mostrar o nível, sem gravar arquivo ("Testar microfone").
 pub struct Monitor {
     child: std::process::Child,
+    _source: Source,
     pub meter: Meter,
     errors: Arc<Mutex<String>>,
     pub device: String,
@@ -315,7 +382,10 @@ pub struct Monitor {
 
 impl Monitor {
     pub fn start(device: &str, on_tick: impl Fn() + Send + 'static) -> Result<Self, String> {
-        Self::start_input(&dshow_input(device), device, on_tick)
+        let (source, input) = open_input(device)?;
+        let mut m = Self::start_input(&input, device, on_tick)?;
+        m._source = source;
+        Ok(m)
     }
 
     /// Escuta qualquer entrada do ffmpeg (o modo de captura e os testes usam um som gerado).
@@ -340,7 +410,7 @@ impl Monitor {
         }
         read_levels(child.stdout.take().unwrap(), meter.clone(), on_tick);
         let errors = read_errors(child.stderr.take().unwrap());
-        Ok(Self { child, meter, errors, device: device.to_string() })
+        Ok(Self { child, _source: Default::default(), meter, errors, device: device.to_string() })
     }
 
     /// Se o ffmpeg parou (microfone em uso, desconectado…), devolve o erro.

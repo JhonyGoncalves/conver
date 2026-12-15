@@ -15,10 +15,19 @@ fn tmp(name: &str) -> PathBuf {
 fn update_basics() {
     let d = tmp("upd_mode");
     assert_eq!(updater::test_mode_of(&d), Mode::Manual);
-    std::fs::write(d.join("unins000.exe"), b"x").unwrap();
-    assert_eq!(updater::test_mode_of(&d), Mode::Instalado);
-    std::fs::write(d.join("portatil.txt"), b"x").unwrap();
-    assert_eq!(updater::test_mode_of(&d), Mode::Portatil);
+    #[cfg(windows)]
+    {
+        std::fs::write(d.join("unins000.exe"), b"x").unwrap();
+        assert_eq!(updater::test_mode_of(&d), Mode::Instalado);
+        std::fs::write(d.join("portatil.txt"), b"x").unwrap();
+        assert_eq!(updater::test_mode_of(&d), Mode::Portatil);
+    }
+    // Linux: o instalar.sh deixa o linux.txt ao lado do executável
+    #[cfg(not(windows))]
+    {
+        std::fs::write(d.join("linux.txt"), b"x").unwrap();
+        assert_eq!(updater::test_mode_of(&d), Mode::Portatil);
+    }
 
     let sums = "8c6503b00fcf2744dbb0b7de7a114e2c891fd3412aa867af524a9205cd4602ba  Conver-1.2.0-instalador.exe\r\n\
                 4bd389cb4f86d84b1f5ac3479cde95f7a0b6e5f993f1071682729549c9c1b043 *Conver-1.2.0-portatil.zip\n";

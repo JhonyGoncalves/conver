@@ -36,7 +36,7 @@ pub struct RecorderPage {
 
 impl RecorderPage {
     pub fn new() -> Self {
-        let music = std::env::var_os("USERPROFILE").map(|h| PathBuf::from(h).join("Music")).filter(|p| p.is_dir());
+        let music = Some(crate::tools::user_dir("Music")).filter(|p| p.is_dir());
         Self {
             devices: None,
             device: 0,
@@ -132,7 +132,7 @@ impl RecorderPage {
                         ui.label(RichText::new(crate::i18n::tr("nenhuma entrada de áudio encontrada")).color(p.accent));
                     } else {
                         self.device = self.device.min(devices.len() - 1);
-                        egui::ComboBox::from_id_salt("mic").selected_text(crate::i18n::tr(&devices[self.device])).width(320.0).show_ui(ui, |ui| {
+                        egui::ComboBox::from_id_salt("mic").wrap_mode(egui::TextWrapMode::Truncate).selected_text(crate::i18n::tr(&devices[self.device])).width(320.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                             for (i, d) in devices.iter().enumerate() {
                                 ui.selectable_value(&mut self.device, i, crate::i18n::tr(d));
                             }
@@ -150,9 +150,10 @@ impl RecorderPage {
                     let dir = self.folder.display().to_string();
                     ui.add(egui::TextEdit::singleline(&mut dir.as_str()).margin(widgets::field_margin()).desired_width((ui.available_width() - 110.0).clamp(160.0, 460.0)));
                     if widgets::secondary(ui, p, "Escolher…", true) {
-                        if let Some(d) = rfd::FileDialog::new().set_title(crate::i18n::tr("Pasta das gravações")).pick_folder() {
-                            self.folder = d;
-                        }
+                        crate::picker::Dialog::new("gravacoes_pasta").title("Pasta das gravações").dir(Some(&self.folder)).pick_folder();
+                    }
+                    if let Some(d) = crate::picker::got_one("gravacoes_pasta") {
+                        self.folder = d;
                     }
                 });
             });
@@ -254,7 +255,9 @@ impl RecorderPage {
                 }
             });
         }
-        hint(ui, p, "Dica: se a lista estiver vazia, confira em Configurações do Windows › Privacidade › Microfone se os apps podem usar o microfone.");
+        if cfg!(windows) {
+            hint(ui, p, "Dica: se a lista estiver vazia, confira em Configurações do Windows › Privacidade › Microfone se os apps podem usar o microfone.");
+        }
         if recording || self.monitor.is_some() {
             ui.ctx().request_repaint_after(std::time::Duration::from_millis(50));
         }
@@ -303,7 +306,11 @@ impl OcrPage {
             ui,
             p,
             "Texto de imagem (OCR)",
-            "Leia o texto de prints, fotos de documentos e placas usando o reconhecimento do próprio Windows, sem internet.",
+            if cfg!(windows) {
+                "Leia o texto de prints, fotos de documentos e placas usando o reconhecimento do próprio Windows, sem internet."
+            } else {
+                "Leia o texto de prints, fotos de documentos e placas, sem internet."
+            },
         );
         if self.langs.is_none() {
             self.langs = Some(ocr::languages());
@@ -320,8 +327,8 @@ impl OcrPage {
         }
 
         let height = 300.0;
-        ui.horizontal_top(|ui| {
-            let left = (ui.available_width() * 0.40).max(300.0);
+        crate::widgets::side_by_side(ui, |ui| {
+            let left = crate::widgets::col_width(ui, 0.40, 300.0);
             ui.allocate_ui_with_layout(vec2(left, height + 80.0), crate::widgets::down(), |ui| {
                 widgets::file_list(ui, p, &mut self.queue, Some(thumbs), None, height);
             });
@@ -332,11 +339,10 @@ impl OcrPage {
                         ui.with_layout(crate::widgets::back(Align::Center), |ui| {
                             if widgets::secondary(ui, p, "Salvar .txt", !self.text.is_empty()) {
                                 let name = selected.as_ref().and_then(|s| s.file_stem()).map(|s| s.to_string_lossy().into_owned());
-                                if let Some(dst) = rfd::FileDialog::new()
-                                    .set_file_name(format!("{}.txt", name.unwrap_or_else(|| "texto".into())))
-                                    .add_filter(crate::i18n::tr("Texto"), &["txt"])
-                                    .save_file()
-                                {
+                                crate::picker::Dialog::new("ocr_salvar").name(format!("{}.txt", name.unwrap_or_else(|| "texto".into()))).filter("Texto", &["txt"]).dir(selected.as_ref().and_then(|s| s.parent())).save_file();
+                            }
+                            {
+                                if let Some(dst) = crate::picker::got_one("ocr_salvar") {
                                     self.msg = Some(match std::fs::write(&dst, &self.text) {
                                         Ok(()) => format!("✔ Salvo em {}", dst.display()),
                                         Err(e) => format!("✖ {e}"),
@@ -371,28 +377,36 @@ impl OcrPage {
         let langs = self.langs.clone().unwrap_or_default();
         card(ui, p, |ui| {
             row(ui, p, "Idioma:", |ui| {
-                let names: Vec<String> = std::iter::once("Automático (idiomas do Windows)".to_string())
+                let auto = if cfg!(windows) { "Automático (idiomas do Windows)" } else { "Automático" };
+                let names: Vec<String> = std::iter::once(auto.to_string())
                     .chain(langs.iter().map(|(_, n)| n.clone()))
                     .collect();
                 self.lang = self.lang.min(names.len() - 1);
-                egui::ComboBox::from_id_salt("ocr_lang").selected_text(crate::i18n::tr(&names[self.lang])).width(260.0).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt("ocr_lang").wrap_mode(egui::TextWrapMode::Truncate).selected_text(crate::i18n::tr(&names[self.lang])).width(260.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                     for (i, n) in names.iter().enumerate() {
                         ui.selectable_value(&mut self.lang, i, crate::i18n::tr(n));
                     }
                 });
             });
-            row(ui, p, "Print:", |ui| {
-                if widgets::secondary(ui, p, "Colar imagem (Ctrl+V)", true) {
-                    if let Err(e) = self.paste_image() {
-                        self.msg = Some(format!("✖ {e}"));
+            // colar um print: só onde há teclado e área de transferência de imagens (não no celular)
+            if !widgets::touch() {
+                row(ui, p, "Print:", |ui| {
+                    if widgets::secondary(ui, p, "Colar imagem (Ctrl+V)", true) {
+                        if let Err(e) = self.paste_image() {
+                            self.msg = Some(format!("✖ {e}"));
+                        }
                     }
+                    if cfg!(windows) {
+                        hint(ui, p, "tire um print com Win+Shift+S e cole aqui");
+                    }
+                });
+            }
+            if cfg!(windows) {
+                if langs.is_empty() {
+                    ui.label(RichText::new(crate::i18n::tr("Nenhum idioma de OCR instalado no Windows. Instale em Configurações › Hora e idioma › Idioma.")).color(p.accent));
+                } else {
+                    hint(ui, p, "Outros idiomas: Configurações do Windows › Hora e idioma › Idioma › adicionar o idioma com \"Reconhecimento óptico\".");
                 }
-                hint(ui, p, "tire um print com Win+Shift+S e cole aqui");
-            });
-            if langs.is_empty() {
-                ui.label(RichText::new(crate::i18n::tr("Nenhum idioma de OCR instalado no Windows. Instale em Configurações › Hora e idioma › Idioma.")).color(p.accent));
-            } else {
-                hint(ui, p, "Outros idiomas: Configurações do Windows › Hora e idioma › Idioma › adicionar o idioma com \"Reconhecimento óptico\".");
             }
         });
         if let Some(m) = &self.msg {
@@ -456,8 +470,8 @@ impl InfoPage {
             "Veja os detalhes de imagens, vídeos, áudios e PDFs: resolução, duração, codecs, câmera, localização da foto e mais.",
         );
         let height = 420.0;
-        ui.horizontal_top(|ui| {
-            let left = (ui.available_width() * 0.38).max(280.0);
+        crate::widgets::side_by_side(ui, |ui| {
+            let left = crate::widgets::col_width(ui, 0.38, 280.0);
             ui.allocate_ui_with_layout(vec2(left, height + 80.0), crate::widgets::down(), |ui| {
                 widgets::file_list(ui, p, &mut self.queue, None, None, height);
             });
@@ -477,7 +491,7 @@ impl InfoPage {
                             if let Some((lat, lon)) = info.gps {
                                 if widgets::secondary(ui, p, "Ver no mapa", true) {
                                     let url = format!("https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=16/{lat}/{lon}");
-                                    let _ = crate::tools::spawn_free(std::process::Command::new("explorer").arg(url));
+                                    crate::tools::open_url(&url);
                                 }
                             }
                         });

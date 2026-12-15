@@ -124,6 +124,22 @@ fn dub_track(cues: &[Cue], voice: AnyVoice, total: f64, work: &Path, on_progress
 
 /// Um arquivo por fala, com um Piper só.
 fn speak_cues_piper(cues: &[Cue], voice: &Voice, work: &Path, on_progress: &dyn Fn(f32), cancelled: &dyn Fn() -> bool) -> Result<(), String> {
+    // Android: o modelo no ONNX Runtime do Conver (não há o programa do Piper)
+    #[cfg(target_os = "android")]
+    {
+        crate::kokoro::ensure_espeak(&|p| on_progress(p * 0.05), cancelled)?;
+        let model = ai::ensure_model(&voice.onnx, &|p| on_progress(0.05 + p * 0.15), cancelled)?;
+        let json = ai::ensure_model(&voice.json, &|_| {}, cancelled)?;
+        let lines: Vec<&str> = cues.iter().map(|c| c.text.trim()).collect();
+        let n = lines.len().max(1) as f32;
+        let (rate, parts) = crate::piper::speak_lines(&model, &json, &lines, 1.0, 0.0, &|i| on_progress(0.2 + 0.5 * (i + 1) as f32 / n), cancelled)?;
+        for (i, s) in parts.iter().enumerate().filter(|(_, s)| !s.is_empty()) {
+            let pcm: Vec<i16> = s.iter().map(|x| (x.clamp(-1.0, 1.0) * 32767.0) as i16).collect();
+            write_wav(&work.join(format!("fala_{i:04}.wav")), &pcm, rate)?;
+        }
+        return Ok(());
+    }
+    #[allow(unreachable_code)]
     let exe = tools::find_tool_file("piper\\piper.exe").ok_or("Piper não encontrado (pasta bin\\piper).")?;
     let model = ai::ensure_model(&voice.onnx, &|p| on_progress(p * 0.2), cancelled)?;
     ai::ensure_model(&voice.json, &|_| {}, cancelled)?;

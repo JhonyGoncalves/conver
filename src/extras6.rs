@@ -223,9 +223,10 @@ impl WatermarkPage {
                     if self.logo_mode {
                         row(ui, p, "Logo:", |ui| {
                             if widgets::secondary(ui, p, "Escolher imagem…", true) {
-                                if let Some(f) = rfd::FileDialog::new().add_filter("PNG, JPG, WEBP", &["png", "jpg", "jpeg", "webp"]).pick_file() {
-                                    self.logo = Some(f);
-                                }
+                                crate::picker::Dialog::new("marca_logo").filter("PNG, JPG, WEBP", &["png", "jpg", "jpeg", "webp"]).pick_file();
+                            }
+                            if let Some(f) = crate::picker::got_one("marca_logo") {
+                                self.logo = Some(f);
                             }
                             let name = self.logo.as_ref().map(|l| crate::tools::file_name(l)).unwrap_or_else(|| tr("nenhuma"));
                             ui.label(RichText::new(name).color(p.muted));
@@ -412,9 +413,9 @@ impl VideoAdjustPage {
             self.prev.update(ui.ctx(), format!("{src:?}|{adjust:?}|{pos}"), move || crate::media_extra::adjust_preview(&src, pos, adjust));
         }
         card(ui, p, |ui| {
-            ui.horizontal_top(|ui| {
+            crate::widgets::side_by_side(ui, |ui| {
                 crate::widgets::vt(ui, |ui| {
-                    ui.set_width((ui.available_width() - 316.0).max(300.0));
+                    ui.set_width(if crate::widgets::compact() { ui.available_width() } else { (ui.available_width() - 316.0).max(300.0) });
                     let a = &mut self.adjust;
                     for (label, v) in [("Brilho:", &mut a.brightness), ("Contraste:", &mut a.contrast), ("Saturação:", &mut a.saturation)] {
                         row(ui, p, label, |ui| {
@@ -503,7 +504,7 @@ impl TranslatePage {
         card(ui, p, |ui| {
             row(ui, p, "Traduzir para:", |ui| {
                 let label = self.to.map(|i| tr(LANGS[i].2)).unwrap_or_else(|| tr("Não traduzir (só dublar)"));
-                egui::ComboBox::from_id_salt("tr_to").selected_text(label).width(230.0).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt("tr_to").wrap_mode(egui::TextWrapMode::Truncate).selected_text(label).width(230.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                     ui.selectable_value(&mut self.to, None, tr("Não traduzir (só dublar)"));
                     for (i, l) in LANGS.iter().enumerate() {
                         ui.selectable_value(&mut self.to, Some(i), tr(l.2));
@@ -519,7 +520,7 @@ impl TranslatePage {
             if self.dub && !voices.is_empty() {
                 row(ui, p, "Voz:", |ui| {
                     let name = |v: &crate::tts::AnyVoice| if v.is_kokoro() { format!("{} (Kokoro)", tr(v.label())) } else { tr(v.label()) };
-                    egui::ComboBox::from_id_salt("tr_voice").selected_text(name(&voices[self.voice])).width(340.0).show_ui(ui, |ui| {
+                    egui::ComboBox::from_id_salt("tr_voice").wrap_mode(egui::TextWrapMode::Truncate).selected_text(name(&voices[self.voice])).width(340.0f32.min(ui.available_width() - 4.0)).show_ui(ui, |ui| {
                         for (i, v) in voices.iter().enumerate() {
                             ui.selectable_value(&mut self.voice, i, name(v));
                         }
